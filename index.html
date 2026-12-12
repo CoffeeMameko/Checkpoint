@@ -217,11 +217,6 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .nwd{display:inline-flex;align-items:baseline;gap:5px}.nw .nwd{display:inline;white-space:nowrap}.pico{width:.62em;height:.73em;fill:currentColor;align-self:baseline;transform:translateY(.02em)}
 .bxw{align-items:baseline}.bxw>.meta{white-space:nowrap}
 /* 一季的編輯視窗 */
-.sed{padding:16px 18px;gap:0}
-.sedh{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--r1)}
-.sedcvw{margin-left:auto;align-self:flex-start;position:relative;flex:none}.sedcv{display:flex;align-items:center;justify-content:center;width:44px;height:62px;border:1px dashed var(--r3);background:none;overflow:hidden}.sedcv:hover{border-color:var(--wal)}.sedcv:hover .meta{color:var(--wal)}
-.sedcv img{width:100%;height:100%;object-fit:cover;display:block}.sedcv .meta{font-size:10px;line-height:1.3;text-align:center}.sedcvx{position:absolute;right:-7px;top:-7px;width:16px;height:16px;font-size:11px;line-height:1;color:var(--mute);background:var(--paper);border:1px solid var(--r3)}.sedcvx:hover{color:var(--acc);border-color:var(--acc)}
-.sedn{font-size:22px;color:var(--wal)}
 .sedr{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--r1)}
 .sedr .pin{width:100%;border:0;border-bottom:1px solid transparent;padding:6px 0;background:none}.sedr .pin:focus{border-bottom-color:var(--wal)}
 .sedgh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px}.sedgb{display:flex;gap:6px}
@@ -230,8 +225,6 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .sge{position:relative;display:flex;align-items:center;justify-content:center;height:30px;padding:0;font-size:12px;color:var(--mute);border:1px solid var(--r3);background:none}.sge:hover{border-color:var(--wal);color:var(--wal)}
 .sge.on{background:var(--walbg2);border-color:transparent;color:var(--ink)}.sge.cur{box-shadow:inset 0 0 0 1px var(--wal);color:var(--wal)}.sge.cur::after{content:"";position:absolute;left:4px;top:50%;margin-top:-3px;border-left:5px solid var(--wal);border-top:3px solid transparent;border-bottom:3px solid transparent}.sedgx .pico{align-self:center;flex:none}
 .sedg.pick .sge{border-style:dashed}
-.sedd{text-align:left;padding:8px 0}.sedd:hover{color:var(--wal)}
-.sednote{margin-top:12px;min-height:84px}
 /* 總表、系列頁裡書盒的每一季 */
 .bxsr td{background:color-mix(in srgb,var(--wal) 3%,transparent)}
 .bxst{display:inline-flex;align-items:baseline;gap:6px;color:var(--mute);font-size:13px;padding-left:4px}.bxst:hover{color:var(--wal)}
@@ -736,7 +729,8 @@ td[data-calc]{cursor:default!important}</style>
   <li>填了兩季以上，書架上就變成書盒：看過的季是亮的，沒看的淡，正在看的那一季看到哪亮到哪；書腰寫看到哪一集。</li>
   <li>書脊上的年份是正在看那一季的上映年份。</li>
   <li>打開書盒，左邊是正在看那一季的封面；滑過右邊分季清單的哪一季，封面就換成那一季的。</li>
-  <li>點某一季，可以改那一季的集數、進度、上映、開始和完成時間、評分和短評。</li>
+  <li>點某一季，會打開那一季自己的作品頁，編號是書盒編號加季數，像 137-1。觀看狀態、評分、短評、集數、上映、開始和完成時間都可以分開改，上方可以換到上一季、下一季或回到書盒。</li>
+  <li>每一季的觀看狀態可以自己選，自己選的優先，不會去改集數；之後勾了那一季的集數，就改回照集數算。整部還是未開始時，有一季選了進行中，整部也會變成進行中。</li>
  </ul>
  <h4>集數和日期</h4>
  <ul>
@@ -978,6 +972,9 @@ const TR={title:"存檔點",
  plusDone:(n,e)=>`${n} 看到第 ${e} 集`,
  allData:"全部資料",
  prevW:"← 上一部",
+ prevS:"← 上一季",
+ nextS:"下一季 →",
+ toBox:"回到書盒",
  nextW:"下一部 →",
  closeW:"關閉",
  plus1:"+1 集",
@@ -1221,7 +1218,7 @@ if(D.schema.kind.o.some(o=>o[0]==="劇作")||D.schema.fmt.o.some(o=>o[0]==="影�
   if(v.collapsed)for(const k of Object.keys(v.collapsed))if(k.includes("劇作")){v.collapsed[k.split("劇作").join("影集")]=v.collapsed[k];delete v.collapsed[k]}}store.set(KEY,D)}
 /* 播出形式只給動畫用，換成其他類別就清掉；影集和電影填了總集數，1 集是電影，2 集以上是影集 */
 /* 集數和觀看狀態連動：看到最後一集就算看完；標成已完成就把已看集數補滿 */
-function autoEp(it,k){if(!it||!(it.eps>0))return false;
+function autoEp(it,k){if(!it||it._box||!(it.eps>0))return false;
  if(k==="status"&&it.status==="已完成"&&it.ep!==it.eps){it.ep=it.eps;return true}
  if((k==="ep"||k==="eps")&&it.ep===it.eps&&it.status!=="已完成"){it.status="已完成";return true}return false}
 /* 各類別幾部，照選項順序，沒有的不列 */
@@ -1238,7 +1235,7 @@ function isBlank(it){if(!CONTENT.every(k=>isEmpty(it[k])))return false;const d=i
 const KX=["電影","紀錄片","其他"];
 /* 播出形式只有動畫要填 */
 const noFmt=it=>!!it.kind&&it.kind!=="動畫";
-const missing=it=>REQ.filter(k=>isEmpty(it[k])&&!(k==="season"&&it.status==="製作中")&&!(k==="fmt"&&noFmt(it)));
+const missing=it=>it&&it._box?[]:REQ.filter(k=>isEmpty(it[k])&&!(k==="season"&&it.status==="製作中")&&!(k==="fmt"&&noFmt(it)));
 const unfinished=it=>!isBlank(it)&&missing(it).length>0;
 const NEWK=["kind","fmt","pos","season","region","status"];
 function purgeBlank(exceptId){const n=D.items.length;D.items=D.items.filter(i=>i.id===exceptId||!(i._d0&&isBlank(i)));
@@ -1328,8 +1325,8 @@ function vTable(v,arr){
  const th=`<th class="gut"><input type="checkbox" data-ckall ${allSel?"checked":""} aria-label="${esc(t("selAll"))}"></th>`+cols.map(k=>`<th data-col="${k}" class="${cl(k)}" ${st(k)}>${tx(pn(k))}${sm(k)}</th>`).join("");
  /* 書盒底下一季一列：上映、開始、完成、評分、集數、短評可以直接改，觀看狀態跟著集數 */
  const SEDK=["status","ep","eps","release","start","end","rating","note"];
- const subRows=it=>it.seasons.map((_,i)=>{const S=bxSeason(it,i+1);return `<tr data-id="${esc(S.id)}" class="bxsr${it.id===peekId?" pk":""}"><td class="gut"></td>${cols.map(k=>{const ed=SEDK.includes(k)&&k!=="title";
-  return `<td data-k="${k}" class="${cl(k)}"${ed?"":" data-calc"} ${st(k)}><div class="cv${k==="title"?" t":""}">${k==="title"?`<button class="bxst" data-bxed="${esc(it.id)}" data-bxs="${i+1}"><span class="bxtr">└</span>S${i+1}</button>`:ed?show(S,k):""}</div></td>`}).join("")}</tr>`}).join("");
+ const subRows=it=>it.seasons.map((_,i)=>{const S=bxSeason(it,i+1);return `<tr data-id="${esc(S.id)}" class="bxsr${it.id===peekId||S.id===peekId?" pk":""}"><td class="gut"></td>${cols.map(k=>{const ed=SEDK.includes(k)&&k!=="title";
+  return `<td data-k="${k}" class="${cl(k)}"${ed?"":" data-calc"} ${st(k)}><div class="cv${k==="title"?" t":""}">${k==="no"?`<span class="id">${S.noTxt}</span>`:k==="title"?`<button class="bxst" data-bxed="${esc(it.id)}" data-bxs="${i+1}"><span class="bxtr">└</span>S${i+1}</button>`:ed?show(S,k):""}</div></td>`}).join("")}</tr>`}).join("");
  const body=arr.map(it=>{ORD.push(it.id);const s=SEL.has(it.id),u=unfinished(it);
   return `<tr data-id="${esc(it.id)}" class="${s?"selr":""}${it.id===peekId?" pk":""}${u?" warn":""}"><td class="gut">${wmark(it)}<button class="hdl" data-rowmenu aria-label="${esc(t("rowMenu"))}">⋮⋮</button><input type="checkbox" data-ck ${s?"checked":""} aria-label="${esc(t("select"))}"></td>${cols.map(k=>`<td data-k="${k}" class="${cl(k)}${u&&missing(it).includes(k)?" wcell":""}" ${st(k)}><div class="cv${k==="title"?" t w5":""}">${P(k).t==="relation"?(it[k]||[]).map(n=>`<button class="relb" data-jump="${esc(n)}" title="${esc(t("goIP"))}">${RI[rtype(n)]}<span>${tx(n)}</span></button>`).join(""):show(it,k)}${k==="title"&&it.demo?` <span class="meta">${tx(t("sample"))}</span>`:""}</div></td>`).join("")}</tr>`+(isBox(it)?subRows(it):"")}).join("");
  return `<div class="thf${SEL.size?" anysel":""}" aria-hidden="false"><table class="tbl"><thead><tr>${th}</tr></thead></table></div><div class="tw${SEL.size?" anysel":""}"><table class="tbl"><thead class="ghost"><tr>${th.replace(/data-col=/g,"data-gcol=").replace("data-ckall","data-ckall2")}</tr></thead><tbody>${body}</tbody></table></div>`}
@@ -1770,7 +1767,7 @@ function datePad(host,k,init,cb){
   const row=document.querySelector(`.sr[data-ptk="${CSS.escape(g.dataset.ptk||g.dataset.id)}"]`);if(row)row.classList.add("hl")});
  addEventListener("scroll",()=>on&&hide(),{passive:true});
  document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest(".trend .pt");if(!g)return;hide();const sn=/#s(\d+)$/.exec(g.dataset.ptk||"");
-  if(sn){const r=document.querySelector(`.sr[data-ptk="${CSS.escape(g.dataset.ptk)}"]`);return openSeasonEd(r||g,g.dataset.id,+sn[1])}openPeek(g.dataset.id)})}
+  if(sn)return openPeek(`${g.dataset.id}#s${sn[1]}`);openPeek(g.dataset.id)})}
 
 /* create / delete */
 function newItem(){const v=V(),no=Math.max(0,...D.items.map(i=>i.no||0))+1;
@@ -1803,7 +1800,7 @@ function refreshWarn(){const it=find(peekId);if(!it)return;const w=peek.querySel
  const ms=unfinished(it)?missing(it):[];peek.querySelectorAll(".pr").forEach(r=>r.classList.toggle("wrow",ms.includes(r.dataset.k)));
  peek.querySelector(".ptitle").classList.toggle("wt",!it.title&&unfinished(it))}
 /* 作品頁：上半是封面和重點，下半是短評，其餘欄位收在「全部資料」 */
-function heroInner(it){const yr=(String(it.release||"").match(/\d{4}/)||[""])[0];
+function heroInner(it){const yr=(String(it.release||"").match(/\d{4}/)||[""])[0];if(it._box)return seasonHero(it,yr);
  /* 類別、播出形式直接點來選，放在觀看狀態旁邊；播出形式只有動畫要填 */
  const miss=k=>missing(it).includes(k)&&unfinished(it),hb=k=>`<button class="hmk" data-hk="${k}" title="${esc(pn(k))}">${it[k]?tx(it[k]):`<span class="${miss(k)?"wph":"ph"}">${tx(pn(k))}</span>`}</button>`;
  /* 滑過年份、平台、地區、系列，下面浮出它是哪個欄位 */
@@ -1816,7 +1813,7 @@ function heroInner(it){const yr=(String(it.release||"").match(/\d{4}/)||[""])[0]
   ${it.eps>0?`<span class="scbar"><i style="width:${Math.min(100,Math.round((it.ep||0)/it.eps*100))}%"></i></span>`:`<span style="flex:1"></span>`}
   ${it.ep>0||it.eps>0?`<span class="m hep">${isBox(it)&&it.ep>0?bxHTML(it)+" · ":!isBox(it)&&it.wx&&it.ep>0&&s1Last(it)?`<span class="sxp m">E${s1Last(it)}</span> · `:""}${it.ep||0}${it.eps?" / "+it.eps:""}</span>`:""}${act&&!full?`<button class="lb" data-plus="${esc(it.id)}">${tx(t("plus1"))}</button>`:""}</div>`}
 function heroRefresh(){const it=find(peekId),h=peek.querySelector(".hinfo");if(it&&h)h.innerHTML=heroInner(it)}
-function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);return}const i=ORD.indexOf(it.id);
+function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);return}if(it._box)return seasonPeek(it);const i=ORD.indexOf(it.id);
  if(peek._for!==it.id){peek._for=it.id;peek._all=unfinished(it)||isBlank(it)}
  const cv=cvOf(it),yr=(String(it.release||it.end||"").match(/\d{4}/)||[""])[0];
  const rows=ORDER.filter(k=>!["title","no","orig","rating","status","kind","fmt"].includes(k)&&P(k));
@@ -2169,6 +2166,7 @@ function bxSync(it,before){for(const k of Object.keys(it.wx||{}))if(!(+k>=1&&+k<
  it.eps=bxTot(it);it.ep=bxCounts(it).reduce((a,b)=>a+b,0);
  if(Array.isArray(it.cur)&&!(+it.cur[0]>=1&&+it.cur[0]<=it.seasons.length&&+it.cur[1]>=1&&+it.cur[1]<=(+it.seasons[it.cur[0]-1]||0)))delete it.cur;
  if(before){const d=today();it.seasons.forEach((e0,i)=>{const e=+e0||0,n=i+1,o=bxSi(it,n),was=before[i]||0,now=bxIn(it,i);
+  if(now!==was&&o.status)bxSet1(it,n,"status","");
   if(now>was){if(was===0&&!o.start)bxSet1(it,n,"start",d);if(e&&now>=e&&!o.end)bxSet1(it,n,"end",d)}
   else if(now<was){if(now<e&&o.end===d)bxSet1(it,n,"end","");if(now===0&&o.start===d)bxSet1(it,n,"start","")}})}
  bxStatus(it)}
@@ -2219,11 +2217,12 @@ function minusEp(id){const it=find(id);if(!it||!(it.ep>0))return;snap();
 /* 一季當成一筆作品來編輯（總表的子列、分季編輯共用）。改這個物件，實際改的是書盒那一筆 */
 function bxSeason(it,n){const i=n-1,o={};
  const def=(k,get,set)=>Object.defineProperty(o,k,{get,set:set||(()=>{}),enumerable:true});
- def("id",()=>`${it.id}#s${n}`);def("title",()=>`S${n}`);def("orig",()=>"");def("no",()=>it.no);
+ def("id",()=>`${it.id}#s${n}`);def("title",()=>`S${n}`);def("orig",()=>"");def("no",()=>it.no);def("noTxt",()=>`${pad(it.no)}-${n}`);
  def("eps",()=>+it.seasons[i]||0,v=>{const b=bxCounts(it),x=Math.max(0,Math.round(+v||0));it.seasons[i]=x;bxSync(it,b)});
  def("ep",()=>bxIn(it,i)||null,v=>{const b=bxCounts(it),e=+it.seasons[i]||0,x=Math.max(0,Math.min(e,Math.round(+v||0)));bxSetW(it,n,new Set(Array.from({length:x},(_,k)=>k+1)));if(x)it.cur=[n,x];bxSync(it,b)});
- def("status",()=>{const e=+it.seasons[i]||0,v=bxIn(it,i);return e&&v>=e?"已完成":v>0?(it.status==="暫停"&&bxCur(it)===n?"暫停":"進行中"):"未開始"},
-  v=>{const b=bxCounts(it),e=+it.seasons[i]||0,w=bxW(it,n);if(v==="已完成")bxSetW(it,n,new Set(Array.from({length:e},(_,k)=>k+1)));else if(v==="未開始")bxSetW(it,n,new Set());else if(v==="進行中"&&!w.size&&e){w.add(1);bxSetW(it,n,w);it.cur=[n,1]}else return;bxSync(it,b)});
+ /* 觀看狀態：自己選的優先；沒選過就看集數。自己選不會去動集數；整部還是未開始時，選了進行中整部也變進行中 */
+ def("status",()=>{const m=bxSi(it,n).status;if(m)return m;const e=+it.seasons[i]||0,v=bxIn(it,i);return e&&v>=e?"已完成":v>0?(it.status==="暫停"&&bxCur(it)===n?"暫停":"進行中"):"未開始"},
+  v=>{if(!v)return;bxSet1(it,n,"status",v);if(v==="進行中"&&(!it.status||it.status==="未開始"))it.status="進行中"});
  for(const k of SIK)def(k,()=>bxSi(it,n)[k]??(k==="rating"?null:""),v=>bxSet1(it,n,k,k==="rating"?(v==null||v===""?null:+v):v));
  for(const k of["kind","fmt","region","season","pos","credits"])def(k,()=>"");
  for(const k of["platforms","series"])def(k,()=>[]);
@@ -2236,9 +2235,9 @@ function bxClip(it){const n=it.seasons.length,pts=["48px 100%"];
 function bxFace(it,n){const u=CV.get(it.id+"#s"+n)||cvOf(it);
  return`${u?`<img src="${esc(u)}" alt="">`:`<span class="bkft sf">${txo(it.orig||it.title||"")}</span>`}`}
 /* 分季清單：每一季一列，點下去編輯那一季 */
-function bxList(it,hl){return it.seasons.map((e0,i)=>{const e=+e0||0,v=bxIn(it,i),done=e>0&&v>=e,on=v>0&&!done,n=i+1,su=CV.get(it.id+"#s"+n),o=bxSi(it,n);
+function bxList(it,hl){return it.seasons.map((e0,i)=>{const e=+e0||0,v=bxIn(it,i),n=i+1,st=bxSeason(it,n).status,done=st==="已完成",on=st==="進行中"||st==="暫停",su=CV.get(it.id+"#s"+n),o=bxSi(it,n);
   const when=done?(o.end?tx(ddisp(o.end)):""):on&&o.start?`<span class="nwd" title="${esc(t("startedOn"))}">${PICO}<span>${tx(ddisp(o.start))}</span></span>`:"";
-  return`<button class="bxr${done||on?"":" todo"}${hl===n?" on":""}" data-bxs="${n}" data-bxed="${esc(it.id)}" title="${esc(t("bxEdit",n))}"><span class="m">S${n}</span><span class="bxth">${su?`<img src="${esc(su)}" alt="" loading="lazy">`:""}</span><span>${tx(done?t("bxDone",e):on?t("bxAt",v,e):t("bxEps",e))}${o.rating!=null?`<span class="bxrt m">${(+o.rating).toFixed(1)}</span>`:""}</span><span class="meta m">${when}</span></button>`}).join("")}
+  return`<button class="bxr${done||on?"":" todo"}${hl===n?" on":""}" data-bxs="${n}" data-bxed="${esc(it.id)}" title="${esc(t("bxEdit",n))}"><span class="m">S${n}</span><span class="bxth">${su?`<img src="${esc(su)}" alt="" loading="lazy">`:""}</span><span>${tx(done&&v>=e?t("bxDone",e):v>0?t("bxAt",v,e):t("bxEps",e))}${o.rating!=null?`<span class="bxrt m">${(+o.rating).toFixed(1)}</span>`:""}</span><span class="meta m">${when}</span></button>`}).join("")}
 function bxBook(it,on){const cv=cvOf(it),yr=bxYear(it),n=it.seasons.length,bw=48+n*BXW,cur=bxCur(it);
  const bands=it.seasons.map((e0,i)=>{const e=+e0||0,p=e?bxIn(it,i)/e*100:0;return`<span class="bxn">${p>0&&p<100?`<i style="bottom:${p.toFixed(2)}%"></i>`:""}</span>`}).join("");
  return `<article class="bk bx k-default${on?" on":""}${unfinished(it)?" warn":""}" style="--bw:${bw}px" data-bk="${esc(it.id)}" data-id="${esc(it.id)}" tabindex="0" aria-expanded="${on}" aria-label="${esc((it.title||t("untitled"))+" "+bxSxE(it))}">
@@ -2253,40 +2252,39 @@ out.addEventListener("mouseover",e=>{const bk=e.target.closest&&e.target.closest
 /* −1、點某一季：書架、作品視窗、系列頁都用同一套 */
 document.addEventListener("click",e=>{const x=e.target;if(!x.closest)return;
  const b=x.closest("[data-bxm]");if(b){e.preventDefault();e.stopPropagation();return minusEp(b.dataset.bxm)}
- const s=x.closest("[data-bxed]");if(s){e.preventDefault();e.stopPropagation();return openSeasonEd(s,s.dataset.bxed,+s.dataset.bxs)}},true);
-/* 編輯一季：集數、看到第幾集、上映、開始、完成、評分、短評 */
-function openSeasonEd(anchor,id,n){const it=find(id);if(!isBox(it))return;const S=bxSeason(it,n);let snapped=false;
- const el=mkPop("",320);el.classList.add("popfull","sed");
- const draw=()=>{const live=find(id);if(!isBox(live))return closePops();
-  const cu=CV.get(id+"#s"+n);el.innerHTML=`<div class="sedh"><span class="w5">${tx(it.title||"")}</span><span class="sedn sf">S${n}</span><span class="meta">${tx(t("bxSeasonOf",it.seasons.length))}</span>
-  <span class="sedcvw"><button class="sedcv" data-gcv title="${esc(t("bxCvSet"))}">${cu?`<img src="${esc(cu)}" alt="">`:`<span class="meta">${tx(t("bxCvAdd"))}</span>`}</button>${cu?`<button class="sedcvx" data-gcvx aria-label="${esc(t("bxCvDel"))}">×</button>`:""}</span></div>
-  <div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span><input class="pin m" data-sk="eps" inputmode="numeric" value="${S.eps||""}"></div>
-  ${S.eps?`<div class="sedgh"><span class="meta">${tx(t("bxEpL"))} <span class="m">${S.ep||0} / ${S.eps}</span></span><span class="sedgb"><button class="sedgx${el._pick?" on":""}" data-gcur aria-pressed="${!!el._pick}">${PICO}<span>${tx(t("bxPickCur"))}</span></button><button class="sedgx" data-gall="${S.ep>=S.eps?0:1}">${tx(t(S.ep>=S.eps?"bxNoneAll":"bxAll"))}</button></span></div>
-  <div class="sedg${el._pick?" pick":""}">${(()=>{const w=bxW(live,n),l=bxLast(live);return Array.from({length:S.eps},(_,k)=>{const e=k+1,on=w.has(e),c=l&&l.s===n&&l.e===e;return`<button class="sge m${on?" on":""}${c?" cur":""}" data-ge="${e}" aria-pressed="${on}" title="S${n}E${e}${c?" · "+esc(t("bxCurT")):""}">${e}</button>`}).join("")})()}</div>`:""}
-  <div class="sedr"><span class="meta">${tx(pn("status"))}</span><span>${stag(S.status)}</span></div>
-  ${["release","start","end"].map(k=>`<div class="sedr"><span class="meta">${tx(pn(k))}</span><button class="sedd" data-sd="${k}">${S[k]?tx(ddisp(S[k])):`<span class="ph">—</span>`}</button></div>`).join("")}
-  <div class="sedr"><span class="meta">${tx(pn("rating"))}</span><input class="pin m" data-sk="rating" inputmode="decimal" value="${S.rating!=null?S.rating:""}" placeholder="—"></div>
-  <textarea class="note sednote" data-sk="note" placeholder="${esc(t("bxNotePh",n))}">${esc(S.note||"")}</textarea>`};
- const done=()=>{save();render();if(peekId===id)renderPeek()};
- el.addEventListener("change",e=>{const x=e.target,k=x.dataset&&x.dataset.sk;if(!k)return;if(!snapped){snap();snapped=true}
-  if(k==="rating"){const v=String(x.value).trim();S.rating=v===""?null:Math.max(0,Math.min(5,Math.round(+v*10)/10))}else if(k==="note")S.note=x.value.trim();else S[k]=x.value;
-  done();draw()});
- /* 這一季的封面：自己選一張圖，或拿掉 */
- el.addEventListener("click",async e=>{const c=e.target.closest("[data-gcv],[data-gcvx]");if(!c)return;e.stopPropagation();
-  if(c.dataset.gcvx!=null){delCover(id+"#s"+n);render();if(peekId===id)renderPeek();return draw()}
-  const f=await pickFile("image/*");if(!f)return;await setCover(id+"#s"+n,f);draw()});
- el.addEventListener("dragover",e=>{if(e.target.closest("[data-gcv]"))e.preventDefault()});
- el.addEventListener("drop",async e=>{if(!e.target.closest("[data-gcv]"))return;e.preventDefault();const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>x.type.startsWith("image/"));if(f){await setCover(id+"#s"+n,f);draw()}});
- /* 點一集：勾或取消；按了「選最近在看」之後再點，是把那集設成最近在看的一集 */
- el.addEventListener("click",e=>{const g=e.target.closest("[data-ge],[data-gcur],[data-gall]");if(!g)return;const live=find(id);if(!isBox(live))return;
-  if(g.dataset.gcur!=null){el._pick=!el._pick;return draw()}
-  if(!snapped){snap();snapped=true}
-  if(g.dataset.gall!=null){const b=bxCounts(live),all=g.dataset.gall==="1",e2=+live.seasons[n-1]||0;bxSetW(live,n,new Set(all?Array.from({length:e2},(_,k)=>k+1):[]));if(all&&e2)live.cur=[n,e2];bxSync(live,b)}
-  else{const ep=+g.dataset.ge;if(el._pick){live.cur=[n,ep];el._pick=false}else bxMark(live,n,ep,!bxW(live,n).has(ep))}
-  done();draw()});
- el.addEventListener("click",e=>{const d=e.target.closest("[data-sd]");if(!d)return;if(!snapped){snap();snapped=true}openDateEd(d,S,d.dataset.sd);
-  const dp=POPS[POPS.length-1];if(dp&&dp!==el){const f=dp._close;dp._close=r=>{f&&f(r);done();draw()}}});
- draw();place(el,anchor.getBoundingClientRect(),false,anchor)}
+ const s=x.closest("[data-bxed]");if(s){e.preventDefault();e.stopPropagation();return openPeek(`${s.dataset.bxed}#s${s.dataset.bxs}`)}},true);
+/* 一季的作品頁：跟一般作品同一套（評分、短評、觀看狀態、日期），改的是書盒裡那一季。編號是「書盒編號-季數」 */
+function seasonHero(S,yr){const sh=(k,h)=>`<span title="${esc(pn(k))}" data-tipb>${h}</span>`;
+ return `${yr?`<p class="hmeta">${sh("release",`<span class="m">${yr}</span>`)}</p>`:""}
+ <div class="hst"><button class="hstb" data-hst>${stag(S.status)}</button>${S.eps>0?`<span class="scbar"><i style="width:${Math.min(100,Math.round((S.ep||0)/S.eps*100))}%"></i></span><span class="m hep">${S.ep||0} / ${S.eps}</span>`:`<span style="flex:1"></span>`}</div>`}
+function seasonEps(S){const it=S._box,n=S._n,w=bxW(it,n),l=bxLast(it),pk=!!peek._pick;
+ return `<div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span><input class="pin m" data-sk="eps" inputmode="numeric" value="${S.eps||""}"></div>
+ ${S.eps?`<div class="sedgh"><span class="meta">${tx(t("bxEpL"))} <span class="m">${S.ep||0} / ${S.eps}</span></span><span class="sedgb"><button class="sedgx${pk?" on":""}" data-gcur aria-pressed="${pk}">${PICO}<span>${tx(t("bxPickCur"))}</span></button><button class="sedgx" data-gall="${S.ep>=S.eps?0:1}">${tx(t(S.ep>=S.eps?"bxNoneAll":"bxAll"))}</button></span></div>
+ <div class="sedg${pk?" pick":""}">${Array.from({length:S.eps},(_,k)=>{const e=k+1,on=w.has(e),c=l&&l.s===n&&l.e===e;return`<button class="sge m${on?" on":""}${c?" cur":""}" data-ge="${e}" aria-pressed="${on}" title="S${n}E${e}${c?" · "+esc(t("bxCurT")):""}">${e}</button>`}).join("")}</div>`:""}`}
+function seasonPeek(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id),cv=cu||cvOf(it),yr=(String(S.release||"").match(/\d{4}/)||[""])[0];
+ if(peek._for!==S.id){peek._for=S.id;peek._pick=false}
+ peek.innerHTML=`<div class="ptop"><div class="pl"><button class="tb" data-psn="-1" ${n<=1?"disabled":""}>${tx(t("prevS"))}</button><button class="tb" data-psn="1" ${n>=N?"disabled":""}>${tx(t("nextS"))}</button></div>
+  <div class="pl"><button class="tb" data-pbox>${tx(t("toBox"))}</button><span class="id tb">No. ${S.noTxt}</span>${cu?`<button class="tb" data-pscv>${tx(t("removeCv"))}</button>`:""}<button class="tb" data-pclose>${tx(t("closeW"))}</button></div></div>
+  <div class="pwr"><div class="hero"><button class="hcv k-default" data-cvup title="${esc(cu?t("changeCover"):t("coverHint"))}">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv sf">${txo(it.orig||it.title||"")}</span><span class="hcvy m">${yr}</span><span class="hcva meta">${tx(t("addCover").replace("＋ ",""))}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>
+   <div class="hbd"><p class="ptitle">${tx(it.title||t("untitled"))} <span class="sf">S${n}</span></p>
+    <p class="hor sf">${tx(t("bxSeasonOf",N))}${it.orig?tx(" · ")+txo(it.orig):""}</p>
+    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${S.rating!=null?(+S.rating).toFixed(1):""}" placeholder="—"><span class="meta">${tx(t("ratingL"))}</span></label>
+    <div class="hinfo">${heroInner(S)}</div></div></div>
+  <div class="hnote"><p class="meta">${tx(t("note"))}</p><textarea class="note" data-k="note" placeholder="${esc(t("bxNotePh",n))}">${esc(S.note||"")}</textarea></div>
+  <details class="plk bxpk" open><summary><span>${tx(t("bxEpsL"))}</span><span class="m">⌄</span></summary><div>${seasonEps(S)}</div></details>
+  <details class="hall" open><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
+  <div>${["release","start","end"].map(k=>`<div class="pr" data-k="${k}"><span class="meta pn">${tx(pn(k))}</span>${pval(S,k)}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`).join("")}</div></details></div>`}
+/* 一季的作品頁：換季、回書盒、拿掉這季的封面、勾集數 */
+peek.addEventListener("click",e=>{const S=find(peekId);if(!S||!S._box)return;const x=e.target,it=S._box,n=S._n;
+ const sn=x.closest("[data-psn]");if(sn)return openPeek(`${it.id}#s${n+ +sn.dataset.psn}`);
+ if(x.closest("[data-pbox]"))return openPeek(it.id);
+ if(x.closest("[data-pscv]")){delCover(S.id);render();return renderPeek()}
+ const g=x.closest("[data-ge],[data-gcur],[data-gall]");if(!g)return;
+ if(g.dataset.gcur!=null){peek._pick=!peek._pick;return renderPeek()}
+ snap();if(g.dataset.gall!=null){const b=bxCounts(it),all=g.dataset.gall==="1",e2=+it.seasons[n-1]||0;bxSetW(it,n,new Set(all?Array.from({length:e2},(_,k)=>k+1):[]));if(all&&e2)it.cur=[n,e2];bxSync(it,b)}
+ else{const ep=+g.dataset.ge;if(peek._pick){it.cur=[n,ep];peek._pick=false}else bxMark(it,n,ep,!bxW(it,n).has(ep))}
+ save();render();renderPeek()});
+peek.addEventListener("change",e=>{if(e.target.dataset.sk!=="eps")return;const S=find(peekId);if(!S||!S._box)return;snap();S.eps=e.target.value;save();render();renderPeek()});
 /* 作品視窗裡的「分季」：填每季集數、從 TVmaze 抓、點某一季編輯 */
 function bxPeek(it){const box=isBox(it);
  return`<details class="plk bxpk"${box||peek._bx?" open":""}><summary><span>${box?tx(t("bxPeekH",it.seasons.length))+(it.ep>0?tx("・")+bxHTML(it):""):tx(t("bxPeekH0"))}</span><span class="m">⌄</span></summary><div>

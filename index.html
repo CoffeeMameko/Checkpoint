@@ -583,6 +583,26 @@ footer{padding:28px 0 120px}.ft{border-top:1px solid var(--r1,rgba(127,127,127,.
 .tagl{margin:0;font-size:13px;line-height:1.6;color:var(--mute)}:root{--num:"Cormorant Garamond","Source Serif 4",serif}#figs .fig b,#statsp .hd .fig b{font-family:var(--num);font-style:italic;font-feature-settings:"lnum";font-variant-numeric:lining-nums proportional-nums;font-weight:300;font-size:60px;letter-spacing:-.035em;line-height:.8;padding-right:.06em}
 #figs .fig,#statsp .hd .fig{flex-direction:row;align-items:flex-end;gap:12px}#figs .fig>.meta,#statsp .hd .fig>.meta{padding-bottom:2px;line-height:1.5}#figs .fig b .d{font-family:inherit;letter-spacing:inherit;font-weight:inherit}#statsp .hd h1 .d{font-family:var(--num);font-style:italic;font-feature-settings:"lnum";font-weight:400;font-size:1.12em;letter-spacing:-.03em;padding-right:.04em}#figs .fig>.meta,#statsp .hd .fig>.meta{white-space:nowrap}@media(max-width:760px){#figs .fig b,#statsp .hd .fig b{font-size:40px}#figs .fig,#statsp .hd .fig{gap:8px}}#statsp .hd .fig b .d{letter-spacing:inherit}#statsp .hd .fig .meta .d{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:inherit;letter-spacing:0}.sty{display:flex;gap:6px;flex-wrap:wrap}
 .stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;padding-top:24px;padding-bottom:28px}
+/* 時間軸 */
+.tlin{padding-top:24px;padding-bottom:28px}.tlin .stsec+.stsec{margin-top:36px}
+.tlg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--r1);border-bottom:1px solid var(--r1)}
+.tlm{border-left:1px solid var(--r1);padding:8px 6px 12px;min-height:118px;min-width:0}.tlm:first-child{border-left:0}
+.tlm>.meta{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}.tlm>.meta b{font-weight:400;color:var(--ink)}.tlm.now>.meta{color:var(--wal)}
+.tlcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
+.tlc{aspect-ratio:2/3;background:var(--surf);border:0;padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;color:var(--mute);font-size:11px;outline:1px solid transparent;transition:outline-color .15s ease}.tlc:hover{outline-color:var(--wal)}
+.tlc img{width:100%;height:100%;object-fit:cover;display:block}
+.tlmore{grid-column:1/-1;font-size:11px}
+.tly{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start}.tly+.tly{margin-top:-1px}.tlyl{display:flex;flex-direction:column;gap:4px;padding-top:8px;padding-right:8px}.tlyl .m{font-size:15px}.tlyl .meta{font-size:11px;line-height:1.35}.tly .tlm{min-height:84px}
+.tlax{display:grid;grid-template-columns:260px 1fr 72px;border-bottom:1px solid var(--r3);padding-bottom:6px;font-size:11px}
+.tlms{position:relative;height:14px}.tlms span,.tlms em{position:absolute;top:0}.tlms em{font-style:normal;color:var(--wal);transform:translateX(-50%);white-space:nowrap}
+.tlr{display:grid;grid-template-columns:260px 1fr 72px;align-items:center;height:34px;width:100%;border:0;border-bottom:1px solid var(--r1);background:none;color:var(--ink);font:inherit;padding:0;text-align:left;cursor:pointer}
+.tlr:hover .plt{color:var(--wal)}
+.tls{position:relative;height:100%;background-image:linear-gradient(to right,var(--r1) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.tlbars[style] .tls::after{content:"";position:absolute;top:0;bottom:0;left:var(--now);width:1px;background:var(--wal);opacity:.5}
+.tlb{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--wal);opacity:.8;transition:opacity .15s}.tlr:hover .tlb{opacity:1}
+.tlb.on{opacity:.45;background:repeating-linear-gradient(90deg,var(--wal) 0 6px,transparent 6px 9px)}
+.tln{text-align:right;font-size:12px}.tlnote{margin-top:10px}
+@media(max-width:760px){.tlg{grid-template-columns:repeat(6,minmax(0,1fr))}.tlm:nth-child(7){border-left:0}.tlm:nth-child(n+7){border-top:1px solid var(--r1)}.tlax,.tlr{grid-template-columns:110px 1fr 52px}.tly{grid-template-columns:1fr}}
 .stsec h3{font-size:11px;font-weight:400;margin:0 0 14px}
 .stc{display:grid;gap:6px;height:200px;align-items:end;border-bottom:1px solid var(--r3)}
 .stcc{height:100%;display:grid;align-items:end;justify-items:stretch;text-align:center}
@@ -1097,7 +1117,7 @@ const TR={title:"存檔點",
  stSeasonS:(n,m)=>`${m} 部裡有 ${n} 部`,
  stEps:"看完的集數",
  stEpsS:n=>`有填總集數的 ${n} 部`,
- stByMonth:"每個月看完幾部",
+ stByMonth:"每個月看完幾部",tlMonthsH:"時間軸・每個月看完的作品",tlBarsH:"從開始到完成",tlDays:n=>`${n} 天`,tlMons:n=>`${n} 個月`,tlGoing:"進行中",tlNow:"今天",tlYOnly:n=>`${n} 部只記到年份`,tlYearOnly:n=>`另有 ${n} 部的日期只記到年份，沒有畫線`,tlNoBars:"這一年還沒有同時填了開始和完成時間的作品",
  stByYear:"每年看完幾部",
  stNoMonth:n=>`另有 ${n} 部只記到年份`,
  stKind:"類別",stFmtA:"播出形式（動畫）",s1All:"全部看完",
@@ -1712,6 +1732,33 @@ function openStats(y){const was=STATS;STATS=y;document.body.classList.add("stm")
 function closeStats(){STATS=null;document.body.classList.remove("stm");render();document.querySelectorAll("body>header.hd,body>.band,body>section.band").forEach(anim);anim($("#out"));scrollTo(0,0)}
 /* 觀看紀錄出錯時不留白頁：顯示原因和返回按鈕 */
 function drawStats(){try{drawStats0()}catch(e){console.error(e);const el=$("#statsp");if(el)el.innerHTML=`<div class="band"><div class="in sttop"><button class="tb stbk" data-sback><span>←</span><span>${tx(t("stBack"))}</span></button></div></div><div class="empty">${tx(t("stErr"))}<br><span class="m">${esc(String(e&&e.message||e))}</span></div>`}}
+/* 時間軸：上面每個月看完的封面，下面每部作品從開始畫到完成。日期只記到月的就算整個月，有日就算到日；只記到年份的不畫線 */
+const tlD=(s,last)=>{const seg=String(s||"").split(/\s*[,、]\s*/).filter(Boolean),x=last?seg[seg.length-1]:seg[0];const m=String(x||"").match(/(\d{4})(?:[\/-](\d{1,2}|[A-Za-z]{3,4}))?(?:[\/-](\d{1,2}))?/);if(!m)return null;
+ const mo=m[2]?(isNaN(m[2])?MON[m[2].toLowerCase()]||0:+m[2]):0;return{y:+m[1],m:mo,d:m[3]&&mo?+m[3]:0}};
+const tlPos=(dt,Y,end)=>{if(!dt)return null;if(dt.y<Y)return 0;if(dt.y>Y)return 1;if(!dt.m)return null;const dim=new Date(Y,dt.m,0).getDate();
+ return dt.d?(dt.m-1+(end?dt.d:dt.d-1)/dim)/12:(end?dt.m:dt.m-1)/12};
+function tlCell(list,lab,now){const max=12,cs=list.slice(0,max).map(it=>{const cv=cvOf(it);return`<button class="tlc" data-id="${esc(it.id)}" title="${esc(it.title||t("untitled"))}">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span>${tx([...String(it.title||"?")][0])}</span>`}</button>`}).join("");
+ return`<div class="tlm${now?" now":""}"><span class="meta m">${esc(lab)}<b>${list.length||""}</b></span><div class="tlcs">${cs}${list.length>max?`<span class="tlmore meta m">+${list.length-max}</span>`:""}</div></div>`}
+function tlMonths(done,Y){const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+ const yr=i=>Math.floor(tkey(i.end)/100),mo=i=>tkey(i.end)%100,sort=(a,b)=>tkey(a.end)-tkey(b.end)||String(a.end).localeCompare(String(b.end));
+ const row=y=>`<div class="tlg">${ABBR.map((a,k)=>tlCell(done.filter(i=>yr(i)===y&&mo(i)===k+1).sort(sort),a,y===cy&&k+1===cm)).join("")}</div>`;
+ if(Y!=="all")return row(Y);
+ const ys=[...new Set(done.map(yr).filter(Boolean))].sort((a,b)=>b-a);return ys.map(y=>{const no=done.filter(i=>yr(i)===y&&!mo(i)).length;return`<div class="tly"><span class="tlyl"><span class="m">${y}</span>${no?`<span class="meta">${tx(t("tlYOnly",no))}</span>`:""}</span>${row(y)}</div>`}).join("")}
+function tlBars(Y){const today=new Date(),cy=today.getFullYear(),units=[];let ylo=0;
+ const tdy=`${cy}-${p2(today.getMonth()+1)}-${p2(today.getDate())}`;
+ const add=(id,label,st,start,end)=>{if(!start)return;const prog=st==="進行中";if(!prog&&!(st==="已完成"&&end))return;
+  const a=tlD(start,false),b=prog?tlD(tdy,true):tlD(end,true);if(!a||!b)return;
+  const s0=tlPos(a,Y,false),e0=tlPos(b,Y,true);if(s0==null||e0==null){if((a.y<=Y&&b.y>=Y))ylo++;return}
+  if(e0<=0||s0>=1||e0<s0)return;units.push({id,label,prog,s:s0,e:Math.max(e0,s0+.004),a,b})};
+ for(const it of D.items){if(isBox(it)){for(let n=1;n<=it.seasons.length;n++){const o=bxSeason(it,n);add(it.id+"#s"+n,`${it.title||t("untitled")} S${n}`,o.status,o.start,o.end)}}
+  else add(it.id,it.title||t("untitled"),it.status,it.start,it.end)}
+ units.sort((x,y)=>x.s-y.s||x.e-y.e);
+ const span=u=>{if(u.a.d&&u.b.d){const d=Math.round((new Date(u.b.y,u.b.m-1,u.b.d)-new Date(u.a.y,u.a.m-1,u.a.d))/864e5)+1;return t("tlDays",d)}
+  const m=(u.b.y-u.a.y)*12+(u.b.m-u.a.m)+1;return t("tlMons",Math.max(1,m))};
+ const nowP=Y===cy?tlPos(tlD(tdy,true),Y,true):null;
+ const ax=`<div class="tlax meta"><span></span><span class="tlms m">${ABBR.map((a,k)=>`<span style="left:${(k/12*100).toFixed(3)}%">${a}</span>`).join("")}${nowP!=null?`<em style="left:${(nowP*100).toFixed(2)}%">${tx(t("tlNow"))}</em>`:""}</span><span></span></div>`;
+ const rows=units.map(u=>`<button class="tlr" data-id="${esc(u.id)}"><span class="plt">${tx(u.label)}</span><span class="tls"><span class="tlb${u.prog?" on":""}" style="left:${(u.s*100).toFixed(2)}%;width:${((u.e-u.s)*100).toFixed(2)}%"></span></span><span class="meta m tln">${tx(u.prog?t("tlGoing"):span(u))}</span></button>`).join("");
+ return units.length?`<div class="tlbars"${nowP!=null?` style="--now:${(nowP*100).toFixed(2)}%"`:""}>${ax}${rows}</div>${ylo?`<p class="meta tlnote">${tx(t("tlYearOnly",ylo))}</p>`:""}`:`<p class="meta">${tx(t("tlNoBars"))}</p>`}
 function drawStats0(){const el=$("#statsp");if(!el)return;
  const done=D.items.filter(i=>i.status==="已完成"),yr=i=>Math.floor(tkey(i.end)/100),years=[...new Set(done.map(yr).filter(Boolean))].sort((a,b)=>b-a),cy=new Date().getFullYear();
  if(!years.includes(cy))years.unshift(cy);
@@ -1756,6 +1803,7 @@ function drawStats0(){const el=$("#statsp");if(!el)return;
   <div class="sty">${years.map(y=>`<button class="pill${STATS===y?" on":""}" data-sy="${y}" aria-pressed="${STATS===y}">${tx(String(y))}</button>`).join("")}<button class="pill${all?" on":""}" data-sy="all" aria-pressed="${all}">${tx(t("stAll"))}</button>${plPill()}</div></div></div>
  <header class="band hd"><div class="in g"><div class="sth"><span class="meta">${tx(t("stTitle"))}</span><h1 class="w6 sf">${tx(all?t("stAll"):String(STATS))}</h1></div>
   <div class="figs">${fig(n,t("stDone"),t("stSplit",kinds))}${fig(avg,t("stAvg"),t("stRated",rated.length))}${fig(seas.length?Math.round(inS/seas.length*100)+"%":"—",t("stSeason"),seas.length?t("stSeasonS",inS,seas.length):"")}${fig(eps||"—",t("stEps"),epsI.length?t("stEpsS",epsI.length):"")}</div></div></header>
+ <div class="band"><div class="in tlin">${sec(t("tlMonthsH"),tlMonths(done,all?"all":STATS))}${all?"":sec(t("tlBarsH"),tlBars(STATS))}</div></div>
  ${n?`<div class="band"><div class="in stgrid">${sec(all?t("stByYear"):t("stByMonth"),colsH)}${sec(t("stRate"),rateH)}</div></div>
  <div class="band"><div class="in stgrid">${sec(t("stKind"),bars("kind",count("kind")))}${sec(t("stFmtA"),bars("fmt",count("fmt",false,S.filter(i=>i.kind==="動畫"))))}</div></div>
 <div class="band"><div class="in stgrid">${sec(t("stPlat"),bars("platforms",count("platforms",true)))}${sec(t("stRegion"),bars("region",count("region")))}</div></div>

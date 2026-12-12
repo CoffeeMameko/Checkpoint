@@ -18,12 +18,7 @@
 
 ### 使用方式
 
-- 不用安裝，用瀏覽器打開 `https://coffeemameko.github.io/Checkpoint/` 就能用
+- 不用安裝，用瀏覽器打開 `https://coffeemameko.github.io/Checkpoint/` 就能使用
 - 資料存在這個瀏覽器的 localStorage，封面存在 IndexedDB，不會上傳到任何伺服器
 - 只有找封面和比對 Netflix 紀錄時，會連到 AniList、TVmaze、維基百科查資料
 - 換瀏覽器或清除網站資料前，記得先匯出一份 JSON 備份
-
-### 檔案
-
-- `index.html`：整個程式，只有這一個檔案
-- `checkpoint-logo.svg`：標題和分頁圖示

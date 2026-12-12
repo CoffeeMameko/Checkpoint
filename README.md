@@ -18,7 +18,7 @@
 
 ## 使用方式
 
-- 不用安裝，用瀏覽器打開 `index.html` 就能用
+- 不用安裝，用瀏覽器打開 https://coffeemameko.github.io/Checkpoint/ 就能用
 - 資料存在這個瀏覽器的 localStorage，封面存在 IndexedDB，不會上傳到任何伺服器
 - 只有找封面和比對 Netflix 紀錄時，會連到 AniList、TVmaze、維基百科查資料
 - 換瀏覽器或清除網站資料前，記得先匯出一份 JSON 備份

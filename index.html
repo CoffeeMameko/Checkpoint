@@ -149,7 +149,7 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .iocv{border-top:1px solid var(--r1);padding:4px 0}.iocv .mi{display:flex;align-items:center;gap:8px;width:100%}.iocv .ic{width:14px;height:14px}
 .cvbox{max-width:560px}.cvbox p{font-size:14px;line-height:1.7;margin:16px 0 0}
 .cvbar{height:2px;background:var(--r1);margin:18px 0 8px;overflow:hidden}.cvbar i{display:block;height:100%;background:var(--wal);transition:width .3s linear}
-.cvnow{font-size:13px;color:var(--mute);min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvnow{font-size:13px;color:var(--mute);min-height:20px;display:flex;align-items:baseline;gap:16px}.cvnt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cvnc{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.cvnp{display:inline-block;min-width:4.2em;text-align:right;margin-left:12px}
 .cvact{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .cvmiss{list-style:none;margin:10px 0 0;padding:0;max-height:40vh;overflow-y:auto}.cvmiss li{border-bottom:1px solid var(--r1)}
 .cvmiss button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:9px 0;text-align:left;font-size:14px}.cvmiss button:hover{color:var(--wal)}
@@ -192,7 +192,8 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .bxcap{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;background:rgba(6,9,19,.78)}
 .bxw{display:flex;align-items:baseline;gap:10px;margin-top:10px}
 .bxbig{font-family:var(--num);font-size:40px;line-height:1}
-.bxpm{margin-left:auto;display:flex;gap:6px}.bxpm .nwp{margin:0}
+.bxpm{margin-left:auto;display:flex;gap:6px}.bxw .bxct{margin-left:auto}.bxct+.bxpm{margin-left:4px}.bxct+.bxpm:empty{display:none}
+.epn{font-family:var(--num);font-style:normal;font-weight:400;font-size:30px;line-height:1;letter-spacing:.01em;white-space:nowrap;font-feature-settings:"lnum";font-variant-numeric:lining-nums tabular-nums}.bxpm .nwp{margin:0}
 .bxg{display:flex;gap:2px;height:5px;margin-top:8px;flex:none}
 .bxg span{position:relative;background:color-mix(in srgb,var(--ink) 8%,transparent)}.bxg i{position:absolute;left:0;top:0;bottom:0;background:var(--wal)}
 .bxl2{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--s) 16%,transparent)}
@@ -211,12 +212,12 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .bxpk .bxl2{--s:#A9AFBC;--p:#2E3347}
 @media(max-width:760px){.bk.bx.on{width:min(calc(var(--bw) + 300px),calc(100vw - 2*var(--gx)))}}
 /* SxEy：S、E 小一號，數字用跟評分、首頁大數字一樣的襯線數字 */
-.sxe{font-family:var(--num);font-style:italic;font-weight:400;letter-spacing:-.01em;white-space:nowrap;font-feature-settings:"lnum"}
-.sxe small{font-family:var(--num);font-style:italic;font-size:.62em;letter-spacing:0;margin-right:.04em;opacity:.85}
-.sxe.big{font-size:52px;line-height:.9;font-weight:300;letter-spacing:-.03em}
+.sxe{font-family:var(--num);font-style:normal;font-weight:400;letter-spacing:-.01em;white-space:nowrap;font-feature-settings:"lnum"}
+.sxe small,.epn small{font-family:var(--num);font-style:normal;font-size:.5em;letter-spacing:.02em;margin-right:.08em;color:var(--mute)}.sxe small~small{margin-left:.18em}
+.sxe.big{font-size:30px;line-height:1;font-weight:400;letter-spacing:.01em}
 .bxo .sxp{font-size:13px;color:var(--wal)}
 .sxp{white-space:nowrap}.srx .sxp{font-size:13px;color:var(--mute)}
-.nwd{display:inline-flex;align-items:baseline;gap:5px}.pico{width:.62em;height:.73em;fill:currentColor;align-self:baseline;transform:translateY(.02em)}
+.nwd{display:inline-flex;align-items:baseline;gap:5px}.nw .nwd{display:inline;white-space:nowrap}.pico{width:.62em;height:.73em;fill:currentColor;align-self:baseline;transform:translateY(.02em)}
 .bxnone{font-size:15px;color:var(--mute)}
 .bxw{align-items:baseline}.bxw>.meta{white-space:nowrap}
 /* 一季的編輯視窗 */
@@ -412,7 +413,7 @@ body:not(.vst) #stband .sb b{font-size:17px;letter-spacing:-.01em;color:var(--mu
 .bkft{position:absolute;top:20px;right:20px;bottom:44px;writing-mode:vertical-rl;text-orientation:mixed;font-size:26px;line-height:1.3;letter-spacing:.05em;overflow:hidden;color:var(--ink)}
 .bkfh{position:absolute;left:16px;bottom:14px;right:16px;opacity:.7}
 .bki{flex:1;min-width:0;background:color-mix(in srgb,var(--p) 42%,var(--paper));border-left:1px solid color-mix(in srgb,var(--s) 22%,transparent);padding:20px 22px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
-.bkh{display:flex;align-items:center;gap:6px}.bkh .wm{margin:0}
+.bkh{display:flex;align-items:center;gap:6px}.bkh .wm{margin:0}.bkgo{margin:-8px -10px -8px auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.bkgo:hover{color:var(--wal)}.bkgo .ic{width:20px;height:20px;stroke-width:1.3;display:block}
 .bkn{font-size:20px;line-height:1.3;letter-spacing:-.01em}
 .bko{font-size:15px;color:var(--mute);line-height:1.4}
 .bkg{font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px}.bk .bkg{font-family:var(--num);font-style:italic;font-weight:300;font-size:52px;letter-spacing:-.03em;line-height:.9;margin-top:12px}
@@ -468,7 +469,8 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane{-webkit-user
 @media(max-width:760px){.hero{grid-template-columns:96px minmax(0,1fr);gap:16px}.hbd .ptitle{font-size:22px}.hrt .hrate,.hrt .hrate::placeholder{font-size:42px!important}.hcvv{font-size:13px}}
 
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:square}
-.tb .ic,.fb .ic,.tbtn .ic{display:block}.fb.ico{padding:0 14px}
+.tb .ic,.fb .ic,.tbtn .ic{display:block}.fb.ico{width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}.fb.ico .ic{width:21px;height:21px;stroke-width:1.15}
+.hd .in{position:relative}.hhelp{position:absolute;top:14px;right:calc(var(--gx) - 12px);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.hhelp:hover{color:var(--wal)}.hhelp .ic{width:22px;height:22px;stroke-width:1.2;display:block}
 .dte{padding:4px 0 12px}.dtr{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;padding:0 0 0 12px}.dtr .pki{border-bottom:1px solid var(--r1)}.dtr .pki:disabled{opacity:.4}
 .dtl{padding:12px 12px 6px}.dtm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--r1);margin:0 12px;border:1px solid var(--r1)}
 .mb{height:34px;background:var(--paper);font:13px Inter,'Noto Sans TC',sans-serif;font-feature-settings:'tnum';text-align:center}.mb:hover{color:var(--wal)}.mb.on{background:var(--ink);color:var(--paper)}
@@ -514,7 +516,7 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane{-webkit-user
 .sr .tg{font-size:14px}
 
 .empty{padding:40px var(--gx) 60px;color:var(--mute)}
-footer{padding:28px 0 120px}
+footer{padding:28px 0 120px}.ft{border-top:1px solid var(--r1,rgba(127,127,127,.15));margin-top:48px;padding-top:32px;font-size:12px;line-height:1.7;color:var(--mute)}.ftn{margin:0 0 10px;color:var(--ink);opacity:.8}.ftl{list-style:none;margin:0;padding:0;max-width:720px}.ftl li{margin:0 0 4px}.ft a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}.ftn a{margin-left:8px}.ft a:hover{color:var(--wal)}
 
 /* peek */
 .scrim{position:fixed;inset:0;z-index:25;background:rgba(2,4,10,.72);opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -643,7 +645,7 @@ td.wcell{box-shadow:inset 0 -1px 0 var(--warn)}
 td[data-calc]{cursor:default!important}</style>
 </head>
 <body>
-<header class="band hd"><div class="in g">
+<header class="band hd"><div class="in g"><button class="hhelp" id="bhelp"></button>
  <div class="hdt"><h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442.41 123.38" class="logo" fill="currentColor" role="img" aria-label="存檔點 Checkpoint"><path d="M4.74 54.21 L71.39 52.43 Q77.32 52.43 73.68 47.77 L58.89 28.79 L65.17 22.51 L101.91 59.25 L65.17 95.98 L58.89 89.70 L73.68 70.73 Q77.32 66.06 71.39 66.06 L4.74 64.28Z M117.31 0.00 L132.71 0.00 Q130.25 59.25 132.71 118.50 L117.31 118.50 Q119.78 59.25 117.31 0.00Z"/><g transform="translate(147.31 84.70)"><path d="M77.9 -69.2 79.7 -71.8Q80.10 -72.4 80.9 -73.5Q81.7 -74.60 82.2 -75.15Q82.7 -75.7 83.10 -75.7Q83.9 -75.7 87.7 -72.65Q91.5 -69.60 93.0 -67.7Q93.5 -67.2 93.5 -66.60Q93.5 -66.0 92.9 -65.5Q92.10 -65.0 90.9 -65.0H42.7Q41.1 -65.0 40.30 -63.5Q36.4 -55.80 32.30 -49.90Q31.90 -49.30 31.95 -48.80Q32.0 -48.30 32.0 -47.90Q32.0 -47.5 31.5 -47.1L31.3 -47.0Q29.8 -46.40 29.5 -45.90Q29.0 -45.1 29.0 -43.80V-18.6Q29.20 -7.7 29.70 3.40V3.90Q29.70 5.2 28.8 6.0Q26.0 8.4 21.3 8.4Q20.3 8.4 19.6 7.80Q18.90 7.2 18.90 6.4Q19.3 0.5 19.6 -5.05Q19.90 -10.60 20.0 -19.6V-31.40Q20.0 -32.2 19.65 -32.7Q19.3 -33.2 18.8 -33.2Q18.3 -33.2 17.40 -32.5Q13.60 -28.90 7.60 -25.0Q6.10 -23.90 5.5 -24.5Q5.4 -24.6 5.4 -24.8Q5.4 -25.3 6.60 -26.5Q13.0 -32.6 19.20 -41.6Q20.0 -42.80 20.0 -44.2V-48.40Q20.0 -49.5 20.55 -50.0Q21.1 -50.5 22.1 -50.40L22.40 -50.30H23.0Q24.40 -50.30 25.1 -51.6Q27.90 -56.80 30.20 -62.6L30.40 -63.5Q30.40 -64.2 29.90 -64.6Q29.40 -65.0 28.6 -65.0H23.20Q16.90 -64.9 10.0 -63.90H9.5Q8.1 -63.90 7.4 -65.2L7.0 -66.0Q6.60 -67.0 6.60 -67.2Q6.60 -67.8 7.10 -68.15Q7.60 -68.5 8.5 -68.4Q11.9 -68.10 18.8 -67.9H30.5Q32.30 -67.9 32.9 -69.60Q35.5 -77.5 36.0 -82.9Q36.30 -84.7 37.7 -84.7L38.6 -84.5Q49.2 -80.9 49.2 -79.7Q49.2 -79.4 48.30 -79.0L48.0 -78.9Q46.40 -78.4 46.0 -76.9Q44.2 -72.10 43.40 -70.4Q43.2 -70.0 43.2 -69.4Q43.2 -67.9 45.0 -67.9H75.4Q77.0 -67.9 77.9 -69.2ZM75.8 -54.30 77.2 -55.80Q77.7 -56.30 78.7 -57.40Q79.7 -58.5 80.30 -58.5Q81.0 -58.5 83.85 -55.90Q86.7 -53.30 88.2 -51.2Q88.60 -50.7 88.60 -50.1Q88.60 -49.2 87.5 -48.90Q86.9 -48.7 86.5 -48.7Q84.80 -48.40 83.9 -47.7Q79.4 -44.5 72.4 -41.0Q71.0 -40.2 70.0 -39.45Q69.0 -38.7 69.4 -38.7Q70.3 -38.6 70.85 -38.2Q71.4 -37.80 71.4 -37.30Q71.4 -36.9 71.0 -36.6L70.60 -36.30Q69.7 -35.9 69.25 -35.4Q68.8 -34.9 68.8 -34.0V-30.8Q68.8 -29.8 69.35 -29.25Q69.9 -28.70 70.9 -28.70H78.4Q80.0 -28.70 80.9 -30.0L82.5 -32.30Q83.0 -32.9 83.75 -33.9Q84.5 -34.9 84.95 -35.4Q85.4 -35.9 85.80 -35.9Q86.60 -35.9 90.05 -33.15Q93.5 -30.40 95.10 -28.5Q95.60 -28.0 95.60 -27.40Q95.60 -26.8 95.0 -26.3Q94.2 -25.8 93.0 -25.8H70.9Q69.9 -25.8 69.35 -25.25Q68.8 -24.70 68.8 -23.70V-3.6Q68.8 0.1 68.05 2.35Q67.3 4.60 64.95 6.10Q62.6 7.60 58.0 8.20H57.5Q56.0 8.20 55.5 6.4Q54.80 3.2 53.40 1.8Q51.0 -0.30 46.5 -1.20Q44.5 -1.70 44.5 -2.30Q44.5 -2.80 46.0 -2.80Q48.40 -2.80 53.40 -2.40L57.5 -2.2Q58.7 -2.2 59.15 -2.65Q59.6 -3.1 59.6 -4.10V-23.70Q59.6 -24.70 59.05 -25.25Q58.5 -25.8 57.5 -25.8H50.40Q44.30 -25.70 37.2 -24.70H36.6Q35.2 -24.70 34.6 -26.0L34.2 -26.8Q33.9 -27.40 33.9 -28.0Q33.9 -28.6 34.4 -28.95Q34.9 -29.3 35.80 -29.20Q39.2 -28.90 46.1 -28.70H57.5Q58.5 -28.70 59.05 -29.25Q59.6 -29.8 59.6 -30.8V-37.4Q59.6 -39.6 61.80 -39.40L62.6 -39.30H63.0Q64.3 -39.30 65.3 -40.30Q69.5 -44.6 71.9 -47.7Q72.5 -48.5 72.5 -49.0Q72.5 -49.6 72.0 -49.95Q71.5 -50.30 70.7 -50.30H57.2Q50.90 -50.2 44.0 -49.2H43.5Q42.1 -49.2 41.40 -50.5L41.0 -51.30Q40.6 -52.30 40.6 -52.5Q40.6 -53.1 41.1 -53.45Q41.6 -53.80 42.5 -53.7Q45.90 -53.40 52.80 -53.2H73.3Q74.8 -53.2 75.8 -54.30Z M127.4 -61.5 129.6 -65.0Q130.2 -66.0 131.1 -66.0Q131.9 -66.0 132.6 -65.3Q134.0 -64.10 135.7 -62.2Q136.5 -61.40 137.3 -61.40Q138.1 -61.40 138.7 -62.1Q140.9 -64.8 141.4 -67.2Q141.6 -68.10 141.85 -68.65Q142.1 -69.2 142.4 -69.2Q143.3 -69.2 143.7 -67.4V-67.3Q144.0 -65.4 146.0 -65.4H158.2Q160.3 -65.4 160.3 -67.5Q160.1 -75.60 159.4 -81.7V-81.9Q159.4 -83.7 161.0 -83.7Q161.5 -83.7 161.8 -83.60Q171.10 -81.30 171.10 -80.0Q171.10 -79.60 170.3 -79.10L170.0 -78.9Q168.60 -78.0 168.60 -76.4V-67.5Q168.60 -66.5 169.15 -65.95Q169.7 -65.4 170.60 -65.4H170.8Q172.5 -65.4 173.2 -67.0Q176.10 -74.0 177.2 -81.0Q177.5 -82.7 179.0 -82.7Q179.60 -82.7 179.9 -82.60Q188.60 -79.7 188.60 -78.5Q188.60 -78.2 187.7 -77.80L187.2 -77.60Q185.9 -77.2 185.0 -76.10Q181.8 -72.10 177.7 -68.0Q177.0 -67.3 177.0 -66.60Q177.0 -66.10 177.5 -65.75Q178.0 -65.4 178.8 -65.4H181.5Q183.2 -65.4 184.10 -66.60L185.10 -67.8Q185.5 -68.2 186.35 -69.2Q187.2 -70.2 187.8 -70.2Q188.5 -70.2 191.0 -67.9Q193.5 -65.60 194.9 -63.7Q195.2 -63.1 195.2 -62.6Q195.2 -61.7 194.2 -61.40L193.5 -61.2Q192.0 -61.1 191.0 -60.1Q188.7 -57.90 186.5 -56.2Q185.5 -55.30 185.5 -54.6Q185.5 -54.0 186.10 -53.5Q187.2 -52.6 187.2 -51.7Q187.2 -51.1 186.5 -50.80H186.4Q184.60 -49.6 184.60 -48.40V-45.40L184.8 -41.7Q184.8 -40.0 185.0 -37.6Q185.0 -36.7 184.8 -36.1Q184.60 -35.5 184.0 -35.1Q181.60 -33.6 177.8 -33.6Q177.2 -33.6 176.85 -34.15Q176.5 -34.7 176.5 -35.6Q176.5 -36.5 175.95 -37.0Q175.4 -37.5 174.4 -37.5H155.3Q154.3 -37.5 153.75 -36.95Q153.2 -36.4 153.2 -35.4V-35.2Q153.2 -34.6 151.25 -33.75Q149.3 -32.9 146.6 -32.9Q145.7 -32.9 145.25 -33.5Q144.8 -34.1 144.8 -34.9Q145.1 -37.0 145.2 -39.1Q145.2 -40.30 145.3 -41.1V-45.2Q145.3 -51.0 144.9 -55.1V-55.5Q144.9 -57.0 146.2 -57.0Q146.8 -57.0 147.2 -56.80L152.9 -54.30Q154.3 -53.7 155.5 -53.7H174.60Q176.3 -53.7 177.2 -54.90L178.7 -56.7Q179.4 -57.7 180.4 -57.7Q180.9 -57.7 181.2 -57.40Q181.60 -57.2 181.7 -57.2Q182.10 -57.2 182.45 -57.75Q182.8 -58.30 182.9 -59.2L183.10 -60.30L183.2 -60.90Q183.2 -62.6 181.3 -62.6H146.5Q144.6 -62.6 144.4 -60.5Q144.2 -57.5 143.1 -55.3Q142.0 -53.1 140.3 -51.90Q138.9 -51.0 137.4 -51.0Q136.1 -51.0 134.95 -51.7Q133.8 -52.40 133.3 -53.7Q133.1 -54.2 133.1 -55.30Q132.4 -57.2 131.1 -57.2H128.0Q127.0 -57.2 126.45 -56.65Q125.9 -56.1 125.9 -55.1V-48.2Q125.9 -46.6 127.5 -45.7Q133.1 -42.90 135.75 -39.5Q138.4 -36.1 138.4 -33.0Q138.4 -30.90 137.3 -29.6Q136.2 -28.3 134.5 -28.3Q133.4 -28.3 132.4 -28.90Q131.3 -29.6 131.0 -31.3Q130.2 -34.9 128.5 -38.90Q127.9 -40.1 127.1 -40.1Q125.9 -40.1 125.9 -38.30V-18.5Q126.1 -7.7 126.6 3.6V4.10Q126.6 5.30 125.7 6.10Q124.6 7.0 122.75 7.7Q120.9 8.4 119.1 8.4Q117.9 8.4 117.15 7.80Q116.4 7.2 116.4 6.4Q116.8 0.70 117.05 -4.85Q117.3 -10.4 117.4 -18.8V-27.40Q117.4 -29.20 116.4 -29.20Q115.6 -29.20 115.0 -28.0Q111.4 -21.8 107.0 -16.8Q105.7 -15.20 105.0 -15.8Q104.7 -16.1 104.7 -16.5Q104.7 -16.90 105.2 -18.1Q112.6 -32.30 115.8 -55.0V-55.40Q115.8 -57.2 113.8 -57.2H112.9Q110.9 -57.0 109.4 -56.5Q108.8 -56.30 108.5 -56.30Q107.3 -56.30 106.6 -57.6L106.3 -58.1Q106.0 -58.7 106.0 -59.30Q106.0 -60.7 108.0 -60.5Q109.9 -60.30 113.5 -60.1H115.3Q116.3 -60.1 116.85 -60.65Q117.4 -61.2 117.4 -62.2V-64.7Q117.4 -74.7 116.5 -82.60V-83.0Q116.5 -84.60 118.0 -84.60Q118.5 -84.60 118.8 -84.5Q128.5 -82.10 128.5 -80.7Q128.5 -80.2 127.7 -79.7L127.3 -79.5Q125.9 -78.60 125.9 -76.9V-62.2Q125.9 -60.1 126.2 -60.1Q126.5 -60.1 127.4 -61.5ZM142.5 -81.7Q142.6 -81.80 143.1 -81.80Q143.6 -81.80 144.5 -81.5Q150.2 -79.7 152.95 -76.80Q155.7 -73.9 155.7 -71.10Q155.7 -69.2 154.5 -67.85Q153.3 -66.5 151.6 -66.5Q150.8 -66.5 149.6 -67.0Q148.4 -67.60 148.1 -69.2Q147.0 -74.0 143.3 -79.60Q142.0 -81.4 142.5 -81.7ZM153.2 -48.7V-42.5Q153.2 -41.5 153.75 -40.95Q154.3 -40.40 155.3 -40.40H174.4Q175.4 -40.40 175.95 -40.95Q176.5 -41.5 176.5 -42.5V-48.7Q176.5 -49.7 175.95 -50.25Q175.4 -50.80 174.4 -50.80H155.3Q154.3 -50.80 153.75 -50.25Q153.2 -49.7 153.2 -48.7ZM148.2 4.9V6.2Q148.2 6.80 146.2 7.60Q144.2 8.4 141.4 8.4Q140.4 8.4 139.9 7.80Q139.4 7.2 139.4 6.4Q139.8 1.70 140.0 -5.5V-12.5Q140.0 -22.3 139.1 -30.1V-30.5Q139.1 -32.1 140.4 -32.1Q140.6 -32.1 141.4 -31.90L148.0 -29.20Q149.1 -28.70 150.5 -28.70H179.4Q181.10 -28.70 182.0 -30.0L182.8 -31.1Q183.2 -31.6 183.95 -32.6Q184.7 -33.6 185.3 -33.6Q186.0 -33.6 188.55 -31.75Q191.10 -29.90 192.5 -28.3Q193.0 -27.6 193.0 -27.20Q193.0 -26.40 192.10 -25.90Q191.7 -25.70 191.60 -25.70Q189.8 -25.0 189.8 -23.3V-14.9Q190.10 -2.30 190.4 3.7V4.2Q190.4 5.60 189.3 6.2Q186.7 7.80 182.7 7.80Q181.3 7.80 181.3 5.7V4.9Q181.3 3.90 180.75 3.35Q180.2 2.80 179.2 2.80H150.3Q149.3 2.80 148.75 3.35Q148.2 3.90 148.2 4.9ZM160.6 -16.7V-23.70Q160.6 -24.70 160.05 -25.25Q159.5 -25.8 158.5 -25.8H150.3Q149.3 -25.8 148.75 -25.25Q148.2 -24.70 148.2 -23.70V-16.7Q148.2 -15.70 148.75 -15.15Q149.3 -14.60 150.3 -14.60H158.5Q159.5 -14.60 160.05 -15.15Q160.6 -15.70 160.6 -16.7ZM181.3 -16.7V-23.70Q181.3 -24.70 180.75 -25.25Q180.2 -25.8 179.2 -25.8H170.4Q169.4 -25.8 168.85 -25.25Q168.3 -24.70 168.3 -23.70V-16.7Q168.3 -15.70 168.85 -15.15Q169.4 -14.60 170.4 -14.60H179.2Q180.2 -14.60 180.75 -15.15Q181.3 -15.70 181.3 -16.7ZM158.5 -11.70H150.3Q149.3 -11.70 148.75 -11.15Q148.2 -10.60 148.2 -9.60V-2.2Q148.2 -1.20 148.75 -0.65Q149.3 -0.1 150.3 -0.1H158.5Q159.5 -0.1 160.05 -0.65Q160.6 -1.20 160.6 -2.2V-9.60Q160.6 -10.60 160.05 -11.15Q159.5 -11.70 158.5 -11.70ZM168.3 -9.60V-2.2Q168.3 -1.20 168.85 -0.65Q169.4 -0.1 170.4 -0.1H179.2Q180.2 -0.1 180.75 -0.65Q181.3 -1.20 181.3 -2.2V-9.60Q181.3 -10.60 180.75 -11.15Q180.2 -11.70 179.2 -11.70H170.4Q169.4 -11.70 168.85 -11.15Q168.3 -10.60 168.3 -9.60Z M282.5 -60.30 283.8 -62.40Q284.2 -63.0 284.85 -64.0Q285.5 -65.0 285.9 -65.45Q286.3 -65.9 286.7 -65.9Q287.4 -65.9 290.35 -63.25Q293.3 -60.6 294.6 -58.80Q295.1 -58.1 295.1 -57.6Q295.1 -57.0 294.5 -56.5Q293.7 -56.0 292.6 -56.0H276.9Q275.9 -56.0 275.35 -55.45Q274.8 -54.90 274.8 -53.90V-38.0Q274.8 -37.0 275.35 -36.45Q275.9 -35.9 276.9 -35.9H280.1Q281.7 -35.9 282.7 -37.2L283.6 -38.40Q283.9 -38.80 284.45 -39.5Q285.0 -40.2 285.4 -40.55Q285.8 -40.90 286.2 -40.90Q286.9 -40.90 289.5 -39.05Q292.1 -37.2 293.5 -35.7Q294.0 -35.0 294.0 -34.5Q294.0 -33.80 293.1 -33.30Q293.0 -33.2 292.85 -33.1Q292.7 -33.0 292.4 -32.9Q291.5 -32.5 291.05 -32.0Q290.6 -31.5 290.6 -30.6V-18.90Q290.8 -8.0 291.3 3.1V3.5Q291.3 4.9 290.2 5.60Q287.4 7.4 283.5 7.4Q283.1 7.4 282.9 7.30Q281.7 7.0 281.7 5.4Q281.9 4.60 281.9 4.2Q281.9 4.0 282.1 2.40V2.0Q282.1 1.0 281.55 0.45Q281.0 -0.1 280.0 -0.1H263.3Q261.2 -0.1 261.2 1.90Q261.3 2.80 261.3 3.90L261.4 4.80Q261.4 5.9 260.6 6.4Q259.7 7.10 258.1 7.6Q256.5 8.1 254.4 8.1Q253.4 8.1 252.8 7.5Q252.2 6.9 252.2 6.10Q252.8 -2.1 253.0 -10.5V-19.8Q253.0 -29.6 252.1 -37.4V-37.80Q252.1 -39.40 253.4 -39.40Q254.0 -39.40 254.4 -39.2L261.1 -36.4Q262.2 -35.9 263.6 -35.9H263.9Q264.9 -35.9 265.45 -36.45Q266.0 -37.0 266.0 -38.0V-63.6Q266.0 -73.60 265.1 -81.5V-81.9Q265.1 -83.5 266.6 -83.5Q267.1 -83.5 267.4 -83.4Q273.0 -82.0 275.15 -81.15Q277.3 -80.30 277.3 -79.60Q277.3 -79.30 276.5 -78.7L276.1 -78.4Q274.8 -77.4 274.8 -75.9V-61.0Q274.8 -60.0 275.35 -59.45Q275.9 -58.90 276.9 -58.90H280.0Q281.6 -58.90 282.5 -60.30ZM239.6 -38.80 240.7 -40.30Q241.1 -40.80 241.55 -41.5Q242.0 -42.2 242.5 -42.7Q243.0 -43.2 243.4 -43.2Q244.2 -43.2 246.8 -41.05Q249.4 -38.90 250.6 -37.30Q251.1 -36.80 251.1 -36.2Q251.1 -35.7 250.5 -35.2Q249.8 -34.7 248.8 -34.7H235.0Q234.0 -34.7 233.45 -34.15Q232.9 -33.6 232.9 -32.6V-28.70Q232.9 -26.5 235.1 -26.70L243.6 -27.40Q246.8 -27.8 248.4 -27.90H249.2Q249.9 -27.90 250.2 -27.80Q250.5 -27.70 250.6 -27.3V-27.20Q250.6 -26.5 248.9 -26.0Q230.9 -21.0 213.0 -16.90Q211.5 -16.5 211.2 -16.0L210.9 -15.5Q210.5 -15.0 209.9 -15.0Q209.4 -15.0 208.9 -15.4Q208.4 -15.8 208.2 -16.5L206.2 -22.3L206.0 -23.20Q206.0 -24.6 207.8 -24.70Q215.6 -25.1 222.8 -25.70Q224.8 -25.70 224.8 -27.8V-32.6Q224.8 -33.6 224.25 -34.15Q223.7 -34.7 222.7 -34.7H219.4Q215.1 -34.5 211.4 -33.7H210.8Q209.4 -33.7 208.8 -35.0L208.5 -35.6Q208.2 -36.2 208.2 -36.80Q208.2 -37.4 208.7 -37.75Q209.2 -38.1 210.1 -38.0Q213.1 -37.7 219.1 -37.5H222.7Q223.7 -37.5 224.25 -38.05Q224.8 -38.6 224.8 -39.6V-45.30Q224.8 -46.30 224.25 -46.85Q223.7 -47.40 222.7 -47.40H218.7Q217.7 -47.40 217.14 -46.85Q216.6 -46.30 216.6 -45.30V-44.30Q216.6 -43.7 214.55 -42.75Q212.5 -41.80 210.4 -41.80Q209.6 -41.80 209.1 -42.40Q208.6 -43.0 208.6 -43.80Q209.0 -48.40 209.2 -55.2V-61.90Q209.2 -71.7 208.3 -79.5V-79.9Q208.3 -81.4 209.6 -81.4Q210.2 -81.4 210.6 -81.2L215.9 -78.9Q217.0 -78.4 218.4 -78.4H239.1Q240.7 -78.4 241.7 -79.7L242.3 -80.5Q242.5 -80.80 243.0 -81.45Q243.5 -82.10 243.9 -82.4Q244.3 -82.7 244.7 -82.7Q245.4 -82.7 247.95 -80.9Q250.5 -79.10 251.9 -77.60Q252.3 -77.2 252.3 -76.60Q252.3 -75.9 251.5 -75.3L250.8 -75.0Q249.1 -74.2 249.1 -72.60V-64.9Q249.4 -53.40 249.7 -48.1V-47.6Q249.7 -46.2 248.6 -45.6Q247.4 -44.90 245.75 -44.35Q244.1 -43.80 242.8 -43.80Q242.3 -43.80 241.95 -44.30Q241.6 -44.80 241.6 -45.6Q241.6 -46.40 241.05 -46.90Q240.5 -47.40 239.5 -47.40H235.0Q234.0 -47.40 233.45 -46.85Q232.9 -46.30 232.9 -45.30V-39.6Q232.9 -38.6 233.45 -38.05Q234.0 -37.5 235.0 -37.5H237.1Q238.7 -37.5 239.6 -38.80ZM223.6 -75.60H218.7Q217.7 -75.60 217.14 -75.05Q216.6 -74.5 216.6 -73.5V-52.30Q216.6 -51.30 217.14 -50.75Q217.7 -50.2 218.7 -50.2H223.6Q224.6 -50.2 225.14 -50.75Q225.7 -51.30 225.7 -52.30V-73.5Q225.7 -74.5 225.14 -75.05Q224.6 -75.60 223.6 -75.60ZM239.9 -71.3Q240.7 -71.3 241.14 -71.8Q241.6 -72.3 241.6 -73.2V-73.5Q241.6 -74.5 241.05 -75.05Q240.5 -75.60 239.5 -75.60H234.1Q233.1 -75.60 232.55 -75.05Q232.0 -74.5 232.0 -73.5V-52.30Q232.0 -51.30 232.55 -50.75Q233.1 -50.2 234.1 -50.2H239.5Q240.5 -50.2 241.05 -50.75Q241.6 -51.30 241.6 -52.30V-65.9Q241.6 -68.10 240.9 -68.10Q240.7 -68.0 240.2 -68.0Q238.0 -62.1 235.2 -56.0Q234.5 -54.40 233.9 -54.40Q233.1 -54.40 233.4 -56.6Q234.5 -62.7 234.5 -68.9V-70.3V-70.5Q234.5 -71.4 234.9 -71.9Q235.3 -72.4 236.0 -72.4L236.8 -72.2L239.2 -71.4Q239.5 -71.3 239.9 -71.3ZM217.6 -71.10Q217.6 -71.7 218.0 -71.9H218.2Q219.0 -71.9 219.8 -70.7Q222.3 -67.7 223.4 -64.75Q224.5 -61.80 224.5 -59.30Q224.5 -57.2 223.75 -55.90Q223.0 -54.6 221.9 -54.6Q221.6 -54.6 221.0 -54.80Q219.9 -55.30 219.9 -57.2Q219.9 -62.30 217.9 -69.7Q217.6 -70.60 217.6 -71.10ZM282.1 -5.10V-31.0Q282.1 -32.0 281.55 -32.55Q281.0 -33.1 280.0 -33.1H263.3Q262.3 -33.1 261.75 -32.55Q261.2 -32.0 261.2 -31.0V-5.10Q261.2 -4.10 261.75 -3.55Q262.3 -3.0 263.3 -3.0H280.0Q281.0 -3.0 281.55 -3.55Q282.1 -4.10 282.1 -5.10ZM238.8 -18.6Q238.8 -19.0 239.4 -19.0Q240.1 -19.0 240.9 -18.6Q246.2 -16.3 248.75 -13.20Q251.3 -10.10 251.3 -7.2Q251.3 -5.30 250.25 -4.0Q249.2 -2.7 247.7 -2.7Q246.8 -2.7 246.0 -3.1Q244.9 -3.7 244.6 -5.4Q243.8 -10.70 239.7 -16.8Q238.8 -18.2 238.8 -18.6ZM229.3 -16.40Q229.4 -16.5 229.7 -16.5Q230.5 -16.5 231.3 -15.8Q235.9 -12.9 238.0 -9.60Q240.1 -6.30 240.1 -3.40Q240.1 -1.20 239.05 0.19Q238.0 1.6 236.4 1.6Q235.5 1.6 234.5 1.1Q233.3 0.4 233.3 -1.40Q233.1 -4.5 232.1 -7.9Q231.1 -11.3 229.7 -14.20Q228.8 -16.2 229.3 -16.40ZM220.4 -13.3Q220.4 -14.3 220.8 -14.4H221.0Q221.8 -14.4 222.7 -13.4Q228.3 -7.4 228.3 -1.20Q228.3 1.70 226.95 3.65Q225.6 5.60 223.8 5.60Q222.7 5.60 221.5 4.7Q220.5 3.7 220.8 2.0Q221.2 -0.70 221.2 -4.2Q221.2 -8.8 220.5 -12.20Q220.4 -12.60 220.4 -13.3ZM213.8 -13.60Q214.7 -13.4 215.0 -11.8Q215.9 -7.80 215.9 -4.4Q215.9 -0.8 215.05 2.05Q214.2 4.9 212.8 6.5Q212.1 7.30 211.0 7.75Q209.9 8.20 208.8 8.20Q206.3 8.20 205.3 6.30Q204.8 5.4 204.8 4.2Q204.8 1.40 207.5 -0.5Q209.2 -2.1 210.75 -5.25Q212.3 -8.4 212.7 -11.5Q213.0 -13.60 213.8 -13.60Z"/><path d="M24.82 34.12Q23.19 34.12 21.83 33.61Q20.47 33.10 19.48 32.15Q18.49 31.20 17.94 29.84Q17.4 28.48 17.4 26.79Q17.4 25.11 17.96 23.75Q18.53 22.39 19.55 21.41Q20.57 20.43 21.93 19.91Q23.30 19.4 24.89 19.4Q26.08 19.4 27.17 19.65Q28.26 19.90 29.10 20.36L29.19 23.46H27.86L27.27 20.41L28.67 20.56V21.86Q27.88 21.23 26.96 20.91Q26.04 20.59 25.03 20.59Q23.55 20.59 22.34 21.30Q21.13 22.00 20.42 23.36Q19.72 24.73 19.72 26.74Q19.72 28.76 20.38 30.14Q21.05 31.51 22.23 32.22Q23.40 32.92 24.91 32.92Q26.09 32.92 27.10 32.60Q28.12 32.29 28.90 31.70V32.95L27.50 33.10L28.09 29.99H29.42L29.33 33.15Q28.54 33.57 27.40 33.84Q26.26 34.12 24.82 34.12Z M48.54 33.79V32.78L50.91 32.57H51.48L53.75 32.78V33.79ZM50.20 33.79Q50.21 33.16 50.22 32.38Q50.22 31.61 50.23 30.79Q50.23 29.98 50.23 29.28V20.28L48.41 19.96V19.08L51.57 18.36L52.13 18.44L52.09 21.12L52.07 25.65L52.12 25.79V29.28Q52.12 29.98 52.13 30.79Q52.13 31.61 52.14 32.38Q52.14 33.16 52.15 33.79ZM55.44 33.79V32.78L57.76 32.57H58.34L60.61 32.78V33.79ZM57.04 33.79Q57.05 33.16 57.05 32.39Q57.06 31.62 57.06 30.80Q57.07 29.99 57.07 29.28V27.25Q57.07 25.93 56.64 25.39Q56.21 24.84 55.24 24.84Q54.70 24.84 54.15 25.01Q53.60 25.17 53.05 25.49Q52.49 25.81 51.90 26.29L51.70 25.39H52.34Q52.74 24.78 53.30 24.29Q53.86 23.79 54.53 23.50Q55.21 23.21 55.99 23.21Q57.49 23.21 58.23 24.12Q58.97 25.03 58.97 26.91V29.28Q58.97 29.99 58.97 30.80Q58.98 31.62 58.98 32.39Q58.99 33.16 59.00 33.79Z M84.60 34.05Q83.04 34.05 81.91 33.41Q80.78 32.76 80.18 31.57Q79.59 30.39 79.59 28.77Q79.59 27.14 80.22 25.89Q80.85 24.63 81.96 23.92Q83.08 23.21 84.51 23.21Q85.79 23.21 86.74 23.71Q87.68 24.20 88.21 25.12Q88.74 26.04 88.74 27.32Q88.74 27.72 88.69 28.12Q88.65 28.51 88.58 28.75H80.71V27.76H86.20Q86.64 27.62 86.77 27.34Q86.90 27.07 86.90 26.71Q86.90 25.90 86.62 25.37Q86.34 24.83 85.80 24.57Q85.26 24.30 84.51 24.30Q83.70 24.30 83.03 24.74Q82.36 25.19 81.96 26.13Q81.56 27.06 81.56 28.56Q81.56 29.85 81.99 30.77Q82.42 31.68 83.21 32.16Q84.00 32.64 85.06 32.64Q86.17 32.64 86.91 32.23Q87.66 31.83 88.24 31.14L88.89 31.68Q88.44 32.37 87.87 32.91Q87.30 33.45 86.52 33.75Q85.74 34.05 84.60 34.05Z M113.23 34.05Q111.67 34.05 110.54 33.40Q109.41 32.75 108.81 31.56Q108.20 30.37 108.20 28.75Q108.20 27.08 108.88 25.84Q109.56 24.59 110.71 23.90Q111.87 23.21 113.27 23.21Q114.42 23.21 115.27 23.56Q116.13 23.91 116.66 24.49Q117.19 25.06 117.36 25.75Q117.28 26.20 117.03 26.47Q116.78 26.73 116.31 26.73Q115.76 26.73 115.49 26.41Q115.22 26.09 115.08 25.64L114.49 23.72L115.71 24.79Q115.23 24.55 114.69 24.41Q114.15 24.28 113.48 24.28Q112.52 24.28 111.78 24.78Q111.04 25.29 110.63 26.24Q110.22 27.20 110.22 28.54Q110.22 29.9 110.66 30.80Q111.10 31.70 111.87 32.15Q112.63 32.59 113.62 32.59Q114.31 32.59 114.85 32.41Q115.38 32.23 115.83 31.90Q116.27 31.56 116.65 31.12L117.37 31.77Q116.98 32.40 116.44 32.92Q115.91 33.43 115.13 33.74Q114.36 34.05 113.23 34.05Z M136.34 33.79V32.78L138.73 32.57H139.31L141.71 32.78V33.79ZM138.05 33.79Q138.06 33.23 138.06 32.67Q138.07 32.11 138.07 31.54Q138.08 30.97 138.08 30.40Q138.08 29.83 138.08 29.28V20.28L136.25 19.96V19.08L139.44 18.36L140.01 18.44L139.97 21.12V29.28Q139.97 29.83 139.97 30.40Q139.97 30.97 139.97 31.54Q139.98 32.11 139.99 32.67Q139.99 33.23 140.00 33.79ZM139.11 30.71V29.12H139.73L142.39 26.19L145.07 23.47H146.65ZM144.76 33.79 141.26 28.06 142.52 26.76 146.31 32.61 147.82 32.82V33.79ZM142.08 24.47V23.47H147.38V24.47L144.83 24.73L144.35 24.79Z M166.34 38.67V37.66L168.73 37.45H169.32L171.94 37.66V38.67ZM168.05 38.67Q168.06 37.98 168.07 37.30Q168.07 36.62 168.08 35.93Q168.08 35.24 168.08 34.56V28.18Q168.08 27.64 168.08 27.18Q168.07 26.72 168.07 26.29Q168.06 25.85 168.05 25.40L166.30 25.31V24.39L169.03 23.33L169.61 23.44L169.86 25.38L169.98 25.41V31.96L169.87 32.03L169.95 34.71Q169.95 35.36 169.96 36.02Q169.96 36.69 169.97 37.34Q169.97 38.00 169.98 38.67ZM173.15 34.05Q172.41 34.05 171.84 33.82Q171.27 33.58 170.82 33.12Q170.36 32.66 169.96 31.99H169.16L169.26 30.51Q170.10 31.63 170.88 32.18Q171.65 32.74 172.61 32.74Q173.43 32.74 174.08 32.32Q174.73 31.89 175.12 31.00Q175.51 30.10 175.51 28.72Q175.51 26.64 174.72 25.60Q173.93 24.56 172.72 24.56Q172.15 24.56 171.60 24.79Q171.05 25.02 170.49 25.51Q169.92 25.99 169.25 26.76L169.15 25.33H169.96Q170.39 24.68 170.87 24.20Q171.35 23.73 171.94 23.47Q172.53 23.21 173.31 23.21Q174.51 23.21 175.46 23.84Q176.42 24.47 176.98 25.67Q177.54 26.87 177.54 28.59Q177.54 30.30 176.97 31.53Q176.39 32.75 175.40 33.40Q174.40 34.05 173.15 34.05Z M202.02 34.05Q200.70 34.05 199.53 33.44Q198.37 32.82 197.65 31.62Q196.93 30.42 196.93 28.68Q196.93 26.92 197.65 25.70Q198.37 24.48 199.53 23.84Q200.70 23.21 202.02 23.21Q203.35 23.21 204.51 23.83Q205.68 24.46 206.40 25.66Q207.13 26.87 207.13 28.61Q207.13 30.35 206.40 31.56Q205.68 32.78 204.51 33.42Q203.35 34.05 202.02 34.05ZM202.02 32.95Q202.98 32.95 203.65 32.47Q204.32 31.99 204.68 31.04Q205.04 30.09 205.04 28.68Q205.04 27.23 204.68 26.26Q204.32 25.30 203.65 24.81Q202.98 24.32 202.02 24.32Q201.07 24.32 200.40 24.80Q199.72 25.29 199.37 26.25Q199.02 27.21 199.02 28.63Q199.02 30.07 199.37 31.03Q199.72 31.98 200.40 32.47Q201.07 32.95 202.02 32.95Z M226.41 33.79V32.78L228.77 32.57H229.35L231.62 32.78V33.79ZM228.06 33.79Q228.07 33.16 228.07 32.38Q228.08 31.61 228.08 30.79Q228.09 29.98 228.09 29.28V28.19Q228.09 27.40 228.08 26.74Q228.08 26.08 228.06 25.40L226.30 25.31V24.39L229.44 23.33L230.02 23.44L229.99 26.00V29.28Q229.99 29.98 229.99 30.79Q230.00 31.61 230.01 32.38Q230.01 33.16 230.02 33.79ZM228.98 21.22Q228.39 21.22 227.98 20.82Q227.56 20.42 227.56 19.84Q227.56 19.24 227.98 18.84Q228.39 18.45 228.98 18.45Q229.58 18.45 229.99 18.84Q230.40 19.24 230.40 19.84Q230.40 20.42 229.99 20.82Q229.58 21.22 228.98 21.22Z M250.75 33.79V32.78L253.11 32.57H253.69L255.92 32.78V33.79ZM252.40 33.79Q252.41 33.16 252.42 32.38Q252.42 31.61 252.43 30.79Q252.43 29.98 252.43 29.28V28.18Q252.43 27.64 252.43 27.18Q252.42 26.72 252.42 26.29Q252.41 25.85 252.40 25.40L250.65 25.31V24.39L253.38 23.33L253.95 23.44L254.25 25.71L254.33 25.72V29.28Q254.33 29.98 254.34 30.79Q254.34 31.61 254.35 32.38Q254.35 33.16 254.36 33.79ZM257.60 33.79V32.78L259.92 32.57H260.50L262.76 32.78V33.79ZM259.20 33.79Q259.22 33.16 259.22 32.39Q259.23 31.62 259.23 30.80Q259.24 29.99 259.24 29.28V27.25Q259.24 25.93 258.80 25.39Q258.36 24.84 257.40 24.84Q256.85 24.84 256.31 25.01Q255.76 25.17 255.20 25.49Q254.65 25.81 254.06 26.28L253.92 25.38H254.43Q254.86 24.77 255.43 24.28Q256.00 23.79 256.69 23.50Q257.38 23.21 258.14 23.21Q259.65 23.21 260.39 24.12Q261.13 25.03 261.13 26.91V29.28Q261.13 29.99 261.13 30.80Q261.14 31.62 261.14 32.39Q261.15 33.16 261.16 33.79Z M284.01 24.68V23.47H287.86V24.68ZM285.64 34.01Q284.46 34.01 283.74 33.36Q283.01 32.71 283.01 31.34Q283.01 30.97 283.02 30.59Q283.02 30.22 283.02 29.74V24.68H281.19V23.69L283.87 23.36L283.11 24.00L283.78 20.57H285.08L284.84 24.18L284.92 24.39V31.14Q284.92 31.98 285.27 32.35Q285.62 32.71 286.24 32.71Q286.64 32.71 286.97 32.58Q287.31 32.46 287.61 32.28L288.10 33.08Q287.87 33.32 287.51 33.53Q287.15 33.75 286.68 33.88Q286.21 34.01 285.64 34.01Z"/></g></svg></h1><p class="tagl" data-t="tagline"></p></div>
  <div class="figs" id="figs"></div>
 </div></header>
@@ -663,9 +665,16 @@ td[data-calc]{cursor:default!important}</style>
 <main id="out"></main>
 <main id="statsp" class="stp" aria-live="polite"></main>
 
-<footer></footer>
+<footer class="ft"><div class="in">
+ <p class="ftn">存檔點是 coffeemameko 自己做來記錄看過哪些作品的個人工具。<a href="https://github.com/coffeemameko" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+ <ul class="ftl">
+  <li>你的紀錄和封面只存在這個瀏覽器裡，不會上傳到任何伺服器。清除網站資料或換瀏覽器前，請先匯出備份。</li>
+  <li>封面和集數資料來自 <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a>、<a href="https://www.tvmaze.com" target="_blank" rel="noopener noreferrer">TVmaze</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）和<a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">維基百科</a>。作品名稱、封面和海報的著作權屬於各自的權利人。</li>
+  <li>本網站與 Netflix、AniList、TVmaze、維基百科及各作品的權利人都沒有關係。資料照原樣提供，不保證完全正確。</li>
+ </ul>
+</div></footer>
 
-<div class="fab" id="fab"><button class="fb ico" id="bhelp"></button><button class="fb pri ico" id="bn"></button><button class="fb ico" id="bmenu"></button></div>
+<div class="fab" id="fab"><button class="fb ico" id="bcv"></button><button class="fb pri ico" id="bn"></button><button class="fb ico" id="bmenu"></button></div>
 <div class="scrim" id="scrim"></div>
 <aside class="peek" id="peek" aria-hidden="true"></aside>
 <div class="bulk" id="bulk" hidden></div>
@@ -691,7 +700,7 @@ td[data-calc]{cursor:default!important}</style>
  <h4>書架</h4>
  <ul>
   <li>平常只露出書脊，點一本打開，看得到封面和資料；再點一次書脊收起來。</li>
-  <li>點封面或「開啟」進入作品視窗。</li>
+  <li>點封面或右上角的箭頭進入作品視窗。</li>
   <li>左右鍵換書，滾輪往下等於往右翻。</li>
  </ul>
  <h4>系列</h4>
@@ -773,15 +782,15 @@ td[data-calc]{cursor:default!important}</style>
  <ul>
   <li>頂部的觀看狀態點一下，只看那個狀態；再點一次取消。</li>
   <li>分頁下方那排可以切換類別（動畫、影集、電影、紀錄片、其他），再點一次取消；還沒有作品的類別不會出現。</li>
-  <li>片單、書架和總表可以依名稱或上映時間排序；片單和總表另外可以依評分排序。</li>
-  <li>名稱第一下是 ↑（照筆畫和字母），評分和上映時間第一下是 ↓（高到低、新到舊）；再點一下反過來，第三下回到原本的順序。</li>
+  <li>片單、書架和總表可以依名稱或上映時間排序；片單和總表另外可以依評分排序；書架和總表另外可以依觀看狀態排序，順序是進行中、暫停、已完成、製作中、未開始、放棄。</li>
+  <li>名稱第一下是 ↑（照筆畫和字母），觀看狀態第一下是 ↑（照上面的順序），評分和上映時間第一下是 ↓（高到低、新到舊）；再點一下反過來，第三下回到原本的順序。</li>
   <li>排序一次只能用一種，相同的照原本的順序排。</li>
  </ul>
 
  <h3>觀看紀錄</h3>
  <ul>
   <li>點最上方「今年看完」那一格打開。</li>
-  <li>可以切年份或看全部，統計都照完成時間算：每個月看完幾部、評分分布、播出形式和平台、評分最高的作品、看最多的 IP。</li>
+  <li>可以切年份或看全部，統計都照完成時間算：每個月看完幾部、評分分布、類別、動畫的播出形式、平台和地區、評分最高的作品、看最多的 IP。</li>
   <li>點作品打開作品視窗，點 IP 跳到系列頁。</li>
   <li>今年的數字會跟著日期走，到了明年就換成明年。</li>
  </ul>
@@ -796,7 +805,7 @@ td[data-calc]{cursor:default!important}</style>
  <h3>封面</h3>
  <ul>
   <li>在作品視窗點「加上封面」上傳圖片，或直接貼上；也可以把圖片拖到書架上的書。</li>
-  <li>磁碟按鈕裡的「幫作品找封面」：動畫從 AniList 找，影集從 TVmaze 找，電影從維基百科找。</li>
+  <li>右下角圖片加放大鏡的按鈕是「幫作品找封面」：動畫從 AniList 找，影集從 TVmaze 找，電影從維基百科找。</li>
   <li>找錯的話，作品視窗右上角 ⋯ 選「換一張封面」。</li>
  </ul>
 
@@ -866,7 +875,7 @@ const VIEWS=[
  {id:"gal",name:"Gallery",type:"gallery",props:["title","orig","fmt","rating"],sorts:[["rating",-1],["title",1]],filters:[]},
  {id:"rb",name:"Board",type:"rgallery",group:"rating",props:["title","rating"],sorts:[["rating",-1]],filters:[],collapsed:{}},
  {id:"ip",name:"IP list",type:"series",props:[],sorts:[["release",1],["end",1],["title",1]],filters:[]},
- {id:"db",name:"Database",type:"table",props:["no","title","orig","kind","fmt","pos","season","status","start","end","release","series","rating","platforms"],sorts:[["status",1],["end",-1],["start",-1],["release",-1]],filters:[],calc:{title:"count",rating:"avg"}}];
+ {id:"db",name:"Database",type:"table",props:["no","title","orig","kind","fmt","pos","season","status","start","end","release","series","rating","platforms"],sorts:[["no",1]],filters:[],calc:{title:"count",rating:"avg"}}];
 const VORDER=VIEWS.map(v=>v.id);
 const REQ=["title","orig","kind","fmt","pos","season","status"];
 const SM={未開始:'<rect class="o" x=".5" y=".5" width="9" height="9"/>',製作中:'<rect class="d" x=".5" y=".5" width="9" height="9"/>',
@@ -875,7 +884,7 @@ const SM={未開始:'<rect class="o" x=".5" y=".5" width="9" height="9"/>',製�
  已完成:'<rect class="f" width="10" height="10"/>',放棄:'<rect class="o" x=".5" y=".5" width="9" height="9"/><path class="o" d="M0 10L10 0"/>'};
 const RI={work:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.6 1 3.6 11M8.4 1l-1 10M1.5 4.2h9.2M1 7.8h9.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
  person:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3.7" r="2.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.6 11.3c.5-2.6 2.3-3.9 4.4-3.9s3.9 1.3 4.4 3.9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'};
-const IC={image:'<path d="M2.5 2.5h11v11h-11z"/><path d="M2.5 11l3.5-3.5 3 3 2-2 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/>',exp:'<path d="M8 10.5V2.5M5 5.5l3-3 3 3"/><path d="M2.5 9.5v4h11v-4"/>',imp:'<path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M2.5 9.5v4h11v-4"/>',disk:'<path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11z"/><path d="M5 2.5v3.3h5.4V2.5M4.8 13.5V9.3h6.4v4.2"/>',help:'<circle cx="8" cy="8" r="6.5"/><path d="M6.1 6.3a2 2 0 1 1 2.7 1.9c-.5.2-.8.6-.8 1.1v.5"/><path d="M8 11.6h.01" stroke-width="2"/>',search:'<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.6 10.6 14 14"/>',
+const IC={out:'<path d="M4.5 11.5l7-7M5.5 4.5h6v6"/>',image:'<path d="M2.5 2.5h11v11h-11z"/><path d="M2.5 11l3.5-3.5 3 3 2-2 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/>',exp:'<path d="M8 10.5V2.5M5 5.5l3-3 3 3"/><path d="M2.5 9.5v4h11v-4"/>',imp:'<path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M2.5 9.5v4h11v-4"/>',disk:'<path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11z"/><path d="M5 2.5v3.3h5.4V2.5M4.8 13.5V9.3h6.4v4.2"/>',help:'<path d="M5.3 5.4a2.7 2.7 0 1 1 3.8 2.5c-.7.3-1.1.9-1.1 1.6v.9"/><path d="M8 13.2h.01" stroke-width="2"/>',cvs:'<path d="M8.5 13.5h-6v-11h11v6"/><path d="M2.5 11l3.5-3.5 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/><circle cx="11.5" cy="11.5" r="2.2"/><path d="M13.1 13.1 15 15"/>',search:'<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.6 10.6 14 14"/>',
  more:'<path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.4"/>',plus:'<path d="M8 2.5v11M2.5 8h11"/>'};
 const ico=(n,label)=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[n]}</svg>${label?`<span class="vh">${tx(label)}</span>`:""}`;
 const OPTT=["select","status","multi","relation"];
@@ -955,14 +964,14 @@ const TR={title:"存檔點",
  nfSt:"狀態",
  nfPf:"平台 +Netflix",
  cvTitle:"幫作品找封面",
- cvIntro:(n,m)=>`還沒有封面的作品有 ${n} 部。動畫從 AniList 找，影集從 TVmaze 找，電影從維基百科找，日劇用日文名找不到時，會先到維基百科查出英文名再找。配對得上才放上去；已經有封面的不會動。大約要 ${m} 分鐘，這段時間請不要關掉這一頁。`,
+ cvIntro:(n,m)=>`還缺封面的作品有 ${n} 部（影集有哪一季沒封面也算）。動畫從 AniList 找，影集從 TVmaze 找，電影從維基百科找，日劇用日文名找不到時，會先到維基百科查出英文名再找。配對得上才放上去；已經有封面的不會動，每一季也是缺哪季才補哪季。大約要 ${m} 分鐘，這段時間請不要關掉這一頁。`,
  cvNone:"每一部都已經有封面了。",
  cvStart:"開始",
  cvStop:"停止",
  cvClose:"關閉",
  cvNow:(i,n,s)=>`第 ${i} / ${n} 部　${s}`,
  cvWait:s=>`AniList 要求放慢，等 ${s} 秒再繼續`,
- cvDone:(a,b)=>`找到 ${a} 部，${b} 部沒配對到。`,
+ cvDone:(a,b,c)=>`找到 ${a} 部${c?`，補上 ${c} 季的封面`:""}，${b} 部沒配對到。`,
  cvStopped:(a,b)=>`停止了。目前找到 ${a} 部，還有 ${b} 部沒找。`,
  cvMiss:"這些沒配對到，可以打開作品用「帶入資料」或自己放封面：",
  cvOffline:"連不到 AniList、TVmaze 和維基百科。要在電腦上直接打開這個檔案，而且有連網路才找得到。",
@@ -1141,6 +1150,7 @@ const TR={title:"存檔點",
  nsortP:"名稱",
  rsortP:"評分",
  dsortP:"上映時間",
+ ssortP:"觀看狀態",
  helpT:"使用說明",
  moved:(a,b)=>`已把 ${a} 移到 ${b}`,
  range:b=>`${b} 到 ${+b+1}`};
@@ -1284,8 +1294,8 @@ function pass(it,f){const p=P(f.k);if(!p)return true;const v=it[f.k];
  if(p.t==="number"||p.t==="id"){if(v==null)return false;return f.op==="<="?v<=+f.v:f.op==="="?v===+f.v:v>=+f.v}
  if(p.t==="date"){const a=dkey(v),b=dkey(f.v);if(a==null||b==null)return false;return f.op==="before"?a<b:a>b}
  return String(v||"").toLowerCase().includes(String(f.v).toLowerCase())}
-/* 排序：狀態依「正在看」優先、日期精確到日、文字用自然排序（S2 排在 S10 前面），空值永遠排最後 */
-const SRANK={進行中:0,暫停:1,未開始:2,製作中:3,已完成:4,放棄:5};
+/* 排序：狀態照 進行中、暫停、已完成、製作中、未開始、放棄、日期精確到日、文字用自然排序（S2 排在 S10 前面），空值永遠排最後 */
+const SRANK={進行中:0,暫停:1,已完成:2,製作中:3,未開始:4,放棄:5};
 const COLL=new Intl.Collator("zh-Hant",{numeric:true,sensitivity:"base"});
 const bare=s=>String(s).replace(/^[\s「『《〈【（(“"'‘]+/,"");
 function dkey(s){const m=String(s||"").match(/(\d{4})(?:[\/\-.]([A-Za-z]+|\d{1,2}))?(?:[\/\-.](\d{1,2}))?/);if(!m)return null;
@@ -1303,7 +1313,7 @@ function sortItems(arr,sorts){if(!sorts||!sorts.length)return arr;
   const r=typeof x==="number"&&typeof y==="number"?x-y:COLL.compare(String(x),String(y));if(r)return d*r}return (a.no||0)-(b.no||0)})}
 function rows(v){const q=Q.trim().toLowerCase();
  return sortItems(D.items.filter(it=>v.filters.every(f=>pass(it,f))&&(!q||[it.title,it.orig,it.credits,it.note,...(it.series||[])].join(" ").toLowerCase().includes(q))),effSorts(v))}
-const QS={title:["status","gal","rb","db"],rating:["status","db"],release:["status","gal","rb","db"]},QF={title:1,rating:-1,release:-1};const qs=v=>Array.isArray(v.qsort)&&QS[v.qsort[0]]&&QS[v.qsort[0]].includes(v.id)?v.qsort:null;
+const QS={title:["status","gal","rb","db"],rating:["status","db"],release:["status","gal","rb","db"],status:["gal","rb","db"]},QF={title:1,rating:-1,release:-1,status:1};const qs=v=>Array.isArray(v.qsort)&&QS[v.qsort[0]]&&QS[v.qsort[0]].includes(v.id)?v.qsort:null;
 function effSorts(v){const q=qs(v);return q?[[q[0],q[1]]].concat(v.sorts.filter(x=>x[0]!==q[0])):v.sorts}
 
 /* views */
@@ -1374,17 +1384,16 @@ function gcard(v,it){const cv=cvOf(it),yr=(String(it.release||it.end||it.start||
 /* 書架打開後右邊的資料：一般作品和書盒用同一套順序 */
 function bkInfo(it){const box=isBox(it),row=(k,h)=>h?`<div class="bkr"><span class="meta">${tx(pn(k))}</span><span>${h}</span></div>`:"";
  const id=esc(it.id),n=it.ep||0;let prog="";
- if(box){const T=bxTot(it);prog=`<div class="bxw">${n>0?bxHTML(it,"big"):`<span class="bxnone">${tx(t("bxNone"))}</span>`}<span class="meta m">${n} / ${T}</span><span class="bxpm">${n>0?`<button class="nwp" data-bxm="${id}" aria-label="${esc(t("bxMinus"))}">−</button>`:""}${n<T?`<button class="nwp" data-plus="${id}">+1</button>`:""}</span></div>
+ if(box){const T=bxTot(it);prog=`<div class="bxw">${n>0?bxHTML(it,"big"):""}<span class="meta m bxct">${n} / ${T}</span><span class="bxpm">${n>0?`<button class="nwp" data-bxm="${id}" aria-label="${esc(t("bxMinus"))}">−</button>`:""}${n<T?`<button class="nwp" data-plus="${id}">+1</button>`:""}</span></div>
   <div class="bxg">${it.seasons.map((e0,i)=>{const e=+e0||0;return`<span style="flex:${Math.max(1,e)}"><i style="width:${e?(bxIn(it,i)/e*100).toFixed(1):0}%"></i></span>`}).join("")}</div>`}
- else{const T=s1E(it);if(T>1){const l=n>0?s1Last(it):0;prog=`<div class="bxw">${l?`<span class="sxe big"><small>E</small>${l}</span>`:`<span class="bxnone">${tx(t("bxNone"))}</span>`}<span class="meta m">${n} / ${T}</span><span class="bxpm">${n>0?`<button class="nwp" data-bxm="${id}" aria-label="${esc(t("bxMinus"))}">−</button>`:""}${n<T?`<button class="nwp" data-plus="${id}">+1</button>`:""}</span></div>
+ else{const T=s1E(it);if(T>1){const l=n>0?s1Last(it):0;prog=`<div class="bxw">${l?`<span class="epn"><small>EP</small>${l}</span>`:""}<span class="meta m bxct">${n} / ${T}</span><span class="bxpm">${n>0?`<button class="nwp" data-bxm="${id}" aria-label="${esc(t("bxMinus"))}">−</button>`:""}${n<T?`<button class="nwp" data-plus="${id}">+1</button>`:""}</span></div>
   <div class="bxg"><span style="flex:1"><i style="width:${(Math.min(n,T)/T*100).toFixed(1)}%"></i></span></div>`}}
  const rel=box?(bxSi(it,bxCur(it)).release||it.release):it.release;
- return `<div class="bkh"><span class="id">${pad(it.no)}</span>${wmark(it)}</div>
+ return `<div class="bkh"><span class="id">${pad(it.no)}</span>${wmark(it)}<button class="bkgo" data-bkopen title="${esc(t("openSide"))}">${ico("out")}</button></div>
   <div class="bkn w5">${tx(it.title||t("untitled"))}</div>${it.orig?`<div class="bko sf">${txo(it.orig)}</div>`:""}
   ${it.rating!=null?`<div class="bkg m">${(+it.rating).toFixed(1)}</div>`:""}${prog}
   <div class="bkl">${row("status",stag(it.status))}${row("fmt",it.fmt?show(it,"fmt"):"")}${row("release",rel?`<span class="m">${esc(ddisp(rel))}</span>`:"")}${row("platforms",(it.platforms||[]).length?show(it,"platforms"):"")}${row("series",(it.series||[]).length?show(it,"series"):"")}</div>
-  ${box?`<div class="bxl2">${bxList(it,bxCur(it))}</div>`:""}
-  <button class="tb bkopen" data-bkopen>${tx(t("openSide"))}</button>`}
+  ${box?`<div class="bxl2">${bxList(it,bxCur(it))}</div>`:""}`}
 /* Gallery：書架。平常只露出書脊，點到的那本打開，露出封面和資料 */
 let BK;
 function book(it,on){if(isBox(it))return bxBook(it,on);const cv=CV.get(it.id),yr=(String(it.release||"").match(/\d{4}/)||[""])[0],c=colorOf("fmt",it.fmt);
@@ -1444,7 +1453,7 @@ function fitTag(){const b=$(".brand"),p=$(".tagl");if(!b||!p)return;p.style.font
 addEventListener("resize",()=>fitTag());if(document.fonts)document.fonts.ready.then(fitTag);
 function applyStatic(){document.documentElement.lang="zh-Hant";document.title=t("title");
  document.querySelectorAll("[data-t]").forEach(el=>{el.innerHTML=tx(t(el.dataset.t))});
- $("#q").placeholder=t("qPh");for(const[id,ic,k]of[["bq","search","search"],["bn","plus","new"],["bmenu","disk","dataM"],["bhelp","help","helpT"]]){const b=$("#"+id);b.innerHTML=ico(ic,t(k));b.title=t(k)}requestAnimationFrame(fitTag)}
+ $("#q").placeholder=t("qPh");for(const[id,ic,k]of[["bq","search","search"],["bn","plus","new"],["bmenu","disk","dataM"],["bhelp","help","helpT"],["bcv","cvs","cvFind"]]){const b=$("#"+id);b.innerHTML=ico(ic,t(k));b.title=t(k)}requestAnimationFrame(fitTag)}
 function render(){needR=false;JAO=new Set(D.items.filter(i=>i.region==="日本"&&i.orig).map(i=>String(i.orig)));const v=V(),arr=rows(v);ORD=[];document.body.classList.toggle("vst",v.id==="status"&&STATS==null);if(v.id==="status")document.documentElement.style.setProperty("--tbh",$("#tbar").offsetHeight+"px");{const b=$("#bn"),l=t({ip:"newIP",row:"newRow",work:"newWork"}[fabKind()]);if(b._l!==l){b.innerHTML=ico("plus",l);b.title=l;b._l=l}}
  const cnt=s=>D.items.filter(i=>i.status===s).length,rated=D.items.filter(i=>i.rating!=null),y=new Date().getFullYear(),kinds=kindCount(D.items);
  const avg=rated.length?(rated.reduce((s,i)=>s+i.rating,0)/rated.length).toFixed(2):"—";
@@ -1458,14 +1467,14 @@ function render(){needR=false;JAO=new Set(D.items.filter(i=>i.region==="日本"&
  {const mi=$("#mini"),mh=P("status").o.map(([s])=>`<button class="mst" data-mst="${esc(s)}" title="${esc(t("miniTip",s))}">${mk(s)}<span class="m">${cnt(s)}</span></button>`).join("");if(mi._h!==mh){mi._h=mh;mi.innerHTML=mh}
   mi.querySelectorAll(".mst").forEach(b=>b.setAttribute("aria-pressed",String(!!(sf&&sf.v.length===1&&sf.v[0]===b.dataset.mst))))}
  const now=sortItems(D.items.filter(i=>i.status==="進行中"),[["start",-1]]);
- {const nb=$("#now"),nh=now.length?`<div class="nwt">`+now.map(i=>`<button class="nw" data-now="${esc(i.id)}"><span class="meta"><span class="id">${pad(i.no)}</span>　${tx(i.platforms.join("、"))}${i.platforms.length&&i.start?" · ":""}${i.start?`<span class="nwd" title="${esc(t("startedOn"))}">${PICO}<span>${tx(ddisp(i.start))}</span></span>`:""}</span>
+ {const nb=$("#now"),nh=now.length?`<div class="nwt">`+now.map(i=>`<button class="nw" data-now="${esc(i.id)}"><span class="meta"><span class="id">${pad(i.no)}</span>　${tx(i.platforms.join("、"))}${i.platforms.length&&i.start?"&nbsp; ":""}${i.start?`<span class="nwd" title="${esc(t("startedOn"))}">${PICO}<span>${tx(ddisp(i.start))}</span></span>`:""}</span>
   <span class="nwb"><span class="t w5">${tx(i.title)}</span><span class="m">${!(i.eps>0&&i.ep>=i.eps)?`<span class="nwp" data-plus="${esc(i.id)}" role="button" tabindex="0">+1</span>`:""}${i.eps&&i.ep?`${i.ep}/${i.eps}`:""}${i.rating!=null?" "+(+i.rating).toFixed(1):""}</span></span></button>`).join("")+`</div>`:`<div class="nwe">${tx(t("nowEmpty"))}</div>`;if(nb._h!==nh){nb._h=nh;nb.innerHTML=nh;nowRoll()}
   /* 從 Status 或觀看紀錄回來時，正在看那排剛重新出現，要重新量寬度 */const vis=v.id!=="status"&&STATS==null;if(vis&&!nb._on)requestAnimationFrame(nowRoll);nb._on=vis}
  {const tb=$("#tabs"),th=D.views.filter(x=>x.id!=="rb").map(x=>`<button class="tab" data-view="${esc(x.id)}">${tx(vn(x))}</button>`).join("")+`<i class="tind" aria-hidden="true"></i>`;
   if(tb._h!==th){tb.innerHTML=th;tb._h=th}tb.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v.id)));requestAnimationFrame(tabInd)}
  const un=D.items.filter(unfinished);
  const pills=(un.length?[`<button class="pill wp" data-unf>${wc(t("unfinishedN",un.length))}</button>`]:[])
-  .concat(["title","rating","release"].filter(k=>QS[k].includes(v.id)).map(k=>{const q=qs(v),r=q&&q[0]===k?q[1]:0,L={title:["nsortP"],rating:["rsortP"],release:["dsortP"]}[k];return `<button class="pill qs${r?" on":""}" data-qsort="${k}" aria-pressed="${!!r}" aria-label="${esc(t(L[0])+(r<0?" ↓":r>0?" ↑":""))}">${tx(t(L[0]))}<span class="qa">${r<0?"↓":r>0?"↑":""}</span></button>`}))
+  .concat(["title","rating","release","status"].filter(k=>QS[k].includes(v.id)).map(k=>{const q=qs(v),r=q&&q[0]===k?q[1]:0,L={title:["nsortP"],rating:["rsortP"],release:["dsortP"],status:["ssortP"]}[k];return `<button class="pill qs${r?" on":""}" data-qsort="${k}" aria-pressed="${!!r}" aria-label="${esc(t(L[0])+(r<0?" ↓":r>0?" ↑":""))}">${tx(t(L[0]))}<span class="qa">${r<0?"↓":r>0?"↑":""}</span></button>`}))
   .concat((()=>{const kf=v.filters.find(f=>f.k==="kind"),cur=kf&&kf.v.length===1?kf.v[0]:"";
    /* 還沒有作品的類別不列出來 */
    return P("kind").o.filter(([k])=>k===cur||D.items.some(i=>i.kind===k)).map(([k])=>`<button class="pill${cur===k?" on":""}" data-kind="${esc(k)}" aria-pressed="${cur===k}">${tx((k))}</button>`)})());
@@ -1574,9 +1583,9 @@ function openOptEd(anchor,k,name,parent){closeAbove(parent);const p=P(k),o=p.o.f
 
 async function openMainMenu(anchor){
  const col=(k,ic,j,x,more="")=>`<div class="ioc"><div class="ioh">${ico(ic)}<span>${tx(t(k))}</span></div><button class="mi" data-a="${j}">JSON</button><button class="mi" data-a="${x}">Excel</button>${more}</div>`;
- const el=mkPop(`<div class="iog">${col("exM","exp","exj","exx")}${col("imM","imp","imj","imx",`<button class="mi" data-a="imn">${tx(t("nfMenu"))}</button>`)}</div><div class="iocv"><button class="mi" data-a="cvf">${ico("image")}<span>${tx(t("cvFind"))}</span></button></div>`);place(el,anchor.getBoundingClientRect(),false,anchor);
+ const el=mkPop(`<div class="iog">${col("exM","exp","exj","exx")}${col("imM","imp","imj","imx",`<button class="mi" data-a="imn">${tx(t("nfMenu"))}</button>`)}</div>`);place(el,anchor.getBoundingClientRect(),false,anchor);
  const a=await new Promise(res=>{el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){closePops();res(b.dataset.a)}})});if(!a)return;
- if(a==="cvf")return cvFind();if(a==="imn")return nfImport();if(a==="exj")exportJSON();else if(a==="exx")exportXlsx();else if(a==="imj")importJSON();else if(a==="imx")importXlsx()}
+ if(a==="imn")return nfImport();if(a==="exj")exportJSON();else if(a==="exx")exportXlsx();else if(a==="imj")importJSON();else if(a==="imx")importXlsx()}
 
 
 /* 觀看紀錄：依完成時間統計，可以切年份 */
@@ -2335,18 +2344,26 @@ async function bxFetch(it){const names=[...new Set([cvBase(it.orig),cvBase(it.ti
  if(eps.some(n=>!n)){const all=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/episodes`)||[];eps=ss.map(s=>s.episodeOrder||all.filter(x=>x.season===s.number&&x.type!=="insignificant_special").length)}
  return{sh,ss,eps}}
 /* 抓到之後：每季封面、每季首播日（沒填的才填）、整部的海報當主封面 */
+const bxMissS=it=>isBox(it)?it.seasons.map((_,k)=>k+1).filter(n=>!CV.get(it.id+"#s"+n)):[];
+/* 補每季封面：只補沒有的；同一張圖（整部的海報、別季已經用的）不重複放 */
+async function bxFillS(id,r){const it=find(id);if(!isBox(it))return 0;let k=0;const used=new Set([r.sh.image&&(r.sh.image.original||r.sh.image.medium)].filter(Boolean));
+ const imgs=[];for(const s of r.ss){if(s.number>it.seasons.length)continue;let u=null;try{u=s.image?s.image.original||s.image.medium:await cvWikiImg(`${r.sh.name} season ${s.number}`)}catch(e){}imgs.push([s.number,u])}
+ const cnt={};imgs.forEach(([,u])=>{if(u)cnt[u]=(cnt[u]||0)+1});
+ for(const[n,u]of imgs){if(!u||used.has(u)||cnt[u]>1||CV.get(id+"#s"+n))continue;try{await cvSave(id+"#s"+n,u);if(CV.get(id+"#s"+n)){k++;used.add(u)}}catch(e){}}
+ if(k){render();if(peekId===id)renderPeek()}return k}
 async function bxApplyTv(id,r,{eps=true,mainCover="ifEmpty"}={}){const it=find(id);if(!it)return;
  if(eps&&r.eps.length)bxSetSeasons(it,r.eps);
  const cur=find(id);if(!isBox(cur))return;
  for(const s of r.ss){if(s.premiereDate&&!bxSi(cur,s.number).release&&s.number<=cur.seasons.length)bxSet1(cur,s.number,"release",s.premiereDate);
-  if(s.number<=cur.seasons.length)try{const u=s.image?s.image.original||s.image.medium:await cvWikiImg(`${r.sh.name} season ${s.number}`);if(u)await cvSave(id+"#s"+s.number,u)}catch(e){}}
+}
+ await bxFillS(id,r);
  const u=r.sh.image&&(r.sh.image.original||r.sh.image.medium);
  if(u&&(mainCover==="always"||!CV.get(id)))try{await cvSave(id,u)}catch(e){}
  save();render();if(peekId===id)renderPeek()}
 peek.addEventListener("click",async e=>{const b=e.target.closest("[data-bxtv]");if(!b)return;const it=find(peekId);if(!it)return;const id=it.id;
  b.disabled=true;b.textContent=t("bxTvWait");let r=null;try{r=await bxFetch(it)}catch(e){}
  if(!find(id))return;if(!r||r.eps.length<1){b.disabled=false;b.textContent=t("bxTv");return toast(t("bxTvNone"))}
- await bxApplyTv(id,r,{mainCover:"always"});await bxDedupe(id);{const x=find(id);if(x){x.bxcv=3;save()}}toast(t("bxTvGot",r.sh.name,(r.sh.premiered||"").slice(0,4),r.eps.length,r.eps.reduce((a,b)=>a+b,0)),true)});
+ await bxApplyTv(id,r,{mainCover:CV.get(id)?"ifEmpty":"always"});{const x=find(id);if(x){x.bxcv=3;save()}}toast(t("bxTvGot",r.sh.name,(r.sh.premiered||"").slice(0,4),r.eps.length,r.eps.reduce((a,b)=>a+b,0)),true)});
 /* 合併成書盒：把一季一筆的作品（六人行 S1～S10）合成一筆 */
 /* 書盒的主封面：有整部劇的海報就用海報，沒有就用正在看的那一季 */
 function cvOf(it){const u=CV.get(it.id);if(u||!isBox(it))return u;const c=bxCur(it);if(CV.get(it.id+"#s"+c))return CV.get(it.id+"#s"+c);
@@ -2528,14 +2545,17 @@ let CVJ=null;const cvm=$("#cvm");
 function cvDraw(){const j=CVJ,box=cvm.querySelector(".cvbox");if(!j)return;const n=j.list.length;
  const head=`<div class="ptop"><span class="w5" id="cvt">${tx(t("cvTitle"))}</span><button class="tb" data-cvx>${tx(t("cvClose"))}</button></div>`;
  if(j.phase==="ask")box.innerHTML=head+`<p>${tx(n?t("cvIntro",n,Math.max(1,Math.round(n*3/60))):t("cvNone"))}</p><div class="cvact">${n?`<button class="fb pri" data-cvgo>${tx(t("cvStart"))}</button>`:""}</div>`;
- else if(j.phase==="run")box.innerHTML=head+`<div class="cvbar"><i style="width:${(j.i/n*100).toFixed(1)}%"></i></div><div class="cvnow">${tx(j.wait?t("cvWait",j.wait):t("cvNow",Math.min(j.i+1,n),n,j.cur||""))}</div><div class="cvact"><button class="fb" data-cvstop>${tx(t("cvStop"))}</button></div>`;
- else{const miss=j.miss.map(find).filter(Boolean);box.innerHTML=head+`<p>${tx(j.offline?t("cvOffline"):j.stopped?t("cvStopped",j.got,n-j.i):t("cvDone",j.got,miss.length))}</p>${miss.length&&!j.offline?`<p class="meta">${tx(t("cvMiss"))}</p><ul class="cvmiss">${miss.map(i=>`<li><button data-cvopen="${esc(i.id)}"><span>${tx(i.title)}</span><span class="meta">${txo(i.orig||"")}</span></button></li>`).join("")}</ul>`:""}`}}
+ else if(j.phase==="run")box.innerHTML=head+`<div class="cvbar"><i style="width:${(j.i/n*100).toFixed(1)}%"></i></div><div class="cvnow"><span class="cvnt">${tx(j.wait?t("cvWait",j.wait):j.cur||"")}</span><span class="cvnc m">${Math.min(j.i+1,n)} / ${n}<span class="cvnp">${(j.i/n*100).toFixed(1)}%</span></span></div><div class="cvact"><button class="fb" data-cvstop>${tx(t("cvStop"))}</button></div>`;
+ else{const miss=j.miss.map(find).filter(Boolean);box.innerHTML=head+`<p>${tx(j.offline?t("cvOffline"):j.stopped?t("cvStopped",j.got,n-j.i):t("cvDone",j.got,miss.length,j.sgot||0))}</p>${miss.length&&!j.offline?`<p class="meta">${tx(t("cvMiss"))}</p><ul class="cvmiss">${miss.map(i=>`<li><button data-cvopen="${esc(i.id)}"><span>${tx(i.title)}</span><span class="meta">${txo(i.orig||"")}</span></button></li>`).join("")}</ul>`:""}`}}
 function cvFind(){if(CVJ&&CVJ.phase==="run"){cvm.classList.add("open");return}
- CVJ={phase:"ask",list:D.items.filter(i=>!CV.get(i.id)&&(i.orig||i.title)).map(i=>i.id),i:0,got:0,miss:[]};cvDraw();cvm.classList.add("open")}
+ CVJ={phase:"ask",list:D.items.filter(i=>(i.orig||i.title)&&(!CV.get(i.id)||bxMissS(i).length)).map(i=>i.id),i:0,got:0,sgot:0,miss:[]};cvDraw();cvm.classList.add("open")}
 async function cvRun(){const j=CVJ;j.phase="run";cvDraw();let fails=0;
- for(;j.i<j.list.length;j.i++){if(j.stop){j.stopped=true;break}const it=find(j.list[j.i]);if(!it||CV.get(it.id))continue;j.cur=it.title;cvDraw();
-  let u=null;try{u=it.kind==="動畫"?await cvAni(it):cvIsFilm(it)?await cvFilm(it):await cvTV(it);fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}
-  if(u){await cvSave(it.id,u);j.got++;if(j.got%5===0)render()}else j.miss.push(it.id)}
+ for(;j.i<j.list.length;j.i++){if(j.stop){j.stopped=true;break}const it=find(j.list[j.i]);if(!it||(CV.get(it.id)&&!bxMissS(it).length))continue;j.cur=it.title;cvDraw();
+  let u=null,hit=false;if(!CV.get(it.id)){try{u=it.kind==="動畫"?await cvAni(it):cvIsFilm(it)?await cvFilm(it):await cvTV(it);fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}
+   if(u){await cvSave(it.id,u);j.got++;hit=true;if(j.got%5===0)render()}}
+  /* 書盒：缺哪一季就補哪一季，已經有的不動 */
+  if(bxMissS(it).length){try{const r=await bxFetch(it);if(r){const k=await bxFillS(it.id,r);j.sgot+=k;if(k)hit=true}fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}}
+  if(!hit&&!CV.get(it.id))j.miss.push(it.id)}
  j.phase="done";render();if(peekId)renderPeek();cvDraw()}
 cvm.addEventListener("click",e=>{const x=e.target;if(x.closest("[data-cvgo]"))return cvRun();if(x.closest("[data-cvstop]")){CVJ.stop=true;return}
  const o=x.closest("[data-cvopen]");if(o){cvm.classList.remove("open");return openPeek(o.dataset.cvopen)}
@@ -2595,6 +2615,7 @@ let IPNEW=null;
 function newIP(){const p=P("series"),base=t("ipNew");let n=base,i=2;while(p.o.some(o=>o[0]===n))n=base+" "+i++;
  snap();p.o.push([n,"work"]);save();IPNEW=n;openIP(n);const ni=$("#ipbox [data-ipname]");if(ni){ni.focus();ni.select()}}
 $("#bmenu").onclick=e=>openMainMenu(e.currentTarget);
+$("#bcv").onclick=()=>cvFind();
 $("#bhelp").onclick=()=>{$("#help").classList.add("open");$("#help .hbox").scrollTop=0};
 $("#help").addEventListener("click",e=>{if(e.target.id==="help"||e.target.closest("[data-hclose]"))$("#help").classList.remove("open")});
 
@@ -2617,7 +2638,7 @@ function pickFile(accept){return new Promise(res=>{const i=document.createElemen
  i.onchange=()=>{res(i.files[0]||null);i.remove()};i.click()})}
 /* 匯出用：拿掉新增作品時暫存的 _d0 */
 const cleanItems=()=>D.items.map(i=>{const o={...i};delete o._d0;return o});
-async function exportJSON(){const o={app:"存檔點",version:2,exported:today(),items:cleanItems(),schema:D.schema,views:D.views,active:D.active,nfmap:D.nfmap||{},plays:D.plays||[]};
+async function exportJSON(){const o={app:"存檔點",version:2,exported:today(),items:cleanItems(),schema:D.schema,views:D.views,active:D.active,dbNo:D.dbNo?1:0,nfmap:D.nfmap||{},plays:D.plays||[]};
  if(await dlBlob(`CP-${today()}.json`,new Blob([JSON.stringify(o,null,1)],{type:"application/json"})))toast(t("exDone",D.items.length))}
 function importJSONText(text){const raw=JSON.parse(text);
  /* 「加入」檔：只把新作品加到現有清單後面，不取代原本的資料。名稱和原文名稱都一樣的視為已經有了，跳過 */
@@ -2646,7 +2667,7 @@ function importJSONText(text){const raw=JSON.parse(text);
   try{store.set(KEY+"-pre",JSON.parse(HIST[HIST.length-1]))}catch(e){}store.set(KEY,D);try{sessionStorage.setItem("kanei-imported",added||n)}catch(e){}location.reload();return}
  const arr=Array.isArray(raw)?raw:raw&&raw.items;if(!Array.isArray(arr)||!arr.every(i=>i&&typeof i.title==="string"))throw 0;
  snap();if(raw.schema)for(const k of ORDER)if(raw.schema[k])D.schema[k]=raw.schema[k];if(raw.nfmap&&typeof raw.nfmap==="object")D.nfmap=raw.nfmap;if(Array.isArray(raw.plays))D.plays=raw.plays;
- if(Array.isArray(raw.views)&&raw.views.every(v=>v&&v.id&&v.type)){D.views=raw.views;if(raw.active&&raw.views.some(v=>v.id===raw.active))D.active=raw.active}
+ if(Array.isArray(raw.views)&&raw.views.every(v=>v&&v.id&&v.type)){D.views=raw.views;D.dbNo=raw.dbNo?1:0;if(raw.active&&raw.views.some(v=>v.id===raw.active))D.active=raw.active}
  D.items=arr.map((i,n)=>({platforms:[],series:[],no:n+1,...i,id:i.id||"i"+n}));
  /* 舊版匯出的檔案（劇作、播出形式有影集和電影…）要照現在的格式轉：存起來重新整理，讓打開網頁時的轉換跑一次 */
  try{store.set(KEY+"-pre",JSON.parse(HIST[HIST.length-1]))}catch(e){}store.set(KEY,D);try{sessionStorage.setItem("kanei-imported",arr.length)}catch(e){}location.reload()}
@@ -2785,6 +2806,8 @@ document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
  if(D.plays!=null)D.plays=Array.isArray(D.plays)?D.plays.filter(Array.isArray):[];if(D.nfmap!=null&&(typeof D.nfmap!=="object"||Array.isArray(D.nfmap)))D.nfmap={};store.set(KEY,D)})();
 /* 請瀏覽器把這個網站的資料當成要長期保存的，空間不夠時比較不會被清掉 */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+/* 總表預設照編號排；只換這一次，之後自己改的排序會留著 */
+if(!D.dbNo){D.views.forEach(v=>{if(v.type==="table"){v.sorts=[["no",1]];delete v.qsort}});D.dbNo=1;store.set(KEY,D)}
 D.items.forEach(bxMigrate);
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

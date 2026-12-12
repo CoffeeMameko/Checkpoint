@@ -118,9 +118,12 @@ body.stuck .mini{opacity:1;transform:none;pointer-events:auto}
 .lkx .meta{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lkm{padding:10px 6px;margin:0}.lkn{margin:0;font-size:11px;line-height:1.5}
 .qbox{display:flex;align-items:center;width:34px;overflow:hidden;box-shadow:inset 0 -1px 0 transparent;transition:width .28s cubic-bezier(.22,.8,.24,1),box-shadow .2s linear}
+.hbox code{font-family:var(--num);font-size:.95em;color:var(--wal);white-space:nowrap}
 .qbox.open{width:240px;box-shadow:inset 0 -1px 0 var(--r3)}.qbox.open:focus-within{box-shadow:inset 0 -1px 0 var(--wal)}
 .qbox #bq{flex:none}.qbox #q{flex:1;min-width:0;width:auto;border:0;padding:0 4px 0 0;opacity:0;transition:opacity .16s linear}
 .qbox.open #q{opacity:1;transition-delay:.08s}
+.qx{flex:none;width:26px;height:26px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .16s linear,color .18s ease}.qbox.open .qx{opacity:1;pointer-events:auto;transition-delay:.08s}.qx:hover{color:var(--wal)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 @media(max-width:760px){.qbox.open{width:min(240px,100%)}}
 .tbi:has(.qbox.open) .mini{display:none}
 .peek.nohov .pv[role=button]:hover{background:none}.pv:focus-visible{outline:none}
@@ -639,7 +642,7 @@ td[data-calc]{cursor:default!important}</style>
  <div class="tbi">
   <nav class="tabs" id="tabs"></nav>
   <div class="mini" id="mini"></div>
-  <div class="tact"><div class="qbox" id="qbox"><button class="tbtn" id="bq"></button><input id="q" type="search" tabindex="-1" aria-hidden="true"></div></div>
+  <div class="tact"><div class="qbox" id="qbox"><button class="tbtn" id="bq"></button><input id="q" type="search" tabindex="-1" aria-hidden="true"><button class="qx" id="qx" tabindex="-1" aria-label="清除搜尋" title="清除搜尋">×</button></div></div>
  </div>
  <div class="pills" id="pills" hidden></div>
 </div>
@@ -700,6 +703,17 @@ td[data-calc]{cursor:default!important}</style>
  <h4>評分頁</h4>
  <ul>
   <li>點最上面的平均評分打開：上面是分數分布和最高分的作品，下面是全部作品依分數分組。</li>
+ </ul>
+
+ <h3>搜尋</h3>
+ <ul>
+  <li>右上角的放大鏡。會找名稱、原文名稱、主創、短評、系列、平台、地區、類別、觀看狀態。</li>
+  <li>用空白分開幾個詞，每個詞都要符合才會列出來，例如 <code>Netflix 2024</code>。詞前面加 <code>-</code> 是排除，例如 <code>-Netflix</code>。</li>
+  <li>找缺什麼：<code>沒封面</code>、<code>沒評分</code>、<code>沒集數</code>、<code>沒上映時間</code>、<code>沒完成時間</code>、<code>沒平台</code>、<code>沒地區</code>、<code>沒短評</code>、<code>沒系列</code>、<code>缺分季封面</code>、<code>缺資料</code>。沒、無、缺、未都可以；換成 <code>有</code> 就是有，例如 <code>有短評</code>。</li>
+  <li>比分數：<code>評分>4</code>、<code>評分>=4.5</code>、<code>評分&lt;3</code>、<code>評分=5</code>。</li>
+  <li>年份：只打 <code>2024</code> 會找上映年份是 2024 的；<code>上映2024</code>、<code>開始2025</code>、<code>完成2026</code> 只看那個日期，書盒每一季的日期也算。</li>
+  <li><code>書盒</code> 只列兩季以上的作品。</li>
+  <li>忘了切輸入法、用英文打出注音的鍵也找得到，例如 <code>xu.4bp6</code>（ㄌㄧㄡˋ ㄖㄣˊ）找得到六人行。</li>
  </ul>
 
  <h3>新增和修改作品</h3>
@@ -893,7 +907,7 @@ const TR={title:"存檔點",
  yearDone:y=>`${y} 年看完`,
  byEnd:"依完成時間",
  search:"搜尋",
- qPh:"輸入以搜尋",
+ qPh:"搜尋，也可以打 沒封面",
  new:"新增",
  newWork:"新增作品",
  newIP:"新增 IP",
@@ -1294,8 +1308,32 @@ function sortItems(arr,sorts){if(!sorts||!sorts.length)return arr;
  const keys=sorts.some(s=>s[0]==="title")?sorts:sorts.concat([["title",1]]);
  return [...arr].sort((a,b)=>{for(const[k,d]of keys){if(!P(k))continue;const x=sval(a,k),y=sval(b,k);if(x==null&&y==null)continue;if(x==null)return 1;if(y==null)return -1;
   const r=typeof x==="number"&&typeof y==="number"?x-y:COLL.compare(String(x),String(y));if(r)return d*r}return (a.no||0)-(b.no||0)})}
-function rows(v){const q=Q.trim().toLowerCase();
- return sortItems(D.items.filter(it=>v.filters.every(f=>pass(it,f))&&(!q||[it.title,it.orig,it.credits,it.note,...(it.series||[])].join(" ").toLowerCase().includes(q))),effSorts(v))}
+/* 搜尋：空白分開的每個詞都要符合；詞前面加 - 是排除。
+   沒封面、沒評分、有短評這類：沒／無／缺／未 是沒有，有 是有。評分>4、評分<=3：照分數比。
+   2024：上映年份或文字裡有 2024；上映2024、開始2025、完成2026 只看那個日期。書盒、缺分季封面、缺資料 */
+const QF_HAS={封面:it=>!!cvOf(it),評分:it=>it.rating!=null&&it.rating!=="",集數:it=>+it.eps>0,上映:it=>!!it.release,上映時間:it=>!!it.release,開始:it=>!!it.start,開始時間:it=>!!it.start,完成:it=>!!it.end,完成時間:it=>!!it.end,
+ 平台:it=>(it.platforms||[]).some(Boolean),收看平台:it=>(it.platforms||[]).some(Boolean),地區:it=>!!it.region,短評:it=>!!String(it.note||"").trim(),系列:it=>(it.series||[]).some(Boolean),IP:it=>(it.series||[]).some(Boolean),ip:it=>(it.series||[]).some(Boolean),
+ 原文:it=>!!it.orig,原文名稱:it=>!!it.orig,類別:it=>!!it.kind,播出形式:it=>!!it.fmt||noFmt(it),
+ 分季封面:it=>!isBox(it)||it.seasons.every((_,i)=>CV.has(it.id+"#s"+(i+1))),資料:it=>!missing(it).length};
+const yOf=d=>(String(d||"").match(/\d{4}/)||[""])[0];
+function qTok(raw){let neg=false,w=raw;if(w.length>1&&(w[0]==="-"||w[0]==="－")){neg=true;w=w.slice(1)}let f=null;
+ let m=w.match(/^(沒有|沒|無|缺|未|有)(.+)$/);if(m&&QF_HAS[m[2]]){const h=QF_HAS[m[2]],want=m[1]==="有";f=it=>h(it)===want}
+ else if((m=w.match(/^評分?(>=|<=|≥|≤|>|<|=)(\d+(?:\.\d+)?)$/))){const n=+m[2],op=m[1];f=it=>{if(it.rating==null||it.rating==="")return false;const r=+it.rating;return op===">"?r>n:op==="<"?r<n:op===">="||op==="≥"?r>=n:op==="<="||op==="≤"?r<=n:Math.abs(r-n)<.05}}
+ else if((m=w.match(/^(上映|開始|完成)(?:時間)?((?:19|20)\d{2})年?$/))){const k={上映:"release",開始:"start",完成:"end"}[m[1]],y=m[2];f=it=>yOf(it[k])===y||(isBox(it)&&it.seasons.some((_,i)=>yOf(bxSi(it,i+1)[k])===y))}
+ else if((m=w.match(/^((?:19|20)\d{2})年?$/))){const y=m[1],lw=w.toLowerCase();f=it=>yOf(it.release)===y||(isBox(it)&&it.seasons.some((_,i)=>yOf(bxSi(it,i+1).release)===y))||qHay(it).includes(lw)}
+ else if(w==="書盒")f=it=>isBox(it);
+ else{const lw=w.toLowerCase(),zk=/^[a-z0-9,.\/;\-]+$/.test(lw)?lw.replace(/[3467]/g,""):"";f=it=>qHay(it).includes(lw)||(zk.length>=2&&zhHit(it,zk))}
+ return neg?it=>!f(it):f}
+/* 沒切輸入法、用英文鍵盤打注音：把片名換成注音鍵位（去掉聲調鍵 3 4 6 7）再比。例如 vu0 找得到「仙」。
+   字表是常用字 5401 個加片名用到的字，照預設讀音，一個鍵位對很多字 */
+const ZHK="-:二儿兒洱爾而耳貳邇餌|.:偶嘔歐毆甌耦藕鷗|0:俺安岸庵按暗案氨菴諳銨鞍鵪黯|1/:崩泵甭繃蹦迸|10:伴半坂姅扮扳拌搬斑板版班瓣瘢絆舨般辦鈑闆阪頒|18:八叭吧壩巴扒把拔捌灞爸疤笆罷耙芭跋霸靶|19:佰拜擘擺敗柏白百襬|1;:傍幫梆棒榜磅綁膀蚌謗邦鎊|1i:亳伯剝勃博卜帛搏撥播檗波渤玻箔簸缽脖膊舶菠蔔蘗跛鈸鉑駁|1j:不佈哺埠布怖捕步簿補誧部鈽|1l:保包堡報寶抱暴爆胞苞葆薄褒褓豹鉋鑤雹飽鮑|1o:倍備北卑孛悖悲憊揹杯焙狽盃碑背蓓被貝輩邶鋇陂|1p:奔本畚笨苯|1u:俾匕嗶壁妣婢幣庇弊弼彼必愎敝斃比沘璧畢痺碧筆箄篦臂荸蔽薜裨襞詖賁蹕逼避鄙鉍閉陛鼻|1u,:別彆癟鱉|1u/:丙並併兵冰并摒柄炳病秉稟鉼餅|1u0:便匾卞弁扁汴砭編蝙褊變貶辨辮辯遍邊釆鞭|1ul:婊彪杓標膘表錶鏢鑣飆驃鰾|1up:儐彬檳殯濱瀕繽臏豳賓鬢|2.:兜抖斗枓痘竇脰蚪豆逗都陡鬥|2/:凳嶝燈登瞪磴等蹬鄧|20:丹但啖啗單彈憚撢擔旦氮淡澹疸簞耽膽蛋誕|28:大怛打搭瘩答褡躂達靼韃|29:代呆岱帶待怠戴歹殆玳袋貸迨逮黛|2;:儅噹擋檔當盪蕩襠讜鐺黨|2j:嘟堵妒度杜櫝毒渡瀆牘犢獨督睹篤肚蠹讀賭鍍髑黷|2j/:冬凍動咚峒恫懂東棟洞湩胴董鼕|2j0:斷段短端緞耑鍛|2ji:剁咄墮多奪惰朵綞舵跺踱躲鐸|2jo:兌堆對碓隊|2jp:噸囤墩惇敦沌燉盹盾蹲躉遁鈍頓|2k:得德的|2l:倒刀到叨導島悼搗燾盜禱稻蹈道|2u:低嘀地堤娣嫡帝底弟抵敵柢棣氐滌滴牴狄砥笛第締翟荻蒂詆諦迪遞邸鏑隄|2u,:喋爹牒疊碟絰耋蝶諜跌迭|2u.:丟|2u/:丁仃叮定盯訂酊釘錠頂鼎|2u0:佃典墊奠巔店惦殿滇澱玷甸癲碘電靛顛點|2ul:凋刁叼吊弔彫掉碉調貂釣雕鯛|5:之值制卮只吱咫址執姪峙幟志指摭摯擲支旨智枝梔植櫛止殖汁治泜滯炙痔痣直知祉祗秩稚窒紙緻織置職肢胝脂至致芝芷蛭蜘衹製誌質趾躑躓輊隻雉|5.:冑周咒妯宙州帚晝洲皺籀粥紂縐肘胄舟軸週驟|5/:崢幀征徵怔拯掙政整正爭猙症癥睜箏蒸証諍證鄭錚鯖|50:佔占展嶄戰斬棧氈沾湛盞瞻站綻蘸詹譫輾霑|58:乍吒喳扎搾札柞榨渣炸眨砟蚱詐閘|59:債宅寨摘窄齋|5;:丈仗帳幛張彰掌杖樟漲漳獐璋瘴章脹蟑賬長障|5j:主佇住侏助囑拄朱杼柱株注渚煮燭珠矚硃祝竹竺筑箸築茱著蛀蛛註誅諸豬貯跦躅逐銖鑄駐|5j/:中仲冢塚忠盅眾種終腫衷踵重鍾鐘|5j0:僎囀專撰磚篆賺轉顓|5j8:抓|5j9:拽|5j;:壯妝撞樁狀莊裝|5ji:卓啄拙捉擢斫桌涿濁濯灼茁酌鐲|5jo:墜惴綴贅追錐隹|5jp:准準肫諄|5k:哲折摺浙者蔗蜇褶謫赭輒轍這遮鷓|5l:兆召啁找招昭棹櫂沼炤照爪罩肇詔趙釗|5p:偵圳振斟朕枕楨榛珍甄甽疹真砧禎箴臻診貞賑針鎮陣震鴆|8:啊阿|9:哀哎唉噯埃愛挨捱曖璦癌皚矮礙艾藹閡隘靄|;:昂盎骯|a.:某牟眸繆謀|a/:夢孟懵朦檬濛猛甍盟矇艋萌蒙虻蜢錳|a0:屘幔慢曼滿漫瞞縵蔓蠻鏝饅鰻|a8:嗎嘛媽嬤瑪痲碼罵螞蟆馬麻|a9:埋脈買賣邁霾麥|a;:忙杗氓盲芒茫莽蟒|ai:墨寞抹摩摸摹末模歿沫漠磨秣糢膜茉莫蘑謨貊陌驀魔默|aj:募墓姆幕慕拇暮木母沐牡牧畝目睦穆苜|ak:么麼|al:冒卯帽懋毛泖犛瑁矛耄茂茅茆貌貓貿鉚錨髦|ao:妹媒媚寐昧枚梅楣每沒沬湄煤玫眉美莓袂鎂霉魅黴|ap:們悶懣捫燜門|au:冪咪密弭彌敉汨泌瀰瞇祕秘米糜糸羋蜜覓謎謐迷靡麋|au,:咩滅篾蔑|au.:謬|au/:冥名命明暝瞑茗螟酩銘鳴|au0:偭免冕勉娩棉沔湎澠眠綿緬面麵|aul:妙廟描杪渺眇瞄秒緲苗藐邈|aup:岷愍憫抿敏民泯湣皿閔閩|b:日|b.:揉柔肉蹂鞣|b/:仍扔|b0:冉染然燃苒髯|b;:嚷壤攘瓤禳讓|bj:乳儒入嚅如孺汝濡燸茹蠕褥辱|bj/:冗容嶸戎榕榮溶熔絨茸蓉融鎔|bj0:軟阮|bji:偌弱篛若鶸|bjo:瑞睿蕊銳|bjp:潤閏|bk:惹熱|bl:嬈擾橈繞饒|bp:人仁仞任刃壬妊忍稔紉荏衽認軔韌飪|c.:侯候厚后吼喉堠後猴篌逅鱟|c/:亨哼恆桁橫衡|c0:函含喊寒悍憾捍撼旱汗涵漢瀚焊罕翰蚶酣銲韓頷鼾|c8:哈蛤|c9:亥嗨孩害氦海還駭骸|c;:杭沆航|cj:乎互呼唬囫壺弧忽惚戶扈斛楛沍湖滬狐琥瑚瓠糊胡葫虎蝴護鬍鵠|cj/:哄宏弘泓洪烘紅薨虹訌轟閎鬨鴻黌|cj0:喚奐宦寰幻患換桓歡洹渙澴煥環瘓緩豢鍰|cj8:划劃化嘩樺滑猾画畫花華話譁|cj9:坏壞徊懷槐淮踝|cj;:凰幌徨恍惶慌晃湟煌璜皇磺篁簧肓荒蝗謊遑隍韹黃|cji:伙夥惑或活濩火獲禍穫豁貨霍|cjo:匯卉喙回彗彙徽恢悔惠慧揮晦暉會毀灰燬燴穢繪茴蕙虺蛔詼誨諱賄輝迴麾|cjp:婚昏梡混渾琿葷餛魂|ck:何劾合呵和喝壑曷核河涸盍盒禾紇翮荷蚵褐訶賀赫郃闔頜鶴|cl:嗥嚎壕好昊毫浩濠皓耗蒿號蠔豪貉郝鄗鎬顥|co:嘿黑|cp:很恨狠痕|d.:口叩寇扣釦|d/:吭坑鏗阬|d0:侃刊勘坎堪崁戡檻看瞰砍|d8:卡咖喀|d9:凱剴愒愷愾慨揩楷開|d;:亢伉康慷扛抗炕糠|dj:哭堀庫枯窟苦褲酷骷|dj/:倥孔崆恐控硿空|dj0:寬款髖|dj8:垮夸胯誇跨|dj9:儈塊快筷膾|dj;:劻匡壙曠框況狂眶礦筐誑|dji:廓括擴蛞闊|djo:喟夔奎愧揆潰盔睽窺簣葵虧逵餽魁|djp:困坤崑捆昆梱焜琨睏綑錕髡|dk:克刻剋可咳嗑坷客恪柯棵殼渴溘瞌磕科稞窠緙苛蝌課軻顆髁|dl:拷烤犒考銬靠|dp:啃墾懇肯齦|e.:佝勾垢夠媾搆枸構溝狗苟詬購遘鉤雊|e/:哽埂庚更梗羹耕耿賡|e0:坩尷干幹感敢杆柑桿榦橄淦甘疳稈竿肝贛趕|e8:伽呷嘎噶尬|e9:丐垓改概溉蓋該賅鈣|e;:剛岡崗杠槓港綱缸肛釭鋼|ej:估僱古呱咕固姑孤故沽牯瞽穀罟股菰蛄蠱詁谷轂辜鈷錮雇顧骨鴣鼓|ej/:供公共功宮工廾弓恭拱攻汞肱蚣貢躬鞏龔|ej0:倌冠官慣棺灌琯盥管罐莞觀貫關館鰥鸛|ej8:刮卦寡挂掛瓜聒褂颳|ej9:乖怪拐摑枴|ej;:光廣洸獷胱逛|eji:國堝幗果槨猓菓蟈裹過郭鍋|ejo:傀劊匱圭晷桂檜櫃歸珪瑰癸皈規詭貴跪軌閨鬼鮭鱖龜|ejp:棍滾袞輥鯀|ek:個割各咯哥戈擱格歌疙箇胳膈葛鉻閣閤隔革骼鬲鴿|el:告搞杲槁皋稿篙糕縞羔膏誥高|eo:給|ep:亙根艮跟|fm:劬區去取娶屈嶇曲渠璩瞿蛆蛐衢趣趨軀驅麴齲|fm,:卻榷瘸確缺闋闕雀鵲|fm/:瓊穹窮|fm0:佺全券勸圈拳權泉犬畎痊荃蜷詮踡銓|fmp:群裙|fu:七乞企俟其啟器圻奇契妻岐崎悽慼憩戚旗期杞柒棄棋棲槭欺歧氣汽泣淇淒漆琦琪畦砌磧祁祇祈祺綺耆臍萋訖豈起蹊迄錡騎鰭麒齊|fu,:且切妾怯愜挈竊鍥|fu.:丘囚梂毬求泅球秋蚯裘邱酋鞦鰍|fu/:傾卿情慶擎晴檠氫清磬罄蜻請輕青頃|fu0:乾仟倩前千塹嵌愆搴欠歉淺潛牽箝簽籤縴虔謙譴遣遷鈐鉗鉛錢阡韆騫黔|fu8:恰洽|fu;:嗆強戕搶槍檣牆繈羌腔薔鎗鏘|ful:俏僑喬峭巧悄愀憔撬敲樵橇橋瞧竅翹誚譙蹺鍬鞘|fup:侵勤噙寢嶔撳擒欽沁琴禽秦芹親|g:世事仕似使侍勢匙十史嗜噬塒士失奭始室實尸屍屎市師式弒恃拭拾施是時柿氏溼濕獅矢石示筮舐虱蝕蝨螫視試詩誓識豉豕軾逝適釋食飾駛|g.:受售壽守手授收狩獸瘦綬首|g/:剩勝升昇牲生甥盛省笙繩聖聲賸陞|g0:刪善姍山扇擅杉柵汕潸煽珊疝縿繕羶膳舢芟衫訕贍跚閃陝鱔|g8:傻剎廈殺沙煞砂紗莎裟霎鯊|g9:晒曬篩|g;:上傷商尚晌殤裳觴賞|gj:倏叔塾墅孰屬庶恕戍抒數暑曙書朮束梳樞樹橾殊淑漱熟疏署舒菽蔬薯藷蜀術豎贖輸述黍鼠|gj0:拴栓涮閂|gj8:刷耍|gj9:帥摔甩蟀衰|gj;:塽孀爽雙霜|gji:妁朔爍碩說鑠|gjo:水睡稅誰|gjp:吮瞬舜順|gk:奢射懾捨攝歙涉社舌舍蛇設賒赦麝|gl:勺哨少捎梢燒稍紹芍邵韶|gp:什伸呻哂娠嬸審慎沈深滲瀋甚申砷神紳脤腎莘蜃身|h:伺刺慈次此瓷疵磁祠茨詞賜辭雌|h.:湊輳|h/:層曾|h0:參孱慘慚摻殘燦璨蠶餐|h8:擦|h9:彩才採材猜睬綵纔菜蔡裁財踩采|h;:倉傖滄艙蒼藏|hj:促簇粗蹙蹴醋|hj/:匆叢囪從樅淙聰蔥|hj0:爨竄篡|hji:厝嵯挫措搓撮磋蹉銼錯|hjo:催崔悴摧淬璀瘁粹翠脆萃|hjp:吋存寸忖村皴|hk:側冊廁惻測策|hl:嘈操曹槽漕糙草|hp:岑涔|i:哦喔噢|j:五伍侮兀務勿午吳吾唔嗚圬塢嫵寤屋巫悟憮戊捂晤梧武毋汙污烏無物舞蕪蜈誣誤鎢霧騖鵡鼯|j/:嗡甕翁蓊|j0:丸剜婉完宛彎惋挽晚汍灣玩皖碗綰腕萬蜿豌輓頑|j8:哇娃媧挖瓦窪蛙襪|j9:外崴歪|j;:亡妄往忘惘旺望枉汪王網罔輞魍|ji:倭我握撾擭斡沃渥渦窩臥萵蝸齷|jo:位偉偎偽危味唯喂圍圩委威娓尉尾巍帷幃微惟慰未桅洧渭濰為煨猥畏痿維緯胃萎葦蔚薇衛褽諉謂逶違闈韋餵魏鮪|jp:刎吻問塭抆文汶溫玟瘟穩紊紋聞蚊雯|k:俄厄呃噩堊娥婀峨惡愕扼萼蛾訛詻軛遏鄂鍔額顎餓鱷鵝|l:傲凹嗷奧媼懊拗敖澳熬翱聱襖遨鏖鼇|m:予于余俞喻圄圉域堉妤娛嫗宇寓峪嶼庾御愈愉愚慾敔於昱榆欲歟毓浴淤渝漁澦煜燠獄玉瑜瘀瘉癒盂禦禹禺竽籲紆羽聿育腴臾與芋萸虞蝓裕褕覦語諛諭譽豫輿迂逾遇郁隅雨雩預餘馭鬱魚齬|m,:刖岳嶽悅曰月玥籥粵約越躍軏閱|m/:佣俑傭勇壅庸恿慵擁永泳涌湧用甬臃蛹詠踴邕鄘雍|m0:元冤原員園圓垣媛怨愿援沅淵湲源爰猿緣苑袁轅遠院願騵鳶鴛|mp:云允勻孕慍昀暈氳熨筠紜耘芸蘊運醞隕雲韻|n:兕司嗣嘶四姒寺巳廝思撕斯死泗祀私絲耜肆飼駟鷥|n.:叟嗽嗾搜擻艘蒐藪颼餿|n/:僧|n0:三傘散糝|n8:卅撒灑薩颯|n9:塞腮賽鰓|n;:喪嗓桑|nj:俗嗉囌塑夙宿溯甦穌簌粟素肅蘇訴速酥|nj/:宋崧嵩忪悚慫松淞聳訟誦送頌鬆|nj0:痠算蒜酸|nji:唆嗦娑所梭瑣簑索縮蓑鎖|njo:歲燧睢碎祟穗綏誶遂邃隋隧隨雖髓|njp:孫損榫筍蓀飧|nk:嗇澀瑟穡色|nl:嫂掃搔繅騷|np:森|p:嗯恩|q.:剖裒|q/:彭抨捧朋棚澎烹砰硼碰篷膨蓬踫鵬|q0:判叛拚攀槃潘畔盤盼磐蟠蹣|q8:啪帕怕杷爬琶葩趴|q9:俳徘拍排派湃牌|q;:乓彷徬旁滂胖螃龐|qi:叵坡婆泊潑珀破粕迫鄱釙頗魄|qj:仆僕匍噗圃埔扑撲普曝朴樸浦溥濮瀑璞脯莆菩葡蒲譜蹼鋪|ql:刨匏咆庖拋泡炮皰砲袍跑|qo:佩呸培沛珮胚裴賠轡配陪|qp:噴盆|qu:丕仳僻劈匹啤埤媲屁批披枇毗琵疋疲痞癖皮睥紕脾譬辟鈹闢陴霹鼙|qu,:撇瞥|qu/:乒坪娉屏平憑枰瓶萍蘋評|qu0:偏片篇翩胼駢騙|qul:剽嫖漂瓢瞟票縹飄|qup:品姘嬪拼牝聘貧頻顰|rm:侷俱倨具劇句咀局居屨巨懼拒拘掬據桔橘沮炬狙疽矩砠聚舉苣莒菊距跼踞遽鉅鋸鞠颶駒齟|rm,:倔劂厥噱嚼孓崛抉掘攫決爵獗玨絕蕨覺觼訣譎蹶鴃|rm/:炯窘迥|rm0:倦卷娟捐捲涓狷眷絹鐫雋鵑|rmp:俊君均峻浚濬竣菌軍郡鈞駿|ru:乩亟伋冀几劑勣即及吉唧嘰圾基妓姬嫉季寂寄屐岌嵇己幾忌急悸戟戢技擊擠既暨棘楫極機汲洎激濟犄璣畸畿疾瘠磯祭稷稽積箕籍紀級緝績繼羈肌脊芰薊薺藉覬計記譏跡蹟躋輯際集雞霽飢饑驥髻麂|ru,:介借傑劫嗟姐孑屆戒截拮捷接揭杰桀潔界疥皆睫碣竭節結羯芥街解訐詰誡階|ru.:久九咎啾就廄揪救柩灸玖疚究糾臼舅舊赳酒韭鳩|ru/:井京兢境徑憬敬旌景晶涇淨瀞璟痙睛竟競粳精經荊莖菁警逕鏡阱靖靜頸驚鯨|ru0:件健僭儉兼剪劍囝堅奸姦尖建揀撿柬檢殲毽減湔漸澗濺煎監瞼筧箋箭簡緘縑繭肩腱艦艱荐菅薦見諫賤踐鍵鑑鑒間韉餞鹼|ru8:佳假傢價加嘉夾嫁家戛架浹甲痂稼胛茄莢葭袈豭賈迦鉀頰駕|ru;:僵匠姜將彊槳江漿獎疆絳蔣薑講醬降韁|rul:交僥剿叫姣嬌攪教椒澆焦狡皎矯礁窖絞繳腳膠蕉蛟角跤較轎郊酵醮鉸餃驕鮫|rup:今僅儘勁噤巾斤晉津浸燼瑾盡矜禁筋緊縉襟覲觔謹近進金錦饉|s.:耨|s/:能|s0:南喃楠男赧難|s8:吶哪娜拿捺納那鈉|s9:乃奈奶氖耐迺|s;:囊曩|sj:努奴弩怒駑|sj/:儂噥弄濃穠膿農|sj0:暖煖|sji:懦挪糯諾|sk:呢訥|sl:呶惱撓瑙腦蟯鐃鬧|sm:女|sm,:瘧虐|so:內餒|sp:嫩|su:你倪匿妮妳尼怩擬旎暱泥溺睨膩逆霓|su,:囁孽捏涅聶臬躡鎳鑷齧|su.:妞忸扭牛紐鈕|su/:佞凝嚀寧擰檸濘獰苧|su0:唸年廿念拈捻撚攆涊碾輦黏|su;:娘孃釀|sul:嬝尿裊鳥|sup:您|t:侈叱吃呎啻喫嗤墀尺弛恥持敕斥池熾痴癡笞翅蚩褫赤踟遲飭馳魑齒|t.:丑仇儔惆愁抽疇稠籌綢臭裯躊酬醜|t/:丞乘呈城懲成承撐橙澄瞠秤程稱誠逞騁|t0:儳剷嬋巉懺攙毚潺澶產禪纏羼蟬蟾諂讒鏟闡顫饞|t8:叉察岔差插搽查茶詫|t9:儕拆柴豺釵齜|t;:倀倡償唱嘗嚐場娼嫦常廠徜悵敞昌暢氅猖腸萇鯧|tj:儲出初廚怵杵楚楮櫥歜畜矗礎絀芻處褚觸躇鋤除雛黜齣|tj/:充寵崇憧沖舂虫蟲衝|tj0:串傳喘川穿舛船釧|tj9:啜揣踹|tj;:創幢床愴瘡窗闖|tji:戳綽輟齪|tjo:吹垂捶椎槌炊箠錘鎚陲|tjp:唇春淳純脣蠢醇鶉|tk:坼徹扯掣撤澈車|tl:勦吵嘲巢抄晁朝潮炒超鈔|tp:塵宸忱晨櫬沉琛疢瞋縝臣襯諶讖趁辰陳|u:一乙亦以伊佚佾依倚偯儀億刈劓咦咿噫囈圯壹夷奕姨宜屹已帟弈弋彝役怡意憶懿抑揖旖易栘椅毅沂浥溢漪異疑疫痍益睪矣移縊繹義羿翌翳翼肄胰臆藝蜴蟻衣裔訑詣誼譯議貽軼迆迤逸遺邑醫鎰頤飴驛|u,:也冶噎夜掖暍曄曳椰業液爺耶腋葉謁鄴野靨頁|u.:佑侑優又友右囿宥尢尤幼幽悠憂攸有柚油游牖猶猷由疣祐莠誘遊郵酉釉鈾魷黝鼬|u/:嚶塋嬰嬴影應映楹櫻瀛熒營瑛瑩瓔盈硬穎縈纓罌膺英螢蠅贏迎郢鶯鷹鸚|u0:偃儼兗厭咽唁嚥嚴堰奄妍嫣宴岩巖延彥掩晏檐沿淹湮演炎焉焰煙燄燕眼研硯筵簷縯胭腌艷菸衍言諺豔贗郾醃釅閻雁顏饜驗魘鹽鼴|u8:丫亞呀啞壓崖押氬涯牙琊芽蚜衙訝軋雅鴉鴨|u;:仰佯央徉怏恙揚暘楊樣殃氧泱洋漾烊煬瘍癢秧羊鍚陽鞅颺養鴦|ui:唷喲|ul:吆咬堯夭妖姚搖曜杳榣爻瑤窈窯耀肴腰舀藥要謠遙邀鑰餚鷂|up:印吟因垠夤姻寅尹引慇殷氤淫癮胤茵蔭蚓鄞銀陰隱霪音飲|vm:勗卹吁噓墟婿序徐恤戌敘旭栩洫煦絮緒續胥蓄蓿虛訏許酗需須頊鬚|vm,:削學穴薛血雪靴|vm/:兄兇凶匈洶熊胸雄|vm0:喧宣懸旋晅暄渲漩炫玄璿癬眩絢萱諼軒選鉉|vmp:勛勳壎尋巡巽徇循旬殉汛洵潠潯燻荀蕈薰訊訓詢迅遜醺馴|vu:係僖兮吸唏喜嘻夕奚媳嬉希席徙息悉惜戲昔晞晰曦析檄汐洗淅溪潟烯熄熙熹犀犧璽矽禧稀系細繫羲習翕膝蓆蜥蟋襲西譆谿錫隙|vu,:些偕勰協卸寫屑懈挾擷攜斜械楔榭歇泄洩瀉燮紲脅蟹蠍褻諧謝邂邪鞋頡|vu.:休修咻嗅岫朽溴秀繡羞脩袖鏽|vu/:倖刑型姓幸形性悻惺星杏猩硎腥興行邢醒陘|vu0:仙僩先咸啣嫌嫻峴弦憲掀暹涎獻現祆秈絃線縣纖羨腺舷莧蘚蜆賢銑銜閑閒限陷險霰顯餡鮮鹹|vu8:下俠匣嚇夏峽暇柙煆狎狹瑕瞎蝦轄遐霞黠|vu;:享像向嚮巷庠廂想橡湘瓖相祥箱翔襄詳象鄉鑲響項餉饗香|vul:傚哮嘐嘯囂孝宵小崤效曉校梟消淆瀟硝笑篠簫肖蕭詨逍銷霄驍|vup:信心新昕欣芯薪訢辛釁鋅馨|w.:偷投透頭骰|w/:滕疼籐藤謄騰|w0:嘆坍坦壇探攤曇檀歎毯潭灘炭痰癱碳罈袒覃談譚貪|w8:他塌塔她它撻榻牠獺踏蹋遝遢|w9:台太態抬檯汰泰胎臺苔薹跆颱|w;:倘儻唐堂塘帑搪棠淌湯燙瑭糖膛螳趟躺醣鏜|wj:兔凸吐圖土塗屠徒禿突荼菟途酴|wj/:僮同彤慟桐桶潼痛瞳童筒統通銅|wj0:團湍糰|wji:佗唾妥托拓拖柝橢沱脫託跎陀馱駝鴕|wjo:推腿蛻褪退頹|wjp:吞屯臀豚飩|wk:慝特|wl:啕套掏桃檮洮淘滔濤絛萄討逃陶韜饕|wu:剃剔啼嚏屜悌惕提替梯涕緹踢蹄逖銻題體|wu,:帖貼鐵餮|wu/:亭停听婷庭廳廷挺梃汀聽艇蜓霆|wu0:填天忝恬添甜田畋腆舔鈿闐靦|wul:佻挑條眺窕蜩覜跳迢鯈|x.:嘍婁摟樓漏瘺簍螻鏤陋髏|x/:冷愣楞稜|x0:婪嵐懶攔攬斕欄欖濫瀾爛籃籣纜藍蘭襤覽闌|x8:剌啦喇垃拉臘蠟辣邋|x9:來徠瀨癩睞籟萊賴|x;:廊朗榔浪狼琅瑯螂郎|xj:僇嚕廬戮擄櫓滷瀘爐盧碌祿穋臚蘆虜賂路錄鑪陸露顱魯鱸鷺鹵鹿麓|xj/:嚨壟攏朧瓏矓窿籠聾隆隴龍|xj0:亂卵孿巒攣灤鑾鸞|xji:儸囉洛漯犖玀珞籮絡羅落蘿螺裸邏鏍鑼雒駱騾|xjp:侖倫崙掄淪綸論輪|xk:了叻樂肋|xl:佬勞嘮姥撈潦烙牢癆老酪|xm:侶呂屢履律慮旅櫚氯濾率綠縷膂褸鋁閭驢|xm,:掠略|xo:儡勒壘嫘擂淚磊累縲羸耒蕾鐳雷類|xu:例俐俚儷利力勵厲吏哩唳喱壢娌慄戾曆李栗梨欐歷浬溧漓澧瀝犁狸理琍璃痢癘礪礫禮立笠籬粒罹荔莉蒞蜊蠡蠣裡貍邐酈醴里釐鋰鎘隸離靂驪鯉麗黎|xu,:冽列劣咧捩洌烈獵裂鬣|xu.:六劉柳榴流溜瀏琉留瘤硫遛霤餾|xu/:令伶凌另嶺昤櫺泠玲綾羚翎聆苓菱蔆蛉鈴陵零靈領鴒齡|xu0:奩帘廉憐戀斂楝殮漣濂瀲煉簾練聯臉蓮連鍊鏈鐮鰱|xu8:倆|xu;:亮兩晾梁樑涼粱糧良諒輛量魎|xul:僚嘹寥寮廖撩料暸燎療瞭繚聊遼|xup:凜吝懍拎林淋燐琳璘痳磷臨藺賃躪轔遴鄰霖鱗麟|y:咨姊姿子字孜孳恣梓淄滋滓漬玆籽紫緇自茲訾諮貲資輜錙髭|y.:奏揍走鄒鄹陬|y/:增憎繒贈|y0:咱暫瓚簪讚贊鏨|y8:偺匝咋砸紮臢雜|y9:仔再哉在宰栽災載|y;:奘臟臧葬贓髒|yj:俎卒族祖租組詛足鏃阻|yj/:傯宗棕粽綜縱總蹤鬃|yj0:纂鑽|yji:佐作做坐左座昨琢祚|yjo:嘴最罪蕞醉|yjp:尊撙樽遵|yk:仄則嘖擇沢澤笮責|yl:噪早棗澡灶燥皂糟藻蚤譟躁造遭鑿|yo:賊鯽|yp:怎|z.:否缶|z/:丰俸奉封峰楓烽瘋縫蜂諷豐逢鋒風馮鳳|z0:凡反墦帆幡梵樊氾汎泛煩犯番礬範繁繙翻范蕃藩販返釩飯|z8:乏伐法琺發砝筏罰醱閥髮|z;:仿倣坊妨房放方枋紡肪舫芳訪防|zj:付伏伕佛俘俯傅副匐咐夫婦孚孵富幅府弗彿復怫扶拂撫敷斧服氟浮涪父甫福符紱紼縛腐腑腹膚芙芣菔蝠袱複覆訃負賦賻赴趺輔輻釜鈇阜附頫馥駙麩|zo:匪吠啡妃屝廢扉斐沸痱翡肥肺腓芾菲誹費霏非飛|zp:份分吩墳奮忿憤棻氛汾焚粉糞紛芬";
+let ZHM=null;const zhMap=()=>{if(!ZHM){ZHM=new Map();for(const g of ZHK.split("|")){const i=g.indexOf(":"),k=g.slice(0,i);for(const c of g.slice(i+1))ZHM.set(c,k)}}return ZHM};
+/* 換好的鍵位記下每個字從哪裡開始，比對只能從字的開頭算，免得「小市」vulg 被 ulg 對到 */
+const ZHC=new Map();const zhKeys=t=>{t=String(t||"");let r=ZHC.get(t);if(!r){const m=zhMap();let s="";const b=new Set();for(const c of t){b.add(s.length);s+=m.get(c)||c.toLowerCase()}r={s,b};ZHC.set(t,r)}return r};
+const zhHit=(it,k)=>{const z=zhKeys([it.title,...(it.series||[])].join(" "));for(let i=z.s.indexOf(k);i>=0;i=z.s.indexOf(k,i+1))if(z.b.has(i))return true;return false};
+const qHay=it=>[it.title,it.orig,it.credits,it.note,it.status,it.kind,it.fmt,it.region,...(it.series||[]),...(it.platforms||[])].join(" ").toLowerCase();
+function rows(v){const fs=Q.trim().split(/[\s　]+/).filter(Boolean).map(qTok);
+ return sortItems(D.items.filter(it=>v.filters.every(f=>pass(it,f))&&fs.every(f=>f(it))),effSorts(v))}
 const QS={no:["status","gal","rb","db"],title:["status","gal","rb","db"],rating:["status","db"],release:["status","gal","rb","db"],status:["gal","rb","db"]},QF={no:1,title:1,rating:-1,release:-1,status:1};const qs=v=>Array.isArray(v.qsort)&&QS[v.qsort[0]]&&QS[v.qsort[0]].includes(v.id)?v.qsort:null;
 function effSorts(v){const q=qs(v);return q?[[q[0],q[1]]].concat(v.sorts.filter(x=>x[0]!==q[0])):v.sorts}
 
@@ -2650,12 +2688,15 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-view]");
 $("#home").addEventListener("click",()=>{if(STATS!=null)closeStats();if(D.views.some(v=>v.id==="gal"))goView("gal")});
 const qi=$("#q");
 /* 搜尋：放大鏡往左移、帶出輸入欄；空的時候離開就往右收回 */
-const qbox=$("#qbox"),qOpen=on=>{qbox.classList.toggle("open",on);qi.tabIndex=on?0:-1;qi.setAttribute("aria-hidden",String(!on));if(on)qi.focus({preventScroll:true})};
+const qbox=$("#qbox"),qOpen=on=>{qbox.classList.toggle("open",on);qi.tabIndex=on?0:-1;$("#qx").tabIndex=on?0:-1;qi.setAttribute("aria-hidden",String(!on));if(on)qi.focus({preventScroll:true})};
 $("#bq").addEventListener("mousedown",e=>{if(qbox.classList.contains("open"))e.preventDefault()});
 $("#bq").onclick=()=>qOpen(true);
 qi.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();if(qi.value){qi.value="";Q="";render()}qi.blur()}});
 qi.addEventListener("input",()=>{Q=qi.value;render()});
 qi.addEventListener("blur",()=>{if(!qi.value)qOpen(false)});
+/* 叉叉：有字就清掉、游標留在搜尋欄；已經是空的就收起來 */
+const qx=$("#qx");qx.addEventListener("mousedown",e=>e.preventDefault());
+qx.addEventListener("click",()=>{if(qi.value){qi.value="";Q="";render();qi.focus({preventScroll:true})}else{qOpen(false);qi.blur()}});
 $("#pills").addEventListener("click",e=>{
  const qb=e.target.closest("[data-qsort]");if(qb){const v=V(),k=qb.dataset.qsort,q=qs(v),r=q&&q[0]===k?q[1]:0,f=QF[k],n=r===0?f:r===f?-f:0;v.qsort=n?[k,n]:null;save();render();anim($("#out"));return}
  const kb=e.target.closest("[data-kind]");if(kb){const v=V(),k=kb.dataset.kind,kf=v.filters.find(f=>f.k==="kind");

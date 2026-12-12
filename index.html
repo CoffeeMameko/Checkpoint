@@ -922,7 +922,7 @@ const TR={title:"存檔點",
  nfDone:(a,b,c)=>[a&&`更新 ${a} 部`,b&&`新增 ${b} 部`,c&&`開啟紀錄多了 ${c} 筆`].filter(Boolean).join("、")||"沒有新的紀錄",
  bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,
  bxDone:n=>`看完 ${n} 集`,bxAt:(v,n)=>`${v} / ${n} 集`,bxEps:n=>`${n} 集`,bxMinus:"少一集",
- bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
+ bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",pfMenu:"海報資料夾",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報資料夾：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
  bxPh:"每季集數，例如 24, 24, 25",bxTv:"從 TVmaze 抓每季集數和封面",bxTvWait:"抓取中…",bxTvNone:"TVmaze 上找不到這部，每季集數要自己填",
  bxTvGot:(nm,y,n,e)=>`照 TVmaze 的 ${nm}${y?`（${y}）`:""}填了 ${n} 季，共 ${e} 集`,bxSaved:(n,e)=>`分成 ${n} 季，共 ${e} 集`,bxCleared:"不分季了",
  bxNeed2:"至少要選兩部",bxMerged:(n,ti)=>`${n} 部合成一盒：${ti}`,bxMerge:"合併成書盒",nfSd:n=>`分季日期 ${n} 季`,
@@ -1440,6 +1440,25 @@ async function shrink(file){try{const bm=await createImageBitmap(file),sc=Math.m
 async function setCover(id,file){const b=await shrink(file);if(!b)return toast(t("coverFail"));
  try{if(idb)idb.transaction("c","readwrite").objectStore("c").put(b,id)}catch(e){}
  const o=CV.get(id);if(o)URL.revokeObjectURL(o);CV.set(id,URL.createObjectURL(b));render();if(peekId===id)renderPeek();toast(t("coverSaved"))}
+/* 海報資料夾：選自己電腦裡的資料夾，照檔名開頭的編號對進作品。170.jpg、170 揭密日.jpg 都對到 170；202-3.jpg 是書盒第 3 季。
+   資料夾的圖優先，蓋過自動抓的封面；上次從資料夾放的、這次資料夾裡沒有了，就拿掉，之後按找封面可以補回自動抓的 */
+function pfPick(){const i=document.createElement("input");i.type="file";i.multiple=true;i.accept="image/*";i.setAttribute("webkitdirectory","");i.webkitdirectory=true;
+ i.addEventListener("change",()=>{const fs=[...(i.files||[])];if(fs.length)pfLoad(fs)});i.click()}
+async function pfLoad(fs){const old=D.posters||{},byNo=new Map(D.items.map(i=>[+i.no,i])),seen={},bad=[];let put=0,same=0,gone=0;
+ const img=fs.filter(f=>/\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name)&&!f.name.startsWith("."));
+ toast(t("pfWait",img.length));
+ for(const f of img){const base=f.name.replace(/\.[^.]+$/,""),m=base.match(/^\s*0*(\d+)(?:\s*-\s*(\d+))?(?!\d)/),it=m&&byNo.get(+m[1]);
+  if(!it){bad.push(f.name);continue}let key=it.id;
+  if(m[2]){const n=+m[2];if(!isBox(it)||n<1||n>it.seasons.length){bad.push(f.name);continue}key=it.id+"#s"+n}
+  if(seen[key]){bad.push(f.name);continue}
+  const sig=f.name+"|"+f.size+"|"+f.lastModified;
+  if(old[key]===sig&&CV.has(key)){seen[key]=sig;same++;continue}
+  const b=await shrink(f);if(!b){bad.push(f.name);continue}seen[key]=sig;
+  try{if(idb)idb.transaction("c","readwrite").objectStore("c").put(b,key)}catch(e){}
+  const o=CV.get(key);if(o&&String(o).startsWith("blob:"))URL.revokeObjectURL(o);CV.set(key,URL.createObjectURL(b));put++}
+ for(const k of Object.keys(old))if(!seen[k]&&CV.has(k)){delCover(k);gone++}
+ D.posters=seen;save();render();if(peekId)renderPeek();
+ toast(t("pfDone",put,same,gone,bad))}
 function delCover(id){try{if(idb)idb.transaction("c","readwrite").objectStore("c").delete(id)}catch(e){}const o=CV.get(id);if(o)URL.revokeObjectURL(o);CV.delete(id)}
 const imgOf=dt=>[...(dt&&dt.files||[])].find(f=>f.type.startsWith("image/"));
 /* rating trend: smooth curve through each part's score, in the order the list shows */
@@ -1605,9 +1624,9 @@ function openOptEd(anchor,k,name,parent){closeAbove(parent);const p=P(k),o=p.o.f
 
 async function openMainMenu(anchor){
  const col=(k,ic,j,x,more="")=>`<div class="ioc"><div class="ioh">${ico(ic)}<span>${tx(t(k))}</span></div><button class="mi" data-a="${j}">JSON</button><button class="mi" data-a="${x}">Excel</button>${more}</div>`;
- const el=mkPop(`<div class="iog">${col("exM","exp","exj","exx")}${col("imM","imp","imj","imx",`<button class="mi" data-a="imn">${tx(t("nfMenu"))}</button>`)}</div>`);place(el,anchor.getBoundingClientRect(),false,anchor);
+ const el=mkPop(`<div class="iog">${col("exM","exp","exj","exx")}${col("imM","imp","imj","imx",`<button class="mi" data-a="imn">${tx(t("nfMenu"))}</button><button class="mi" data-a="imp">${tx(t("pfMenu"))}</button>`)}</div>`);place(el,anchor.getBoundingClientRect(),false,anchor);
  const a=await new Promise(res=>{el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){closePops();res(b.dataset.a)}})});if(!a)return;
- if(a==="imn")return nfImport();if(a==="exj")exportJSON();else if(a==="exx")exportXlsx();else if(a==="imj")importJSON();else if(a==="imx")importXlsx()}
+ if(a==="imn")return nfImport();if(a==="imp")return pfPick();if(a==="exj")exportJSON();else if(a==="exx")exportXlsx();else if(a==="imj")importJSON();else if(a==="imx")importXlsx()}
 
 
 /* 觀看紀錄：依完成時間統計，可以切年份 */

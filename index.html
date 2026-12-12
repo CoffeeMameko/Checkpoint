@@ -213,6 +213,7 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .sxe small,.epn small{font-family:var(--num);font-style:normal;font-size:.5em;letter-spacing:.02em;margin-right:.08em;color:var(--mute)}.sxe small~small{margin-left:.18em}
 .sxe.big{font-size:30px;line-height:1;font-weight:400;letter-spacing:.01em}
 .bxo .sxp{font-size:13px;color:var(--wal)}
+.bxo.v{flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:0;line-height:1.1}
 .sxp{white-space:nowrap}.srx .sxp{font-size:13px;color:var(--mute)}
 .nwd{display:inline-flex;align-items:baseline;gap:5px}.nw .nwd{display:inline;white-space:nowrap}.pico{width:.62em;height:.73em;fill:currentColor;align-self:baseline;transform:translateY(.02em)}
 .bxw{align-items:baseline}.bxw>.meta{white-space:nowrap}
@@ -388,7 +389,7 @@ body:not(.vst) #stband .sb b{font-size:17px;letter-spacing:-.01em;color:var(--mu
 .shelf{display:flex;align-items:stretch;gap:3px;overflow-x:auto;overflow-y:hidden;height:clamp(380px,64vh,540px);padding:28px var(--gx) 0;border-bottom:1px solid var(--r3);scrollbar-width:thin;scrollbar-color:var(--r3) transparent}
 .bk{flex:none;display:flex;width:48px;background:var(--p);border-top:3px solid var(--s);cursor:pointer;overflow:hidden;position:relative;transition:width .3s var(--ez);outline:none}
 .bk:focus-visible{box-shadow:inset 0 0 0 1px var(--wal)}
-.bk.on{width:min(760px,calc(100vw - 2*var(--gx)));cursor:default}
+.bk.on{width:min(calc(760px + var(--bkx,0px)),calc(100vw - 2*var(--gx)));cursor:default}
 .bk.drop{box-shadow:inset 0 0 0 1px var(--wal)}
 .bksp{flex:none;width:48px;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 0 12px;gap:12px}
 .bksi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
@@ -405,7 +406,7 @@ body:not(.vst) #stband .sb b{font-size:17px;letter-spacing:-.01em;color:var(--mu
 .bkh{display:flex;align-items:center;gap:6px}.bkh .wm{margin:0}.bkgo{margin:-8px -10px -8px auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.bkgo:hover{color:var(--wal)}.bkgo .ic{width:20px;height:20px;stroke-width:1.3;display:block}
 .bkn{font-size:20px;line-height:1.3;letter-spacing:-.01em}
 .bko{font-size:15px;color:var(--mute);line-height:1.4}
-.bkg{font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px}.bk .bkg{font-family:var(--num);font-style:italic;font-weight:300;font-size:52px;letter-spacing:-.03em;line-height:.9;margin-top:12px}
+.bkg{font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px}.bk .bkg{font-family:var(--num);font-style:italic;font-weight:300;font-size:84px;letter-spacing:-.03em;line-height:1;margin-top:22px;text-align:right;padding-right:.06em}.bk .bkg+.bxw{margin-top:22px}.bk .bkg+.bkl{margin-top:22px}
 .bkl{margin-top:14px;display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--s) 16%,transparent)}
 .bkr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--s) 16%,transparent);font-size:14px}
 .bkr>span:last-child{display:flex;flex-wrap:wrap;gap:4px 8px;min-width:0}.bkr>span:last-child>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
@@ -921,7 +922,7 @@ const TR={title:"存檔點",
  nfDone:(a,b,c)=>[a&&`更新 ${a} 部`,b&&`新增 ${b} 部`,c&&`開啟紀錄多了 ${c} 筆`].filter(Boolean).join("、")||"沒有新的紀錄",
  bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,
  bxDone:n=>`看完 ${n} 集`,bxAt:(v,n)=>`${v} / ${n} 集`,bxEps:n=>`${n} 集`,bxMinus:"少一集",
- bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
+ bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
  bxPh:"每季集數，例如 24, 24, 25",bxTv:"從 TVmaze 抓每季集數和封面",bxTvWait:"抓取中…",bxTvNone:"TVmaze 上找不到這部，每季集數要自己填",
  bxTvGot:(nm,y,n,e)=>`照 TVmaze 的 ${nm}${y?`（${y}）`:""}填了 ${n} 季，共 ${e} 集`,bxSaved:(n,e)=>`分成 ${n} 季，共 ${e} 集`,bxCleared:"不分季了",
  bxNeed2:"至少要選兩部",bxMerged:(n,ti)=>`${n} 部合成一盒：${ti}`,bxMerge:"合併成書盒",nfSd:n=>`分季日期 ${n} 季`,
@@ -1200,7 +1201,7 @@ const VNZ={status:"片單",gal:"書架",rb:"評分",ip:"系列",db:"總表"};con
 const V=()=>D.views.find(v=>v.id===D.active)||D.views[D.views.length-1];
 /* 書盒的一季，id 是「作品id#s季數」，拿到的是可以直接改的那一季 */
 const find=id=>{const m=/^(.+)#s(\d+)$/.exec(id||"");if(m){const b=D.items.find(i=>i.id===m[1]);return isBox(b)&&+m[2]>=1&&+m[2]<=b.seasons.length?bxSeason(b,+m[2]):undefined}return D.items.find(i=>i.id===id)};
-const save=()=>{try{D.items.forEach(i=>{if(isBox(i))bxRec(i);else if(i.wx)s1Rec(i)})}catch(e){}store.set(KEY,D)};
+const save=()=>{try{D.items.forEach(i=>{if(isBox(i)){bxRec(i);bxRate(i)}else if(i.wx)s1Rec(i)})}catch(e){}store.set(KEY,D)};
 const colorOf=(k,v)=>{const o=(P(k).o||[]).find(o=>o[0]===v);return o&&COLORS.includes(o[1])?o[1]:"default"};
 const nextColor=p=>COLORS[1+(p.o.length%(COLORS.length-1))];
 function normOpts(){for(const k of ORDER){const p=P(k);if(!OPTT.includes(p.t)||p.t==="status")continue;
@@ -1373,7 +1374,7 @@ function bkInfo(it){const box=isBox(it),row=(k,h)=>h?`<div class="bkr"><span cla
  const rel=box?(bxSi(it,bxCur(it)).release||it.release):it.release;
  return `<div class="bkh"><span class="id">${pad(it.no)}</span>${wmark(it)}<button class="bkgo" data-bkopen title="${esc(t("openSide"))}">${ico("out")}</button></div>
   <div class="bkn w5">${tx(it.title||t("untitled"))}</div>${it.orig?`<div class="bko sf">${txo(it.orig)}</div>`:""}
-  ${it.rating!=null?`<div class="bkg m">${(+it.rating).toFixed(1)}</div>`:""}${prog}
+  ${(()=>{const g=box?bxAvg(it)??(it.rating!=null?+it.rating:null):it.rating!=null?+it.rating:null;return g!=null?`<div class="bkg m"${box?` title="${esc(t("bxAvgT"))}"`:""}>${g.toFixed(1)}</div>`:""})()}${prog}
   <div class="bkl">${row("status",stag(it.status))}${row("fmt",it.fmt?show(it,"fmt"):"")}${row("release",rel?`<span class="m">${esc(ddisp(rel))}</span>`:"")}${row("platforms",(it.platforms||[]).length?show(it,"platforms"):"")}${row("series",(it.series||[]).length?show(it,"series"):"")}</div>
   ${box?`<div class="bxl2">${bxList(it,bxCur(it))}</div>`:""}`}
 /* Gallery：書架。平常只露出書脊，點到的那本打開，露出封面和資料 */
@@ -1385,10 +1386,34 @@ function book(it,on){if(isBox(it))return bxBook(it,on);const cv=CV.get(it.id),yr
  <div class="bkb"><div class="bkf">${face}</div><div class="bki">${bkInfo(it)}</div></div></article>`}
 function vGallery(v,arr){if(BK===undefined)BK=arr.length?arr[0].id:null;else if(BK&&!arr.some(i=>i.id===BK))BK=null;
  return `<div class="shelf" data-shelf>${arr.map(i=>{ORD.push(i.id);return book(i,i.id===BK)}).join("")}</div>`}
+/* 打開的書：片名和原文名稱要一行寫完，放不下就把整張卡片加寬（最多到畫面寬） */
+let bkCtx;function bkFit(){const el=document.querySelector(".bk.on");if(!el)return;const i=el.querySelector(".bki"),f=el.querySelector(".bkf");if(!i)return;
+ bkCtx=bkCtx||document.createElement("canvas").getContext("2d");let need=0;
+ i.querySelectorAll(".bkn,.bko").forEach(e=>{const c=getComputedStyle(e),tx=e.textContent.trim();bkCtx.font=`${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;const ls=parseFloat(c.letterSpacing)||0;need=Math.max(need,bkCtx.measureText(tx).width+ls*[...tx].length)});
+ const other=[...el.children].filter(c=>!c.classList.contains("bkb")).reduce((a,c)=>a+c.offsetWidth,0)+(f?f.offsetWidth:0),ci=getComputedStyle(i),pad=parseFloat(ci.paddingLeft)+parseFloat(ci.paddingRight)+parseFloat(ci.borderLeftWidth)+4;
+ el.style.setProperty("--bkx",Math.max(0,Math.ceil(other+need+pad-760))+"px");bkGap(el)}
+/* 評分上下的空隙：照字真正畫出來的上下緣量，原文到評分、評分到集數那列（或分隔線）都留一樣寬 */
+const BKG=24;
+function inkOf(e,txt){const c=getComputedStyle(e);bkCtx.font=`${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;const m=bkCtx.measureText(txt||"0");
+ return{fA:m.fontBoundingBoxAscent,aA:m.actualBoundingBoxAscent,aD:m.actualBoundingBoxDescent}}
+function txtRects(e){const r=document.createRange();r.selectNodeContents(e);return[...r.getClientRects()].filter(x=>x.width>0)}
+function bkGap(el){const g=el.querySelector(".bki .bkg");if(!g)return;const nx=g.nextElementSibling,ab=g.previousElementSibling;
+ g.style.marginTop="";if(nx)nx.style.marginTop="";
+ const gr=txtRects(g)[0];if(!gr)return;const gt=g.textContent.trim(),gm=inkOf(g,gt);if(gm.fA==null)return;
+ const gTop=gr.top+gm.fA-gm.aA,gBot=gr.top+gm.fA+gm.aD;
+ let up=null;if(ab){const rs=txtRects(ab),l=rs[rs.length-1];if(l){const m=inkOf(ab,ab.textContent.trim());up=l.top+m.fA+m.aD}}
+ let dn=null;if(nx){if(nx.classList.contains("bkl"))dn=nx.getBoundingClientRect().top;else{const c=[];
+  nx.querySelectorAll("button").forEach(b=>c.push(b.getBoundingClientRect().top));
+  nx.querySelectorAll(".epn,.sxe,.bxct").forEach(x=>{const t=x.textContent.replace(/\D/g,"")||"0",r=x.getBoundingClientRect(),m=inkOf(x,t);c.push(r.top+m.fA-m.aA)});
+  if(c.length)dn=Math.min(...c);else dn=nx.getBoundingClientRect().top}}
+ const mt=parseFloat(getComputedStyle(g).marginTop)||0;
+ if(up!=null)g.style.marginTop=Math.round(mt+BKG-(gTop-up))+"px";
+ if(dn!=null&&nx){const nm=parseFloat(getComputedStyle(nx).marginTop)||0;nx.style.marginTop=Math.round(nm+BKG-(dn-gBot))+"px"}}
+addEventListener("resize",()=>requestAnimationFrame(bkFit));try{document.fonts.ready.then(bkFit)}catch(e){}try{new MutationObserver(()=>requestAnimationFrame(bkFit)).observe(document.getElementById("out"),{childList:true})}catch(e){}
 function bkClose(){BK=null;document.querySelectorAll(".bk.on").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-expanded","false")})}
 function bkSelect(id,focus){const sh=document.querySelector("[data-shelf]");if(!sh)return;BK=id;
  sh.querySelectorAll(".bk[data-bk]").forEach(b=>{const on=b.dataset.bk===id;b.classList.toggle("on",on);b.setAttribute("aria-expanded",String(on))});
- const el=sh.querySelector(`.bk[data-bk="${CSS.escape(id)}"]`);if(!el)return;if(focus)el.focus({preventScroll:true});
+ const el=sh.querySelector(`.bk[data-bk="${CSS.escape(id)}"]`);if(!el)return;bkFit();if(focus)el.focus({preventScroll:true});
  setTimeout(()=>{const r=el.getBoundingClientRect(),sr=sh.getBoundingClientRect();sh.scrollTo({left:sh.scrollLeft+r.left-sr.left-(sr.width-r.width)/2,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},230)}
 const bucket=r=>r==null?"none":r>=5?"5":String(Math.max(0,Math.floor(r)));
 function vRGal(v,arr){return ["5","4","3","2","1","0","none"].map(b=>{const g=arr.filter(i=>bucket(i[v.group])===b);if(!g.length)return "";const key="rg:"+b,col=!!(v.collapsed||{})[key];
@@ -1824,7 +1849,7 @@ function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);
   <div class="hero"><button class="hcv k-${colorOf("fmt",it.fmt)}" data-cvup title="${esc(cv?t("changeCover"):t("coverHint"))}">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv sf">${txo(it.orig||it.title||"")}</span><span class="hcvy m">${yr}</span><span class="hcva meta">${tx(t("addCover").replace("＋ ",""))}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>
    <div class="hbd"><textarea class="ptitle" rows="1" data-k="title" placeholder="${esc(t("untitled"))}">${esc(it.title)}</textarea>
     <input class="pin hor sf" data-k="orig"${isJa(it.orig||"")?' lang="ja"':""} value="${esc(it.orig||"")}" placeholder="${esc(pn("orig"))}">
-    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="—"><span class="meta">${tx(t("ratingL"))}</span></label>
+    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="—"${isBox(it)&&bxAvg(it)!=null?` readonly title="${esc(t("bxAvgT"))}"`:""}><span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(it)}</div></div></div>
   <div class="hnote"><p class="meta">${tx(t("note"))}</p><textarea class="note" data-k="note" placeholder="${esc(t("notePh"))}">${esc(it.note||"")}</textarea></div>${bxPeek(it)}${plPeek(it)}
   <details class="hall"${peek._all?" open":""}><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
@@ -2236,15 +2261,23 @@ function bxClip(it){const n=it.seasons.length,pts=["48px 100%"];
 function bxFace(it,n){const u=CV.get(it.id+"#s"+n)||cvOf(it);
  return`${u?`<img src="${esc(u)}" alt="">`:`<span class="bkft sf">${txo(it.orig||it.title||"")}</span>`}`}
 /* 分季清單：每一季一列，點下去編輯那一季 */
-function bxList(it,hl){return it.seasons.map((e0,i)=>{const e=+e0||0,v=bxIn(it,i),n=i+1,st=bxSeason(it,n).status,done=st==="已完成",on=st==="進行中"||st==="暫停",su=CV.get(it.id+"#s"+n),o=bxSi(it,n);
+/* 這一季沒有自己的封面就用整部的，跟分季頁一樣 */
+function bxList(it,hl){return it.seasons.map((e0,i)=>{const e=+e0||0,v=bxIn(it,i),n=i+1,st=bxSeason(it,n).status,done=st==="已完成",on=st==="進行中"||st==="暫停",su=CV.get(it.id+"#s"+n)||cvOf(it),o=bxSi(it,n);
   const when=done?(o.end?tx(ddisp(o.end)):""):on&&o.start?`<span class="nwd" title="${esc(t("startedOn"))}">${PICO}<span>${tx(ddisp(o.start))}</span></span>`:"";
   return`<button class="bxr${done||on?"":" todo"}${hl===n?" on":""}" data-bxs="${n}" data-bxed="${esc(it.id)}" title="${esc(t("bxEdit",n))}"><span class="m">S${n}</span><span class="bxth">${su?`<img src="${esc(su)}" alt="" loading="lazy">`:""}</span><span>${tx(done&&v>=e?t("bxDone",e):v>0?t("bxAt",v,e):t("bxEps",e))}${o.rating!=null?`<span class="bxrt m">${(+o.rating).toFixed(1)}</span>`:""}</span><span class="meta m">${when}</span></button>`}).join("")}
+/* 書腰：寬度放不下 S1E8 這樣一行，就改成 S1 在上、E8 在下 */
+function bxSpine(it,w){const l=bxLast(it);if(!l)return"";const L=String(l.s).length+String(l.e).length+2;
+ return L*8+20>w?`<div class="bxo v"><span class="sxp m">S${l.s}</span><span class="sxp m">E${l.e}</span></div>`:`<div class="bxo">${bxHTML(it)}</div>`}
+/* 書盒的平均分：有評分的季平均，到小數一位 */
+/* 整部的評分跟著各季平均即時更新；各季評分都清掉，就拿掉自動算出來的分數 */
+function bxRate(it){const a=bxAvg(it);if(a!=null){it.rating=Math.round(a*10)/10;it.ravg=1}else if(it.ravg){it.rating=null;delete it.ravg}}
+function bxAvg(it){const r=it.seasons.map((_,i)=>bxSi(it,i+1).rating).filter(x=>x!=null&&x!==""&&!isNaN(+x)).map(Number);return r.length?r.reduce((a,b)=>a+b,0)/r.length:null}
 function bxBook(it,on){const cv=cvOf(it),yr=bxYear(it),n=it.seasons.length,bw=48+n*BXW,cur=bxCur(it);
  const bands=it.seasons.map((e0,i)=>{const e=+e0||0,p=e?bxIn(it,i)/e*100:0;return`<span class="bxn">${p>0&&p<100?`<i style="bottom:${p.toFixed(2)}%"></i>`:""}</span>`}).join("");
  return `<article class="bk bx k-default${on?" on":""}${unfinished(it)?" warn":""}" style="--bw:${bw}px" data-bk="${esc(it.id)}" data-id="${esc(it.id)}" tabindex="0" aria-expanded="${on}" aria-label="${esc((it.title||t("untitled"))+" "+bxSxE(it))}">
  <div class="bxc">${cv?`<img class="bxd" src="${esc(cv)}" alt=""><img class="bxl" src="${esc(cv)}" alt="" style="clip-path:${bxClip(it)}">`:`<i class="bxl" style="clip-path:${bxClip(it)}"></i>`}</div>
  <div class="bksp"><span class="bkt w5">${tx(it.title||t("untitled"))}</span><span class="bky m">${yr}</span></div>
- <div class="bxs">${bands}${it.ep>0?`<div class="bxo">${bxHTML(it)}</div>`:""}</div>
+ <div class="bxs">${bands}${it.ep>0?bxSpine(it,n*BXW):""}</div>
  <div class="bkb"><div class="bkf" data-bxf>${bxFace(it,cur)}</div><div class="bki">${bkInfo(it)}</div></div></article>`}
 /* 滑過分季清單：大封面換成那一季的 */
 out.addEventListener("mouseover",e=>{const bk=e.target.closest&&e.target.closest(".bk.bx.on");if(!bk)return;const it=find(bk.dataset.bk);if(!isBox(it))return;
@@ -2812,6 +2845,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 /* 總表預設照編號排；只換這一次，之後自己改的排序會留著 */
 if(!D.dbNo){D.views.forEach(v=>{if(v.type==="table"){v.sorts=[["no",1]];delete v.qsort}});D.dbNo=1;store.set(KEY,D)}
 /* 書架預設照編號由大到小排；轉換一次，之後自己選的排序會保留 */
+D.items.forEach(i=>{if(isBox(i))bxRate(i)});store.set(KEY,D);
 if(!D.galNo2){D.views.forEach(v=>{if(v.id==="gal"){v.sorts=[["no",-1]];delete v.qsort}});D.galNo2=1;delete D.galNo;store.set(KEY,D)}
 D.items.forEach(bxMigrate);
 applyStatic();render();loadCovers();

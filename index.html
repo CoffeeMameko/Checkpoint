@@ -110,6 +110,22 @@ body.stuck .mini{opacity:1;transform:none;pointer-events:auto}
 .lk{display:flex;flex-direction:column;gap:8px;padding:10px}
 .lkq{height:36px;border:1px solid var(--r3);background:none;padding:0 10px;font-size:14px;color:var(--ink)}
 .lkq:focus{outline:1px solid var(--wal);outline-offset:-1px}
+.qabox{max-width:640px;width:min(640px,100%)}
+.pfd{margin-top:16px;padding:4px 0 2px;border:1px dashed transparent;transition:border-color .15s linear}.pfd.on{border-color:var(--wal)}.pfd>p{margin:0 0 10px}.pfd>.meta{font-size:13px;line-height:1.6;margin-top:12px}
+.pft{border-collapse:collapse}.pft td{padding:5px 18px 5px 0;border-bottom:1px solid var(--r1)}.pft td:last-child{color:var(--mute);font-size:13px}.pft code,.pfd code{font-family:var(--num);color:var(--wal);white-space:nowrap}
+.pfb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}.pfb .meta{margin-left:6px}
+.qaxb{width:32px;height:32px;margin-right:-8px;display:grid;place-items:center;border:0;background:none;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.qaxb:hover{color:var(--wal)}.qaxb .ic{width:16px;height:16px}
+.qaf{display:flex;gap:6px;align-items:center;margin:18px 0 12px;border-bottom:1px solid var(--r3);transition:border-color .2s linear}.qaf:focus-within{border-bottom-color:var(--wal)}
+.qaq{flex:1;min-width:0;font-size:18px;padding:8px 0;border:0;background:none;color:var(--ink);border-radius:0}.qaq:focus{outline:none}.qaq::placeholder{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.qago{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.qago:hover{color:var(--wal)}.qago .ic{width:18px;height:18px}
+.qam p+p{margin-top:8px}.qawn{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}.qawn .wm{margin:0}
+.qabl{display:inline-flex;align-items:center;gap:6px}.qabl .ic{width:14px;height:14px}.qaq::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.qabt,.qab button{flex:none;border:1px solid var(--r3);background:none;padding:5px 12px;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap;transition:color .18s ease,border-color .18s ease}.qabt:hover,.qab button:hover{border-color:var(--wal);color:var(--wal)}.qab button:disabled{opacity:.4;cursor:default}
+.qast{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.qast .meta{margin-right:4px}.qas{border:1px solid transparent;background:none;padding:4px 10px;cursor:pointer}.qas.on{border-color:var(--r3)}
+.qar{min-height:80px}.qam{padding:22px 0}.qag{margin-top:16px}.qag>.meta{margin-bottom:4px}
+.qai{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--r1)}
+.qao{color:var(--mute);margin-left:4px}.qab{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.qab .qahv{color:var(--mute)}
+.qafoot{margin-top:18px;padding-top:14px;border-top:1px solid var(--r1);display:flex;gap:16px;align-items:flex-start}.qarw{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qarw>.meta{min-width:0;overflow-wrap:anywhere}.qafoot>.qabl{flex:none;margin-left:auto}.qabl{color:var(--mute)}
 .lkr{display:flex;flex-direction:column;max-height:min(360px,50vh);overflow-y:auto}
 .lki{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:6px;min-height:62px}
 .lki:hover,.lki:focus-visible{background:var(--surf)}
@@ -475,7 +491,7 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane,.bk,.gc,.sr,
 .pxn{height:34px;border:0;border-bottom:1px solid var(--r3);background:none;font-size:16px;padding:0 4px;flex:1 1 160px;min-width:140px}
 
 .tip{position:fixed;z-index:60;pointer-events:none;background:var(--paper);border:1px solid var(--r3);padding:6px 10px;font-size:13px;display:flex;gap:10px;align-items:baseline;max-width:280px;opacity:0;transition:opacity .1s linear}.tip.on{opacity:1}
-.htip{position:fixed;z-index:70;pointer-events:none;background:var(--paper);border:1px solid var(--r3);color:var(--ink);font-size:12px;line-height:1.4;padding:5px 9px;white-space:nowrap;max-width:320px;opacity:0;transform:translateY(3px);transition:opacity .14s ease,transform .14s ease}.htip.on{opacity:1;transform:none}.htip.dn{transform:translateY(-3px)}.htip.dn.on{transform:none}.tip .m{color:var(--wal)}
+.htip{position:fixed;z-index:70;pointer-events:none;background:var(--paper);border:1px solid var(--r3);color:var(--ink);font-size:12px;line-height:1.4;padding:5px 9px;width:max-content;max-width:min(320px,calc(100vw - 16px));overflow-wrap:anywhere;opacity:0;transform:translateY(3px);transition:opacity .14s ease,transform .14s ease}.htip.on{opacity:1;transform:none}.htip.dn{transform:translateY(-3px)}.htip.dn.on{transform:none}.tip .m{color:var(--wal)}
 .sr.hl{background:var(--surf)}.sr.hl .sn{color:var(--wal)}
 .rgs .lane{position:static;padding:0 var(--gx) 10px}
 .rgs .gwrap{padding-top:0}
@@ -667,6 +683,8 @@ td[data-calc]{cursor:default!important}</style>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" data-t="undo"></button></div>
 <div class="modal" id="nfm" role="dialog" aria-labelledby="nft"><div class="mbox nfbox"></div></div>
 <div class="modal" id="cvm" role="dialog" aria-labelledby="cvt"><div class="mbox hbox cvbox"></div></div>
+<div class="modal" id="qam" role="dialog" aria-labelledby="qat"><div class="mbox hbox qabox"></div></div>
+<div class="modal" id="pfm" role="dialog" aria-labelledby="pft"><div class="mbox hbox qabox pfbox"></div></div>
 <div class="modal" id="help" role="dialog" aria-labelledby="hlt"><div class="mbox hbox">
  <div class="ptop"><span class="w5" id="hlt">怎麼使用存檔點</span><button class="tb" data-hclose>關閉</button></div>
 
@@ -718,7 +736,7 @@ td[data-calc]{cursor:default!important}</style>
 
  <h3>新增和修改作品</h3>
  <ul>
-  <li>右下角的 ＋：在系列頁是新增一個 IP，其他頁面會打開空白的作品視窗。</li>
+  <li>右下角的 ＋：在系列頁是新增一個 IP，其他頁面會打開快速加入：打片名按 Enter，會到 AniList（動畫）、TVmaze（影集）找，打中文時也會查中文維基；點「加入」就建好一部，封面、集數、上映時間能帶的都帶進來。上面可以先選加入後是未開始、進行中還是已完成。找不到可以只用名稱加入，或按「手動加入」開空白作品自己填。</li>
   <li>在片單先點了某個觀看狀態，新增的作品就是那個狀態。</li>
   <li>點任何一部作品打開作品視窗；選項類的欄位點一下，選項會在下方展開。</li>
   <li>總表裡點名稱打開作品視窗，點 IP list 欄裡的系列會跳到那個系列。</li>
@@ -884,6 +902,7 @@ const RI={work:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><path d="
  person:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3.7" r="2.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.6 11.3c.5-2.6 2.3-3.9 4.4-3.9s3.9 1.3 4.4 3.9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'};
 const IC={out:'<path d="M4.5 11.5l7-7M5.5 4.5h6v6"/>',exp:'<path d="M8 10.5V2.5M5 5.5l3-3 3 3"/><path d="M2.5 9.5v4h11v-4"/>',imp:'<path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M2.5 9.5v4h11v-4"/>',disk:'<path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11z"/><path d="M5 2.5v3.3h5.4V2.5M4.8 13.5V9.3h6.4v4.2"/>',help:'<path d="M5.3 5.4a2.7 2.7 0 1 1 3.8 2.5c-.7.3-1.1.9-1.1 1.6v.9"/><path d="M8 13.2h.01" stroke-width="2"/>',cvs:'<path d="M8.5 13.5h-6v-11h11v6"/><path d="M2.5 11l3.5-3.5 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/><circle cx="11.5" cy="11.5" r="2.2"/><path d="M13.1 13.1 15 15"/>',search:'<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.6 10.6 14 14"/>',
  more:'<path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.4"/>',plus:'<path d="M8 2.5v11M2.5 8h11"/>'};
+IC.close='<path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>';
 const ico=(n,label)=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[n]}</svg>${label?`<span class="vh">${tx(label)}</span>`:""}`;
 const OPTT=["select","status","multi","relation"];
 const KEY="kanei-db-v1";
@@ -936,7 +955,7 @@ const TR={title:"存檔點",
  nfDone:(a,b,c)=>[a&&`更新 ${a} 部`,b&&`新增 ${b} 部`,c&&`開啟紀錄多了 ${c} 筆`].filter(Boolean).join("、")||"沒有新的紀錄",
  bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,
  bxDone:n=>`看完 ${n} 集`,bxAt:(v,n)=>`${v} / ${n} 集`,bxEps:n=>`${n} 集`,bxMinus:"少一集",
- bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",pfMenu:"海報資料夾",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報資料夾：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
+ bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",qaT:"快速加入",qaPh:"片名（中/日/英）",qaGo:"搜尋",qaAs:"觀看狀態",qaAl:"動畫（AniList）",qaTv:"影集（TVmaze）",qaWk:"維基百科，選類別加入",qaAdd:"加入",qaOpenIt:"已加入，打開",qaHave:n=>`已經有了 No. ${n}`,qaHaveT:"清單裡已經有同名的作品，點了打開它",qaHint:"輸入片名搜尋 AniList、TVmaze 和維基百科可快速建立項目",qaWarn:"內容可能不完全，需手動補齊",qaRaw:q=>`找不到就只用「${q}」加入：`,qaBlank:"手動加入",qaDone:n=>`加入了「${n}」`,pfMenu:"海報匯入",pfRule:"檔名開頭寫作品編號，就會自動對到那部作品：",pfEx1:"編號 170",pfEx2:"一樣是 170，後面寫什麼都可以",pfEx3:"書盒 202 的第 3 季",pfNote:"匯入的圖會蓋過自動抓的封面，只存在這個瀏覽器。選整個資料夾時，上次從資料夾放進來、這次資料夾裡沒有的封面會拿掉；只選幾張圖時只加這幾張。",pfDir:"選資料夾",pfFile:"選圖片",pfDrag:"或把資料夾、圖片拖到這裡",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報匯入：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
  bxPh:"每季集數，例如 24, 24, 25",bxTv:"從 TVmaze 抓每季集數和封面",bxTvWait:"抓取中…",bxTvNone:"TVmaze 上找不到這部，每季集數要自己填",
  bxTvGot:(nm,y,n,e)=>`照 TVmaze 的 ${nm}${y?`（${y}）`:""}填了 ${n} 季，共 ${e} 集`,bxSaved:(n,e)=>`分成 ${n} 季，共 ${e} 集`,bxCleared:"不分季了",
  bxNeed2:"至少要選兩部",bxMerged:(n,ti)=>`${n} 部合成一盒：${ti}`,bxMerge:"合併成書盒",nfSd:n=>`分季日期 ${n} 季`,
@@ -1120,7 +1139,7 @@ const TR={title:"存檔點",
  discarded:"未儲存空白紀錄",
  addCover:"＋ 加上封面",
  changeCover:"更換封面",
- coverHint:"也可以在這裡直接貼上圖片，或把圖片拖到 Gallery 的卡片上。",
+ coverHint:"貼上/匯入封面圖",
  coverSaved:"封面換好了",
  coverFail:"這張圖片讀不出來，換一張試試。",
  year:"年份",
@@ -1480,21 +1499,41 @@ async function setCover(id,file){const b=await shrink(file);if(!b)return toast(t
  const o=CV.get(id);if(o)URL.revokeObjectURL(o);CV.set(id,URL.createObjectURL(b));render();if(peekId===id)renderPeek();toast(t("coverSaved"))}
 /* 海報資料夾：選自己電腦裡的資料夾，照檔名開頭的編號對進作品。170.jpg、170 揭密日.jpg 都對到 170；202-3.jpg 是書盒第 3 季。
    資料夾的圖優先，蓋過自動抓的封面；上次從資料夾放的、這次資料夾裡沒有了，就拿掉，之後按找封面可以補回自動抓的 */
-function pfPick(){const i=document.createElement("input");i.type="file";i.multiple=true;i.accept="image/*";i.setAttribute("webkitdirectory","");i.webkitdirectory=true;
- i.addEventListener("change",()=>{const fs=[...(i.files||[])];if(fs.length)pfLoad(fs)});i.click()}
-async function pfLoad(fs){const old=D.posters||{},byNo=new Map(D.items.map(i=>[+i.no,i])),seen={},bad=[];let put=0,same=0,gone=0;
+/* 海報匯入視窗：先說檔名規則，再選資料夾或選圖片；也可以把資料夾或圖片直接拖進視窗 */
+const pfm=$("#pfm");
+function pfOpen(){pfm.querySelector(".pfbox").innerHTML=`<div class="ptop"><span class="w5" id="pft">${tx(t("pfMenu"))}</span><button class="qaxb" data-pfx title="${esc(t("closeW"))}" aria-label="${esc(t("closeW"))}">${ico("close",t("closeW"))}</button></div>
+ <div class="pfd" data-pfdrop><p>${tx(t("pfRule"))}</p>
+ <table class="pft"><tr><td><code>170.jpg</code></td><td>${tx(t("pfEx1"))}</td></tr><tr><td><code>170 揭密日.jpg</code></td><td>${tx(t("pfEx2"))}</td></tr><tr><td><code>202-3.jpg</code></td><td>${tx(t("pfEx3"))}</td></tr></table>
+ <p class="meta">${tx(t("pfNote"))}</p>
+ <div class="pfb"><button class="qabt" data-pfdir>${tx(t("pfDir"))}</button><button class="qabt" data-pffile>${tx(t("pfFile"))}</button><span class="meta">${tx(t("pfDrag"))}</span></div></div>`;
+ pfm.classList.add("open")}
+function pfClose(){pfm.classList.remove("open")}
+function pfPick(dir){const i=document.createElement("input");i.type="file";i.multiple=true;if(dir){i.webkitdirectory=true;i.setAttribute("webkitdirectory","");i.setAttribute("directory","")}else i.accept="image/*";
+ i.style.display="none";document.body.appendChild(i);
+ i.addEventListener("change",()=>{const fs=[...(i.files||[])];i.remove();if(fs.length){pfClose();pfLoad(fs,dir)}});i.click()}
+/* 拖進來的：有資料夾就整個讀進來（含子資料夾），當成選了整個資料夾；只有圖片就只加這幾張 */
+async function pfDropFiles(dt){const items=[...(dt.items||[])],ents=items.map(x=>x.webkitGetAsEntry&&x.webkitGetAsEntry()).filter(Boolean);
+ if(!ents.length)return{fs:[...(dt.files||[])],dir:false};const fs=[];let dir=false;
+ const walk=async e=>{if(e.isFile){await new Promise(r=>e.file(f=>{fs.push(f);r()},()=>r()))}else if(e.isDirectory){dir=true;const rd=e.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r,()=>r([])));for(const c of batch)await walk(c)}while(batch.length)}};
+ for(const e of ents)await walk(e);return{fs,dir}}
+pfm.addEventListener("click",e=>{const x=e.target;if(x===pfm||x.closest("[data-pfx]"))return pfClose();if(x.closest("[data-pfdir]"))return pfPick(true);if(x.closest("[data-pffile]"))return pfPick(false)});
+pfm.addEventListener("dragover",e=>{e.preventDefault();const d=pfm.querySelector("[data-pfdrop]");if(d)d.classList.add("on")});
+pfm.addEventListener("dragleave",e=>{if(e.target===pfm||!pfm.contains(e.relatedTarget)){const d=pfm.querySelector("[data-pfdrop]");if(d)d.classList.remove("on")}});
+pfm.addEventListener("drop",async e=>{e.preventDefault();const{fs,dir}=await pfDropFiles(e.dataTransfer);if(fs.length){pfClose();pfLoad(fs,dir)}});
+/* full：選的是整個資料夾，上次從資料夾放、這次沒有的封面拿掉；只選幾張圖時只加這幾張，別的不動 */
+async function pfLoad(fs,full){const old=D.posters||{},byNo=new Map(D.items.map(i=>[+i.no,i])),seen=full?{}:{...old},bad=[];let put=0,same=0,gone=0;
  const img=fs.filter(f=>/\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name)&&!f.name.startsWith("."));
  toast(t("pfWait",img.length));
  for(const f of img){const base=f.name.replace(/\.[^.]+$/,""),m=base.match(/^\s*0*(\d+)(?:\s*-\s*(\d+))?(?!\d)/),it=m&&byNo.get(+m[1]);
   if(!it){bad.push(f.name);continue}let key=it.id;
   if(m[2]){const n=+m[2];if(!isBox(it)||n<1||n>it.seasons.length){bad.push(f.name);continue}key=it.id+"#s"+n}
-  if(seen[key]){bad.push(f.name);continue}
+  if(seen[key]&&(full||seen[key]!==old[key])){bad.push(f.name);continue}
   const sig=f.name+"|"+f.size+"|"+f.lastModified;
   if(old[key]===sig&&CV.has(key)){seen[key]=sig;same++;continue}
   const b=await shrink(f);if(!b){bad.push(f.name);continue}seen[key]=sig;
   try{if(idb)idb.transaction("c","readwrite").objectStore("c").put(b,key)}catch(e){}
   const o=CV.get(key);if(o&&String(o).startsWith("blob:"))URL.revokeObjectURL(o);CV.set(key,URL.createObjectURL(b));put++}
- for(const k of Object.keys(old))if(!seen[k]&&CV.has(k)){delCover(k);gone++}
+ if(full)for(const k of Object.keys(old))if(!seen[k]&&CV.has(k)){delCover(k);gone++}
  D.posters=seen;save();render();if(peekId)renderPeek();
  toast(t("pfDone",put,same,gone,bad))}
 function delCover(id){try{if(idb)idb.transaction("c","readwrite").objectStore("c").delete(id)}catch(e){}const o=CV.get(id);if(o)URL.revokeObjectURL(o);CV.delete(id)}
@@ -1664,7 +1703,7 @@ async function openMainMenu(anchor){
  const col=(k,ic,j,x,more="")=>`<div class="ioc"><div class="ioh">${ico(ic)}<span>${tx(t(k))}</span></div><button class="mi" data-a="${j}">JSON</button><button class="mi" data-a="${x}">Excel</button>${more}</div>`;
  const el=mkPop(`<div class="iog">${col("exM","exp","exj","exx")}${col("imM","imp","imj","imx",`<button class="mi" data-a="imn">${tx(t("nfMenu"))}</button><button class="mi" data-a="imp">${tx(t("pfMenu"))}</button>`)}</div>`);place(el,anchor.getBoundingClientRect(),false,anchor);
  const a=await new Promise(res=>{el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){closePops();res(b.dataset.a)}})});if(!a)return;
- if(a==="imn")return nfImport();if(a==="imp")return pfPick();if(a==="exj")exportJSON();else if(a==="exx")exportXlsx();else if(a==="imj")importJSON();else if(a==="imx")importXlsx()}
+ if(a==="imn")return nfImport();if(a==="imp")return pfOpen();if(a==="exj")exportJSON();else if(a==="exx")exportXlsx();else if(a==="imj")importJSON();else if(a==="imx")importXlsx()}
 
 
 /* 觀看紀錄：依完成時間統計，可以切年份 */
@@ -2705,7 +2744,85 @@ $("#pills").addEventListener("click",e=>{
  if(e.target.closest("[data-unf]")){const u=rows(V()).filter(unfinished).concat(D.items.filter(unfinished));const cur=u.findIndex(i=>i.id===peekId);const nx=u.find((i,n)=>n>cur&&i.id!==peekId)||u[0];if(nx)openPeek(nx.id);return}});
 /* 右下角的 ＋ 依所在頁面決定要新增什麼 */
 const fabKind=()=>STATS!=null?"work":V().id==="ip"?"ip":"work";
-function fabNew(){const k=fabKind();if(k==="ip")return newIP();const it=newItem();if(it&&V().type==="gallery")BK=it.id}
+function fabBlank(){const it=newItem();if(it&&V().type==="gallery")BK=it.id}
+function fabNew(){const k=fabKind();if(k==="ip")return newIP();qaOpen()}
+/* 快速加入：打片名，同時到 AniList（動畫）和 TVmaze（影集）找；打中文時先到中文維基把片名對成日文、英文再找。
+   點「加入」就建一部，能帶的欄位（原文名稱、類別、播出形式、集數、上映時間、地區、平台、封面）都帶進來；看完的日期和評分不填 */
+let QA=null;const qam=$("#qam");
+const QA_ST=["未開始","進行中","已完成"],QA_REG={JP:"日本",TW:"台灣",KR:"韓國",US:"美國",GB:"英國",CN:"中國",HK:"香港"},QA_EU=new Set(["FR","DE","ES","IT","SE","DK","NO","FI","NL","BE","IE","PL","AT","CH","PT","IS","CZ"]);
+const qaOpt=(k,v)=>v&&P(k)&&P(k).o.some(o=>o[0]===v)?v:"";
+const qaHan=s=>/[一-鿿]/.test(s)&&!KANA.test(s);
+const qaSame=(a,b)=>a&&b&&cvNorm(cvBase(a))===cvNorm(cvBase(b));
+const qaHave=names=>D.items.find(i=>[i.orig,i.title].some(x=>names.some(n=>qaSame(x,n))));
+function qaOpen(){if(peekId)closePeek();QA={q:"",st:"未開始",res:null,busy:false,seq:0,added:{}};
+ qam.querySelector(".qabox").innerHTML=`<div class="ptop"><span class="w5" id="qat">${tx(t("qaT"))}</span><button class="qaxb" data-qax title="${esc(t("closeW"))}" aria-label="${esc(t("closeW"))}">${ico("close",t("closeW"))}</button></div>
+ <div class="qaf"><input class="qaq" type="search" placeholder="${esc(t("qaPh"))}" aria-label="${esc(t("qaPh"))}"><button class="qago" data-qago title="${esc(t("qaGo"))}" aria-label="${esc(t("qaGo"))}">${ico("search",t("qaGo"))}</button></div>
+ <div class="qast"></div><div class="qar"></div><div class="qafoot"></div>`;
+ qaRes();qam.classList.add("open");setTimeout(()=>qam.querySelector(".qaq").focus(),30)}
+function qaClose(){qam.classList.remove("open");QA=null;render()}
+function qaRes(){if(!QA)return;const st=qam.querySelector(".qast"),r=qam.querySelector(".qar"),ft=qam.querySelector(".qafoot");
+ st.innerHTML=`<span class="meta">${tx(t("qaAs"))}</span>`+QA_ST.map(s=>`<button class="qas${QA.st===s?" on":""}" data-qas="${s}" aria-pressed="${QA.st===s}">${stag(s)}</button>`).join("");
+ const btn=(key,names,inner)=>{const id=QA.added[key];if(id&&find(id))return`<button data-qaopen="${esc(id)}">${tx(t("qaOpenIt"))}</button>`;const h=qaHave(names);
+  return (h?`<button class="qahv" data-qaopen="${esc(h.id)}" title="${esc(t("qaHaveT"))}">${tx(t("qaHave",pad(h.no)))}</button>`:"")+inner};
+ const row=(img,title,sub,btns)=>`<div class="qai"><span class="lkc">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt">${title}</span><span class="meta">${tx(sub)}</span></span><span class="qab">${btns}</span></div>`;
+ let h="";
+ if(QA.busy)h=`<p class="meta qam">${tx(t("lkBusy"))}</p>`;
+ else if(QA.res){const{al,tv,wk}=QA.res;
+  if(al.length)h+=`<div class="qag"><p class="meta">${tx(t("qaAl"))}</p>${al.map((x,i)=>row(x.img,tx(x.title)+(x.f.orig&&x.f.orig!==x.title?` <span class="sf qao"${KANA.test(x.f.orig)?' lang="ja"':""}>${txo(x.f.orig)}</span>`:""),[x.f.fmt,(x.f.release||"").slice(0,4),x.f.eps?t("lkEps",x.f.eps):"",x.f.credits].filter(Boolean).join(" · "),btn("a"+i,[x.f.orig,x.title],`<button data-qaadd="a:${i}">${tx(t("qaAdd"))}</button>`))).join("")}</div>`;
+  if(tv.length)h+=`<div class="qag"><p class="meta">${tx(t("qaTv"))}</p>${tv.map((x,i)=>row(x.img,tx(x.title)+(x.f.orig!==x.title?` <span class="sf qao">${txo(x.f.orig)}</span>`:""),[x.f.kind,(x.f.release||"").slice(0,4),x.net,x.f.region].filter(Boolean).join(" · "),btn("t"+i,[x.f.orig,x.title],`<button data-qaadd="t:${i}">${tx(t("qaAdd"))}</button>`))).join("")}</div>`;
+  if(wk.length)h+=`<div class="qag"><p class="meta">${tx(t("qaWk"))}</p>${wk.map((x,i)=>row(x.img,tx(x.title),[x.en,x.ja].filter(Boolean).join(" · "),btn("w"+i,[x.title,x.en,x.ja].filter(Boolean),["電影","影集","動畫","紀錄片"].map(k=>`<button data-qaadd="w:${i}:${k}">${tx(k)}</button>`).join("")))).join("")}</div>`;
+  if(!al.length&&!tv.length&&!wk.length)h=`<p class="meta qam">${tx(QA.err?t("lkFail"):t("lkNone"))}</p>`}
+ else h=`<div class="qam"><p>${tx(t("qaHint"))}</p><p class="qawn"><span class="wm">!</span>${tx(t("qaWarn"))}</p></div>`;
+ r.innerHTML=h;
+ const q=QA.q.trim();
+ ft.innerHTML=`<div class="qarw">${q?`<span class="meta">${tx(t("qaRaw",q))}</span>${["動畫","影集","電影","紀錄片"].map(k=>`<button class="qabt" data-qaraw="${k}">${tx(k)}</button>`).join("")}`:""}</div>`+`<button class="qabt qabl" data-qablank>${ico("plus",t("qaBlank"))}<span>${tx(t("qaBlank"))}</span></button>`}
+async function qaWiki(q){const r=await wikiQ("zh.wikipedia.org",{action:"query",generator:"search",gsrsearch:q,gsrlimit:"5",gsrnamespace:"0",prop:"langlinks|pageimages|info",lllimit:"max",piprop:"original",inprop:"varianttitles",redirects:"1"});
+ return((r&&r.query&&r.query.pages)||[]).sort((a,b)=>(a.index||0)-(b.index||0)).map(pg=>{const ll=l=>{const x=(pg.langlinks||[]).find(y=>y.lang===l);return x?cvParen(x.title):""};
+  return{title:cvParen((pg.varianttitles&&pg.varianttitles["zh-tw"])||pg.title),ja:ll("ja"),en:ll("en"),img:pg.original&&!/\.svg$/i.test(pg.original.source)?pg.original.source:""}})}
+async function qaAl(qs){const out=[];for(const q of qs){try{for(const m of await alSearch(q))if(!out.some(o=>o.m.id===m.id))out.push({m})}catch(e){}if(out.length>=6)break}return out.slice(0,6)}
+async function qaTv(qs){const out=[];for(const q of qs){try{for(const x of (await cvJSON("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(q),undefined,1))||[])if(x.show&&!out.some(o=>o.sh.id===x.show.id))out.push({sh:x.show})}catch(e){}if(out.length>=6)break}return out.slice(0,6)}
+async function qaRun(){const q=QA.q.trim();if(!q)return;const my=++QA.seq;QA.busy=true;QA.err=false;QA.added={};qaRes();
+ const han=qaHan(q);let wk=[];if(han)try{wk=await qaWiki(q)}catch(e){QA.err=true}
+ if(!QA||my!==QA.seq)return;
+ const[al0,tv0]=await Promise.all([qaAl([q,...wk.map(w=>w.ja).filter(Boolean)].slice(0,3)),qaTv([q,...wk.map(w=>w.en).filter(Boolean)].slice(0,3))]);
+ if(!QA||my!==QA.seq)return;const used=new Set();
+ const zh=(names,key)=>{const i=wk.findIndex(w=>names.some(n=>w[key]&&cvDice(w[key],n)>=.85));if(i<0)return null;used.add(i);return wk[i].title};
+ const al=al0.map(({m})=>{const f=alFill(m),z=zh([m.title.native,m.title.romaji].filter(Boolean),"ja");return{m,f,title:z||(han?q:f.orig),img:m.coverImage&&m.coverImage.medium,big:m.coverImage&&(m.coverImage.extraLarge||m.coverImage.medium)}});
+ const tv=tv0.map(({sh})=>{const c=(sh.network&&sh.network.country)||(sh.webChannel&&sh.webChannel.country)||null,cc=c&&c.code,net=(sh.webChannel&&sh.webChannel.name)||(sh.network&&sh.network.name)||"";
+  const kind=sh.type==="Documentary"?"紀錄片":sh.type==="Animation"&&(sh.language==="Japanese")?"動畫":"影集",z=zh([sh.name],"en");
+  const f={kind,orig:sh.name,release:sh.premiered||"",region:cc?QA_REG[cc]||(QA_EU.has(cc)?"歐洲":"其他"):"",platforms:[net].filter(x=>qaOpt("platforms",x)),fmt:kind==="動畫"?"TVアニメ":""};
+  return{sh,f,net,title:z||(han?q:sh.name),img:sh.image&&(sh.image.medium||sh.image.original),big:sh.image&&(sh.image.original||sh.image.medium)}});
+ QA.res={al,tv,wk:wk.filter((_,i)=>!used.has(i))};QA.busy=false;qaRes()}
+function qaMake(f){const no=Math.max(0,...D.items.map(i=>i.no||0))+1;
+ const it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),no,kind:"動畫",fmt:"",region:"",title:"",orig:"",pos:"本番",season:"非當季",status:QA?QA.st:"未開始",start:"",end:"",release:"",rating:null,platforms:[],series:[],ep:null,eps:null,credits:"",note:""};
+ for(const[k,v]of Object.entries(f)){if(v==null||v==="")continue;if(k==="platforms"){it.platforms=v.filter(x=>qaOpt("platforms",x));continue}const p=P(k);if(p&&OPTT.includes(p.t)&&!p.o.some(o=>o[0]===v))continue;it[k]=v}
+ if(it.kind==="動畫"&&!it.fmt)it.fmt="TVアニメ";if(noFmt(it))it.fmt="";
+ if(it.status==="已完成"&&+it.eps>0)it.ep=+it.eps;
+ snap();D.items.push(it);save();render();return it}
+async function qaAdd(key){const[g,i,k]=key.split(":"),x=QA.res&&QA.res[{a:"al",t:"tv",w:"wk"}[g]][+i];if(!x)return;let it;
+ if(g==="a"){const f=x.f;it=qaMake({...f,title:x.title,eps:f.eps||null})}
+ else if(g==="t")it=qaMake({...x.f,title:x.title});
+ else it=qaMake({title:x.title,kind:k,fmt:k==="動畫"?"TVアニメ":""});
+ const id=it.id,st=QA.st;QA.added[g+i]=id;qaRes();toast(t("qaDone",it.title),true);
+ /* 封面和每季集數在背景補，補完重畫 */
+ try{if(g==="a"&&x.big)await cvSave(id,x.big);
+  else if(g==="w"&&x.img)await cvSave(id,x.img);
+  else if(g==="t"){const sh=x.sh,ss=(await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/seasons`)||[]).filter(s=>s.number>0&&(s.episodeOrder>0||s.premiereDate)).sort((a,b)=>a.number-b.number);
+   let eps=ss.map(s=>s.episodeOrder||0);if(eps.some(n=>!n)){const all=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/episodes`)||[];eps=ss.map(s=>s.episodeOrder||all.filter(e=>e.season===s.number&&e.type!=="insignificant_special").length)}
+   const cur=find(id);if(cur&&eps.length===1&&eps[0]>0){cur.eps=eps[0];if(st==="已完成")cur.ep=eps[0];save()}
+   if(cur&&eps.length>=2){await bxApplyTv(id,{sh,ss,eps},{mainCover:"always"});const b=find(id);if(b&&isBox(b)){b.bxcv=3;if(st==="已完成"){const c0=bxCounts(b);for(let n=1;n<=b.seasons.length;n++)bxSetW(b,n,new Set(Array.from({length:+b.seasons[n-1]||0},(_,e)=>e+1)));b.cur=[b.seasons.length,+b.seasons[b.seasons.length-1]||0];bxSync(b,c0);b.ep=bxTot(b)}save()}}
+   else if(x.big&&!CV.get(id))await cvSave(id,x.big)}}catch(e){}
+ render();if(QA)qaRes()}
+qam.addEventListener("click",e=>{const x=e.target;if(!QA)return;
+ if(x===qam||x.closest("[data-qax]"))return qaClose();
+ const s=x.closest("[data-qas]");if(s){QA.st=s.dataset.qas;return qaRes()}
+ if(x.closest("[data-qago]")){QA.q=qam.querySelector(".qaq").value;return qaRun()}
+ const a=x.closest("[data-qaadd]");if(a){a.disabled=true;return qaAdd(a.dataset.qaadd)}
+ const o=x.closest("[data-qaopen]");if(o){const id=o.dataset.qaopen;qaClose();if(V().type==="gallery")BK=id;return openPeek(id)}
+ const w=x.closest("[data-qaraw]");if(w){const k=w.dataset.qaraw,it=qaMake({title:QA.q.trim(),kind:k,fmt:k==="動畫"?"TVアニメ":""});qaClose();if(V().type==="gallery")BK=it.id;return openPeek(it.id)}
+ if(x.closest("[data-qablank]")){qaClose();return fabBlank()}});
+qam.addEventListener("input",e=>{if(e.target.matches(".qaq")&&QA){QA.q=e.target.value;qaRes()}});
+qam.addEventListener("keydown",e=>{if(e.target.matches(".qaq")){if(e.key==="Enter"){e.preventDefault();QA.q=e.target.value;qaRun()}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();qaClose()}}});
 $("#bn").onclick=fabNew;
 let IPNEW=null;
 function newIP(){const p=P("series"),base=t("ipNew");let n=base,i=2;while(p.o.some(o=>o[0]===n))n=base+" "+i++;
@@ -2886,7 +3003,7 @@ document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 out.addEventListener("wheel",e=>{const sh=e.target.closest&&e.target.closest("[data-shelf]");if(!sh||e.target.closest(".bki")||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
  const max=sh.scrollWidth-sh.clientWidth;if(max<=0)return;e.preventDefault();sh.scrollLeft+=e.deltaY},{passive:false});
 document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
- if(e.key==="Escape"){if(POPS.length)return closePops("cancel");if(peekId&&peek.querySelector(".pxp.open")){e.preventDefault();return togglePx(null)}if(STATS!=null&&!peekId&&!$("#ipm").classList.contains("open")&&!$("#help").classList.contains("open")&&!POPS.length){return closeStats()}if($("#ipm").classList.contains("open")){const ni=$("#ipbox [data-ipname]");if(ni&&!ipRename(ni.value))return;$("#ipm").classList.remove("open");return ipLeave()}if($("#help").classList.contains("open"))return $("#help").classList.remove("open");if(typing)return e.target.blur();if(SEL.size){SEL.clear();return render()}if(peekId)return closePeek();return}
+ if(e.key==="Escape"){if(POPS.length)return closePops("cancel");if(qam.classList.contains("open"))return qaClose();if(pfm.classList.contains("open"))return pfClose();if(peekId&&peek.querySelector(".pxp.open")){e.preventDefault();return togglePx(null)}if(STATS!=null&&!peekId&&!$("#ipm").classList.contains("open")&&!$("#help").classList.contains("open")&&!POPS.length){return closeStats()}if($("#ipm").classList.contains("open")){const ni=$("#ipbox [data-ipname]");if(ni&&!ipRename(ni.value))return;$("#ipm").classList.remove("open");return ipLeave()}if($("#help").classList.contains("open"))return $("#help").classList.remove("open");if(typing)return e.target.blur();if(SEL.size){SEL.clear();return render()}if(peekId)return closePeek();return}
  if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();return undo()}
  if(typing||e.metaKey||e.ctrlKey||e.altKey||POPS.length)return;
  if(e.key==="/"){e.preventDefault();$("#bq").click()}

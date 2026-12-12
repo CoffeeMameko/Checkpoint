@@ -78,7 +78,6 @@ h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,56px);letter-spacing:-.03
 .sb:hover b{color:var(--wal)}.sb b{transition:color .15s linear}.sb[aria-pressed=true]{background:var(--surf);box-shadow:inset 0 -1px 0 var(--ink)}
 .sb b{font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1}
 .now{overflow:hidden;position:relative}.nwt{display:flex;width:max-content}.now.run .nwt{will-change:transform}
-@keyframes nowroll{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,50%)))}}
 .now.run{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent)}
 @media(prefers-reduced-motion:reduce){.now{overflow-x:auto}}
 .nw{flex:none;min-width:200px;height:92px;display:flex;flex-direction:column;justify-content:space-between;padding:12px 0;margin-right:72px;transition:color .15s linear}
@@ -133,7 +132,7 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 /* 觀看狀態、正在觀看的右緣對齊標題 logo 的右緣；logo 寬 = 高 × 442.41/123.38 */
 #stband .stl,#nowband .stl{width:min(100%,calc(clamp(42px,5.6vw,68px) * 3.5857));justify-content:flex-end;text-align:right}
 /* 總表的格線淡一點 */
-.tbl td{border-bottom-color:color-mix(in srgb,var(--ink) 5.5%,transparent)}.tbl th{border-bottom-color:color-mix(in srgb,var(--ink) 16%,transparent)}.pend::after{background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.tbl td{border-bottom-color:color-mix(in srgb,var(--ink) 5.5%,transparent)}.tbl th{border-bottom-color:color-mix(in srgb,var(--ink) 16%,transparent)}
 /* 總表：滑過的那列，底線像分頁那條一樣滑過去 */
 .tw{position:relative}.rind{position:absolute;left:0;top:0;height:1px;background:var(--wal);pointer-events:none;z-index:5;opacity:0;transition:opacity .15s linear}
 .rind.go{transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),opacity .15s linear}.tw td[data-k]:hover{box-shadow:none}
@@ -141,14 +140,13 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .rgs .lane.rl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;column-gap:16px;width:100%;height:auto;padding:30px var(--gx) 14px;text-align:left;border-top:1px solid var(--r1);color:inherit}
 .rgs:first-child .lane.rl{border-top:0}
 .rl .rn{font-family:var(--num);font-style:italic;font-weight:300;font-size:56px;line-height:.78;letter-spacing:-.03em;min-width:.9em;transition:color .18s ease}
-.rl .rlm{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);padding-bottom:1px}
+.rl .rlm{display:flex;flex-direction:column;gap:4px;color:var(--mute);padding-bottom:1px}
 .rl .rlm b{font-weight:400;font-size:14px;color:var(--ink)}.rl .rlm{font-size:13px}
 .rl .rtg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);padding-bottom:1px;transition:color .18s ease}
 .rl .rch{display:inline-block;transition:transform .2s ease}.rl .rch.up{transform:rotate(180deg)}
 .rl:hover .rn,.rl:hover .rtg{color:var(--wal)}
 @media(max-width:760px){.rl .rn{font-size:44px}.rgs .lane.rl{padding-top:24px}}
 /* 找封面 */
-.iocv{border-top:1px solid var(--r1);padding:4px 0}.iocv .mi{display:flex;align-items:center;gap:8px;width:100%}.iocv .ic{width:14px;height:14px}
 .cvbox{max-width:560px}.cvbox p{font-size:14px;line-height:1.7;margin:16px 0 0}
 .cvbar{height:2px;background:var(--r1);margin:18px 0 8px;overflow:hidden}.cvbar i{display:block;height:100%;background:var(--wal);transition:width .3s linear}
 .cvnow{font-size:13px;color:var(--mute);min-height:20px;display:flex;align-items:baseline;gap:16px}.cvnt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cvnc{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.cvnp{display:inline-block;min-width:4.2em;text-align:right;margin-left:12px}
@@ -191,18 +189,15 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .bxo{position:absolute;left:0;right:0;bottom:0;height:44px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(10,13,22,.92);border-top:1px solid var(--wal);font-size:12px;white-space:nowrap}
 .bxo b{font-weight:400;color:var(--wal)}.bxo span{color:var(--mute)}
 .bx .bkb{position:relative;z-index:1}
-.bxcap{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;background:rgba(6,9,19,.78)}
-.bxw{display:flex;align-items:baseline;gap:10px;margin-top:10px}
-.bxbig{font-family:var(--num);font-size:40px;line-height:1}
+.bxw{display:flex;gap:10px;margin-top:10px}
 .bxpm{margin-left:auto;display:flex;gap:6px}.bxw .bxct{margin-left:auto}.bxct+.bxpm{margin-left:4px}.bxct+.bxpm:empty{display:none}
 .epn{font-family:var(--num);font-style:normal;font-weight:400;font-size:30px;line-height:1;letter-spacing:.01em;white-space:nowrap;font-feature-settings:"lnum";font-variant-numeric:lining-nums tabular-nums}.bxpm .nwp{margin:0}
 .bxg{display:flex;gap:2px;height:5px;margin-top:8px;flex:none}
 .bxg span{position:relative;background:color-mix(in srgb,var(--ink) 8%,transparent)}.bxg i{position:absolute;left:0;top:0;bottom:0;background:var(--wal)}
 .bxl2{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--s) 16%,transparent)}
-.bxr{display:grid;grid-template-columns:30px 26px 1fr auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--s) 16%,transparent);font-size:13px}
+.bxr{display:grid;grid-template-columns:30px 26px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}
 .bxr.on{color:var(--wal)}.bxr.todo{color:var(--mute)}.bxr.todo .bxth img{opacity:.45}
 .bxr>span:nth-child(3),.bxr>.meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bxth{width:26px;height:38px;background:var(--p);overflow:hidden}.bxth img{width:100%;height:100%;object-fit:cover;display:block}
-.bxpk .bxhint{margin:0 0 10px;line-height:1.7}
 .bxeps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .bxe{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:58px;height:56px;border:1px solid var(--r1);background:color-mix(in srgb,var(--ink) 3%,transparent);cursor:text}
 .bxe:focus-within{border-color:var(--wal)}
@@ -220,7 +215,6 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .bxo .sxp{font-size:13px;color:var(--wal)}
 .sxp{white-space:nowrap}.srx .sxp{font-size:13px;color:var(--mute)}
 .nwd{display:inline-flex;align-items:baseline;gap:5px}.nw .nwd{display:inline;white-space:nowrap}.pico{width:.62em;height:.73em;fill:currentColor;align-self:baseline;transform:translateY(.02em)}
-.bxnone{font-size:15px;color:var(--mute)}
 .bxw{align-items:baseline}.bxw>.meta{white-space:nowrap}
 /* 一季的編輯視窗 */
 .sed{padding:16px 18px;gap:0}
@@ -230,7 +224,6 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .sedn{font-size:22px;color:var(--wal)}
 .sedr{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--r1)}
 .sedr .pin{width:100%;border:0;border-bottom:1px solid transparent;padding:6px 0;background:none}.sedr .pin:focus{border-bottom-color:var(--wal)}
-.sedep{display:flex;align-items:baseline;gap:6px}.sedep .pin{width:60px}
 .sedgh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px}.sedgb{display:flex;gap:6px}
 .sedgx{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;font-size:12px;color:var(--mute);border:1px solid var(--r3)}.sedgx:hover{color:var(--wal);border-color:var(--wal)}.sedgx.on{color:var(--paper);background:var(--wal);border-color:var(--wal)}
 .sedg{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;padding-bottom:12px;border-bottom:1px solid var(--r1)}
@@ -325,7 +318,7 @@ button.plc{cursor:pointer}button.plc:hover,.plc.on{outline:1px solid var(--ink);
 /* table */
 .tw{overflow-x:auto}
 .tbl{border-collapse:collapse;width:max-content;min-width:100%}
-.tbl th{cursor:default!important;height:40px;vertical-align:bottom;padding:0 14px 8px 0;font-size:11px;font-weight:400;color:var(--mute);text-align:left;white-space:nowrap;border-bottom:1px solid var(--r3);background:var(--paper);cursor:pointer;user-select:none}
+.tbl th{cursor:default!important;height:40px;vertical-align:bottom;padding:0 14px 8px 0;font-size:11px;font-weight:400;color:var(--mute);text-align:left;white-space:nowrap;border-bottom:1px solid var(--r3);background:var(--paper);user-select:none}
 .tbl th:hover{color:var(--wal)}
 .tbl td{height:48px;vertical-align:top;padding:13px 14px 12px 0;border-bottom:1px solid var(--r1);background:var(--paper);cursor:pointer;font-size:14px}
 .cv{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;line-height:1.45}
@@ -422,7 +415,6 @@ body:not(.vst) #stband .sb b{font-size:17px;letter-spacing:-.01em;color:var(--mu
 .bkl{margin-top:14px;display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--s) 16%,transparent)}
 .bkr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--s) 16%,transparent);font-size:14px}
 .bkr>span:last-child{display:flex;flex-wrap:wrap;gap:4px 8px;min-width:0}.bkr>span:last-child>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.bkopen{margin-top:auto;align-self:flex-start}
 
 @media(max-width:760px){.bkf{display:none}.bk.on{width:min(340px,calc(100vw - 2*var(--gx)))}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:1px;background:var(--r1);border:1px solid var(--r1)}
@@ -473,10 +465,6 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane,.bk,.gc,.sr,
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:square}
 .tb .ic,.fb .ic,.tbtn .ic{display:block}.fb.ico{width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}.fb.ico .ic{width:21px;height:21px;stroke-width:1.15}
 .hd .in{position:relative}.hhelp{position:absolute;top:14px;right:calc(var(--gx) - 12px);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.hhelp:hover{color:var(--wal)}.hhelp .ic{width:22px;height:22px;stroke-width:1.2;display:block}
-.dte{padding:4px 0 12px}.dtr{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;padding:0 0 0 12px}.dtr .pki{border-bottom:1px solid var(--r1)}.dtr .pki:disabled{opacity:.4}
-.dtl{padding:12px 12px 6px}.dtm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--r1);margin:0 12px;border:1px solid var(--r1)}
-.mb{height:34px;background:var(--paper);font:13px Inter,'Noto Sans TC',sans-serif;font-feature-settings:'tnum';text-align:center}.mb:hover{color:var(--wal)}.mb.on{background:var(--ink);color:var(--paper)}
-.dtb{display:flex;align-items:center;gap:8px;padding:14px 12px 0}.dtp{flex:1;font-size:15px}.dtb .lb{height:34px}
 .relb{display:inline-flex;align-items:center;gap:5px;color:var(--wal);font-size:14px;padding:1px 0;white-space:nowrap}.relb:hover span,.relb:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .sg.flash{animation:flash 1.8s linear}@keyframes flash{0%,35%{background:var(--surf)}100%{background:transparent}}
 .pxp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .18s linear}.pxp.open{grid-template-rows:1fr;border-bottom:1px solid var(--r1)}
@@ -487,8 +475,6 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane,.bk,.gc,.sr,
 .chip:hover{border-color:var(--r3)}.chip.on{border-color:var(--wal);background:var(--walbg)}.chip .ck{font-size:12px}.chip.clr{color:var(--mute)}
 .cg{flex-basis:100%;padding-top:4px}.cg:first-child{padding-top:0}
 .pxn{height:34px;border:0;border-bottom:1px solid var(--r3);background:none;font-size:16px;padding:0 4px;flex:1 1 160px;min-width:140px}
-.pxd{display:grid;gap:12px;padding:12px 0 16px 120px;max-width:520px}.pxd label{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}
-.pxd .pki{border-bottom:1px solid var(--r1)}.pxd .pki:disabled{opacity:.4}.pxd .dtm{margin:0}.pxd .dtb{padding:0;justify-content:flex-end}
 
 .tip{position:fixed;z-index:60;pointer-events:none;background:var(--paper);border:1px solid var(--r3);padding:6px 10px;font-size:13px;display:flex;gap:10px;align-items:baseline;max-width:280px;opacity:0;transition:opacity .1s linear}.tip.on{opacity:1}
 .htip{position:fixed;z-index:70;pointer-events:none;background:var(--paper);border:1px solid var(--r3);color:var(--ink);font-size:12px;line-height:1.4;padding:5px 9px;white-space:nowrap;max-width:320px;opacity:0;transform:translateY(3px);transition:opacity .14s ease,transform .14s ease}.htip.on{opacity:1;transform:none}.htip.dn{transform:translateY(-3px)}.htip.dn.on{transform:none}.tip .m{color:var(--wal)}
@@ -533,7 +519,6 @@ footer{padding:28px 0 120px}.ft{border-top:1px solid var(--r1,rgba(127,127,127,.
 .pill,.sb,.tab,.mi,.op,.tbtn,.fb,.lb,.tb,.chip{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}.scrim.on{opacity:1;pointer-events:auto}
 .peek{position:fixed;left:50%;top:50%;z-index:26;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--paper);border:1px solid var(--r3);padding:0 44px 44px;opacity:0;pointer-events:none;transform:translate(-50%,-48%) scale(.99);transition:opacity .22s ease,transform .15s linear}
 .peek.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.peek.full{width:100vw;height:100vh;max-height:100vh;border:0}.peek.full .pwr{max-width:780px;margin:0 auto}
 .ptop{height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--r1);position:sticky;top:0;background:var(--paper);z-index:1}
 .pl{display:flex;gap:2px;align-items:flex-end}
 .tb{font-size:14px;color:var(--mute);height:34px;padding:0 8px;display:flex;align-items:center}
@@ -583,7 +568,7 @@ footer{padding:28px 0 120px}.ft{border-top:1px solid var(--r1,rgba(127,127,127,.
 .tagl{white-space:nowrap;width:max-content}
 .tagl{margin:0;font-size:13px;line-height:1.6;color:var(--mute)}:root{--num:"Cormorant Garamond","Source Serif 4",serif}#figs .fig b,#statsp .hd .fig b{font-family:var(--num);font-style:italic;font-feature-settings:"lnum";font-variant-numeric:lining-nums proportional-nums;font-weight:300;font-size:60px;letter-spacing:-.035em;line-height:.8;padding-right:.06em}
 #figs .fig,#statsp .hd .fig{flex-direction:row;align-items:flex-end;gap:12px}#figs .fig>.meta,#statsp .hd .fig>.meta{padding-bottom:2px;line-height:1.5}#figs .fig b .d{font-family:inherit;letter-spacing:inherit;font-weight:inherit}#statsp .hd h1 .d{font-family:var(--num);font-style:italic;font-feature-settings:"lnum";font-weight:400;font-size:1.12em;letter-spacing:-.03em;padding-right:.04em}#figs .fig>.meta,#statsp .hd .fig>.meta{white-space:nowrap}@media(max-width:760px){#figs .fig b,#statsp .hd .fig b{font-size:40px}#figs .fig,#statsp .hd .fig{gap:8px}}#statsp .hd .fig b .d{letter-spacing:inherit}#statsp .hd .fig .meta .d{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:inherit;letter-spacing:0}.sty{display:flex;gap:6px;flex-wrap:wrap}
-.stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;padding-top:24px;padding-bottom:28px}.stgrid.st3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;padding-top:24px;padding-bottom:28px}
 .stsec h3{font-size:11px;font-weight:400;margin:0 0 14px}
 .stc{display:grid;gap:6px;height:200px;align-items:end;border-bottom:1px solid var(--r3)}
 .stcc{height:100%;display:grid;align-items:end;justify-items:stretch;text-align:center}
@@ -593,7 +578,7 @@ footer{padding:28px 0 120px}.ft{border-top:1px solid var(--r1,rgba(127,127,127,.
 .stbt{height:8px;position:relative}.stbt i{position:absolute;left:0;top:0;bottom:0;background:var(--s)}.stb .m{text-align:right}
 .str2{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:12px;align-items:center;width:100%;height:40px;border-bottom:1px solid var(--r1);font-size:15px;text-align:left}.str2 .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.str2:hover .sn{color:var(--wal)}.str2 .m{text-align:right}
 .stlist{padding-top:24px;padding-bottom:48px;max-width:1000px}.stm2{display:flex;justify-content:space-between;padding:18px 0 6px;border-bottom:1px solid var(--r3)}
-@media(max-width:760px){.stgrid,.stgrid.st3{grid-template-columns:minmax(0,1fr);row-gap:28px}.stc{height:160px}}
+@media(max-width:760px){.stgrid{grid-template-columns:minmax(0,1fr);row-gap:28px}.stc{height:160px}}
 .mbox{max-width:720px;background:var(--paper);border:1px solid var(--r3);padding:0 24px 24px}
 .hbox{max-height:calc(100vh - 80px);overflow-y:auto;max-width:640px}.hbox h3{font-size:15px;font-weight:500;margin:22px 0 6px}.hbox p{margin:0 0 10px;font-size:15px;line-height:1.7;color:var(--ink)}
 #help .hbox h3{font-size:16px;margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--r1)}#help .hbox .ptop+h3{border-top:0;padding-top:0}
@@ -637,7 +622,7 @@ td.wcell{box-shadow:inset 0 -1px 0 var(--warn)}
  .sbl{display:none}.sbc{grid-template-columns:minmax(0,1fr);row-gap:28px}.sch{display:flex;justify-content:space-between;align-items:flex-end;height:40px;padding-bottom:8px;border-bottom:1px solid var(--r3);font-size:14px}.scol{min-height:0}
  .stl{display:none}
  .tbi{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tact{justify-content:flex-end;flex-wrap:wrap}#q{width:120px}
- .chips,.pxd{padding-left:0}
+ .chips{padding-left:0}
  .peek{padding:0 20px 32px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.pr{grid-template-columns:96px minmax(0,1fr)}
  .sr{grid-template-columns:minmax(0,1fr) 78px 36px}.sr .srr{display:block}
  
@@ -887,7 +872,7 @@ const SM={未開始:'<rect class="o" x=".5" y=".5" width="9" height="9"/>',製�
  已完成:'<rect class="f" width="10" height="10"/>',放棄:'<rect class="o" x=".5" y=".5" width="9" height="9"/><path class="o" d="M0 10L10 0"/>'};
 const RI={work:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.6 1 3.6 11M8.4 1l-1 10M1.5 4.2h9.2M1 7.8h9.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
  person:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3.7" r="2.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.6 11.3c.5-2.6 2.3-3.9 4.4-3.9s3.9 1.3 4.4 3.9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'};
-const IC={out:'<path d="M4.5 11.5l7-7M5.5 4.5h6v6"/>',image:'<path d="M2.5 2.5h11v11h-11z"/><path d="M2.5 11l3.5-3.5 3 3 2-2 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/>',exp:'<path d="M8 10.5V2.5M5 5.5l3-3 3 3"/><path d="M2.5 9.5v4h11v-4"/>',imp:'<path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M2.5 9.5v4h11v-4"/>',disk:'<path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11z"/><path d="M5 2.5v3.3h5.4V2.5M4.8 13.5V9.3h6.4v4.2"/>',help:'<path d="M5.3 5.4a2.7 2.7 0 1 1 3.8 2.5c-.7.3-1.1.9-1.1 1.6v.9"/><path d="M8 13.2h.01" stroke-width="2"/>',cvs:'<path d="M8.5 13.5h-6v-11h11v6"/><path d="M2.5 11l3.5-3.5 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/><circle cx="11.5" cy="11.5" r="2.2"/><path d="M13.1 13.1 15 15"/>',search:'<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.6 10.6 14 14"/>',
+const IC={out:'<path d="M4.5 11.5l7-7M5.5 4.5h6v6"/>',exp:'<path d="M8 10.5V2.5M5 5.5l3-3 3 3"/><path d="M2.5 9.5v4h11v-4"/>',imp:'<path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M2.5 9.5v4h11v-4"/>',disk:'<path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11z"/><path d="M5 2.5v3.3h5.4V2.5M4.8 13.5V9.3h6.4v4.2"/>',help:'<path d="M5.3 5.4a2.7 2.7 0 1 1 3.8 2.5c-.7.3-1.1.9-1.1 1.6v.9"/><path d="M8 13.2h.01" stroke-width="2"/>',cvs:'<path d="M8.5 13.5h-6v-11h11v6"/><path d="M2.5 11l3.5-3.5 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/><circle cx="11.5" cy="11.5" r="2.2"/><path d="M13.1 13.1 15 15"/>',search:'<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.6 10.6 14 14"/>',
  more:'<path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.4"/>',plus:'<path d="M8 2.5v11M2.5 8h11"/>'};
 const ico=(n,label)=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[n]}</svg>${label?`<span class="vh">${tx(label)}</span>`:""}`;
 const OPTT=["select","status","multi","relation"];
@@ -939,9 +924,9 @@ const TR={title:"存檔點",
  nfApply:n=>`套用 ${n} 項`,
  nfCancel:"取消",
  nfDone:(a,b,c)=>[a&&`更新 ${a} 部`,b&&`新增 ${b} 部`,c&&`開啟紀錄多了 ${c} 筆`].filter(Boolean).join("、")||"沒有新的紀錄",
- bxNone:"還沒看",bxAll:"看完",bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,bxSeasonCv:n=>`第 ${n} 季`,bxShowCv:"整部劇的封面",bxNoCv:"還沒有封面",bxNow:"・正在看",bxFrom:d=>`${d} 起`,
+ bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,
  bxDone:n=>`看完 ${n} 集`,bxAt:(v,n)=>`${v} / ${n} 集`,bxEps:n=>`${n} 集`,bxMinus:"少一集",
- bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxPeekH0:"分季",bxHint:"填每一季的集數，用逗號隔開。填兩季以上，書架上就會變成書盒。已看集數是從第一季第一集開始算的總數。點下面任一季，可以改那一季的集數、日期、評分和短評。",
+ bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxPeekH0:"分季",
  bxPh:"每季集數，例如 24, 24, 25",bxTv:"從 TVmaze 抓每季集數和封面",bxTvWait:"抓取中…",bxTvNone:"TVmaze 上找不到這部，每季集數要自己填",
  bxTvGot:(nm,y,n,e)=>`照 TVmaze 的 ${nm}${y?`（${y}）`:""}填了 ${n} 季，共 ${e} 集`,bxSaved:(n,e)=>`分成 ${n} 季，共 ${e} 集`,bxCleared:"不分季了",
  bxNeed2:"至少要選兩部",bxMerged:(n,ti)=>`${n} 部合成一盒：${ti}`,bxMerge:"合併成書盒",nfSd:n=>`分季日期 ${n} 季`,
@@ -972,7 +957,6 @@ const TR={title:"存檔點",
  cvStart:"開始",
  cvStop:"停止",
  cvClose:"關閉",
- cvNow:(i,n,s)=>`第 ${i} / ${n} 部　${s}`,
  cvWait:s=>`AniList 要求放慢，等 ${s} 秒再繼續`,
  cvDone:(a,b,c)=>`找到 ${a} 部${c?`，補上 ${c} 季的封面`:""}，${b} 部沒配對到。`,
  cvStopped:(a,b)=>`停止了。目前找到 ${a} 部，還有 ${b} 部沒找。`,
@@ -1084,7 +1068,7 @@ const TR={title:"存檔點",
  stByMonth:"每個月看完幾部",
  stByYear:"每年看完幾部",
  stNoMonth:n=>`另有 ${n} 部只記到年份`,
- stFmt:"播出形式",stKind:"類別",stFmtA:"播出形式（動畫）",s1All:"全部看完",
+ stKind:"類別",stFmtA:"播出形式（動畫）",s1All:"全部看完",
  stPlat:"收看平台",
  stRegion:"地區",
  stRate:"評分分布",
@@ -1108,7 +1092,6 @@ const TR={title:"存檔點",
  bkHint:"把圖片拖到這本書上，就會變成封面",
  dup:"建立副本",
  del:"刪除",
- full:"全頁開啟",
  more:"更多",
  note:"短評",
  notePh:"寫下看完的感想",
@@ -1130,7 +1113,6 @@ const TR={title:"存檔點",
  year:"年份",
  month:"月份",
  day:"日",
- optional:"可不填",
  clearV:"清除",
  doneV:"完成",
  rawDate:"原本寫的是",
@@ -1155,8 +1137,7 @@ const TR={title:"存檔點",
  dsortP:"上映時間",
  ssortP:"觀看狀態",
  helpT:"使用說明",
- moved:(a,b)=>`已把 ${a} 移到 ${b}`,
- range:b=>`${b} 到 ${+b+1}`};
+ moved:(a,b)=>`已把 ${a} 移到 ${b}`};
 
 const $=s=>document.querySelector(s);
 const jc=o=>JSON.parse(JSON.stringify(o));
@@ -1400,7 +1381,6 @@ function bkInfo(it){const box=isBox(it),row=(k,h)=>h?`<div class="bkr"><span cla
 /* Gallery：書架。平常只露出書脊，點到的那本打開，露出封面和資料 */
 let BK;
 function book(it,on){if(isBox(it))return bxBook(it,on);const cv=CV.get(it.id),yr=(String(it.release||"").match(/\d{4}/)||[""])[0],c=colorOf("fmt",it.fmt);
- const row=(k,h)=>h?`<div class="bkr"><span class="meta">${tx(pn(k))}</span><span>${h}</span></div>`:"";
  const face=cv?`<img src="${esc(cv)}" alt="">`:`<span class="bkft sf">${txo(it.orig||it.title||"")}</span><span class="bkfh meta">${tx(t("bkHint"))}</span>`;
  return `<article class="bk k-${c}${on?" on":""}${unfinished(it)?" warn":""}" data-bk="${esc(it.id)}" data-id="${esc(it.id)}" tabindex="0" aria-expanded="${on}" aria-label="${esc(it.title||t("untitled"))}">
  <div class="bksp">${cv?`<img class="bksi" src="${esc(cv)}" alt="">`:""}<span class="bkt w5">${tx(it.title||t("untitled"))}</span><span class="bky m">${yr}</span></div>
@@ -1793,13 +1773,12 @@ function datePad(host,k,init,cb){
   if(sn){const r=document.querySelector(`.sr[data-ptk="${CSS.escape(g.dataset.ptk)}"]`);return openSeasonEd(r||g,g.dataset.id,+sn[1])}openPeek(g.dataset.id)})}
 
 /* create / delete */
-function newItem(over={},mode="peek"){const v=V(),no=Math.max(0,...D.items.map(i=>i.no||0))+1;
+function newItem(){const v=V(),no=Math.max(0,...D.items.map(i=>i.no||0))+1;
  if(peekId)leavePeek();
  const it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),no,kind:"動畫",fmt:"TVアニメ",region:"",title:"",orig:"",pos:"本番",season:"非當季",status:"未開始",start:"",end:"",release:"",rating:null,platforms:[],series:[],ep:null,eps:null,credits:"",note:""};
  for(const f of v.filters){const p=P(f.k);if(!OPTT.includes(p.t)||!f.v||f.v.length!==1||!f.v[0])continue;it[f.k]=p.t==="multi"||p.t==="relation"?[f.v[0]]:f.v[0]}
- Object.assign(it,over);it._d0=Object.fromEntries(NEWK.map(k=>[k,it[k]]));snap();D.items.push(it);save();
- if(mode==="inline"){render();const td=document.querySelector(`tr[data-id="${esc(it.id)}"] td[data-k="title"]`);if(td){td.scrollIntoView({block:"nearest"});openTextEd(td,it,"title",true)}}
- else openPeek(it.id,true);return it}
+ it._d0=Object.fromEntries(NEWK.map(k=>[k,it[k]]));snap();D.items.push(it);save();
+ openPeek(it.id,true);return it}
 function delItems(ids){ids.forEach(delCover);snap();const n=ids.length;D.items=D.items.filter(i=>!ids.includes(i.id));ids.forEach(i=>SEL.delete(i));save();if(peekId&&ids.includes(peekId)){peekId=null;showPeek(false)}render();toast(t("deletedN",n),true)}
 function dupItems(ids){snap();let no=Math.max(0,...D.items.map(i=>i.no||0));const out=[];
  for(const id of ids){const i=find(id);if(!i)continue;const c=jc(i);c.id="n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);c.no=++no;delete c.demo;delete c._d0;D.items.splice(D.items.indexOf(i)+1,0,c);out.push(c)}
@@ -1808,7 +1787,7 @@ function dupItems(ids){snap();let no=Math.max(0,...D.items.map(i=>i.no||0));cons
 /* peek */
 const peek=$("#peek");let snapped=false;
 function leavePeek(){const id=peekId;if(!id)return false;const it=find(id);if(it&&it._d0&&isBlank(it)){D.items=D.items.filter(i=>i!==it);save();toast(t("discarded"));return true}if(it)delete it._d0;return false}
-function showPeek(on){peek.classList.toggle("open",on);if(!on)peek.classList.remove("full");peek.setAttribute("aria-hidden",String(!on));$("#scrim").classList.toggle("on",on);document.body.style.overflow=on?"hidden":""}
+function showPeek(on){peek.classList.toggle("open",on);peek.setAttribute("aria-hidden",String(!on));$("#scrim").classList.toggle("on",on);document.body.style.overflow=on?"hidden":""}
 $("#scrim").addEventListener("click",()=>closePeek());
 function openPeek(id,focus){if(peekId&&peekId!==id)leavePeek();peekId=id;showPeek(true);peek.scrollTop=0;render();renderPeek();
  if(focus)setTimeout(()=>{const x=peek.querySelector(".ptitle");x&&x.focus()},40)}
@@ -1874,9 +1853,7 @@ peek.addEventListener("click",async e=>{const x=e.target;
  if(x.closest("[data-pclose]"))return closePeek();
  if(x.closest("[data-cvup]"))return peek.querySelector("[data-cvfile]").click();
  {const l=x.closest("[data-lk]");if(l)return openLookup(l)}
- if(x.closest("[data-cvdel]")){delCover(peekId);render();return renderPeek()}
  const n=x.closest("[data-pnav]");if(n){const i=ORD.indexOf(peekId)+ +n.dataset.pnav;if(ORD[i])openPeek(ORD[i]);return}
- if(x.closest("[data-pfull]")){peek.classList.toggle("full");return renderPeek()}
  const m=x.closest("[data-pmenu]");if(m){const a=await menu(m,[["cvpick",t("cvPick")],...(CV.get(peekId)?[["cvdel",t("removeCv")]]:[]),["dup",t("dup")],["del",t("del"),"danger"]]);if(a==="cvpick")return openCvPick(m);if(a==="cvdel"){delCover(peekId);render();return renderPeek()}if(a==="dup"){const c=dupItems([peekId]);if(c[0])openPeek(c[0].id)}if(a==="del")delItems([peekId]);return}
  if(x.closest("[data-hst]")){const it=find(peekId);if(it)openPicker(x.closest("[data-hst]"),[it],"status");return}
   {const hk=x.closest("[data-hk]");if(hk){const it=find(peekId);if(it)openPicker(hk,[it],hk.dataset.hk);return}}
@@ -1920,13 +1897,11 @@ const out=$("#out");
 out.addEventListener("click",async e=>{const x=e.target;if(x.matches("input[type=checkbox]"))return;
  if(x.closest("th[data-col],td[data-calc]"))return;
  if(x.closest("[data-clearf]")){V().filters=[];Q="";$("#q").value="";save();return render()}
- const nw=x.closest("[data-new]");if(nw){const v=V(),o={};if(nw.dataset.g!=null&&v.group)o[v.group]=nw.dataset.g;if(nw.dataset.sg!=null&&v.sub)o[v.sub]=nw.dataset.sg;return newItem(o,nw.dataset.new==="inline"?"inline":"peek")}
  const rs=x.closest("[data-rstats]");if(rs)return openStats(+rs.dataset.rstats);
  const sm=x.closest("[data-smore]");if(sm){const v=V();v.expanded=v.expanded||{};v.expanded[sm.dataset.smore]=!v.expanded[sm.dataset.smore];save();return render()}
  const ln=x.closest("[data-lane]");if(ln){const v=V();v.collapsed=v.collapsed||{};v.collapsed[ln.dataset.lane]=!v.collapsed[ln.dataset.lane];save();return render()}
  const rm=x.closest("[data-rowmenu]");if(rm){const id=rm.closest("tr").dataset.id;const a=await menu(rm,[["open",t("openSide")],["dup",t("dup")],["del",t("del"),"danger"]]);
   if(a==="open")openPeek(id);if(a==="dup")dupItems([id]);if(a==="del")delItems([id]);return}
- if(x.closest("[data-open]"))return openPeek(x.closest("tr").dataset.id);
  const ie=x.closest("[data-ipedit]");if(ie)return openIP(ie.dataset.ipedit);
  const jb=x.closest("[data-jump]");if(jb)return jumpIP(jb.dataset.jump);
  const bk=x.closest(".bk[data-bk]");if(bk){const id=bk.dataset.bk;if(x.closest("[data-bkopen]")||(bk.classList.contains("on")&&x.closest(".bkf")))return openPeek(id);if(!bk.classList.contains("on"))return bkSelect(id);if(x.closest(".bksp,.bxs"))return bkClose();return}
@@ -2183,7 +2158,6 @@ const plPill=()=>(D.plays||[]).length?`<button class="pill${STATS==="plays"?" on
    cur 是「最近在看的一集」[季, 集]，書腰上的 SxEy 就是它，可以自己選。sinfo 存每一季自己的資料（上映、開始、完成、評分、短評） */
 const isBox=it=>!!it&&Array.isArray(it.seasons)&&it.seasons.length>=2;
 const bxTot=it=>it.seasons.reduce((a,b)=>a+(+b||0),0);
-const bxBefore=(it,i)=>it.seasons.slice(0,i).reduce((a,c)=>a+(+c||0),0);
 const bxW=(it,n)=>new Set((((it.wx||{})[n])||[]).map(Number).filter(e=>e>=1&&e<=(+it.seasons[n-1]||0)));
 const bxIn=(it,i)=>bxW(it,i+1).size;
 const bxCounts=it=>it.seasons.map((_,i)=>bxIn(it,i));
@@ -2259,14 +2233,13 @@ const BXW=19;
 function bxClip(it){const n=it.seasons.length,pts=["48px 100%"];
  for(let i=0;i<n;i++){const e=+it.seasons[i]||0,p=e?bxIn(it,i)/e*100:0,x0=48+i*BXW,x1=x0+BXW,top=(100-p).toFixed(2)+"%";pts.push(`${x0}px ${top}`,`${x1}px ${top}`)}
  pts.push(`${48+n*BXW}px 100%`);return`polygon(${pts.join(",")})`}
-function bxFace(it,n){const u=CV.get(it.id+"#s"+n)||cvOf(it),own=!!CV.get(it.id+"#s"+n),cur=n===bxCur(it)&&(it.ep||0)>0&&(it.ep||0)<bxTot(it);
+function bxFace(it,n){const u=CV.get(it.id+"#s"+n)||cvOf(it);
  return`${u?`<img src="${esc(u)}" alt="">`:`<span class="bkft sf">${txo(it.orig||it.title||"")}</span>`}`}
 /* 分季清單：每一季一列，點下去編輯那一季 */
 function bxList(it,hl){return it.seasons.map((e0,i)=>{const e=+e0||0,v=bxIn(it,i),done=e>0&&v>=e,on=v>0&&!done,n=i+1,su=CV.get(it.id+"#s"+n),o=bxSi(it,n);
   const when=done?(o.end?tx(ddisp(o.end)):""):on&&o.start?`<span class="nwd" title="${esc(t("startedOn"))}">${PICO}<span>${tx(ddisp(o.start))}</span></span>`:"";
   return`<button class="bxr${done||on?"":" todo"}${hl===n?" on":""}" data-bxs="${n}" data-bxed="${esc(it.id)}" title="${esc(t("bxEdit",n))}"><span class="m">S${n}</span><span class="bxth">${su?`<img src="${esc(su)}" alt="" loading="lazy">`:""}</span><span>${tx(done?t("bxDone",e):on?t("bxAt",v,e):t("bxEps",e))}${o.rating!=null?`<span class="bxrt m">${(+o.rating).toFixed(1)}</span>`:""}</span><span class="meta m">${when}</span></button>`}).join("")}
-function bxBook(it,on){const cv=cvOf(it),yr=bxYear(it),n=it.seasons.length,bw=48+n*BXW,T=bxTot(it),cur=bxCur(it);
- const row=(k,h)=>h?`<div class="bkr"><span class="meta">${tx(pn(k))}</span><span>${h}</span></div>`:"";
+function bxBook(it,on){const cv=cvOf(it),yr=bxYear(it),n=it.seasons.length,bw=48+n*BXW,cur=bxCur(it);
  const bands=it.seasons.map((e0,i)=>{const e=+e0||0,p=e?bxIn(it,i)/e*100:0;return`<span class="bxn">${p>0&&p<100?`<i style="bottom:${p.toFixed(2)}%"></i>`:""}</span>`}).join("");
  return `<article class="bk bx k-default${on?" on":""}${unfinished(it)?" warn":""}" style="--bw:${bw}px" data-bk="${esc(it.id)}" data-id="${esc(it.id)}" tabindex="0" aria-expanded="${on}" aria-label="${esc((it.title||t("untitled"))+" "+bxSxE(it))}">
  <div class="bxc">${cv?`<img class="bxd" src="${esc(cv)}" alt=""><img class="bxl" src="${esc(cv)}" alt="" style="clip-path:${bxClip(it)}">`:`<i class="bxl" style="clip-path:${bxClip(it)}"></i>`}</div>
@@ -2397,7 +2370,7 @@ const cvSame=(a,b)=>a&&b&&a.reduce((s,v,i)=>s+Math.abs(v-b[i]),0)/a.length<4;
 /* 好幾季用的是同一張圖，就不算哪一季自己的封面，拿掉（整部劇的海報剛好是某一季的封面沒關係） */
 async function bxDedupe(id){const it=find(id);if(!isBox(it))return;const n=it.seasons.length,fp={};
  for(let k=1;k<=n;k++){const u=CV.get(id+"#s"+k);if(u)fp[k]=await cvPrint(u)}
- const main=CV.get(id)?await cvPrint(CV.get(id)):null,drop=new Set();
+ const drop=new Set();
  for(const k in fp)for(const j in fp)if(j!==k&&cvSame(fp[k],fp[j]))drop.add(k)
  if(!drop.size)return;if(!CV.get(id)){const k=[...drop][0];await bxCopyCover(id+"#s"+k,id)}
  for(const k of drop)delCover(id+"#s"+k);render();if(peekId===id)renderPeek()}
@@ -2467,7 +2440,7 @@ async function cvJaHits(it){const base=cvBase(it.orig||it.title),y=cvYear(it);if
   const py=p.match(/\d{4}/);if(py)sc+=+py[0]===y?2:-3;if(/映画|小説|漫画|アニメ|film|novel|manga/i.test(p))sc-=2;return sc};
  const r=await wikiQ("ja.wikipedia.org",{action:"query",list:"search",srsearch:base,srlimit:"8",srnamespace:"0"});
  return((r&&r.query&&r.query.search)||[]).map(h=>h.title).filter(tt=>cvDice(cvParen(tt),base)>=.8).sort((a,b)=>rank(b)-rank(a)).slice(0,2)}
-async function cvWiki(it){const base=cvBase(it.orig||it.title),y=cvYear(it),out={names:[],img:null};if(!base)return out;
+async function cvWiki(it){const base=cvBase(it.orig||it.title),out={names:[],img:null};if(!base)return out;
 
  let en=null;
  /* 1. 日文維基搜原文，名稱要對得上，再拿它連到的英文條目 */
@@ -2634,7 +2607,7 @@ $("#pills").addEventListener("click",e=>{
  if(e.target.closest("[data-unf]")){const u=rows(V()).filter(unfinished).concat(D.items.filter(unfinished));const cur=u.findIndex(i=>i.id===peekId);const nx=u.find((i,n)=>n>cur&&i.id!==peekId)||u[0];if(nx)openPeek(nx.id);return}});
 /* 右下角的 ＋ 依所在頁面決定要新增什麼 */
 const fabKind=()=>STATS!=null?"work":V().id==="ip"?"ip":"work";
-function fabNew(){const k=fabKind();if(k==="ip")return newIP();const it=newItem({},"peek");if(it&&V().type==="gallery")BK=it.id}
+function fabNew(){const k=fabKind();if(k==="ip")return newIP();const it=newItem();if(it&&V().type==="gallery")BK=it.id}
 $("#bn").onclick=fabNew;
 let IPNEW=null;
 function newIP(){const p=P("series"),base=t("ipNew");let n=base,i=2;while(p.o.some(o=>o[0]===n))n=base+" "+i++;

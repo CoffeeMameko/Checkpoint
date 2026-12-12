@@ -653,7 +653,7 @@ td[data-calc]{cursor:default!important}</style>
 <main id="statsp" class="stp" aria-live="polite"></main>
 
 <footer class="ft"><div class="in">
- <p class="ftn">存檔點是 coffeemameko 自己做來記錄看過哪些作品的個人工具。<a href="https://github.com/coffeemameko" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+ <p class="ftn">存檔點是 coffeemameko 做的個人工具。<a href="https://github.com/coffeemameko" target="_blank" rel="noopener noreferrer">GitHub</a></p>
  <ul class="ftl">
   <li>你的紀錄和封面只存在這個瀏覽器裡，不會上傳到任何伺服器。清除網站資料或換瀏覽器前，請先匯出備份。</li>
   <li>封面和集數資料來自 <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a>、<a href="https://www.tvmaze.com" target="_blank" rel="noopener noreferrer">TVmaze</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）和<a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">維基百科</a>。作品名稱、封面和海報的著作權屬於各自的權利人。</li>
@@ -771,7 +771,7 @@ td[data-calc]{cursor:default!important}</style>
   <li>頂部的觀看狀態點一下，只看那個狀態；再點一次取消。</li>
   <li>分頁下方那排可以切換類別（動畫、影集、電影、紀錄片、其他），再點一次取消；還沒有作品的類別不會出現。</li>
   <li>片單、書架和總表可以依編號、名稱或上映時間排序；片單和總表另外可以依評分排序；書架和總表另外可以依觀看狀態排序，順序是進行中、暫停、已完成、製作中、未開始、放棄。</li>
-  <li>編號第一下是 ↑（小到大），名稱第一下是 ↑（照筆畫和字母），觀看狀態第一下是 ↑（照上面的順序），評分和上映時間第一下是 ↓（高到低、新到舊）；再點一下反過來，第三下回到原本的順序。</li>
+  <li>編號第一下是 ↓（小到大），名稱第一下是 ↑（照筆畫和字母），觀看狀態第一下是 ↑（照上面的順序），評分和上映時間第一下是 ↓（高到低、新到舊）；再點一下反過來，第三下回到原本的順序。</li>
   <li>排序一次只能用一種，相同的照原本的順序排。</li>
  </ul>
 
@@ -1324,7 +1324,7 @@ function vTable(v,arr){
  const ti=cols.indexOf("title"),pin=ti>=0&&ti<=1?cols.slice(0,ti+1):[],stk=pin.length&&pin.reduce((a,k)=>a+TW[k],0)<=innerWidth*.5;
  const af=ti>=0?cols[ti+1]:null;if(af)TW[af]+=24;
  const cw=k=>TW[k],st=k=>`style="min-width:${cw(k)}px;max-width:${cw(k)}px"`;
- const sm=k=>{const i=v.sorts.findIndex(s=>s[0]===k);return i<0?"":` <span class="m">${v.sorts[i][1]>0?"↑":"↓"}${v.sorts.length>1?i+1:""}</span>`};
+ /* 編號欄不標箭頭，用排序按鈕看 */const sm=k=>{const i=k==="no"?-1:v.sorts.findIndex(s=>s[0]===k);return i<0?"":` <span class="m">${v.sorts[i][1]>0?"↑":"↓"}${v.sorts.length>1?i+1:""}</span>`};
  const th=`<th class="gut"><input type="checkbox" data-ckall ${allSel?"checked":""} aria-label="${esc(t("selAll"))}"></th>`+cols.map(k=>`<th data-col="${k}" class="${cl(k)}" ${st(k)}>${tx(pn(k))}${sm(k)}</th>`).join("");
  /* 書盒底下一季一列：上映、開始、完成、評分、集數、短評可以直接改，觀看狀態跟著集數 */
  const SEDK=["status","ep","eps","release","start","end","rating","note"];
@@ -1472,7 +1472,7 @@ function render(){needR=false;JAO=new Set(D.items.filter(i=>i.region==="日本"&
   if(tb._h!==th){tb.innerHTML=th;tb._h=th}tb.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v.id)));requestAnimationFrame(tabInd)}
  const un=D.items.filter(unfinished);
  const pills=(un.length?[`<button class="pill wp" data-unf>${wc(t("unfinishedN",un.length))}</button>`]:[])
-  .concat(["no","title","rating","release","status"].filter(k=>QS[k].includes(v.id)).map(k=>{const q=qs(v),r=q&&q[0]===k?q[1]:0,L={no:["osortP"],title:["nsortP"],rating:["rsortP"],release:["dsortP"],status:["ssortP"]}[k];return `<button class="pill qs${r?" on":""}" data-qsort="${k}" aria-pressed="${!!r}" aria-label="${esc(t(L[0])+(r<0?" ↓":r>0?" ↑":""))}">${tx(t(L[0]))}<span class="qa">${r<0?"↓":r>0?"↑":""}</span></button>`}))
+  .concat(["no","title","rating","release","status"].filter(k=>QS[k].includes(v.id)).map(k=>{const q=qs(v),r=q&&q[0]===k?q[1]:0,L={no:["osortP"],title:["nsortP"],rating:["rsortP"],release:["dsortP"],status:["ssortP"]}[k],ar=!r?"":(k==="no"?r>0:r<0)?"↓":"↑";/* 編號：小到大往下排，箭頭朝下 */return `<button class="pill qs${r?" on":""}" data-qsort="${k}" aria-pressed="${!!r}" aria-label="${esc(t(L[0])+(ar?" "+ar:""))}">${tx(t(L[0]))}<span class="qa">${ar}</span></button>`}))
   .concat((()=>{const kf=v.filters.find(f=>f.k==="kind"),cur=kf&&kf.v.length===1?kf.v[0]:"";
    /* 還沒有作品的類別不列出來；排序和類別中間加一條區隔線 */
    const ks=P("kind").o.filter(([k])=>k===cur||D.items.some(i=>i.kind===k)).map(([k])=>`<button class="pill${cur===k?" on":""}" data-kind="${esc(k)}" aria-pressed="${cur===k}">${tx((k))}</button>`);

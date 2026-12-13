@@ -239,6 +239,8 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 /* 一季的編輯視窗 */
 .sedr{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--r1)}
 .sedr .pin{width:100%;border:0;border-bottom:1px solid transparent;padding:6px 0;background:none}.sedr .pin:focus{border-bottom-color:var(--wal)}.sedr .pin.need{border-bottom-color:var(--r3)}.sedr .pin::placeholder{color:var(--mute)}
+.epck{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}.epc{min-width:44px;height:30px;padding:0 10px;border:1px solid var(--r3);background:none;color:var(--ink);font-size:14px;cursor:pointer;transition:color .18s ease,border-color .18s ease}.epc:hover{border-color:var(--wal);color:var(--wal)}.epc.on{border-color:var(--wal);color:var(--wal)}.epck .epci{flex:0 0 64px;width:64px;min-width:0;margin-right:10px;border-bottom:1px solid var(--r3);font-size:17px}.epv{flex:0 0 64px;width:64px;margin-right:10px;font-size:17px;color:var(--ink)}.epv.ph{color:var(--mute)}.epck .epci:focus{border-bottom-color:var(--wal)}
+.hall .pr .pn{font-size:15px;color:var(--ink);opacity:.8}.hall .pr .pv,.hall .pr .pv *{font-size:13px}
 .s1x{display:flex;flex-wrap:wrap;gap:18px;padding-top:14px}.s1x .bxtvb{margin-bottom:0}
 .sedgh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px}.sedgb{display:flex;gap:6px}
 .sedgx{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;font-size:12px;color:var(--mute);border:1px solid var(--r3)}.sedgx:hover{color:var(--wal);border-color:var(--wal)}.sedgx.on{color:var(--paper);background:var(--wal);border-color:var(--wal)}
@@ -946,7 +948,7 @@ const TR={title:"存檔點",
  yearDone:y=>`${y} 年看完`,
  byEnd:"依完成時間",
  search:"搜尋",
- qPh:"搜尋，也可以打 沒封面",
+ qPh:"片名/條件",
  new:"新增",
  newWork:"新增作品",
  newIP:"新增 IP",
@@ -975,7 +977,7 @@ const TR={title:"存檔點",
  nfDone:(a,b,c)=>[a&&`更新 ${a} 部`,b&&`新增 ${b} 部`,c&&`開啟紀錄多了 ${c} 筆`].filter(Boolean).join("、")||"沒有新的紀錄",
  bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,
  bxDone:n=>`看完 ${n} 集`,bxAt:(v,n)=>`${v} / ${n} 集`,bxEps:n=>`${n} 集`,bxMinus:"少一集",
- bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",qaT:"快速加入",qaPh:"片名（中/日/英）",qaGo:"搜尋",qaAs:"觀看狀態",qaAl:"動畫（AniList）",qaTv:"影集（TVmaze）",qaWk:"維基百科，選類別加入",qaAdd:"加入",qaOpenIt:"已加入，打開",qaHave:n=>`已經有了 No. ${n}`,qaHaveT:"清單裡已經有同名的作品，點了打開它",qaHint:"輸入片名搜尋 AniList、TVmaze 和維基百科可快速建立項目",qaWarn:"內容可能不完全，需手動補齊",qaRaw:q=>`找不到就只用「${q}」加入：`,qaBlank:"手動加入",qaDone:n=>`加入了「${n}」`,pfMenu:"海報匯入",pfRule:"檔名開頭寫作品編號，就會自動對到那部作品：",pfEx1:"編號 170",pfEx2:"一樣是 170，後面寫什麼都可以",pfEx3:"書盒 202 的第 3 季",pfNote:"匯入的圖會蓋過自動抓的封面，只存在這個瀏覽器。選整個資料夾時，上次從資料夾放進來、這次資料夾裡沒有的封面會拿掉；只選幾張圖時只加這幾張。",pfDir:"選資料夾",pfFile:"選圖片",pfDrag:"或把資料夾、圖片拖到這裡",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報匯入：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
+ bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxEpsH:"集數/季數",qaT:"快速加入",qaPh:"片名（中/日/英）",qaGo:"搜尋",qaAs:"觀看狀態",qaAl:"動畫（AniList）",qaTv:"影集（TVmaze）",qaWk:"維基百科，選類別加入",qaAdd:"加入",qaOpenIt:"已加入，打開",qaHave:n=>`已經有了 No. ${n}`,qaHaveT:"清單裡已經有同名的作品，點了打開它",qaHint:"輸入片名搜尋 AniList、TVmaze 和維基百科可快速建立項目",qaWarn:"內容可能不完全，需手動補齊",qaRaw:q=>`找不到就只用「${q}」加入：`,qaBlank:"手動加入",qaDone:n=>`加入了「${n}」`,pfMenu:"海報匯入",pfRule:"檔名以作品編號開頭，即自動對應：",pfEx1:"編號 170",pfEx2:"編號 170，可加註名稱",pfEx3:"書盒 202 第 3 季",pfNote:"匯入圖片將取代自動封面，僅存於此瀏覽器。選取資料夾時，資料夾中已移除的封面一併刪除；選取圖片時僅新增。",pfDir:"選擇資料夾",pfFile:"選擇圖片",pfDrag:"或拖曳至此",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報匯入：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
  bxPh:"每季集數，例如 24, 24, 25",bxTv:"從 TVmaze 抓每季集數和封面",bxTvWait:"抓取中…",bxTvNone:"TVmaze 上找不到這部，每季集數要自己填",
  bxTvGot:(nm,y,n,e)=>`照 TVmaze 的 ${nm}${y?`（${y}）`:""}填了 ${n} 季，共 ${e} 集`,bxSaved:(n,e)=>`分成 ${n} 季，共 ${e} 集`,bxCleared:"不分季了",
  bxNeed2:"至少要選兩部",bxMerged:(n,ti)=>`${n} 部合成一盒：${ti}`,bxMerge:"合併成書盒",nfSd:n=>`分季日期 ${n} 季`,
@@ -1146,7 +1148,7 @@ const TR={title:"存檔點",
  del:"刪除",
  more:"更多",
  note:"短評",
- notePh:"寫下看完的感想",
+ notePh:"寫下看完的感想",noteH:"觀後短評",epOther:"其他",epType:"輸入集數",
  deletedN:n=>`已刪除 ${n} 筆`,
  dupN:n=>`已建立 ${n} 筆副本`,
  imported:n=>`已匯入 ${n} 筆`,
@@ -1254,7 +1256,9 @@ const VNZ={status:"片單",gal:"書架",rb:"評分",ip:"系列",db:"總表"};con
 const V=()=>D.views.find(v=>v.id===D.active)||D.views[D.views.length-1];
 /* 書盒的一季，id 是「作品id#s季數」，拿到的是可以直接改的那一季 */
 const find=id=>{const m=/^(.+)#s(\d+)$/.exec(id||"");if(m){const b=D.items.find(i=>i.id===m[1]);return isBox(b)&&+m[2]>=1&&+m[2]<=b.seasons.length?bxSeason(b,+m[2]):undefined}return D.items.find(i=>i.id===id)};
-const save=()=>{try{D.items.forEach(i=>{if(isBox(i)){bxRec(i);bxRate(i)}else if(i.wx)s1Rec(i)})}catch(e){}store.set(KEY,D)};
+/* 電影和劇場版：總集數沒填就當 1 集；已完成的看過集數也補 1 */
+function filmEps(i){if((i.kind==="電影"||i.fmt==="劇場版")&&!(+i.eps>0)){i.eps=1;if(i.status==="已完成"&&!(+i.ep>0))i.ep=1}}
+const save=()=>{try{D.items.forEach(i=>{if(isBox(i)){bxRec(i);bxRate(i)}else{filmEps(i);if(i.wx)s1Rec(i)}})}catch(e){}store.set(KEY,D)};
 const colorOf=(k,v)=>{const o=(P(k).o||[]).find(o=>o[0]===v);return o&&COLORS.includes(o[1])?o[1]:"default"};
 const nextColor=p=>COLORS[1+(p.o.length%(COLORS.length-1))];
 function normOpts(){for(const k of ORDER){const p=P(k);if(!OPTT.includes(p.t)||p.t==="status")continue;
@@ -2001,7 +2005,7 @@ function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);
     <input class="pin hor sf" data-k="orig"${isJa(it.orig||"")?' lang="ja"':""} value="${esc(it.orig||"")}" placeholder="${esc(pn("orig"))}">
     <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="—"${isBox(it)&&bxAvg(it)!=null?` readonly title="${esc(t("bxAvgT"))}"`:""}><span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(it)}</div></div></div>
-  <div class="hnote"><p class="meta">${tx(t("note"))}</p><textarea class="note" data-k="note" placeholder="${esc(t("notePh"))}">${esc(it.note||"")}</textarea></div>${bxPeek(it)}${plPeek(it)}
+  <div class="hnote"><p class="meta">${tx(t("noteH"))}</p><textarea class="note" data-k="note">${esc(it.note||"")}</textarea></div>${bxPeek(it)}${plPeek(it)}
   <details class="hall"${peek._all?" open":""}><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
   <div>${rows.map(k=>`<div class="pr" data-k="${k}"><span class="meta pn">${tx(pn(k))}</span>${pval(it,k)}</div>${OPTT.includes(P(k).t)||P(k).t==="date"?`<div class="pxp" data-for="${k}"><div class="pxi"></div></div>`:""}`).join("")}</div></details></div>`;
  fit(peek.querySelector(".ptitle"));refreshWarn()}
@@ -2442,7 +2446,7 @@ function seasonHero(S,yr){const sh=(k,h)=>`<span title="${esc(pn(k))}" data-tipb
  return `${yr?`<p class="hmeta">${sh("release",`<span class="m">${yr}</span>`)}</p>`:""}
  <div class="hst"><button class="hstb" data-hst>${stag(S.status)}</button>${S.eps>0?`<span class="scbar"><i style="width:${Math.min(100,Math.round((S.ep||0)/S.eps*100))}%"></i></span><span class="m hep">${S.ep||0} / ${S.eps}</span>`:`<span style="flex:1"></span>`}</div>`}
 function seasonEps(S){const it=S._box,n=S._n,w=bxW(it,n),l=bxLast(it),pk=!!peek._pick;
- return `<div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span><input class="pin m${S.eps?"":" need"}" data-sk="eps" inputmode="numeric" value="${S.eps||""}" placeholder="${esc(t("epsFirstS"))}"></div>
+ return `<div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span>${epPick(+S.eps||0,"data-sk=\"eps\"")}</div>
  ${S.eps?`<div class="sedgh"><span class="meta">${tx(t("bxEpL"))} <span class="m">${S.ep||0} / ${S.eps}</span></span><span class="sedgb"><button class="sedgx${pk?" on":""}" data-gcur aria-pressed="${pk}">${PICO}<span>${tx(t("bxPickCur"))}</span></button><button class="sedgx" data-gall="${S.ep>=S.eps?0:1}">${tx(t(S.ep>=S.eps?"bxNoneAll":"bxAll"))}</button></span></div>
  <div class="sedg${pk?" pick":""}">${Array.from({length:S.eps},(_,k)=>{const e=k+1,on=w.has(e),c=l&&l.s===n&&l.e===e;return`<button class="sge m${on?" on":""}${c?" cur":""}" data-ge="${e}" aria-pressed="${on}" title="S${n}E${e}${c?" · "+esc(t("bxCurT")):""}">${e}</button>`}).join("")}</div>`:""}`}
 function seasonPeek(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id),cv=cu||cvOf(it),yr=(String(S.release||"").match(/\d{4}/)||[""])[0];
@@ -2454,8 +2458,8 @@ function seasonPeek(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id
     <p class="hor sf">${tx(t("bxSeasonOf",N))}${it.orig?tx(" · ")+txo(it.orig):""}</p>
     <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${S.rating!=null?(+S.rating).toFixed(1):""}" placeholder="—"><span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(S)}</div></div></div>
-  <div class="hnote"><p class="meta">${tx(t("note"))}</p><textarea class="note" data-k="note" placeholder="${esc(t("bxNotePh",n))}">${esc(S.note||"")}</textarea></div>
-  <details class="plk bxpk" open><summary><span>${tx(t("bxEpsL"))}</span><span class="m">⌄</span></summary><div>${seasonEps(S)}</div></details>
+  <div class="hnote"><p class="meta">${tx(t("noteH"))}</p><textarea class="note" data-k="note">${esc(S.note||"")}</textarea></div>
+  <details class="plk bxpk" open><summary><span>${tx(t("bxEpsH"))}</span><span class="m">⌄</span></summary><div>${seasonEps(S)}</div></details>
   <details class="hall" open><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
   <div>${["release","start","end"].map(k=>`<div class="pr" data-k="${k}"><span class="meta pn">${tx(pn(k))}</span>${pval(S,k)}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`).join("")}</div></details></div>`}
 /* 一季的作品頁：換季、回書盒、拿掉這季的封面、勾集數 */
@@ -2473,14 +2477,26 @@ peek.addEventListener("change",e=>{if(e.target.dataset.sk!=="eps")return;const S
 function bxPeek(it){const box=isBox(it);
  /* 單季作品：跟分季頁同一個樣子。先填集數，填了才出現看過幾集和格子；加一季、TVmaze 放在最下面 */
  if(!box){const e=+it.eps||0,op=peek._bx!=null?peek._bx:it.kind!=="電影"||e>1;
-  return`<details class="plk bxpk"${op?" open":""}><summary><span>${tx(t("bxEpsL"))}</span><span class="m">⌄</span></summary><div>
-  <div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span><input class="pin m${e?"":" need"}" data-bxe="0" inputmode="numeric" value="${e||""}" placeholder="${esc(t("epsFirst"))}" aria-label="${esc(t("bxEpsL"))}"></div>
+  return`<details class="plk bxpk"${op?" open":""}><summary><span>${tx(t("bxEpsH"))}</span><span class="m">⌄</span></summary><div>
+  <div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span>${epPick(e,"data-bxe=\"0\"")}</div>
   ${e>1?s1Grid(it):""}
   <div class="s1x"><button class="dpsplit" data-bxadd><span>${tx(t("bxAddS"))}</span></button><button class="dpsplit bxtvb" data-bxtv><span>${tx(t("bxTv"))}</span><span class="dpar" aria-hidden="true">↗</span></button></div></div></details>`}
  return`<details class="plk bxpk" open><summary><span>${tx(t("bxPeekH",it.seasons.length))+(it.ep>0?tx("・")+bxHTML(it):"")}</span><span class="m">⌄</span></summary><div>
   <div class="bxeps" role="group" aria-label="${esc(t("bxPh"))}">${it.seasons.map((e,i,a)=>`<label class="bxe"><span class="meta m">S${i+1}</span><input class="m" data-bxe="${i}" inputmode="numeric" value="${esc(e)}" aria-label="${esc(t("bxEpsOf",i+1))}">${i===a.length-1?`<button class="bxex" data-bxdel aria-label="${esc(t("bxDel",i+1))}">×</button>`:""}</label>`).join("")}<button class="bxe bxadd" data-bxadd><span class="meta">＋</span><span class="meta">${tx(t("bxAdd"))}</span></button></div>
   <button class="dpsplit bxtvb" data-bxtv><span>${tx(t("bxTv"))}</span><span class="dpar" aria-hidden="true">↗</span></button>
   <div class="bxl2">${bxList(it,bxCur(it))}</div></div></details>`}
+/* 集數選法：常見的 12、24 直接點，其他的按「其他」再打數字。attr 是原本輸入欄的 data 屬性，改完照原本的路徑存 */
+const EPC=[1,12,24];
+function epPick(e,attr){const other=e>0&&!EPC.includes(e),open=peek._epo===peekId;
+ return`<div class="epck" role="group" aria-label="${esc(t("bxEpsL"))}">${open?`<input class="pin m epci" ${attr} inputmode="numeric" value="${e||""}" placeholder="${esc(t("epType"))}" aria-label="${esc(t("bxEpsL"))}">`:`<span class="m epv${e?"":" ph"}">${e||"—"}</span>`}${EPC.map(n=>`<button class="epc m${e===n?" on":""}" data-epc="${n}" aria-pressed="${e===n}">${n}</button>`).join("")}<button class="epc${other||open?" on":""}" data-epc="o" aria-pressed="${other||open}">${tx(t("epOther"))}</button></div>`}
+/* 打完數字就收回成顯示；capture 先跑，存檔重畫時就不會再出現輸入欄 */
+peek.addEventListener("change",e=>{if(e.target.matches&&e.target.matches(".epci"))peek._epo=null},true);
+peek.addEventListener("click",e=>{const b=e.target.closest("[data-epc]");if(!b)return;e.preventDefault();const v=b.dataset.epc;
+ if(v==="o"){peek._epo=peekId;renderPeek();const i=peek.querySelector(".epci");if(i)i.focus();return}
+ peek._epo=null;
+ const S=find(peekId);if(!S)return;
+ if(S._box){snap();S.eps=v;save();render();renderPeek();return}
+ const a=bxArr(S);a[0]=+v;if(a.length>=2)bxSetSeasons(S,a);else{snap();S.eps=+v;autoEp(S,"eps");save();render();renderPeek()}});
 /* 單季作品（不是書盒）：wx["1"] 記看過哪幾集，cur 是最近在看的一集 [1, 集]。沒勾過就當作照順序看到 ep 集 */
 const s1E=it=>Math.max(0,Math.round(+it.eps||0));
 function s1W(it){const e=s1E(it);if(it.wx&&Array.isArray(it.wx["1"]))return new Set(it.wx["1"].map(Number).filter(x=>x>=1&&x<=e));return new Set(Array.from({length:Math.min(e,Math.max(0,+it.ep||0))},(_,k)=>k+1))}
@@ -3079,6 +3095,7 @@ if(!D.dbNo){D.views.forEach(v=>{if(v.type==="table"){v.sorts=[["no",1]];delete v
 /* 書架預設照編號由大到小排；轉換一次，之後自己選的排序會保留 */
 D.items.forEach(i=>{if(isBox(i))bxRate(i)});store.set(KEY,D);
 D.views.forEach(v=>{if(v.id==="ip"&&v.filters.some(f=>f.k==="kind"))v.filters=v.filters.filter(f=>f.k!=="kind")});
+D.items.forEach(i=>{if(!isBox(i))filmEps(i)});store.set(KEY,D);
 if(!D.galNo2){D.views.forEach(v=>{if(v.id==="gal"){v.sorts=[["no",-1]];delete v.qsort}});D.galNo2=1;delete D.galNo;store.set(KEY,D)}
 D.items.forEach(bxMigrate);
 applyStatic();render();loadCovers();

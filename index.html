@@ -111,6 +111,7 @@ body.stuck .mini{opacity:1;transform:none;pointer-events:auto}
 .lkq{height:36px;border:1px solid var(--r3);background:none;padding:0 10px;font-size:14px;color:var(--ink)}
 .lkq:focus{outline:1px solid var(--wal);outline-offset:-1px}
 .qabox{max-width:640px;width:min(640px,100%)}
+.cvup{border:1px dashed var(--r3)!important;background:none}.cvupi{display:grid;place-items:center;aspect-ratio:2/3;width:100%;color:var(--mute)}.cvupi .ic{width:22px;height:22px}.cvup:hover .cvupi{color:var(--wal)}
 .pfd{margin-top:16px;padding:4px 0 2px;border:1px dashed transparent;transition:border-color .15s linear}.pfd.on{border-color:var(--wal)}.pfd>p{margin:0 0 10px}.pfd>.meta{font-size:13px;line-height:1.6;margin-top:12px}
 .pft{border-collapse:collapse}.pft td{padding:5px 18px 5px 0;border-bottom:1px solid var(--r1)}.pft td:last-child{color:var(--mute);font-size:13px}.pft code,.pfd code{font-family:var(--num);color:var(--wal);white-space:nowrap}
 .pfb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}.pfb .meta{margin-left:6px}
@@ -457,6 +458,7 @@ body:not(.vst) #stband .sb b{font-size:17px;letter-spacing:-.01em;color:var(--mu
 .hbd{min-width:0}.hbd .ptitle{padding:0 0 4px;font-size:28px}
 .hbd .hor{display:block;width:100%;height:auto;font-size:15px;line-height:1.4;color:var(--mute);margin-bottom:14px}
 .hrt{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}
+.hrst{display:flex;flex-direction:column;gap:4px;align-self:center;order:1}.hrt>.meta{order:2}.hrsb{width:26px;height:22px;display:grid;place-items:center;border:1px solid var(--r3);background:none;padding:0;color:var(--mute);font-size:15px;line-height:1;cursor:pointer;transition:color .18s ease,border-color .18s ease}.hrsb:hover{color:var(--wal);border-color:var(--wal)}
 .hrt .hrate{width:2.1em;flex:none;height:auto;font-family:var(--num);font-style:italic;font-weight:300;font-size:56px;line-height:.9;letter-spacing:-.03em;color:var(--ink)}
 .hrt .hrate::placeholder{font-family:var(--num)!important;font-size:56px!important;font-style:italic!important}
 .hrt .hrate:focus{box-shadow:inset 0 -1px 0 var(--wal)}
@@ -1036,7 +1038,7 @@ const TR={title:"存檔點",
  closeW:"關閉",
  plus1:"+1 集",
  removeCv:"移除封面",
- cvPick:"換一張封面",
+ cvPick:"換一張封面",cvPickS:"換封面",cvUpload:"從電腦選圖",cvNoCandS:"網路上找不到這一季的封面，可以從電腦選一張。",
  cvLooking:"找封面中…",
  cvNoCand:"找不到其他封面。可以把圖片拖到封面上，或點封面自己選一張。",
  cvPickHint:"點一張換上去：",
@@ -2003,7 +2005,7 @@ function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);
   <div class="hero"><button class="hcv k-${colorOf("fmt",it.fmt)}" data-cvup title="${esc(cv?t("changeCover"):t("coverHint"))}">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv sf">${txo(it.orig||it.title||"")}</span><span class="hcvy m">${yr}</span><span class="hcva meta">${tx(t("addCover").replace("＋ ",""))}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>
    <div class="hbd"><textarea class="ptitle" rows="1" data-k="title" placeholder="${esc(t("untitled"))}">${esc(it.title)}</textarea>
     <input class="pin hor sf" data-k="orig"${isJa(it.orig||"")?' lang="ja"':""} value="${esc(it.orig||"")}" placeholder="${esc(pn("orig"))}">
-    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="—"${isBox(it)&&bxAvg(it)!=null?` readonly title="${esc(t("bxAvgT"))}"`:""}><span class="meta">${tx(t("ratingL"))}</span></label>
+    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="—"${isBox(it)&&bxAvg(it)!=null?` readonly title="${esc(t("bxAvgT"))}"`:""}>${isBox(it)&&bxAvg(it)!=null?"":RST}<span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(it)}</div></div></div>
   <div class="hnote"><p class="meta">${tx(t("noteH"))}</p><textarea class="note" data-k="note">${esc(it.note||"")}</textarea></div>${bxPeek(it)}${plPeek(it)}
   <details class="hall"${peek._all?" open":""}><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
@@ -2011,6 +2013,11 @@ function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);
  fit(peek.querySelector(".ptitle"));refreshWarn()}
 const fit=x=>{x.style.height="auto";x.style.height=x.scrollHeight+"px"};
 peek.addEventListener("focusin",()=>snapped=false);
+/* 評分旁邊的 + −：一次 0.1 分，0 到 5；還沒評分時第一下從 4.0 開始。照打字的路徑存 */
+const RST=`<span class="hrst"><button type="button" class="hrsb" data-rst="1" aria-label="評分加 0.1">+</button><button type="button" class="hrsb" data-rst="-1" aria-label="評分減 0.1">−</button></span>`;
+peek.addEventListener("click",e=>{const b=e.target.closest("[data-rst]");if(!b)return;e.preventDefault();const x=b.closest(".hrt").querySelector(".hrate");if(!x||x.readOnly)return;
+ const v=x.value===""?null:+x.value,n=v==null||isNaN(v)?4:Math.max(0,Math.min(5,Math.round((v+(+b.dataset.rst)*0.1)*10)/10));
+ x.value=n.toFixed(1);snapped=false;x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}))});
 peek.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("hall"))peek._all=e.target.open;if(e.target.classList&&e.target.classList.contains("plk")&&!e.target.classList.contains("bxpk"))peek._pl=e.target.open},true);
 peek.addEventListener("input",e=>{const x=e.target,k=x.dataset.k,it=find(peekId);if(!k||!it)return;const p=P(k);let v=x.value;
  if(p&&p.t==="number"){v=v===""?null:+v;if(v!=null){if(isNaN(v))return;v=p.max?Math.max(0,Math.min(p.max,Math.round(v*10)/10)):Math.max(0,Math.round(v))}}
@@ -2452,11 +2459,11 @@ function seasonEps(S){const it=S._box,n=S._n,w=bxW(it,n),l=bxLast(it),pk=!!peek.
 function seasonPeek(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id),cv=cu||cvOf(it),yr=(String(S.release||"").match(/\d{4}/)||[""])[0];
  if(peek._for!==S.id){peek._for=S.id;peek._pick=false}
  peek.innerHTML=`<div class="ptop"><div class="pl"><button class="tb" data-psn="-1" ${n<=1?"disabled":""}>${tx(t("prevS"))}</button><button class="tb" data-psn="1" ${n>=N?"disabled":""}>${tx(t("nextS"))}</button></div>
-  <div class="pl"><button class="tb" data-pbox>${tx(t("toBox"))}</button><span class="id tb">No. ${S.noTxt}</span>${cu?`<button class="tb" data-pscv>${tx(t("removeCv"))}</button>`:""}<button class="tb" data-pclose>${tx(t("closeW"))}</button></div></div>
+  <div class="pl"><button class="tb" data-pbox>${tx(t("toBox"))}</button><button class="tb" data-pscvp>${tx(t("cvPickS"))}</button><span class="id tb">No. ${S.noTxt}</span>${cu?`<button class="tb" data-pscv>${tx(t("removeCv"))}</button>`:""}<button class="tb" data-pclose>${tx(t("closeW"))}</button></div></div>
   <div class="pwr"><div class="hero"><button class="hcv k-default" data-cvup title="${esc(cu?t("changeCover"):t("coverHint"))}">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv sf">${txo(it.orig||it.title||"")}</span><span class="hcvy m">${yr}</span><span class="hcva meta">${tx(t("addCover").replace("＋ ",""))}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>
    <div class="hbd"><p class="ptitle">${tx(it.title||t("untitled"))} <span class="sf">S${n}</span></p>
     <p class="hor sf">${tx(t("bxSeasonOf",N))}${it.orig?tx(" · ")+txo(it.orig):""}</p>
-    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${S.rating!=null?(+S.rating).toFixed(1):""}" placeholder="—"><span class="meta">${tx(t("ratingL"))}</span></label>
+    <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${S.rating!=null?(+S.rating).toFixed(1):""}" placeholder="—">${RST}<span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(S)}</div></div></div>
   <div class="hnote"><p class="meta">${tx(t("noteH"))}</p><textarea class="note" data-k="note">${esc(S.note||"")}</textarea></div>
   <details class="plk bxpk" open><summary><span>${tx(t("bxEpsH"))}</span><span class="m">⌄</span></summary><div>${seasonEps(S)}</div></details>
@@ -2466,6 +2473,7 @@ function seasonPeek(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id
 peek.addEventListener("click",e=>{const S=find(peekId);if(!S||!S._box)return;const x=e.target,it=S._box,n=S._n;
  const sn=x.closest("[data-psn]");if(sn)return openPeek(`${it.id}#s${n+ +sn.dataset.psn}`);
  if(x.closest("[data-pbox]"))return openPeek(it.id);
+ {const cp=x.closest("[data-pscvp]");if(cp)return openSCvPick(cp,S)}
  if(x.closest("[data-pscv]")){delCover(S.id);render();return renderPeek()}
  const g=x.closest("[data-ge],[data-gcur],[data-gall]");if(!g)return;
  if(g.dataset.gcur!=null){peek._pick=!peek._pick;return renderPeek()}
@@ -2545,10 +2553,31 @@ async function bxFetch(it){const names=[...new Set([cvBase(it.orig),cvBase(it.ti
 /* 抓到之後：每季封面、每季首播日（沒填的才填）、整部的海報當主封面 */
 const bxMissS=it=>isBox(it)?it.seasons.map((_,k)=>k+1).filter(n=>!CV.get(it.id+"#s"+n)):[];
 /* 補每季封面：只補沒有的；同一張圖（整部的海報、別季已經用的）不重複放 */
+/* 每一季的封面：TVmaze 那一季沒有圖時，到英文維基找「名稱 season N」「名稱 (series N)」這類條目，
+   再用維基搜尋找標題寫著第幾季的條目。條目標題一定要寫著那一季，免得轉到主條目拿到同一張 */
+async function sCands(name,n){const out=[],add=(u,l)=>{if(u&&!/\.svg$/i.test(u)&&!out.some(o=>o.src===u))out.push({src:u,lab:l})},re=new RegExp(`(season|series)\\s*0*${n}(?!\\d)`,"i"),nm=cvNorm(cvBase(name)).slice(0,10);
+ try{const q=await wikiQ("en.wikipedia.org",{action:"query",titles:[`${name} season ${n}`,`${name} (season ${n})`,`${name} series ${n}`,`${name} (series ${n})`].join("|"),prop:"pageimages",piprop:"original",pilicense:"any",redirects:"1"});
+  for(const pg of (q&&q.query&&q.query.pages)||[])if(!pg.missing&&re.test(pg.title)&&pg.original)add(pg.original.source,`Wikipedia：${pg.title}`)}catch(e){}
+ try{const q=await wikiQ("en.wikipedia.org",{action:"query",generator:"search",gsrsearch:`${name} season ${n}`,gsrlimit:"8",gsrnamespace:"0",prop:"pageimages",piprop:"original",pilicense:"any"});
+  for(const pg of ((q&&q.query&&q.query.pages)||[]).sort((a,b)=>(a.index||0)-(b.index||0)))if(re.test(pg.title)&&cvNorm(pg.title).includes(nm)&&pg.original)add(pg.original.source,`Wikipedia：${pg.title}`)}catch(e){}
+ return out}
+async function bxShowOf(it){try{const r=await cvShow(it);if(r)return r}catch(e){}
+ for(const q of [it.orig,it.title].filter(Boolean)){try{const r=await cvJSON("https://api.tvmaze.com/singlesearch/shows?q="+encodeURIComponent(cvBase(q)),undefined,1);if(r&&r.id)return r}catch(e){}}return null}
+/* 分季頁的「換封面」：列出這一季找得到的圖，也可以從電腦選 */
+async function openSCvPick(anchor,S){const it=S._box,n=S._n,key=S.id;closePops();
+ const el=mkPop(`<div class="cvp"><p class="meta cvpm">${tx(t("cvLooking"))}</p></div>`,520);place(el,anchor.getBoundingClientRect(),false,anchor);
+ const c=[],add=(u,l)=>{if(u&&!c.some(o=>o.src===u))c.push({src:u,lab:l})};
+ try{const sh=await bxShowOf(it);if(sh){const ss=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/seasons`)||[],s1=ss.find(x=>x.number===n);if(s1&&s1.image)add(s1.image.original||s1.image.medium,`TVmaze S${n}`);
+  for(const o of await sCands(sh.name,n))add(o.src,o.lab)}
+  for(const nm of [it.orig,it.title].filter(Boolean))if(!sh||cvBase(nm)!==cvBase(sh.name))for(const o of await sCands(cvBase(nm),n))add(o.src,o.lab)}catch(e){}
+ if(!el.isConnected)return;const box=el.querySelector(".cvp");
+ box.innerHTML=`<p class="meta cvpm">${tx(c.length?t("cvPickHint"):t("cvNoCandS"))}</p><div class="cvpg">${c.map((o,i)=>`<button class="cvpi" data-cvp="${i}" title="${esc(o.lab)}"><img src="${esc(o.src)}" alt="" loading="lazy"><span class="meta">${tx(o.lab)}</span></button>`).join("")}<button class="cvpi cvup" data-cvpu><span class="cvupi">${ico("plus",t("cvUpload"))}</span><span class="meta">${tx(t("cvUpload"))}</span></button></div>`;
+ el.addEventListener("click",async e=>{if(e.target.closest("[data-cvpu]")){closePops();const f=peek.querySelector("[data-cvfile]");if(f)f.click();return}
+  const b=e.target.closest("[data-cvp]");if(!b)return;closePops();await cvSave(key,c[+b.dataset.cvp].src);render();if(peekId===key)renderPeek();toast(t("coverSaved"))})}
 async function bxFillS(id,r){const it=find(id);if(!isBox(it))return 0;let k=0;const used=new Set([r.sh.image&&(r.sh.image.original||r.sh.image.medium)].filter(Boolean));
- const imgs=[];for(const s of r.ss){if(s.number>it.seasons.length)continue;let u=null;try{u=s.image?s.image.original||s.image.medium:await cvWikiImg(`${r.sh.name} season ${s.number}`)}catch(e){}imgs.push([s.number,u])}
- const cnt={};imgs.forEach(([,u])=>{if(u)cnt[u]=(cnt[u]||0)+1});
- for(const[n,u]of imgs){if(!u||used.has(u)||cnt[u]>1||CV.get(id+"#s"+n))continue;try{await cvSave(id+"#s"+n,u);if(CV.get(id+"#s"+n)){k++;used.add(u)}}catch(e){}}
+ const imgs=[];for(const s of r.ss){if(s.number>it.seasons.length||CV.get(id+"#s"+s.number))continue;let u=s.image?s.image.original||s.image.medium:null;
+  if(!u)try{const c=(await sCands(r.sh.name,s.number)).find(o=>!used.has(o.src));u=c&&c.src}catch(e){}imgs.push([s.number,u])}
+ for(const[n,u]of imgs){if(!u||used.has(u)||CV.get(id+"#s"+n))continue;try{await cvSave(id+"#s"+n,u);if(CV.get(id+"#s"+n)){k++;used.add(u)}}catch(e){}}
  if(k){render();if(peekId===id)renderPeek()}return k}
 async function bxApplyTv(id,r,{eps=true,mainCover="ifEmpty"}={}){const it=find(id);if(!it)return;
  if(eps&&r.eps.length)bxSetSeasons(it,r.eps);

@@ -111,6 +111,8 @@ body.stuck .mini{opacity:1;transform:none;pointer-events:auto}
 .lkq{height:36px;border:1px solid var(--r3);background:none;padding:0 10px;font-size:14px;color:var(--ink)}
 .lkq:focus{outline:1px solid var(--wal);outline-offset:-1px}
 .qabox{max-width:640px;width:min(640px,100%)}
+.cvtm{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--r1)}.cvtm .meta{font-size:13px}
+.tmst{margin:4px 0 4px 1.2em;padding:0;line-height:1.7;font-size:14px}.tmst a{color:var(--wal)}.tmf{margin-top:14px}.tmmsg{font-size:13px;margin-top:8px}.tmmi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:1px solid var(--r1)}.tmmi .meta{font-size:11px}
 .cvup{border:1px dashed var(--r3)!important;background:none}.cvupi{display:grid;place-items:center;aspect-ratio:2/3;width:100%;color:var(--mute)}.cvupi .ic{width:22px;height:22px}.cvup:hover .cvupi{color:var(--wal)}
 .pfd{margin-top:16px;padding:4px 0 2px;border:1px dashed transparent;transition:border-color .15s linear}.pfd.on{border-color:var(--wal)}.pfd>p{margin:0 0 10px}.pfd>.meta{font-size:13px;line-height:1.6;margin-top:12px}
 .pft{border-collapse:collapse}.pft td{padding:5px 18px 5px 0;border-bottom:1px solid var(--r1)}.pft td:last-child{color:var(--mute);font-size:13px}.pft code,.pfd code{font-family:var(--num);color:var(--wal);white-space:nowrap}
@@ -694,8 +696,8 @@ td[data-calc]{cursor:default!important}</style>
  <p class="ftn">存檔點是 coffeemameko 做的個人工具。<a href="https://github.com/coffeemameko" target="_blank" rel="noopener noreferrer">GitHub</a></p>
  <ul class="ftl">
   <li>你的紀錄和封面只存在這個瀏覽器裡，不會上傳到任何伺服器。清除網站資料或換瀏覽器前，請先匯出備份。</li>
-  <li>封面和集數資料來自 <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a>、<a href="https://www.tvmaze.com" target="_blank" rel="noopener noreferrer">TVmaze</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）和<a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">維基百科</a>。作品名稱、封面和海報的著作權屬於各自的權利人。</li>
-  <li>本網站與 Netflix、AniList、TVmaze、維基百科及各作品的權利人都沒有關係。資料照原樣提供，不保證完全正確。</li>
+  <li>封面和集數資料來自 <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">AniList</a>、<a href="https://www.tvmaze.com" target="_blank" rel="noopener noreferrer">TVmaze</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）、<a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">維基百科</a>，填了金鑰時另有 <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a>。作品名稱、封面和海報的著作權屬於各自的權利人。</li>
+  <li>本網站與 Netflix、AniList、TVmaze、維基百科、TMDB 及各作品的權利人都沒有關係。資料照原樣提供，不保證完全正確。This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
  </ul>
 </div></footer>
 
@@ -709,6 +711,7 @@ td[data-calc]{cursor:default!important}</style>
 <div class="modal" id="cvm" role="dialog" aria-labelledby="cvt"><div class="mbox hbox cvbox"></div></div>
 <div class="modal" id="qam" role="dialog" aria-labelledby="qat"><div class="mbox hbox qabox"></div></div>
 <div class="modal" id="pfm" role="dialog" aria-labelledby="pft"><div class="mbox hbox qabox pfbox"></div></div>
+<div class="modal" id="tmm" role="dialog" aria-labelledby="tmt"><div class="mbox hbox qabox tmbox"></div></div>
 <div class="modal" id="help" role="dialog" aria-labelledby="hlt"><div class="mbox hbox">
  <div class="ptop"><span class="w5" id="hlt">怎麼使用存檔點</span><button class="tb" data-hclose>關閉</button></div>
 
@@ -979,7 +982,7 @@ const TR={title:"存檔點",
  nfDone:(a,b,c)=>[a&&`更新 ${a} 部`,b&&`新增 ${b} 部`,c&&`開啟紀錄多了 ${c} 筆`].filter(Boolean).join("、")||"沒有新的紀錄",
  bxEdit:n=>`編輯第 ${n} 季`,bxSeasonOf:n=>`共 ${n} 季`,bxEpsL:"集數",bxEpL:"看過",bxPickCur:"選最近在看的一集",bxAll:"整季看完",bxNoneAll:"全部取消",bxCurT:"最近在看",nfWx:n=>`多勾 ${n} 集`,nfAgain:"之前略過，這次照名稱找到了",bxCvNone:n=>`${n}：TVmaze 找不到這部，封面沒抓到`,bxCvGot:(n,m,k,a)=>`${n}：${m?"系列海報、":""}${k} / ${a} 季有封面${k<a?"，其他季 TVmaze 和維基都沒有，可以在分季編輯自己放":""}`,bxCvSet:"換這一季的封面（可以把圖拖進來）",bxCvAdd:"＋ 封面",bxCvDel:"拿掉這一季的封面",bxPlus:(n,x)=>`${n} 看到 ${x}`,bxNotePh:n=>`第 ${n} 季的短評`,
  bxDone:n=>`看完 ${n} 集`,bxAt:(v,n)=>`${v} / ${n} 集`,bxEps:n=>`${n} 集`,bxMinus:"少一集",
- bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxEpsH:"集數/季數",qaT:"快速加入",qaPh:"片名（中/日/英）",qaGo:"搜尋",qaAs:"觀看狀態",qaAl:"動畫（AniList）",qaTv:"影集（TVmaze）",qaWk:"維基百科，選類別加入",qaAdd:"加入",qaOpenIt:"已加入，打開",qaHave:n=>`已經有了 No. ${n}`,qaHaveT:"清單裡已經有同名的作品，點了打開它",qaHint:"輸入片名搜尋 AniList、TVmaze 和維基百科可快速建立項目",qaWarn:"內容可能不完全，需手動補齊",qaRaw:q=>`找不到就只用「${q}」加入：`,qaBlank:"手動加入",qaDone:n=>`加入了「${n}」`,pfMenu:"海報匯入",pfRule:"檔名以作品編號開頭，即自動對應：",pfEx1:"編號 170",pfEx2:"編號 170，可加註名稱",pfEx3:"書盒 202 第 3 季",pfNote:"匯入圖片將取代自動封面，僅存於此瀏覽器。選取資料夾時，資料夾中已移除的封面一併刪除；選取圖片時僅新增。",pfDir:"選擇資料夾",pfFile:"選擇圖片",pfDrag:"或拖曳至此",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報匯入：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
+ bxPeekH:n=>`分季・${n} 季`,bxEpsOf:n=>`第 ${n} 季的集數`,bxDel:n=>`拿掉第 ${n} 季`,bxAdd:"一季",bxEpsH:"集數/季數",qaT:"快速加入",qaPh:"片名（中/日/英）",qaGo:"搜尋",qaAs:"觀看狀態",qaAl:"動畫（AniList）",qaTv:"影集（TVmaze）",qaWk:"維基百科，選類別加入",qaAdd:"加入",qaOpenIt:"已加入，打開",qaHave:n=>`已經有了 No. ${n}`,qaHaveT:"清單裡已經有同名的作品，點了打開它",qaHint:"輸入片名搜尋 AniList、TVmaze 和維基百科可快速建立項目",qaHintTm:"輸入片名搜尋 TMDB、AniList、TVmaze 和維基百科可快速建立項目",qaWarn:"內容可能不完全，需手動補齊",qaRaw:q=>`找不到就只用「${q}」加入：`,qaBlank:"手動加入",qaDone:n=>`加入了「${n}」`,pfMenu:"海報匯入",tmMenu:"TMDB 金鑰",cvTmOn:"TMDB 已設定，找封面會一併查詢。",cvTmOff:"選填：設定 TMDB 金鑰，可找到更多封面與每季海報。",tmOn:"已設定",tmOff:"未設定",tmWhy:"選填。填入後，快速加入、換封面與每季封面會多查 TMDB（電影與影集資料庫）：可用中文片名搜尋，每一季的海報也較齊全。",tmS1:"註冊並登入",tmS2:"開啟",tmS2l:"帳號設定的 API 頁面",tmS3:"申請個人用途的金鑰，複製「API 金鑰」或「API 讀取存取權杖」貼到下方",tmPh:"貼上 API 金鑰或讀取存取權杖",tmNote:"金鑰只存在此瀏覽器，不會匯出，也不會上傳。",tmHas:"已設定。金鑰只存在此瀏覽器，不會匯出，也不會上傳。",tmSave:"儲存並測試",tmClear:"移除金鑰",tmTesting:"測試中…",tmOk:"已連上 TMDB，之後找封面和快速加入都會使用。",tmBad:"連不上 TMDB，金鑰可能有誤，沒有儲存。",tmCleared:"已移除金鑰。",qaTm:"TMDB",pfRule:"檔名以作品編號開頭，即自動對應：",pfEx1:"編號 170",pfEx2:"編號 170，可加註名稱",pfEx3:"書盒 202 第 3 季",pfNote:"匯入圖片將取代自動封面，僅存於此瀏覽器。選取資料夾時，資料夾中已移除的封面一併刪除；選取圖片時僅新增。",pfDir:"選擇資料夾",pfFile:"選擇圖片",pfDrag:"或拖曳至此",pfWait:n=>`讀取 ${n} 張圖…`,pfDone:(n,s,g,b)=>`海報匯入：換上 ${n} 張${s?`，${s} 張沒變`:""}${g?`，拿掉 ${g} 張資料夾裡已經沒有的`:""}${b.length?`。對不到作品：${b.slice(0,3).join("、")}${b.length>3?` 等 ${b.length} 個`:""}`:""}`,bxAvgT:"各季評分的平均",bxAddS:"＋ 加一季",epsFirst:"先填這部有幾集",epsFirstS:"先填這一季有幾集",bxPeekH0:"分季",
  bxPh:"每季集數，例如 24, 24, 25",bxTv:"從 TVmaze 抓每季集數和封面",bxTvWait:"抓取中…",bxTvNone:"TVmaze 上找不到這部，每季集數要自己填",
  bxTvGot:(nm,y,n,e)=>`照 TVmaze 的 ${nm}${y?`（${y}）`:""}填了 ${n} 季，共 ${e} 集`,bxSaved:(n,e)=>`分成 ${n} 季，共 ${e} 集`,bxCleared:"不分季了",
  bxNeed2:"至少要選兩部",bxMerged:(n,ti)=>`${n} 部合成一盒：${ti}`,bxMerge:"合併成書盒",nfSd:n=>`分季日期 ${n} 季`,
@@ -2571,6 +2574,7 @@ async function bxShowOf(it){try{const r=await cvShow(it);if(r)return r}catch(e){
 async function openSCvPick(anchor,S){const it=S._box,n=S._n,key=S.id;closePops();
  const el=mkPop(`<div class="cvp"><p class="meta cvpm">${tx(t("cvLooking"))}</p></div>`,520);place(el,anchor.getBoundingClientRect(),false,anchor);
  const c=[],add=(u,l)=>{if(u&&!c.some(o=>o.src===u))c.push({src:u,lab:l})};
+ if(tmKey())try{const h=await tmIdOf(it);if(h&&h.type==="tv")for(const u of await tmPosters(`/tv/${h.id}/season/${n}/images`))add(u,`TMDB S${n}`)}catch(e){}
  try{const sh=await bxShowOf(it);if(sh){const ss=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/seasons`)||[],s1=ss.find(x=>x.number===n);if(s1&&s1.image)add(s1.image.original||s1.image.medium,`TVmaze S${n}`);
   for(const o of await sCands(sh.name,n))add(o.src,o.lab)}
   for(const nm of [it.orig,it.title].filter(Boolean))if(!sh||cvBase(nm)!==cvBase(sh.name))for(const o of await sCands(cvBase(nm),n))add(o.src,o.lab)}catch(e){}
@@ -2579,7 +2583,8 @@ async function openSCvPick(anchor,S){const it=S._box,n=S._n,key=S.id;closePops()
  el.addEventListener("click",async e=>{if(e.target.closest("[data-cvpu]")){closePops();const f=peek.querySelector("[data-cvfile]");if(f)f.click();return}
   const b=e.target.closest("[data-cvp]");if(!b)return;closePops();await cvSave(key,c[+b.dataset.cvp].src);render();if(peekId===key)renderPeek();toast(t("coverSaved"))})}
 async function bxFillS(id,r){const it=find(id);if(!isBox(it))return 0;let k=0;const used=new Set([r.sh.image&&(r.sh.image.original||r.sh.image.medium)].filter(Boolean));
- const imgs=[];for(const s of r.ss){if(s.number>it.seasons.length||CV.get(id+"#s"+s.number))continue;let u=s.image?s.image.original||s.image.medium:null;
+ let tms={};if(tmKey())try{tms=await tmSeasonMap(it)}catch(e){}
+ const imgs=[];for(const s of r.ss){if(s.number>it.seasons.length||CV.get(id+"#s"+s.number))continue;let u=s.image?s.image.original||s.image.medium:(tms[s.number]&&!used.has(tms[s.number])?tms[s.number]:null);
   if(!u)try{const c=(await sCands(r.sh.name,s.number)).find(o=>!used.has(o.src));u=c&&c.src}catch(e){}imgs.push([s.number,u])}
  for(const[n,u]of imgs){if(!u||used.has(u)||CV.get(id+"#s"+n))continue;try{await cvSave(id+"#s"+n,u);if(CV.get(id+"#s"+n)){k++;used.add(u)}}catch(e){}}
  if(k){render();if(peekId===id)renderPeek()}return k}
@@ -2728,7 +2733,46 @@ async function cvShow(it){if(!IMDB.has(it.id))IMDB.set(it.id,await cvImdb(it));c
 async function cvWikiImg(title){const q=await wikiQ("en.wikipedia.org",{action:"query",titles:title,prop:"pageimages",piprop:"original",pilicense:"any",redirects:"1"});const pg=q&&q.query&&q.query.pages&&q.query.pages[0];
  return pg&&!pg.missing&&pg.original&&pg.original.source&&!/\.svg$/i.test(pg.original.source)?pg.original.source:null}
 /* 換一張封面：把找得到的幾張都列出來，自己挑 */
+/* TMDB：選配的來源。金鑰只存在這個瀏覽器（localStorage），不進匯出的 JSON。
+   32 字的 API 金鑰用 api_key 參數；eyJ 開頭的讀取存取權杖用 Authorization 標頭。片名和簡介用台灣繁中 */
+const TMK="kanei-tmdb";
+function tmKey(){try{return localStorage.getItem(TMK)||""}catch(e){return""}}
+async function tm(path,params={}){const k=tmKey();if(!k)return null;const bearer=/^eyJ/.test(k),q=new URLSearchParams({language:"zh-TW",...params});if(!bearer)q.set("api_key",k);
+ try{const r=await fetch("https://api.themoviedb.org/3"+path+"?"+q,{headers:bearer?{Authorization:"Bearer "+k,accept:"application/json"}:{accept:"application/json"}});return r.ok?await r.json():null}catch(e){return null}}
+const tmImg=(p,w="w780")=>p?`https://image.tmdb.org/t/p/${w}${p}`:"";
+const TMR={JP:"日本",TW:"台灣",KR:"韓國",US:"美國",GB:"英國",CN:"中國",HK:"香港"};
+const tmReg=cs=>{const c=(cs||[])[0];return c?TMR[c]||(QA_EU.has(c)?"歐洲":"其他"):""};
+/* 一部作品在 TMDB 是哪一個：電影查 movie，其他查 tv；名稱要對得上，有年份時年份優先 */
+const TMID=new Map();
+async function tmIdOf(it){if(TMID.has(it.id))return TMID.get(it.id);const type=cvIsFilm(it)?"movie":"tv",y=cvYear(it),names=[...new Set([it.orig,it.title].map(x=>cvBase(String(x||"").split(" / ")[0])).filter(Boolean))];let hit=null;
+ for(const n of names){const r=await tm(`/search/${type}`,{query:n});const rs=(r&&r.results)||[];if(!rs.length)continue;
+  const nm=x=>[x.title,x.name,x.original_title,x.original_name].filter(Boolean),yr=x=>String(x.release_date||x.first_air_date||"").slice(0,4);
+  hit=rs.find(x=>nm(x).some(a=>cvDice(a,n)>=.8)&&(!y||yr(x)===String(y)))||rs.find(x=>nm(x).some(a=>cvDice(a,n)>=.8))||rs[0];if(hit)break}
+ const v=hit?{type,id:hit.id,poster:hit.poster_path}:null;TMID.set(it.id,v);return v}
+async function tmPoster(it){const h=await tmIdOf(it);if(!h)return null;const sn=h.type==="tv"&&(cvSeason(it.orig)||cvSeason(it.title));
+ if(sn){const d=await tm(`/tv/${h.id}`);const se=d&&(d.seasons||[]).find(x=>x.season_number===sn);if(se&&se.poster_path)return tmImg(se.poster_path)}
+ return tmImg(h.poster)||null}
+async function tmPosters(path){const r=await tm(path,{include_image_language:"zh,en,ja,null"});return((r&&r.posters)||[]).slice(0,8).map(p=>tmImg(p.file_path))}
+/* 書盒每一季：TMDB 季數對季數 */
+async function tmSeasonMap(it){const h=await tmIdOf(it);if(!h||h.type!=="tv")return{};const d=await tm(`/tv/${h.id}`),m={};for(const se of (d&&d.seasons)||[])if(se.season_number>0&&se.poster_path)m[se.season_number]=tmImg(se.poster_path);return m}
+/* TMDB 金鑰設定視窗 */
+const tmm=$("#tmm");
+function tmOpen(msg){const k=tmKey();tmm.querySelector(".tmbox").innerHTML=`<div class="ptop"><span class="w5" id="tmt">${tx(t("tmMenu"))}</span><button class="qaxb" data-tmx title="${esc(t("closeW"))}" aria-label="${esc(t("closeW"))}">${ico("close",t("closeW"))}</button></div>
+ <div class="pfd"><p>${tx(t("tmWhy"))}</p>
+ <ol class="tmst"><li>${tx(t("tmS1"))} <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer">themoviedb.org</a></li><li>${tx(t("tmS2"))} <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">${tx(t("tmS2l"))}</a></li><li>${tx(t("tmS3"))}</li></ol>
+ <div class="qaf tmf"><input class="qaq tmi" type="password" autocomplete="off" spellcheck="false" placeholder="${esc(t("tmPh"))}" value="${esc(k)}" aria-label="${esc(t("tmPh"))}"></div>
+ <p class="meta tmmsg">${tx(msg||(k?t("tmHas"):t("tmNote")))}</p>
+ <div class="pfb"><button class="qabt" data-tmsave>${tx(t("tmSave"))}</button>${k?`<button class="qabt qabl" data-tmclr>${tx(t("tmClear"))}</button>`:""}</div></div>`;
+ tmm.classList.add("open")}
+function tmClose(){tmm.classList.remove("open");if(tmm._back){tmm._back=false;cvFind()}}
+tmm.addEventListener("click",async e=>{const x=e.target;if(x===tmm||x.closest("[data-tmx]"))return tmClose();
+ if(x.closest("[data-tmclr]")){try{localStorage.removeItem(TMK)}catch(e){}TMID.clear();return tmOpen(t("tmCleared"))}
+ if(x.closest("[data-tmsave]")){const v=tmm.querySelector(".tmi").value.trim();if(!v)return;const old=tmKey();try{localStorage.setItem(TMK,v)}catch(e){}
+  tmm.querySelector(".tmmsg").textContent=t("tmTesting");const ok=await tm("/configuration");TMID.clear();
+  if(ok&&ok.images){tmOpen(t("tmOk"))}else{try{old?localStorage.setItem(TMK,old):localStorage.removeItem(TMK)}catch(e){}tmOpen(t("tmBad"))}}});
+tmm.addEventListener("keydown",e=>{if(e.target.matches(".tmi")&&e.key==="Enter"){e.preventDefault();tmm.querySelector("[data-tmsave]").click()}});
 async function cvCands(it){const out=[],add=(src,lab)=>{if(src&&!out.some(o=>o.src===src))out.push({src,lab})};
+ if(tmKey())try{const h=await tmIdOf(it);if(h){const sn=h.type==="tv"&&(cvSeason(it.orig)||cvSeason(it.title));if(sn)for(const u of await tmPosters(`/tv/${h.id}/season/${sn}/images`))add(u,`TMDB · ${t("cvSeasonN",sn)}`);for(const u of await tmPosters(`/${h.type}/${h.id}/images`))add(u,"TMDB")}}catch(e){}
  if(it.kind==="動畫"){const qs=[String(it.orig||it.title).split(" / ")[0].trim()];const b=cvBase(qs[0]);if(b&&b!==qs[0])qs.push(b);
   for(const q of qs){const j=await cvJSON("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:AL_C,variables:{q}})});
    for(const m of (j&&j.data?j.data.Page.media:[]).slice(0,8))add(m.coverImage.extraLarge||m.coverImage.large,[m.title.native||m.title.romaji,m.startDate&&m.startDate.year].filter(Boolean).join(" · "))}
@@ -2775,21 +2819,21 @@ async function cvSave(id,url){try{const ac=new AbortController(),tm=setTimeout((
  try{if(idb)idb.transaction("c","readwrite").objectStore("c").put(url,id)}catch(e){}CV.set(id,url)}
 let CVJ=null;const cvm=$("#cvm");
 function cvDraw(){const j=CVJ,box=cvm.querySelector(".cvbox");if(!j)return;const n=j.list.length;
- const head=`<div class="ptop"><span class="w5" id="cvt">${tx(t("cvTitle"))}</span><button class="tb" data-cvx>${tx(t("cvClose"))}</button></div>`;
- if(j.phase==="ask")box.innerHTML=head+`<p>${tx(n?t("cvIntro",n,Math.max(1,Math.round(n*3/60))):t("cvNone"))}</p><div class="cvact">${n?`<button class="fb pri" data-cvgo>${tx(t("cvStart"))}</button>`:""}</div>`;
+ const head=`<div class="ptop"><span class="w5" id="cvt">${tx(t("cvTitle"))}</span><button class="tb" data-cvx>${tx(t("cvClose"))}</button></div>`,tmRow=`<div class="cvtm"><span class="meta">${tx(t(tmKey()?"cvTmOn":"cvTmOff"))}</span><button class="qabt" data-cvtm>${tx(t("tmMenu"))}</button></div>`;
+ if(j.phase==="ask")box.innerHTML=head+`<p>${tx(n?t("cvIntro",n,Math.max(1,Math.round(n*3/60))):t("cvNone"))}</p><div class="cvact">${n?`<button class="fb pri" data-cvgo>${tx(t("cvStart"))}</button>`:""}</div>`+tmRow;
  else if(j.phase==="run")box.innerHTML=head+`<div class="cvbar"><i style="width:${(j.i/n*100).toFixed(1)}%"></i></div><div class="cvnow"><span class="cvnt">${tx(j.wait?t("cvWait",j.wait):j.cur||"")}</span><span class="cvnc m">${Math.min(j.i+1,n)} / ${n}<span class="cvnp">${(j.i/n*100).toFixed(1)}%</span></span></div><div class="cvact"><button class="fb" data-cvstop>${tx(t("cvStop"))}</button></div>`;
- else{const miss=j.miss.map(find).filter(Boolean);box.innerHTML=head+`<p>${tx(j.offline?t("cvOffline"):j.stopped?t("cvStopped",j.got,n-j.i):t("cvDone",j.got,miss.length,j.sgot||0))}</p>${miss.length&&!j.offline?`<p class="meta">${tx(t("cvMiss"))}</p><ul class="cvmiss">${miss.map(i=>`<li><button data-cvopen="${esc(i.id)}"><span>${tx(i.title)}</span><span class="meta">${txo(i.orig||"")}</span></button></li>`).join("")}</ul>`:""}`}}
+ else{const miss=j.miss.map(find).filter(Boolean);box.innerHTML=head+`<p>${tx(j.offline?t("cvOffline"):j.stopped?t("cvStopped",j.got,n-j.i):t("cvDone",j.got,miss.length,j.sgot||0))}</p>${miss.length&&!j.offline?`<p class="meta">${tx(t("cvMiss"))}</p><ul class="cvmiss">${miss.map(i=>`<li><button data-cvopen="${esc(i.id)}"><span>${tx(i.title)}</span><span class="meta">${txo(i.orig||"")}</span></button></li>`).join("")}</ul>`:""}`+tmRow}}
 function cvFind(){if(CVJ&&CVJ.phase==="run"){cvm.classList.add("open");return}
  CVJ={phase:"ask",list:D.items.filter(i=>(i.orig||i.title)&&(!CV.get(i.id)||bxMissS(i).length)).map(i=>i.id),i:0,got:0,sgot:0,miss:[]};cvDraw();cvm.classList.add("open")}
 async function cvRun(){const j=CVJ;j.phase="run";cvDraw();let fails=0;
  for(;j.i<j.list.length;j.i++){if(j.stop){j.stopped=true;break}const it=find(j.list[j.i]);if(!it||(CV.get(it.id)&&!bxMissS(it).length))continue;j.cur=it.title;cvDraw();
-  let u=null,hit=false;if(!CV.get(it.id)){try{u=it.kind==="動畫"?await cvAni(it):cvIsFilm(it)?await cvFilm(it):await cvTV(it);fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}
+  let u=null,hit=false;if(!CV.get(it.id)){try{if(tmKey()&&it.kind!=="動畫")u=await tmPoster(it);if(!u)u=it.kind==="動畫"?await cvAni(it):cvIsFilm(it)?await cvFilm(it):await cvTV(it);if(!u&&tmKey()&&it.kind==="動畫")u=await tmPoster(it);fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}
    if(u){await cvSave(it.id,u);j.got++;hit=true;if(j.got%5===0)render()}}
   /* 書盒：缺哪一季就補哪一季，已經有的不動 */
   if(bxMissS(it).length){try{const r=await bxFetch(it);if(r){const k=await bxFillS(it.id,r);j.sgot+=k;if(k)hit=true}fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}}
   if(!hit&&!CV.get(it.id))j.miss.push(it.id)}
  j.phase="done";render();if(peekId)renderPeek();cvDraw()}
-cvm.addEventListener("click",e=>{const x=e.target;if(x.closest("[data-cvgo]"))return cvRun();if(x.closest("[data-cvstop]")){CVJ.stop=true;return}
+cvm.addEventListener("click",e=>{const x=e.target;if(x.closest("[data-cvtm]")){cvm.classList.remove("open");tmm._back=true;return tmOpen()}if(x.closest("[data-cvgo]"))return cvRun();if(x.closest("[data-cvstop]")){CVJ.stop=true;return}
  const o=x.closest("[data-cvopen]");if(o){cvm.classList.remove("open");return openPeek(o.dataset.cvopen)}
  if(x===cvm||x.closest("[data-cvx]"))cvm.classList.remove("open")});
 /* 正在看：放不下時自動輪播，滑鼠移上去就停 */
@@ -2871,12 +2915,13 @@ function qaRes(){if(!QA)return;const st=qam.querySelector(".qast"),r=qam.querySe
  const row=(img,title,sub,btns)=>`<div class="qai"><span class="lkc">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt">${title}</span><span class="meta">${tx(sub)}</span></span><span class="qab">${btns}</span></div>`;
  let h="";
  if(QA.busy)h=`<p class="meta qam">${tx(t("lkBusy"))}</p>`;
- else if(QA.res){const{al,tv,wk}=QA.res;
+ else if(QA.res){const{al,tv,wk}=QA.res,tmr=QA.res.tm||[];
+  if(tmr.length)h+=`<div class="qag"><p class="meta">${tx(t("qaTm"))}</p>${tmr.map((x,i)=>row(x.img,tx(x.title)+(x.f.orig&&x.f.orig!==x.title?` <span class="sf qao"${KANA.test(x.f.orig)?' lang="ja"':""}>${txo(x.f.orig)}</span>`:""),[x.f.kind,(x.f.release||"").slice(0,4),x.f.region].filter(Boolean).join(" · "),btn("m"+i,[x.f.orig,x.title],`<button data-qaadd="m:${i}">${tx(t("qaAdd"))}</button>`))).join("")}</div>`;
   if(al.length)h+=`<div class="qag"><p class="meta">${tx(t("qaAl"))}</p>${al.map((x,i)=>row(x.img,tx(x.title)+(x.f.orig&&x.f.orig!==x.title?` <span class="sf qao"${KANA.test(x.f.orig)?' lang="ja"':""}>${txo(x.f.orig)}</span>`:""),[x.f.fmt,(x.f.release||"").slice(0,4),x.f.eps?t("lkEps",x.f.eps):"",x.f.credits].filter(Boolean).join(" · "),btn("a"+i,[x.f.orig,x.title],`<button data-qaadd="a:${i}">${tx(t("qaAdd"))}</button>`))).join("")}</div>`;
   if(tv.length)h+=`<div class="qag"><p class="meta">${tx(t("qaTv"))}</p>${tv.map((x,i)=>row(x.img,tx(x.title)+(x.f.orig!==x.title?` <span class="sf qao">${txo(x.f.orig)}</span>`:""),[x.f.kind,(x.f.release||"").slice(0,4),x.net,x.f.region].filter(Boolean).join(" · "),btn("t"+i,[x.f.orig,x.title],`<button data-qaadd="t:${i}">${tx(t("qaAdd"))}</button>`))).join("")}</div>`;
   if(wk.length)h+=`<div class="qag"><p class="meta">${tx(t("qaWk"))}</p>${wk.map((x,i)=>row(x.img,tx(x.title),[x.en,x.ja].filter(Boolean).join(" · "),btn("w"+i,[x.title,x.en,x.ja].filter(Boolean),["電影","影集","動畫","紀錄片"].map(k=>`<button data-qaadd="w:${i}:${k}">${tx(k)}</button>`).join("")))).join("")}</div>`;
-  if(!al.length&&!tv.length&&!wk.length)h=`<p class="meta qam">${tx(QA.err?t("lkFail"):t("lkNone"))}</p>`}
- else h=`<div class="qam"><p>${tx(t("qaHint"))}</p><p class="qawn"><span class="wm">!</span>${tx(t("qaWarn"))}</p></div>`;
+  if(!al.length&&!tv.length&&!wk.length&&!tmr.length)h=`<p class="meta qam">${tx(QA.err?t("lkFail"):t("lkNone"))}</p>`}
+ else h=`<div class="qam"><p>${tx(t(tmKey()?"qaHintTm":"qaHint"))}</p><p class="qawn"><span class="wm">!</span>${tx(t("qaWarn"))}</p></div>`;
  r.innerHTML=h;
  const q=QA.q.trim();
  ft.innerHTML=`<div class="qarw">${q?`<span class="meta">${tx(t("qaRaw",q))}</span>${["動畫","影集","電影","紀錄片"].map(k=>`<button class="qabt" data-qaraw="${k}">${tx(k)}</button>`).join("")}`:""}</div>`+`<button class="qabt qabl" data-qablank>${ico("plus",t("qaBlank"))}<span>${tx(t("qaBlank"))}</span></button>`}
@@ -2888,7 +2933,7 @@ async function qaTv(qs){const out=[];for(const q of qs){try{for(const x of (awai
 async function qaRun(){const q=QA.q.trim();if(!q)return;const my=++QA.seq;QA.busy=true;QA.err=false;QA.added={};qaRes();
  const han=qaHan(q);let wk=[];if(han)try{wk=await qaWiki(q)}catch(e){QA.err=true}
  if(!QA||my!==QA.seq)return;
- const[al0,tv0]=await Promise.all([qaAl([q,...wk.map(w=>w.ja).filter(Boolean)].slice(0,3)),qaTv([q,...wk.map(w=>w.en).filter(Boolean)].slice(0,3))]);
+ const[al0,tv0,tm0]=await Promise.all([qaAl([q,...wk.map(w=>w.ja).filter(Boolean)].slice(0,3)),qaTv([q,...wk.map(w=>w.en).filter(Boolean)].slice(0,3)),tmKey()?tm("/search/multi",{query:q}):null]);
  if(!QA||my!==QA.seq)return;const used=new Set();
  const zh=(names,key)=>{const i=wk.findIndex(w=>names.some(n=>w[key]&&cvDice(w[key],n)>=.85));if(i<0)return null;used.add(i);return wk[i].title};
  const al=al0.map(({m})=>{const f=alFill(m),z=zh([m.title.native,m.title.romaji].filter(Boolean),"ja");return{m,f,title:z||(han?q:f.orig),img:m.coverImage&&m.coverImage.medium,big:m.coverImage&&(m.coverImage.extraLarge||m.coverImage.medium)}});
@@ -2896,21 +2941,33 @@ async function qaRun(){const q=QA.q.trim();if(!q)return;const my=++QA.seq;QA.bus
   const kind=sh.type==="Documentary"?"紀錄片":sh.type==="Animation"&&(sh.language==="Japanese")?"動畫":"影集",z=zh([sh.name],"en");
   const f={kind,orig:sh.name,release:sh.premiered||"",region:cc?QA_REG[cc]||(QA_EU.has(cc)?"歐洲":"其他"):"",platforms:[net].filter(x=>qaOpt("platforms",x)),fmt:kind==="動畫"?"TVアニメ":""};
   return{sh,f,net,title:z||(han?q:sh.name),img:sh.image&&(sh.image.medium||sh.image.original),big:sh.image&&(sh.image.original||sh.image.medium)}});
- QA.res={al,tv,wk:wk.filter((_,i)=>!used.has(i))};QA.busy=false;qaRes()}
+ /* TMDB：片名直接是台灣繁中，電影、影集、動畫都有 */
+ const tmr=((tm0&&tm0.results)||[]).filter(x=>x.media_type==="movie"||x.media_type==="tv").slice(0,8).map(x=>{const mv=x.media_type==="movie",g=x.genre_ids||[],jp=mv?x.original_language==="ja":(x.origin_country||[]).includes("JP")||x.original_language==="ja";
+  const kind=g.includes(16)&&jp?"動畫":g.includes(99)?"紀錄片":mv?"電影":"影集";
+  const f={kind,orig:mv?x.original_title:x.original_name,release:(mv?x.release_date:x.first_air_date)||"",region:mv?({ja:"日本",ko:"韓國"}[x.original_language]||""):tmReg(x.origin_country),fmt:kind==="動畫"?(mv?"劇場版":"TVアニメ"):"",eps:mv?1:null};
+  return{x,f,mv,title:(mv?x.title:x.name)||f.orig,img:tmImg(x.poster_path,"w92"),big:tmImg(x.poster_path)}});
+ QA.res={al,tv,wk:wk.filter((_,i)=>!used.has(i)),tm:tmr};QA.busy=false;qaRes()}
 function qaMake(f){const no=Math.max(0,...D.items.map(i=>i.no||0))+1;
  const it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),no,kind:"動畫",fmt:"",region:"",title:"",orig:"",pos:"本番",season:"非當季",status:QA?QA.st:"未開始",start:"",end:"",release:"",rating:null,platforms:[],series:[],ep:null,eps:null,credits:"",note:""};
  for(const[k,v]of Object.entries(f)){if(v==null||v==="")continue;if(k==="platforms"){it.platforms=v.filter(x=>qaOpt("platforms",x));continue}const p=P(k);if(p&&OPTT.includes(p.t)&&!p.o.some(o=>o[0]===v))continue;it[k]=v}
  if(it.kind==="動畫"&&!it.fmt)it.fmt="TVアニメ";if(noFmt(it))it.fmt="";
  if(it.status==="已完成"&&+it.eps>0)it.ep=+it.eps;
  snap();D.items.push(it);save();render();return it}
-async function qaAdd(key){const[g,i,k]=key.split(":"),x=QA.res&&QA.res[{a:"al",t:"tv",w:"wk"}[g]][+i];if(!x)return;let it;
+async function qaAdd(key){const[g,i,k]=key.split(":"),x=QA.res&&(QA.res[{a:"al",t:"tv",w:"wk",m:"tm"}[g]]||[])[+i];if(!x)return;let it;
  if(g==="a"){const f=x.f;it=qaMake({...f,title:x.title,eps:f.eps||null})}
- else if(g==="t")it=qaMake({...x.f,title:x.title});
+ else if(g==="t"||g==="m")it=qaMake({...x.f,title:x.title});
  else it=qaMake({title:x.title,kind:k,fmt:k==="動畫"?"TVアニメ":""});
  const id=it.id,st=QA.st;QA.added[g+i]=id;qaRes();toast(t("qaDone",it.title),true);
  /* 封面和每季集數在背景補，補完重畫 */
  try{if(g==="a"&&x.big)await cvSave(id,x.big);
   else if(g==="w"&&x.img)await cvSave(id,x.img);
+  else if(g==="m"){if(x.big)await cvSave(id,x.big);
+   if(!x.mv){const d=await tm(`/tv/${x.x.id}`),ss=((d&&d.seasons)||[]).filter(z=>z.season_number>0&&z.episode_count>0).sort((a,b)=>a.season_number-b.season_number),cur=find(id);
+    if(cur&&d){const pl=(d.networks||[]).map(z=>z.name).filter(z=>qaOpt("platforms",z));if(pl.length&&!(cur.platforms||[]).length)cur.platforms=pl;
+     if(ss.length===1){cur.eps=ss[0].episode_count;if(st==="已完成")cur.ep=cur.eps;save()}
+     else if(ss.length>=2){bxSetSeasons(cur,ss.map(z=>z.episode_count));const b=find(id);if(b&&isBox(b)){b.bxcv=3;ss.forEach((z,k)=>{if(z.air_date)bxSet1(b,k+1,"release",z.air_date)});
+      if(st==="已完成"){const c0=bxCounts(b);for(let n=1;n<=b.seasons.length;n++)bxSetW(b,n,new Set(Array.from({length:+b.seasons[n-1]||0},(_,e)=>e+1)));b.cur=[b.seasons.length,+b.seasons[b.seasons.length-1]||0];bxSync(b,c0);b.ep=bxTot(b)}save();
+      for(let k=0;k<ss.length;k++)if(ss[k].poster_path)try{await cvSave(id+"#s"+(k+1),tmImg(ss[k].poster_path))}catch(e){}}}}}}
   else if(g==="t"){const sh=x.sh,ss=(await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/seasons`)||[]).filter(s=>s.number>0&&(s.episodeOrder>0||s.premiereDate)).sort((a,b)=>a.number-b.number);
    let eps=ss.map(s=>s.episodeOrder||0);if(eps.some(n=>!n)){const all=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/episodes`)||[];eps=ss.map(s=>s.episodeOrder||all.filter(e=>e.season===s.number&&e.type!=="insignificant_special").length)}
    const cur=find(id);if(cur&&eps.length===1&&eps[0]>0){cur.eps=eps[0];if(st==="已完成")cur.ep=eps[0];save()}
@@ -3107,7 +3164,7 @@ document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 out.addEventListener("wheel",e=>{const sh=e.target.closest&&e.target.closest("[data-shelf]");if(!sh||e.target.closest(".bki")||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
  const max=sh.scrollWidth-sh.clientWidth;if(max<=0)return;e.preventDefault();sh.scrollLeft+=e.deltaY},{passive:false});
 document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
- if(e.key==="Escape"){if(POPS.length)return closePops("cancel");if(qam.classList.contains("open"))return qaClose();if(pfm.classList.contains("open"))return pfClose();if(peekId&&peek.querySelector(".pxp.open")){e.preventDefault();return togglePx(null)}if(STATS!=null&&!peekId&&!$("#ipm").classList.contains("open")&&!$("#help").classList.contains("open")&&!POPS.length){return closeStats()}if($("#ipm").classList.contains("open")){const ni=$("#ipbox [data-ipname]");if(ni&&!ipRename(ni.value))return;$("#ipm").classList.remove("open");return ipLeave()}if($("#help").classList.contains("open"))return $("#help").classList.remove("open");if(typing)return e.target.blur();if(SEL.size){SEL.clear();return render()}if(peekId)return closePeek();return}
+ if(e.key==="Escape"){if(POPS.length)return closePops("cancel");if(qam.classList.contains("open"))return qaClose();if(pfm.classList.contains("open"))return pfClose();if(tmm.classList.contains("open"))return tmClose();if(peekId&&peek.querySelector(".pxp.open")){e.preventDefault();return togglePx(null)}if(STATS!=null&&!peekId&&!$("#ipm").classList.contains("open")&&!$("#help").classList.contains("open")&&!POPS.length){return closeStats()}if($("#ipm").classList.contains("open")){const ni=$("#ipbox [data-ipname]");if(ni&&!ipRename(ni.value))return;$("#ipm").classList.remove("open");return ipLeave()}if($("#help").classList.contains("open"))return $("#help").classList.remove("open");if(typing)return e.target.blur();if(SEL.size){SEL.clear();return render()}if(peekId)return closePeek();return}
  if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();return undo()}
  if(typing||e.metaKey||e.ctrlKey||e.altKey||POPS.length)return;
  if(e.key==="/"){e.preventDefault();$("#bq").click()}

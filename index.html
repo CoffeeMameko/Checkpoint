@@ -1498,12 +1498,13 @@ function vRGal(v,arr){return ["5","4","3","2","1","0","none"].map(b=>{const g=ar
  const big=b==="none"?"—":b==="5"?"5.0":b+".0+";
  return `<section class="rgs"><button class="lane rl" data-lane="${key}" aria-expanded="${!col}"><span class="rn">${esc(big)}</span><span class="rlm">${b==="none"?`<b>${tx(t("noRating"))}</b>`:""}<span>${tx(t("rgCount",g.length))}</span></span><span class="rtg">${tx(col?t("rgOpen"):t("rgClose"))}<span class="rch${col?"":" up"}">⌄</span></span></button>${col?"":`<div class="gwrap"><div class="gal">${g.map(i=>{ORD.push(i.id);return gcard(v,i)}).join("")}</div></div>`}</section>`}).join("")}
 function vSeries(v,arr){
- const grp=ty=>P("series").o.filter(o=>(o[1]||"work")===ty).map(o=>[o[0],sortItems(arr.filter(i=>(i.series||[]).includes(o[0])),v.sorts)]).filter(g=>g[1].length).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"zh-Hant"));
+ const grp=ty=>P("series").o.filter(o=>(o[1]||"work")===ty).map(o=>[o[0],sortItems(arr.filter(i=>(i.series||[]).includes(o[0])),v.sorts)]).filter(g=>g[1].length).sort((a,b)=>nameCmp(a[0],b[0]));
  const block=([n,m])=>{const r=m.filter(i=>i.rating!=null),av=r.length?(r.reduce((s,i)=>s+i.rating,0)/r.length).toFixed(2):"—",d=m.filter(i=>i.status==="已完成").length;
   return `<section class="band sg" data-sname="${esc(n)}"><div class="in g"><div class="sh"><button class="t w5 st sf ipname" data-ipedit="${esc(n)}" title="${esc(t("ipTitle"))}">${RI[rtype(n)]}<span>${tx(n)}</span></button><b class="m">${av}</b><span class="meta">${tx(t("seriesAvg"))}　${wc(t("seriesDone",d,m.length))}</span>${ipNote(n)?`<p class="ipn">${tx(ipNote(n))}</p>`:""}</div>${trend(m)}
   <div class="sl">${m.map(i=>{ORD.push(i.id);return `<div class="sr" data-id="${esc(i.id)}" data-ptk="${esc(i.id)}"><span class="sn">${tx(i.title)}</span>${isBox(i)?`<span class="srx srxs">${i.ep>0?bxHTML(i):""}</span>`:stag(i.status)}<span class="m srr">${i.rating!=null?(+i.rating).toFixed(1):""}</span></div>`+(isBox(i)?i.seasons.map((_,k)=>{const S=bxSeason(i,k+1);
   return `<button class="sr srsub" data-bxed="${esc(i.id)}" data-bxs="${k+1}" data-ptk="${esc(i.id)}#s${k+1}"><span class="sn"><span class="bxtr">└</span>S${k+1}<span class="meta m srsx">${S.ep||0}/${S.eps}</span></span>${stag(S.status)}<span class="m srr">${S.rating!=null?(+S.rating).toFixed(1):""}</span></button>`}).join(""):"")}).join("")}</div></div></section>`};
- const h=["work","person"].map(ty=>{const gs=grp(ty);if(!gs.length)return "";
+ /* 系列頁的篩選：作品或作者，固定照名稱 A 到 Z 排 */
+ const h=["work","person"].filter(ty=>!v.iptype||v.iptype===ty).map(ty=>{const gs=grp(ty);if(!gs.length)return "";
   return `<div class="band sgh"><div class="in g"><span class="tg">${RI[ty]}<span>${tx(t(ty))}</span></span><span class="meta">${wc(t("nGroup",gs.length,ty))}</span></div></div>`+gs.map(block).join("")}).join("");
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`}
 
@@ -1612,7 +1613,7 @@ function render(){needR=false;JAO=new Set(D.items.filter(i=>i.region==="日本"&
  const un=D.items.filter(unfinished);
  const pills=(un.length?[`<button class="pill wp" data-unf>${wc(t("unfinishedN",un.length))}</button>`]:[])
   .concat(["no","title","rating","release","status"].filter(k=>QS[k].includes(v.id)).map(k=>{const q=qs(v),r=q&&q[0]===k?q[1]:0,L={no:["osortP"],title:["nsortP"],rating:["rsortP"],release:["dsortP"],status:["ssortP"]}[k],ar=!r?"":(k==="no"?r>0:r<0)?"↓":"↑";/* 編號：小到大往下排，箭頭朝下 */return `<button class="pill qs${r?" on":""}" data-qsort="${k}" aria-pressed="${!!r}" aria-label="${esc(t(L[0])+(ar?" "+ar:""))}">${tx(t(L[0]))}<span class="qa">${ar}</span></button>`}))
-  .concat((()=>{const kf=v.filters.find(f=>f.k==="kind"),cur=kf&&kf.v.length===1?kf.v[0]:"";
+  .concat(v.id==="ip"?["work","person"].map(ty=>`<button class="pill${v.iptype===ty?" on":""}" data-iptf="${ty}" aria-pressed="${v.iptype===ty}">${tx(t(ty))}</button>`):(()=>{const kf=v.filters.find(f=>f.k==="kind"),cur=kf&&kf.v.length===1?kf.v[0]:"";
    /* 還沒有作品的類別不列出來；排序和類別中間加一條區隔線 */
    const ks=P("kind").o.filter(([k])=>k===cur||D.items.some(i=>i.kind===k)).map(([k])=>`<button class="pill${cur===k?" on":""}" data-kind="${esc(k)}" aria-pressed="${cur===k}">${tx((k))}</button>`);
    return ks.length&&Object.keys(QS).some(k=>QS[k].includes(v.id))?[`<span class="psep" aria-hidden="true"></span>`,...ks]:ks})());
@@ -1673,6 +1674,11 @@ function openDateEd(anchor,it,k){const el=mkPop("",340);el.classList.add("popful
  /* 日期面板整個顯示，不在裡面捲動；加一部分或跳出詢問變高時，重新擺位置 */
  if(window.ResizeObserver){let h0=el.offsetHeight;const ro=new ResizeObserver(()=>{if(!el.isConnected)return ro.disconnect();if(el.offsetHeight!==h0){h0=el.offsetHeight;place(el,anchor.getBoundingClientRect(),false)}});ro.observe(el)}
  el._close=reason=>{if(reason==="cancel")return;if(v===(it[k]||""))return;snap();it[k]=v;save();commitR(reason)}}
+/* 名稱排序：英文和數字先，照 A 到 Z；中文接著，照筆畫；日文假名最後 */
+function nameRk(n){const c=String(n||"").trim()[0]||"";return /[A-Za-z0-9]/.test(c)?0:/[\u3400-\u9fff]/.test(c)?1:/[\u3040-\u30ff]/.test(c)?2:3}
+function nameCmp(a,b){return nameRk(a)-nameRk(b)||String(a).localeCompare(String(b),"zh-Hant",{sensitivity:"base",numeric:true})}
+/* IP list 的選項照名稱 A 到 Z 排，跟系列頁一樣；其他欄位照原本的順序 */
+const optOrd=k=>k==="series"?[...P(k).o].sort((a,b)=>nameCmp(a[0],b[0])):P(k).o;
 function openPicker(anchor,its,k){const p=P(k),it=its[0],multi=p.t==="multi"||p.t==="relation",canNew=p.t!=="status";
  const el=mkPop(`<div class="pkt"></div><input class="pki" aria-label="${esc(t("pickPhS"))}" placeholder="${esc(canNew?t("pickPh"):t("pickPhS"))}"><div class="ol"></div>`,P(k).t==="relation"?240:210);
  const inp=el.querySelector(".pki"),ol=el.querySelector(".ol"),top=el.querySelector(".pkt");
@@ -1680,7 +1686,7 @@ function openPicker(anchor,its,k){const p=P(k),it=its[0],multi=p.t==="multi"||p.
  const draw=()=>{const q=inp.value.trim(),ql=q.toLowerCase();
   top.innerHTML=cur().map(o=>`<span class="pkc">${optDisp(k,o)}<button class="x" data-rm="${esc(o)}" aria-label="${esc(t("remove"))}">×</button></span>`).join("");top.hidden=!cur().length;
   let h="",lg=null;
-  for(const o of p.o){const n=o[0];if(ql&&!n.toLowerCase().includes(ql)&&!(n).toLowerCase().includes(ql))continue;
+  for(const o of optOrd(k)){const n=o[0];if(ql&&!n.toLowerCase().includes(ql)&&!(n).toLowerCase().includes(ql))continue;
    if(p.t==="status"&&o[2]!==lg){lg=o[2];h+=`<div class="pkg meta">${tx((lg))}</div>`}
    h+=`<div class="op${cur().includes(n)?" sel":""}" data-v="${esc(n)}" aria-selected="${cur().includes(n)}">${optDisp(k,n)}<span class="opr">${canNew?`<button class="oe" data-oe="${esc(n)}" aria-label="${esc(t("editOpt"))}">⋯</button>`:""}</span></div>`}
   if(!h&&!q)h+=`<p class="meta pkg">${tx(t("noOpts"))}</p>`;
@@ -2042,7 +2048,7 @@ function fillPx(k){const it=find(peekId),p=P(k),box=peek.querySelector(`.pxp[dat
  if(p.t==="date"){datePad(box,k,it[k]||"",{change:v=>{const it2=find(peekId);if(!it2||v===(it2[k]||""))return;if(!pxSnap){snap();pxSnap=true}it2[k]=v;save();pxRefresh(k)},done:()=>togglePx(null)});return}
 
  const multi=Array.isArray(it[k]),cur=multi?(it[k]||[]):(it[k]?[it[k]]:[]);let h="",lg=null;
- for(const o of p.o){if(p.t==="status"&&o[2]!==lg){lg=o[2];h+=`<span class="meta cg">${tx((lg))}</span>`}h+=chipHTML(k,o[0],cur.includes(o[0]))}
+ for(const o of optOrd(k)){if(p.t==="status"&&o[2]!==lg){lg=o[2];h+=`<span class="meta cg">${tx((lg))}</span>`}h+=chipHTML(k,o[0],cur.includes(o[0]))}
  if(!multi&&it[k]&&p.t!=="status")h+=`<button class="chip clr" data-chip="">${tx(t("clearV"))}</button>`;
  if(p.t!=="status")h+=`<input class="pxn" data-pxn="${k}" placeholder="${esc(t("newOpt"))}" aria-label="${esc(t("newOpt"))}">`;
  box.innerHTML=`<div class="chips">${h}</div>`}
@@ -2786,6 +2792,7 @@ const qx=$("#qx");qx.addEventListener("mousedown",e=>e.preventDefault());
 qx.addEventListener("click",()=>{if(qi.value){qi.value="";Q="";render();qi.focus({preventScroll:true})}else{qOpen(false);qi.blur()}});
 $("#pills").addEventListener("click",e=>{
  const qb=e.target.closest("[data-qsort]");if(qb){const v=V(),k=qb.dataset.qsort,q=qs(v),r=q&&q[0]===k?q[1]:0,f=QF[k],n=r===0?f:r===f?-f:0;v.qsort=n?[k,n]:null;save();render();anim($("#out"));return}
+ const tb=e.target.closest("[data-iptf]");if(tb){const v=V(),ty=tb.dataset.iptf;v.iptype=v.iptype===ty?null:ty;save();render();anim($("#out"));return}
  const kb=e.target.closest("[data-kind]");if(kb){const v=V(),k=kb.dataset.kind,kf=v.filters.find(f=>f.k==="kind");
   if(kf&&kf.v.length===1&&kf.v[0]===k)v.filters=v.filters.filter(f=>f!==kf);else{v.filters=v.filters.filter(f=>f.k!=="kind");v.filters.push({k:"kind",v:[k]})}save();render();anim($("#out"));return}
  
@@ -3071,6 +3078,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 if(!D.dbNo){D.views.forEach(v=>{if(v.type==="table"){v.sorts=[["no",1]];delete v.qsort}});D.dbNo=1;store.set(KEY,D)}
 /* 書架預設照編號由大到小排；轉換一次，之後自己選的排序會保留 */
 D.items.forEach(i=>{if(isBox(i))bxRate(i)});store.set(KEY,D);
+D.views.forEach(v=>{if(v.id==="ip"&&v.filters.some(f=>f.k==="kind"))v.filters=v.filters.filter(f=>f.k!=="kind")});
 if(!D.galNo2){D.views.forEach(v=>{if(v.id==="gal"){v.sorts=[["no",-1]];delete v.qsort}});D.galNo2=1;delete D.galNo;store.set(KEY,D)}
 D.items.forEach(bxMigrate);
 applyStatic();render();loadCovers();

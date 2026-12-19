@@ -1093,9 +1093,9 @@ const TR={title:"存檔點",
  openSide:"開啟",
  tagline:"每部作品看到哪，都存在這裡。",addNone:"檔案裡的作品都已經在清單裡了",
  lk:"帶入資料",
- lkTip:"用原文名稱到 AniList 查，填進還空著的欄位",
+ lkTip:"用原文名稱到 AniList 查，有 TMDB 金鑰時也查 TMDB，填進還空著的欄位",
  lkPh:"日文原名或羅馬拼音",
- lkNote:"資料來自 AniList，只收動畫。只會填進還空著的欄位，已經填的不會蓋掉。",
+ lkNote:"資料來自 AniList，只收動畫。只會填進還空著的欄位，已經填的不會蓋掉。",lkNoteTm:"資料來自 TMDB 和 AniList。只會填進還空著的欄位，已經填的不會蓋掉。",lkNoneTm:"找不到符合的作品。試試原文名稱或英文名稱。",lkPhTm:"片名（中/日/英）",
  lkBusy:"搜尋中…",
  lkNone:"找不到符合的作品。試試日文原名或羅馬拼音。",
  lkFail:"連不到 AniList。要在電腦上直接打開這個檔案，而且有連網路才查得到。",
@@ -1889,21 +1889,36 @@ async function alSearch(q){const r=await fetch("https://graphql.anilist.co",{met
 const alFill=m=>{const d=m.startDate||{};return{orig:m.title.native||m.title.romaji,kind:"動畫",fmt:AL_FMT[m.format],eps:m.episodes,
  release:d.year?d.year+(d.month?"-"+String(d.month).padStart(2,"0"):""):null,region:m.countryOfOrigin?AL_REG[m.countryOfOrigin]||"其他":null,credits:((m.studios&&m.studios.nodes)||[])[0]?.name}};
 function openLookup(anchor){const it=find(peekId);if(!it)return;closePops();
- const el=mkPop(`<div class="lk"><input class="lkq" type="search" value="${esc(it.orig||String(it.title||"").replace(/\s*S\d+$/i,""))}" placeholder="${esc(t("lkPh"))}"><div class="lkr"></div><p class="meta lkn">${tx(t("lkNote"))}</p></div>`,400);
+ const hasTm=!!tmKey(),el=mkPop(`<div class="lk"><input class="lkq" type="search" value="${esc(it.orig||String(it.title||"").replace(/\s*S\d+$/i,""))}" placeholder="${esc(t(hasTm?"lkPhTm":"lkPh"))}"><div class="lkr"></div><p class="meta lkn">${tx(t(hasTm?"lkNoteTm":"lkNote"))}</p></div>`,400);
  place(el,anchor.getBoundingClientRect(),false,anchor);
  const q=el.querySelector(".lkq"),box=el.querySelector(".lkr");let res=[],seq=0;
  const run=async()=>{const s=q.value.trim();if(!s)return;const my=++seq;box.innerHTML=`<p class="meta lkm">${tx(t("lkBusy"))}</p>`;
-  try{const r=await alSearch(s);if(my!==seq)return;res=r;
-   box.innerHTML=res.length?res.map((m,i)=>{const f=alFill(m);return `<button class="lki" data-lki="${i}"><span class="lkc">${m.coverImage&&m.coverImage.medium?`<img src="${esc(m.coverImage.medium)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt"${KANA.test(f.orig||"")?' lang="ja"':""}>${txo(f.orig||"")}</span><span class="meta">${tx([f.fmt||m.format,(f.release||"").slice(0,4),f.eps?t("lkEps",f.eps):"",f.credits].filter(Boolean).join(" · "))}</span></span></button>`}).join(""):`<p class="meta lkm">${tx(t("lkNone"))}</p>`}
-  catch(e){if(my===seq)box.innerHTML=`<p class="meta lkm">${tx(t("lkFail"))}</p>`}};
+  /* 有 TMDB 金鑰時先列 TMDB（電影、影集、紀錄片都有），再列 AniList */
+  const[tr,ar]=await Promise.all([hasTm?tm("/search/multi",{query:s}).catch(()=>null):null,alSearch(s).then(r=>r,()=>null)]);if(my!==seq)return;
+  const tmr=((tr&&tr.results)||[]).filter(x=>x.media_type==="movie"||x.media_type==="tv").slice(0,6).map(x=>({tm:qaTm(x)}));
+  if(!tmr.length&&ar==null){box.innerHTML=`<p class="meta lkm">${tx(t("lkFail"))}</p>`;return}
+  res=[...tmr,...(ar||[])];
+  box.innerHTML=res.length?res.map((m,i)=>{if(m.tm){const x=m.tm,f=x.f;return `<button class="lki" data-lki="${i}"><span class="lkc">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt">${tx(x.title)}${f.orig&&f.orig!==x.title?` <span class="sf qao"${KANA.test(f.orig)?' lang="ja"':""}>${txo(f.orig)}</span>`:""}</span><span class="meta">${tx(["TMDB",f.kind==="動畫"?f.fmt:f.kind,(f.release||"").slice(0,4),f.region].filter(Boolean).join(" · "))}</span></span></button>`}
+   const f=alFill(m);return `<button class="lki" data-lki="${i}"><span class="lkc">${m.coverImage&&m.coverImage.medium?`<img src="${esc(m.coverImage.medium)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt"${KANA.test(f.orig||"")?' lang="ja"':""}>${txo(f.orig||"")}</span><span class="meta">${tx([hasTm?"AniList":"",f.fmt||m.format,(f.release||"").slice(0,4),f.eps?t("lkEps",f.eps):"",f.credits].filter(Boolean).join(" · "))}</span></span></button>`}).join(""):`<p class="meta lkm">${tx(t(hasTm?"lkNoneTm":"lkNone"))}</p>`};
  q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();run()}});
  el.addEventListener("click",e=>{const b=e.target.closest("[data-lki]");if(b){closePops();lookupApply(res[+b.dataset.lki])}});
  q.focus();q.select();run()}
-async function lookupApply(m){const it=find(peekId);if(!it||!m)return;const id=it.id,f=alFill(m),got=[];snap();
+async function lookupApply(m){if(m&&m.tm)return lookupApplyTm(m.tm);const it=find(peekId);if(!it||!m)return;const id=it.id,f=alFill(m),got=[];snap();
  for(const[k,v]of Object.entries(f)){const p=P(k);if(!p||v==null||v===""||!isEmpty(it[k]))continue;if(OPTT.includes(p.t)&&!p.o.some(o=>o[0]===v))continue;it[k]=v;got.push(pn(k))}
  if(got.length){save();render();if(peekId===id)renderPeek()}
  let cv=false;const u=m.coverImage&&m.coverImage.extraLarge;
  if(u&&!CV.get(id)){try{const r=await fetch(u);if(r.ok){await setCover(id,await r.blob());cv=true}}catch(e){}}
+ toast(got.length||cv?t("lkDone",[...got,...(cv?[t("lkCover")]:[])].join("、")):t("lkNothing"),got.length>0)}
+/* 從 TMDB 帶入：原文名稱、類別、播出形式、上映時間、地區、集數、平台、封面，只填空著的 */
+async function lookupApplyTm(x){const it=find(peekId);if(!it||!x)return;const id=it.id,got=[],f={...x.f};snap();
+ if(!x.mv){const d=await tm(`/tv/${x.x.id}`).catch(()=>null);if(d){const ss=(d.seasons||[]).filter(z=>z.season_number>0&&z.episode_count>0);if(ss.length===1)f.eps=ss[0].episode_count;else if(ss.length>1&&!it._box)f.eps=ss.reduce((a,z)=>a+z.episode_count,0);
+  const pl=(d.networks||[]).map(z=>z.name).filter(z=>qaOpt("platforms",z));if(pl.length)f.platforms=pl}}
+ else if(!f.region){const d=await tm(`/movie/${x.x.id}`).catch(()=>null);if(d&&d.production_countries)f.region=tmReg(d.production_countries.map(c=>c.iso_3166_1))}
+ const cur=find(id);if(!cur)return;
+ for(const[k,v]of Object.entries(f)){const p=P(k);if(!p||v==null||v===""||Array.isArray(v)&&!v.length||!isEmpty(cur[k]))continue;
+  if(k==="kind"&&cur.kind)continue;if(k==="platforms"){cur.platforms=v;got.push(pn(k));continue}if(OPTT.includes(p.t)&&!p.o.some(o=>o[0]===v))continue;cur[k]=v;got.push(pn(k))}
+ if(got.length){autoFmt(cur);filmEps(cur);save();render();if(peekId===id)renderPeek()}
+ let cv=false;if(x.big&&!CV.get(id)){try{await cvSave(id,x.big);cv=true;render();if(peekId===id)renderPeek()}catch(e){}}
  toast(got.length||cv?t("lkDone",[...got,...(cv?[t("lkCover")]:[])].join("、")):t("lkNothing"),got.length>0)}
 /* 日期面板：表格和作品視窗共用。年份必填，月、日可以不填；分段上架時可以存好幾段，用「, 」隔開 */
 function datePad(host,k,init,cb){

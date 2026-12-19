@@ -236,7 +236,7 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .sxe.big{font-size:30px;line-height:1;font-weight:400;letter-spacing:.01em}
 .bxo .sxp{font-size:13px;color:var(--wal)}
 .bxo.v{flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:0;line-height:1.1}
-.sxp{white-space:nowrap}.srx .sxp{font-size:13px;color:var(--mute)}
+.sxp{white-space:nowrap}.srx .sxp{font-size:13px;color:var(--mute)}.sr .srk{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sr .srx{display:block;width:62px;text-align:center;white-space:nowrap}
 .nwd{display:inline-flex;align-items:baseline;gap:5px}.nw .nwd{display:inline;white-space:nowrap}.pico{width:.62em;height:.73em;fill:currentColor;align-self:baseline;transform:translateY(.02em)}
 .bxw{align-items:baseline}.bxw>.meta{white-space:nowrap}
 /* 一季的編輯視窗 */
@@ -508,7 +508,7 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane,.bk,.gc,.sr,
 .sg .g{padding-top:18px;padding-bottom:18px}
 .sh{display:flex;flex-direction:column;gap:6px}
 .sh b{font-size:32px;font-weight:600;letter-spacing:-.045em;line-height:1}.sh>b.m,.sh>b.m+.meta{align-self:flex-start;white-space:nowrap}
-.sr{height:44px;display:grid;grid-template-columns:minmax(0,1fr) 92px;column-gap:16px;align-items:end;padding-bottom:9px;border-bottom:1px solid var(--r1);cursor:pointer;font-size:15px}
+.sr{height:44px;display:grid;grid-template-columns:minmax(0,1fr) 104px 92px;column-gap:16px;align-items:end;padding-bottom:9px;border-bottom:1px solid var(--r1);cursor:pointer;font-size:15px}
 .sr:first-child{border-top:1px solid var(--r3)}
 .sg .g{row-gap:20px;grid-template-columns:minmax(0,2.2fr) minmax(0,2.4fr) minmax(0,7.4fr);align-items:start}.sg .sh{position:sticky;top:calc(var(--tbh,49px) + 24px)}.sg .trend{grid-column:2;grid-row:1}.sg .sl{grid-column:3;grid-row:1}.sgh .g{grid-template-columns:minmax(0,2.2fr) minmax(0,2.4fr) minmax(0,7.4fr)}.sgh .meta{grid-column:3}
 .trend{position:relative;padding:0 40px 0 0}.trend .dv{position:absolute;left:100%;margin-left:7px;font-size:12px;line-height:1;color:var(--ink);opacity:.8;white-space:nowrap}.trend .pt:hover .dv,.trend .pt.on .dv{color:var(--wal);opacity:1}
@@ -664,7 +664,7 @@ td.wcell{box-shadow:inset 0 -1px 0 var(--warn)}
  .tbi{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.tact{justify-content:flex-end;flex-wrap:wrap}#q{width:120px}
  .chips{padding-left:0}
  .peek{padding:0 20px 32px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.pr{grid-template-columns:96px minmax(0,1fr)}
- .sr{grid-template-columns:minmax(0,1fr) 78px 36px}.sr .srr{display:block}
+ .sr{grid-template-columns:minmax(0,1fr) 78px 36px}.sr .srr{display:block}.sr .srk{display:none}
  
 }
 @media(pointer:coarse){.gut>*{display:none}}
@@ -737,7 +737,7 @@ td[data-calc]{cursor:default!important}</style>
  </ul>
  <h4>系列</h4>
  <ul>
-  <li>同一個系列或同一位作者的作品排在一起，由上往下依上映順序。</li>
+  <li>同一個系列或同一位人物的作品排在一起，由上往下依上映順序。</li>
   <li>名稱和清單中間的長條是每一部的評分，長度對應 0 到 5 分；還沒評分的沒有長條。手機上不顯示長條。</li>
   <li>書盒一列是整部劇，底下一季一列，點某一季可以編輯。</li>
  </ul>
@@ -841,7 +841,7 @@ td[data-calc]{cursor:default!important}</style>
 
  <h3>編輯 IP</h3>
  <ul>
-  <li>在系列頁點作品或作者的名稱，可以改名、切換作品或作者、寫說明、加入或移除作品，或刪掉這個 IP。</li>
+  <li>在系列頁點作品或人物的名稱，可以改名、切換作品或人物、寫說明、加入或移除作品，或刪掉這個 IP。</li>
   <li>改名後，所有作品裡的這個 IP 都會跟著改。</li>
   <li>刪掉 IP 不會刪到作品，按 ⌘Z 可以復原。</li>
  </ul>
@@ -1073,7 +1073,7 @@ const TR={title:"存檔點",
  noRating:"沒有評分",
  seriesAvg:"系列平均分",
  seriesDone:(d,m)=>`<span class="m">${d}/${m}</span> 已看完`,
- nGroup:(n,t)=>`<span class="m">${n}</span> 個${t==="work"?"作品":"作者"}`,
+ nGroup:(n,t)=>`<span class="m">${n}</span> 個${t==="work"?"作品":"人物"}`,
  noSeries:"沒有符合條件的系列。",
  untitled:"未命名",
  pickPh:"搜尋選項，或新增一個",
@@ -1089,7 +1089,7 @@ const TR={title:"存檔點",
  color:"顏色",
  deletedOpt:n=>`已刪除選項 ${n}`,
  work:"作品",
- person:"作者",
+ person:"人物",
  openSide:"開啟",
  tagline:"每部作品看到哪，都存在這裡。",addNone:"檔案裡的作品都已經在清單裡了",
  lk:"帶入資料",
@@ -1511,9 +1511,9 @@ function vSeries(v,arr){
  const grp=ty=>P("series").o.filter(o=>(o[1]||"work")===ty).map(o=>[o[0],sortItems(arr.filter(i=>(i.series||[]).includes(o[0])),v.sorts)]).filter(g=>g[1].length).sort((a,b)=>nameCmp(a[0],b[0]));
  const block=([n,m])=>{const r=m.filter(i=>i.rating!=null),av=r.length?(r.reduce((s,i)=>s+i.rating,0)/r.length).toFixed(2):"—",d=m.filter(i=>i.status==="已完成").length;
   return `<section class="band sg" data-sname="${esc(n)}"><div class="in g"><div class="sh"><button class="t w5 st sf ipname" data-ipedit="${esc(n)}" title="${esc(t("ipTitle"))}">${RI[rtype(n)]}<span>${tx(n)}</span></button><b class="m">${av}</b><span class="meta">${tx(t("seriesAvg"))}　${wc(t("seriesDone",d,m.length))}</span>${ipNote(n)?`<p class="ipn">${tx(ipNote(n))}</p>`:""}</div>${trend(m)}
-  <div class="sl">${m.map(i=>{ORD.push(i.id);return `<div class="sr" data-id="${esc(i.id)}" data-ptk="${esc(i.id)}"><span class="sn">${tx(i.title)}</span>${isBox(i)?`<span class="srx srxs">${i.ep>0?bxHTML(i):""}</span>`:stag(i.status)}<span class="m srr">${i.rating!=null?(+i.rating).toFixed(1):""}</span></div>`+(isBox(i)?i.seasons.map((_,k)=>{const S=bxSeason(i,k+1);
-  return `<button class="sr srsub" data-bxed="${esc(i.id)}" data-bxs="${k+1}" data-ptk="${esc(i.id)}#s${k+1}"><span class="sn"><span class="bxtr">└</span>S${k+1}<span class="meta m srsx">${S.ep||0}/${S.eps}</span></span>${stag(S.status)}<span class="m srr">${S.rating!=null?(+S.rating).toFixed(1):""}</span></button>`}).join(""):"")}).join("")}</div></div></section>`};
- /* 系列頁的篩選：作品或作者，固定照名稱 A 到 Z 排 */
+  <div class="sl">${m.map(i=>{ORD.push(i.id);return `<div class="sr" data-id="${esc(i.id)}" data-ptk="${esc(i.id)}"><span class="sn">${tx(i.title)}</span><span class="meta srk">${tx(i.kind==="動畫"?i.fmt||i.kind:i.kind||"")}</span>${isBox(i)?`<span class="srx srxs">${i.ep>0?bxHTML(i):""}</span>`:stag(i.status)}<span class="m srr">${i.rating!=null?(+i.rating).toFixed(1):""}</span></div>`+(isBox(i)?i.seasons.map((_,k)=>{const S=bxSeason(i,k+1);
+  return `<button class="sr srsub" data-bxed="${esc(i.id)}" data-bxs="${k+1}" data-ptk="${esc(i.id)}#s${k+1}"><span class="sn"><span class="bxtr">└</span>S${k+1}<span class="meta m srsx">${S.ep||0}/${S.eps}</span></span><span class="srk"></span>${stag(S.status)}<span class="m srr">${S.rating!=null?(+S.rating).toFixed(1):""}</span></button>`}).join(""):"")}).join("")}</div></div></section>`};
+ /* 系列頁的篩選：作品或人物，固定照名稱 A 到 Z 排 */
  const h=["work","person"].filter(ty=>!v.iptype||v.iptype===ty).map(ty=>{const gs=grp(ty);if(!gs.length)return "";
   return `<div class="band sgh"><div class="in g"><span class="tg">${RI[ty]}<span>${tx(t(ty))}</span></span><span class="meta">${wc(t("nGroup",gs.length,ty))}</span></div></div>`+gs.map(block).join("")}).join("");
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`}
@@ -1692,7 +1692,9 @@ function openDateEd(anchor,it,k){const el=mkPop("",340);el.classList.add("popful
 function nameRk(n){const c=String(n||"").trim()[0]||"";return /[A-Za-z0-9]/.test(c)?0:/[\u3400-\u9fff]/.test(c)?1:/[\u3040-\u30ff]/.test(c)?2:3}
 function nameCmp(a,b){return nameRk(a)-nameRk(b)||String(a).localeCompare(String(b),"zh-Hant",{sensitivity:"base",numeric:true})}
 /* IP list 的選項照名稱 A 到 Z 排，跟系列頁一樣；其他欄位照原本的順序 */
-const optOrd=k=>k==="series"?[...P(k).o].sort((a,b)=>nameCmp(a[0],b[0])):P(k).o;
+const optOrd=k=>k==="series"?[...P(k).o].sort((a,b)=>((a[1]||"work")==="person")-((b[1]||"work")==="person")||nameCmp(a[0],b[0])):P(k).o;
+/* 分組標題：觀看狀態照待辦、進行中、完成；IP list 照作品、人物 */
+const optGrp=(k,o)=>P(k).t==="status"?o[2]:k==="series"?t(o[1]||"work"):null;
 function openPicker(anchor,its,k){const p=P(k),it=its[0],multi=p.t==="multi"||p.t==="relation",canNew=p.t!=="status";
  const el=mkPop(`<div class="pkt"></div><input class="pki" aria-label="${esc(t("pickPhS"))}" placeholder="${esc(canNew?t("pickPh"):t("pickPhS"))}"><div class="ol"></div>`,P(k).t==="relation"?240:210);
  const inp=el.querySelector(".pki"),ol=el.querySelector(".ol"),top=el.querySelector(".pkt");
@@ -1701,7 +1703,7 @@ function openPicker(anchor,its,k){const p=P(k),it=its[0],multi=p.t==="multi"||p.
   top.innerHTML=cur().map(o=>`<span class="pkc">${optDisp(k,o)}<button class="x" data-rm="${esc(o)}" aria-label="${esc(t("remove"))}">×</button></span>`).join("");top.hidden=!cur().length;
   let h="",lg=null;
   for(const o of optOrd(k)){const n=o[0];if(ql&&!n.toLowerCase().includes(ql)&&!(n).toLowerCase().includes(ql))continue;
-   if(p.t==="status"&&o[2]!==lg){lg=o[2];h+=`<div class="pkg meta">${tx((lg))}</div>`}
+   {const gk=optGrp(k,o);if(gk&&gk!==lg){lg=gk;h+=`<div class="pkg meta">${tx(lg)}</div>`}}
    h+=`<div class="op${cur().includes(n)?" sel":""}" data-v="${esc(n)}" aria-selected="${cur().includes(n)}">${optDisp(k,n)}<span class="opr">${canNew?`<button class="oe" data-oe="${esc(n)}" aria-label="${esc(t("editOpt"))}">⋯</button>`:""}</span></div>`}
   if(!h&&!q)h+=`<p class="meta pkg">${tx(t("noOpts"))}</p>`;
   if(canNew&&q&&!p.o.some(o=>o[0].toLowerCase()===ql))h+=`<div class="op" data-create="${esc(q)}"><span class="tg"><span class="meta">${tx(t("create"))}</span>${p.t==="relation"?`<span class="rel">${RI.work}<span>${tx(q)}</span></span>`:`<span class="tg k-${nextColor(p)}"><i class="sq"></i><span>${tx(q)}</span></span>`}</span></div>`;
@@ -1839,7 +1841,7 @@ $("#statsp").addEventListener("click",e=>{const x=e.target;if(x.closest("[data-s
  const ln=x.closest("[data-lane]");if(ln){const v=D.views.find(v=>v.id==="rb");v.collapsed=v.collapsed||{};v.collapsed[ln.dataset.lane]=!v.collapsed[ln.dataset.lane];save();return drawStats()}
  const r=x.closest("[data-id]");if(r)openPeek(r.dataset.id)});
 
-/* IP 編輯：名稱、作品或作者、說明、包含哪些作品 */
+/* IP 編輯：名稱、作品或人物、說明、包含哪些作品 */
 const ipMeta=()=>{const sr=D.schema.series;sr.meta=sr.meta||{};return sr.meta};
 const ipNote=n=>(ipMeta()[n]||{}).note||"";
 let IPN=null;
@@ -2082,7 +2084,7 @@ function fillPx(k){const it=find(peekId),p=P(k),box=peek.querySelector(`.pxp[dat
  if(p.t==="date"){datePad(box,k,it[k]||"",{change:v=>{const it2=find(peekId);if(!it2||v===(it2[k]||""))return;if(!pxSnap){snap();pxSnap=true}it2[k]=v;save();pxRefresh(k)},done:()=>togglePx(null)});return}
 
  const multi=Array.isArray(it[k]),cur=multi?(it[k]||[]):(it[k]?[it[k]]:[]);let h="",lg=null;
- for(const o of optOrd(k)){if(p.t==="status"&&o[2]!==lg){lg=o[2];h+=`<span class="meta cg">${tx((lg))}</span>`}h+=chipHTML(k,o[0],cur.includes(o[0]))}
+ for(const o of optOrd(k)){const gk=optGrp(k,o);if(gk&&gk!==lg){lg=gk;h+=`<span class="meta cg">${tx(lg)}</span>`}h+=chipHTML(k,o[0],cur.includes(o[0]))}
  if(!multi&&it[k]&&p.t!=="status")h+=`<button class="chip clr" data-chip="">${tx(t("clearV"))}</button>`;
  if(p.t!=="status")h+=`<input class="pxn" data-pxn="${k}" placeholder="${esc(t("newOpt"))}" aria-label="${esc(t("newOpt"))}">`;
  box.innerHTML=`<div class="chips">${h}</div>`}

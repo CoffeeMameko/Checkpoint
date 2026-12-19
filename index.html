@@ -1063,7 +1063,7 @@ const TR={title:"存檔點",
  rlYear:y=>`${y} 年`,
  rlMon:m=>`${+m} 月`,
  sLess:"收起",
- noData:"還沒有任何作品。用右下角的磁碟按鈕匯入之前匯出的 JSON 或 Excel，或按 ＋ 新增一部。",
+ noData:"還沒有任何作品。按 ＋ 新增一部。",
  clearFQ:"清除篩選與搜尋",
  selAll:"全選",
  rowMenu:"列選單",
@@ -3197,7 +3197,7 @@ $("#bcv").onclick=()=>cvFind();
 /* 還沒有任何作品時，用兩個箭頭指出使用說明和加入作品的按鈕 */
 function obDraw(){let o=$("#onb");const on=!D.items.length;if(!o){if(!on)return;o=document.createElement("div");o.id="onb";o.setAttribute("aria-hidden","true");document.body.appendChild(o)}
  o.hidden=!on;if(!on)return;const h=$("#bhelp").getBoundingClientRect(),n=$("#bn").getBoundingClientRect();if(!h.width||!n.width){o.hidden=true;return}
- const hs=($("#bhelp svg")||$("#bhelp")).getBoundingClientRect(),qx=hs.left+hs.width/2-1,qy=hs.bottom+4;
+ const hs=($("#bhelp svg")||$("#bhelp")).getBoundingClientRect(),qx=hs.left+hs.width/2-1,qy=hs.bottom+11;
  o.innerHTML=`<span class="obn">${tx(t("obHelp"))}</span><span class="obn">${tx(t("obAdd"))}</span>`;const[a,b]=o.querySelectorAll(".obn"),aw=a.offsetWidth,bw=b.offsetWidth;
  const nar=h.left-aw-64<innerWidth*.45,hy=h.top+h.height/2,ax=nar?h.right-aw:Math.max(16,qx-aw-80),ay=nar?h.bottom+44:qy+28,nx=n.left+n.width/2,ny=n.top-10,bx=Math.max(16,nx-bw-80),by=ny-90;
  a.style.cssText=`left:${ax}px;top:${ay}px`;b.style.cssText=`left:${bx}px;top:${by}px`;

@@ -616,7 +616,7 @@ footer{padding:28px 0 120px}.ft{border-top:1px solid var(--r1,rgba(127,127,127,.
 .stcc{grid-template-rows:18px minmax(0,1fr) 22px}.stcc i{grid-row:2}
 .stb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 32px;gap:12px;align-items:center;height:34px;border-bottom:1px solid var(--r1);font-size:14px}
 .stbt{height:8px;position:relative}.stbt i{position:absolute;left:0;top:0;bottom:0;background:var(--s)}.stb .m{text-align:right}
-.str2{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:12px;align-items:center;width:100%;height:40px;border-bottom:1px solid var(--r1);font-size:15px;text-align:left}.str2 .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.str2:hover .sn{color:var(--wal)}.str2 .m{text-align:right}
+.str2{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:12px;align-items:center;width:100%;height:40px;border-bottom:1px solid var(--r1);font-size:15px;text-align:left}.str2 .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.str2:hover .sn{color:var(--wal)}.str2 .m{text-align:right}.str2 .stk{font-size:13px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stlist{padding-top:24px;padding-bottom:48px;max-width:1000px}.stm2{display:flex;justify-content:space-between;padding:18px 0 6px;border-bottom:1px solid var(--r3)}
 @media(max-width:760px){.stgrid{grid-template-columns:minmax(0,1fr);row-gap:28px}.stc{height:160px}}
 .mbox{max-width:720px;background:var(--paper);border:1px solid var(--r3);padding:0 24px 24px}
@@ -1804,7 +1804,7 @@ function drawStats0(){const el=$("#statsp");if(!el)return;
  const rateH=`<div class="stc str" style="grid-template-columns:repeat(${bins.length},minmax(0,1fr))">${bc.map(([l,c])=>`<div class="stcc"><span class="m stcn">${c||""}</span><i style="height:${(c/bmax*100).toFixed(1)}%"></i><span class="meta m">${esc(l)}</span></div>`).join("")}</div>`;
  const top=[...rated].sort((a,b)=>b.rating-a.rating||tkey(b.end)-tkey(a.end)).slice(0,6);
  const ipc=count("series",true).filter(([n])=>n).slice(0,6);
- const li=i=>`<button class="str2" data-id="${esc(i.id)}"><span class="sn">${tx(i.title||t("untitled"))}</span>${show(i,"fmt")}<span class="m">${i.rating!=null?(+i.rating).toFixed(1):""}</span></button>`;
+ const li=i=>`<button class="str2" data-id="${esc(i.id)}"><span class="sn">${tx(i.title||t("untitled"))}</span><span class="meta stk">${tx(i.kind==="動畫"?i.fmt||i.kind:i.kind||"")}</span><span class="m">${i.rating!=null?(+i.rating).toFixed(1):""}</span></button>`;
  /* 作品清單：依完成月份分段，新的在上面 */
  const byM=new Map();for(const i of [...S].sort((a,b)=>tkey(b.end)-tkey(a.end)||COLL.compare(a.title,b.title))){const key=all?(yr(i)?String(yr(i)):t("stUnknownM")):(tkey(i.end)%100?ABBR[tkey(i.end)%100-1]:t("stUnknownM"));if(!byM.has(key))byM.set(key,[]);byM.get(key).push(i)}
  const listH=[...byM].map(([k,a])=>`<div class="stm2"><span class="meta m">${tx(k)}</span><span class="meta m">${a.length}</span></div>${a.map(li).join("")}`).join("");

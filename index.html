@@ -1646,10 +1646,10 @@ function render(){needR=false;requestAnimationFrame(obDraw);JAO=new Set(D.items.
  $("#pills").innerHTML=pills.join("");$("#pills").hidden=false;
  const empty=!arr.length&&(v.type!=="board"||!D.items.length);
  /* 重畫總表時保留橫向捲動位置，改完一格不會跳回最左邊；換分頁才從頭 */
- const out0=$("#out"),tw0=out0.querySelector(".tw"),keepX=tw0&&out0._v===v.id?tw0.scrollLeft:0;out0._v=v.id;
+ /* 重畫時保留書架的橫向捲動位置，關掉作品頁、改完資料不會跳回最前面 */const out0=$("#out"),tw0=out0.querySelector(".tw"),keepX=tw0&&out0._v===v.id?tw0.scrollLeft:0,sh0=out0.querySelector("[data-shelf]"),keepS=sh0&&out0._v===v.id?sh0.scrollLeft:0;out0._v=v.id;
  $("#out").innerHTML=!D.items.length?`<div class="empty">${tx(t("noData"))}</div>`:empty?`<div class="empty">${tx(t("noMatch"))}${v.filters.length||Q?` <button class="rel" data-clearf>${tx(t("clearFQ"))}</button>`:""}</div>`
   :v.type==="table"?vTable(v,arr):v.id==="status"?vStatus(v,arr):v.type==="gallery"?vGallery(v,arr):v.type==="rgallery"?vRGal(v,arr):vSeries(v,arr);
- renderBulk();if(v.type==="table"){const tw=$("#out .tw");if(tw&&keepX)tw.scrollLeft=keepX;layoutTable()}if(STATS!=null)drawStats();fitAvg()}
+ renderBulk();if(v.type==="table"){const tw=$("#out .tw");if(tw&&keepX)tw.scrollLeft=keepX;layoutTable()}if(keepS){const sh=$("#out [data-shelf]");if(sh)sh.scrollLeft=keepS}if(STATS!=null)drawStats();fitAvg()}
 /* 系列的平均分放大到跟下面那行小字一樣寬 */
 function fitAvg(){document.querySelectorAll(".sh>b.m+.meta").forEach(m=>{const b=m.previousElementSibling;b.style.fontSize="";if(b.textContent.trim()==="—")return;
  const w=m.getBoundingClientRect().width,bw=b.getBoundingClientRect().width;if(w&&bw)b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*w/bw).toFixed(2)+"px"})}
@@ -2012,7 +2012,8 @@ $("#scrim").addEventListener("click",()=>closePeek());
 function openPeek(id,focus){const was=peekId,dir=was&&was!==id?peekDir(was,id):0;if(peekId&&peekId!==id)leavePeek();peekId=id;showPeek(true);peek.scrollTop=0;render();renderPeek();
  if(dir)slideIn(dir);
  if(focus)setTimeout(()=>{const x=peek.querySelector(".ptitle");x&&x.focus()},40)}
-function closePeek(){leavePeek();showPeek(false);peekId=null;closePops("cancel");render()}
+function closePeek(){const id=peekId&&String(peekId).split("#")[0];leavePeek();showPeek(false);peekId=null;closePops("cancel");render();
+ /* 書架上：停在剛剛看的那一部（用上一部、下一部換過也一樣） */if(id&&V().type==="gallery"&&document.querySelector(`.bk[data-bk="${CSS.escape(id)}"]`)){if(BK!==id)bkSelect(id);else{const sh=document.querySelector("[data-shelf]"),el=sh&&sh.querySelector(`.bk[data-bk="${CSS.escape(id)}"]`);if(el){const r=el.getBoundingClientRect(),sr=sh.getBoundingClientRect();if(r.right<sr.left||r.left>sr.right)bkSelect(id)}}}}
 /* 動畫：換上一部、下一部時內容左右滑入 */
 const noMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function inView(r){return r.width>4&&r.height>4&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth}

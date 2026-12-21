@@ -115,7 +115,7 @@ body.stuck .mini{opacity:1;transform:none;pointer-events:auto}
 .tmst{margin:4px 0 4px 1.2em;padding:0;line-height:1.7;font-size:14px}.tmst a{color:var(--wal)}.tmf{margin-top:14px}.tmmsg{font-size:13px;margin-top:8px}.tmmi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:1px solid var(--r1)}.tmmi .meta{font-size:11px}
 .cvup{border:1px dashed var(--r3)!important;background:none}.cvupi{display:grid;place-items:center;aspect-ratio:2/3;width:100%;color:var(--mute)}.cvupi .ic{width:22px;height:22px}.cvup:hover .cvupi{color:var(--wal)}
 .pfd{margin-top:16px;padding:4px 0 2px;border:1px dashed transparent;transition:border-color .15s linear}.pfd.on{border-color:var(--wal)}.pfd>p{margin:0 0 10px}.pfd>.meta{font-size:13px;line-height:1.6;margin-top:12px}
-.pft{border-collapse:collapse}.pft td{padding:5px 18px 5px 0;border-bottom:1px solid var(--r1)}.pft td:last-child{color:var(--mute);font-size:13px}.pft code,.pfd code{font-family:var(--num);color:var(--wal);white-space:nowrap}
+.pft{border-collapse:collapse}.pft td{padding:5px 18px 5px 0;border-bottom:1px solid var(--r1)}.pft td:last-child{color:var(--mute);font-size:13px}.pft code,.pfd code{font-family:var(--serif);font-variant-numeric:lining-nums;color:var(--wal);white-space:nowrap}
 .pfb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}.pfb .meta{margin-left:6px}
 .qaxb{width:32px;height:32px;margin-right:-8px;display:grid;place-items:center;border:0;background:none;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.qaxb:hover{color:var(--wal)}.qaxb .ic{width:16px;height:16px}
 .qaf{display:flex;gap:6px;align-items:center;margin:18px 0 12px;border-bottom:1px solid var(--r3);transition:border-color .2s linear}.qaf:focus-within{border-bottom-color:var(--wal)}
@@ -137,7 +137,7 @@ body.stuck .mini{opacity:1;transform:none;pointer-events:auto}
 .lkx .meta{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lkm{padding:10px 6px;margin:0}.lkn{margin:0;font-size:11px;line-height:1.5}
 .qbox{display:flex;align-items:center;width:34px;overflow:hidden;box-shadow:inset 0 -1px 0 transparent;transition:width .28s cubic-bezier(.22,.8,.24,1),box-shadow .2s linear}
-.hbox code{font-family:var(--num);font-size:.95em;color:var(--wal);white-space:nowrap}
+.hbox code{font-family:var(--serif);font-variant-numeric:lining-nums;font-size:.95em;color:var(--wal);white-space:nowrap}
 .qbox.open{width:240px;box-shadow:inset 0 -1px 0 var(--r3)}.qbox.open:focus-within{box-shadow:inset 0 -1px 0 var(--wal)}
 .qbox #bq{flex:none}.qbox #q{flex:1;min-width:0;width:auto;border:0;padding:0 4px 0 0;opacity:0;transition:opacity .16s linear}
 .qbox.open #q{opacity:1;transition-delay:.08s}
@@ -249,7 +249,7 @@ body>header.hd,#stband,#nowband{border-bottom-color:transparent}.tbar .pills{bor
 .sedgx{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;font-size:12px;color:var(--mute);border:1px solid var(--r3)}.sedgx:hover{color:var(--wal);border-color:var(--wal)}.sedgx.on{color:var(--paper);background:var(--wal);border-color:var(--wal)}
 .sedg{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;padding-bottom:12px;border-bottom:1px solid var(--r1)}
 .sge{position:relative;display:flex;align-items:center;justify-content:center;height:30px;padding:0;font-size:12px;color:var(--mute);border:1px solid var(--r3);background:none}.sge:hover{border-color:var(--wal);color:var(--wal)}
-.sge.on{background:var(--walbg2);border-color:transparent;color:var(--ink)}.sge.cur{box-shadow:inset 0 0 0 1px var(--wal);color:var(--wal)}.sge.cur::after{content:"";position:absolute;left:4px;top:50%;margin-top:-3px;border-left:5px solid var(--wal);border-top:3px solid transparent;border-bottom:3px solid transparent}.sedgx .pico{align-self:center;flex:none}
+.sge.on{background:var(--walbg2);border-color:transparent;color:var(--ink)}.sge.cur{box-shadow:inset 0 0 0 1px var(--wal);color:var(--wal)}.sge.cur::after{content:"";position:absolute;left:0;top:50%;margin-top:-5px;border-left:8.7px solid var(--wal);border-top:5px solid transparent;border-bottom:5px solid transparent}.sedgx .pico{align-self:center;flex:none}
 .sedg.pick .sge{border-style:dashed}
 /* 總表、系列頁裡書盒的每一季 */
 .bxsr td{background:color-mix(in srgb,var(--wal) 3%,transparent)}
@@ -304,6 +304,7 @@ button.plc{cursor:pointer}button.plc:hover,.plc.on{outline:1px solid var(--ink);
 .plk{border-top:1px solid var(--r3);margin-top:26px}
 .plk>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;height:46px;cursor:pointer;font-size:14px;color:var(--mute)}
 .plk>summary::-webkit-details-marker{display:none}.plk>summary:hover{color:var(--wal)}.plk[open]>summary .m{transform:rotate(180deg)}
+.chv{display:inline-flex;align-items:center;transition:transform .2s ease}.chv .ic{width:14px;height:14px;stroke-width:1.3}.rch .ic{width:12px;height:12px;display:block}.nfsec[open]>summary .chv{transform:rotate(180deg)}.nfsec>summary .chv{vertical-align:-2px}
 .plk .plsum{margin:0 0 10px;color:var(--mute);font-size:13px}.plk .plep li{font-size:13px;padding:6px 0}
 @media(max-width:760px){.plax,.plr{grid-template-columns:140px 1fr 36px}.pldg{grid-template-columns:1fr;gap:6px}.plpk{grid-template-columns:1fr;gap:20px}.plep li{grid-template-columns:52px 28px 1fr}.plep li>span:last-child{grid-column:3}.plep li>span:last-child:empty{display:none}.plep li.plgap{padding-left:0}}
 /* Netflix 匯入 */
@@ -472,7 +473,7 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane,.bk,.gc,.sr,
 .bxpk .sedg{max-height:248px;overflow:auto}.bxpk .sedgh{padding-top:16px}
 .hst{display:flex;align-items:center;gap:12px;font-size:14px}.hst .scbar{flex:1}.hep{font-size:13px;color:var(--mute)}
 .hstb{display:inline-flex;padding:4px 0}.hstb:hover{color:var(--wal)}
-.hst .lb{flex:none}.hkf{flex:none;padding:4px 0}
+.hst .lb{flex:none}.hst .hpb{flex:none;width:28px;height:28px;padding:0;display:grid;place-items:center;font-size:15px;line-height:1}.hst .hpb:disabled{opacity:.3;cursor:default;pointer-events:none}.hst .hpm{display:flex;gap:6px;flex:none;margin-left:-4px}.hkf{flex:none;padding:4px 0}
 .hnote{margin-top:30px}.hnote .note{min-height:120px;font-family:var(--serif);font-size:15px}
 .hall{margin-top:26px;border-top:1px solid var(--r3)}
 .hall>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;height:46px;cursor:pointer;font-size:14px;color:var(--mute)}
@@ -483,7 +484,9 @@ button,summary,[role=button],.tab,.pill,.chip,.sb,.nw,.op,.mi,.lane,.bk,.gc,.sr,
 @media(max-width:760px){.hero{grid-template-columns:96px minmax(0,1fr);gap:16px}.hbd .ptitle{font-size:22px}.hrt .hrate,.hrt .hrate::placeholder{font-size:42px!important}.hcvv{font-size:13px}}
 
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:square}
-.tb .ic,.fb .ic,.tbtn .ic{display:block}.fb.ico{width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}.fb.ico .ic{width:21px;height:21px;stroke-width:1.15}
+.tb .ic,.fb .ic,.tbtn .ic{display:block}
+.tb.icb{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px}.tb.icb .ic{width:18px;height:18px}.tb.icb:first-child{padding-left:0;justify-content:flex-start}.tb.icb:disabled{opacity:.3;cursor:default}
+.bulk .bi{display:inline-flex;align-items:center;justify-content:center;width:36px;padding:0}.bulk .bi .ic{width:18px;height:18px}.fb.ico{width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}.fb.ico .ic{width:21px;height:21px;stroke-width:1.15}
 .hd .in{position:relative}.hhelp{position:absolute;top:14px;right:calc(var(--gx) - 12px);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--mute);cursor:pointer;transition:color .18s ease}.hhelp:hover{color:var(--wal)}.hhelp .ic{width:22px;height:22px;stroke-width:1.2;display:block}
 .relb{display:inline-flex;align-items:center;gap:5px;color:var(--wal);font-size:14px;padding:1px 0;white-space:nowrap}.relb:hover span,.relb:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .sg.flash{animation:flash 1.8s linear}@keyframes flash{0%,35%{background:var(--surf)}100%{background:transparent}}
@@ -714,7 +717,7 @@ td[data-calc]{cursor:default!important}</style>
 <div class="modal" id="pfm" role="dialog" aria-labelledby="pft"><div class="mbox hbox qabox pfbox"></div></div>
 <div class="modal" id="tmm" role="dialog" aria-labelledby="tmt"><div class="mbox hbox qabox tmbox"></div></div>
 <div class="modal" id="help" role="dialog" aria-labelledby="hlt"><div class="mbox hbox">
- <div class="ptop"><span class="w5" id="hlt">怎麼使用存檔點</span><button class="tb" data-hclose>關閉</button></div>
+ <div class="ptop"><span class="w5" id="hlt">怎麼使用存檔點</span><button class="tb icb" data-hclose title="關閉" aria-label="關閉"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
 
  <h3>分頁</h3>
  <p>按左上角的存檔點標題，會回到書架。</p>
@@ -931,6 +934,19 @@ const RI={work:'<svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><path d="
 const IC={out:'<path d="M4.5 11.5l7-7M5.5 4.5h6v6"/>',exp:'<path d="M8 10.5V2.5M5 5.5l3-3 3 3"/><path d="M2.5 9.5v4h11v-4"/>',imp:'<path d="M8 2.5v8M5 7.5l3 3 3-3"/><path d="M2.5 9.5v4h11v-4"/>',disk:'<path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11z"/><path d="M5 2.5v3.3h5.4V2.5M4.8 13.5V9.3h6.4v4.2"/>',help:'<path d="M5.3 5.4a2.7 2.7 0 1 1 3.8 2.5c-.7.3-1.1.9-1.1 1.6v.9"/><path d="M8 13.2h.01" stroke-width="2"/>',cvs:'<path d="M8.5 13.5h-6v-11h11v6"/><path d="M2.5 11l3.5-3.5 2.5 2.5"/><circle cx="10.5" cy="5.5" r="1"/><circle cx="11.5" cy="11.5" r="2.2"/><path d="M13.1 13.1 15 15"/>',search:'<path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.6 10.6 14 14"/>',
  more:'<path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.4"/>',plus:'<path d="M8 2.5v11M2.5 8h11"/>'};
 IC.close='<path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>';
+Object.assign(IC,{prev:'<path d="M10 3 5 8l5 5"/>',next:'<path d="M6 3l5 5-5 5"/>',
+ cover:'<path d="M6.5 10.5h-5v-9h10v4.5"/><path d="M2.2 7.8l2.3-2.3 2.5 2.5"/><circle cx="8.3" cy="4.2" r=".8"/><path d="M8.6 11.6a2.9 2.9 0 0 1 5.4-1.5"/><path d="M14.3 8.3v1.9h-1.9"/><path d="M14.4 11.9a2.9 2.9 0 0 1-5.4 1.5"/><path d="M8.7 15.2v-1.9h1.9"/>',
+ cvdel:'<path d="M6.5 10.5h-5v-9h10v4.5"/><path d="M2.2 7.8l2.3-2.3 2.5 2.5"/><circle cx="8.3" cy="4.2" r=".8"/><path d="M9 11.8h5.2"/>',
+ box:'<path d="M2.5 5.5h11v8h-11zM4 3.5h8M5.5 1.5h5"/>',
+ lk:'<path d="M2.5 13.5l8-8"/><path d="M12 1.5v3M10.5 3h3M13.5 7v2M12.5 8h2M7 1.5v2M6 2.5h2"/>',
+ check:'<path d="M3 8.5l3.2 3.2L13 4.8"/>',
+ trash:'<path d="M2.5 4.5h11M6 4.5V2.5h4v2M4 4.5l.7 9h6.6l.7-9M6.8 7v4M9.2 7v4"/>',
+ copy:'<path d="M5.5 5.5h8v8h-8z"/><path d="M10.5 5.5v-3h-8v8h3"/>',
+ back:'<path d="M13.5 8h-11M6.5 4 2.5 8l4 4"/>',
+ status:'<path d="M2.5 2.5h11v11h-11z"/><path d="M2.5 2.5h5.5v11H2.5z" fill="currentColor"/>',
+ tv:'<path d="M1.5 3.5h13v8.5h-13zM5.5 14.5h5"/>',
+ down:'<path d="M3.5 6l4.5 4.5L12.5 6"/>'});
+const icb=(n,label,attr)=>`<button class="tb icb" ${attr||""} title="${esc(label)}" aria-label="${esc(label)}">${ico(n)}</button>`;
 const ico=(n,label)=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[n]}</svg>${label?`<span class="vh">${tx(label)}</span>`:""}`;
 const OPTT=["select","status","multi","relation"];
 const KEY="kanei-db-v1";
@@ -1042,7 +1058,7 @@ const TR={title:"存檔點",
  closeW:"關閉",
  plus1:"+1 集",
  removeCv:"移除封面",
- cvPick:"換一張封面",cvPickS:"換封面",cvNoOwnS:"這一季沒有自己的封面，現在顯示的是整部的封面",cvUpload:"從電腦選圖",cvNoCandS:"網路上找不到這一季的封面，可以從電腦選一張。",
+ cvPick:"換一張封面",cvPickS:"換封面",cvNoOwnS:"此季沿用整部封面",cvUpload:"從電腦選圖",cvNoCandS:"網路上找不到這一季的封面，可以從電腦選一張。",
  cvLooking:"找封面中…",
  cvNoCand:"找不到其他封面。可以把圖片拖到封面上，或點封面自己選一張。",
  cvPickHint:"點一張換上去：",
@@ -1093,15 +1109,15 @@ const TR={title:"存檔點",
  openSide:"開啟",
  tagline:"每部作品看到哪，都存在這裡。",addNone:"檔案裡的作品都已經在清單裡了",
  lk:"帶入資料",
- lkTip:"用原文名稱到 AniList 查，有 TMDB 金鑰時也查 TMDB，填進還空著的欄位",
+ lkTip:"從 AniList、TMDB 補齊空欄",
  lkPh:"日文原名或羅馬拼音",
- lkNote:"資料來自 AniList，只收動畫。只會填進還空著的欄位，已經填的不會蓋掉。",lkNoteTm:"資料來自 TMDB 和 AniList。只會填進還空著的欄位，已經填的不會蓋掉。",lkNoneTm:"找不到符合的作品。試試原文名稱或英文名稱。",lkPhTm:"片名（中/日/英）",
+ lkNote:"來源 AniList，僅限動畫。只補空欄，不覆寫。",lkNoteTm:"來源 TMDB、AniList。只補空欄，不覆寫。",lkNoneTm:"查無結果。可改用原文或英文名稱。",lkPhTm:"片名（中/日/英）",
  lkBusy:"搜尋中…",
- lkNone:"找不到符合的作品。試試日文原名或羅馬拼音。",
- lkFail:"連不到 AniList。要在電腦上直接打開這個檔案，而且有連網路才查得到。",
+ lkNone:"查無結果。可改用日文原名或羅馬拼音。",
+ lkFail:"無法連線 AniList，請確認網路。",
  lkEps:n=>`${n} 集`,
  lkDone:s=>`已帶入：${s}`,
- lkNothing:"這部的欄位都已經填過，沒有改動。",
+ lkNothing:"欄位皆已填寫，未變更。",
  lkCover:"封面",
  miniTip:s=>`只看${s}`,
  stOpen:"看觀看紀錄",
@@ -1506,7 +1522,7 @@ const bucket=r=>r==null?"none":r>=5?"5":String(Math.max(0,Math.floor(r)));
 function vRGal(v,arr){return ["5","4","3","2","1","0","none"].map(b=>{const g=arr.filter(i=>bucket(i[v.group])===b);if(!g.length)return "";const key="rg:"+b,col=!!(v.collapsed||{})[key];
  /* 每組的開頭：左邊一個大的斜體分數，旁邊兩行小字寫範圍和部數，右邊是收起／展開 */
  const big=b==="none"?"—":b==="5"?"5.0":b+".0+";
- return `<section class="rgs"><button class="lane rl" data-lane="${key}" aria-expanded="${!col}"><span class="rn">${esc(big)}</span><span class="rlm">${b==="none"?`<b>${tx(t("noRating"))}</b>`:""}<span>${tx(t("rgCount",g.length))}</span></span><span class="rtg">${tx(col?t("rgOpen"):t("rgClose"))}<span class="rch${col?"":" up"}">⌄</span></span></button>${col?"":`<div class="gwrap"><div class="gal">${g.map(i=>{ORD.push(i.id);return gcard(v,i)}).join("")}</div></div>`}</section>`}).join("")}
+ return `<section class="rgs"><button class="lane rl" data-lane="${key}" aria-expanded="${!col}"><span class="rn">${esc(big)}</span><span class="rlm">${b==="none"?`<b>${tx(t("noRating"))}</b>`:""}<span>${tx(t("rgCount",g.length))}</span></span><span class="rtg">${tx(col?t("rgOpen"):t("rgClose"))}<span class="rch${col?"":" up"}">${ico("down")}</span></span></button>${col?"":`<div class="gwrap"><div class="gal">${g.map(i=>{ORD.push(i.id);return gcard(v,i)}).join("")}</div></div>`}</section>`}).join("")}
 function vSeries(v,arr){
  const grp=ty=>P("series").o.filter(o=>(o[1]||"work")===ty).map(o=>[o[0],sortItems(arr.filter(i=>(i.series||[]).includes(o[0])),v.sorts)]).filter(g=>g[1].length).sort((a,b)=>nameCmp(a[0],b[0]));
  const block=([n,m])=>{const r=m.filter(i=>i.rating!=null),av=r.length?(r.reduce((s,i)=>s+i.rating,0)/r.length).toFixed(2):"—",d=m.filter(i=>i.status==="已完成").length;
@@ -1849,13 +1865,13 @@ function ipLeave(){if(IPNEW&&IPN===IPNEW&&!D.items.some(i=>(i.series||[]).includ
 function openIP(name){if(name!==IPNEW)IPNEW=null;IPN=name;drawIP();$("#ipm").classList.add("open");$("#ipbox").scrollTop=0}
 function drawIP(focusQ){const p=P("series"),o=p.o.find(x=>x[0]===IPN);if(!o){$("#ipm").classList.remove("open");return}
  const m=sortItems(D.items.filter(i=>(i.series||[]).includes(IPN)),[["release",1],["end",1],["title",1]]);
- $("#ipbox").innerHTML=`<div class="ptop"><span class="w5" id="ipt">${tx(t("ipTitle"))}</span><button class="tb" data-ipclose>${tx(t("ipDone"))}</button></div>
+ $("#ipbox").innerHTML=`<div class="ptop"><span class="w5" id="ipt">${tx(t("ipTitle"))}</span>${icb("check",t("ipDone"),"data-ipclose")}</div>
  <div class="ipf"><span class="meta">${tx(t("ipName"))}</span><input class="pki ipnm" data-ipname value="${esc(IPN)}" aria-label="${esc(t("ipName"))}"></div>
  <div class="ipf"><span class="meta">${tx(t("ipType"))}</span><div class="ipty">${["work","person"].map(ty=>`<button class="chip${o[1]===ty?" sel":""}" data-iptype="${ty}" aria-pressed="${o[1]===ty}"><span class="rel">${RI[ty]}<span>${tx(t(ty))}</span></span></button>`).join("")}</div></div>
  <div class="ipf"><span class="meta">${tx(t("ipNoteL"))}</span><textarea data-ipnote placeholder="${esc(t("ipNotePh"))}">${esc(ipNote(IPN))}</textarea></div>
  <div class="ipf"><span class="meta">${tx(t("ipWorks"))} <span class="m">${m.length}</span></span><div><div class="ipw">${m.map(i=>`<div class="ipr"><span class="sn">${tx(i.title)}</span><span class="m meta">${esc(ddisp(i.release||""))}</span><button class="x" data-iprm="${esc(i.id)}" aria-label="${esc(t("remove"))}">×</button></div>`).join("")}</div>
   ${m.length?"":`<p class="meta">${tx(t("ipEmpty"))}</p>`}<div class="ipsr"><input class="pki" data-ipq placeholder="${esc(t("ipAdd"))}" aria-label="${esc(t("ipAdd"))}"><div class="ipsug" data-ipsug hidden></div></div></div></div>
- <div class="ipft"><button class="tb danger" data-ipdel>${tx(t("ipDel"))}</button></div>`;
+ <div class="ipft"><button class="tb icb danger" data-ipdel title="${esc(t("ipDel"))}" aria-label="${esc(t("ipDel"))}">${ico("trash")}</button></div>`;
  if(focusQ){const q=$("#ipbox [data-ipq]");q.focus()}}
 function ipSug(){const q=$("#ipbox [data-ipq]"),box=$("#ipbox [data-ipsug]"),v=q.value.trim().toLowerCase();if(!v){box.hidden=true;box.innerHTML="";return}
  const hits=D.items.filter(i=>!(i.series||[]).includes(IPN)&&[i.title,i.orig].join(" ").toLowerCase().includes(v)).slice(0,12);
@@ -1993,9 +2009,16 @@ const peek=$("#peek");let snapped=false;
 function leavePeek(){const id=peekId;if(!id)return false;const it=find(id);if(it&&it._d0&&isBlank(it)){D.items=D.items.filter(i=>i!==it);save();toast(t("discarded"));return true}if(it)delete it._d0;return false}
 function showPeek(on){peek.classList.toggle("open",on);peek.setAttribute("aria-hidden",String(!on));$("#scrim").classList.toggle("on",on);document.body.style.overflow=on?"hidden":""}
 $("#scrim").addEventListener("click",()=>closePeek());
-function openPeek(id,focus){if(peekId&&peekId!==id)leavePeek();peekId=id;showPeek(true);peek.scrollTop=0;render();renderPeek();
+function openPeek(id,focus){const was=peekId,dir=was&&was!==id?peekDir(was,id):0;if(peekId&&peekId!==id)leavePeek();peekId=id;showPeek(true);peek.scrollTop=0;render();renderPeek();
+ if(dir)slideIn(dir);
  if(focus)setTimeout(()=>{const x=peek.querySelector(".ptitle");x&&x.focus()},40)}
 function closePeek(){leavePeek();showPeek(false);peekId=null;closePops("cancel");render()}
+/* 動畫：換上一部、下一部時內容左右滑入 */
+const noMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function inView(r){return r.width>4&&r.height>4&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth}
+function peekDir(a,b){const sa=String(a).split("#s"),sb=String(b).split("#s");if(sa[0]===sb[0]&&(sa[1]||sb[1]))return Math.sign((+sb[1]||0)-(+sa[1]||0));
+ const i=ORD.indexOf(a),j=ORD.indexOf(b);return i<0||j<0?0:Math.sign(j-i)}
+function slideIn(d){if(noMotion())return;[...peek.children].forEach(el=>{if(el.classList.contains("ptop"))return;el.animate([{opacity:0,transform:`translateX(${d*28}px)`},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})})}
 function pvInner(it,k){const miss=missing(it).includes(k)&&unfinished(it);return isEmpty(it[k])?(miss?req():`<span class="ph">—</span>`):show(it,k)}
 function pval(it,k){const p=P(k),miss=missing(it).includes(k)&&unfinished(it);
  if(p.t==="id")return `<div class="pv"><span class="id">${pad(it.no)}</span></div>`;
@@ -2018,14 +2041,14 @@ function heroInner(it){const yr=(String(it.release||"").match(/\d{4}/)||[""])[0]
  return `${mh.length?`<p class="hmeta">${mh.join(" · ")}</p>`:""}
  <div class="hst"><button class="hstb" data-hst>${it.status?stag(it.status):req()}</button><span class="hkf">${kf}</span>
   ${it.eps>0?`<span class="scbar"><i style="width:${Math.min(100,Math.round((it.ep||0)/it.eps*100))}%"></i></span>`:`<span style="flex:1"></span>`}
-  ${it.ep>0||it.eps>0?`<span class="m hep">${isBox(it)&&it.ep>0?bxHTML(it)+" · ":!isBox(it)&&it.wx&&it.ep>0&&s1Last(it)?`<span class="sxp m">E${s1Last(it)}</span> · `:""}${it.ep||0}${it.eps?" / "+it.eps:""}</span>`:""}${act&&!full?`<button class="lb" data-plus="${esc(it.id)}">${tx(t("plus1"))}</button>`:""}</div>`}
+  ${it.ep>0||it.eps>0?`<span class="m hep">${isBox(it)&&it.ep>0?bxHTML(it)+" · ":!isBox(it)&&it.wx&&it.ep>0&&s1Last(it)?`<span class="sxp m">E${s1Last(it)}</span> · `:""}${it.ep||0}${it.eps?" / "+it.eps:""}</span>`:""}${it.eps>1?`<span class="hpm">${it.eps>1?`<button class="lb hpb" data-bxm="${esc(it.id)}"${it.ep>0?"":" disabled"} title="${esc(t("bxMinus"))}" aria-label="${esc(t("bxMinus"))}">−</button>`:""}${it.eps>1?`<button class="lb hpb" data-plus="${esc(it.id)}"${full?" disabled":""} title="${esc(t("plus1"))}" aria-label="${esc(t("plus1"))}">+</button>`:""}</span>`:""}</div>`}
 function heroRefresh(){const it=find(peekId),h=peek.querySelector(".hinfo");if(it&&h)h.innerHTML=heroInner(it)}
 function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);return}if(it._box)return seasonPeek(it);const i=ORD.indexOf(it.id);
  if(peek._for!==it.id){peek._for=it.id;peek._all=unfinished(it)||isBlank(it)}
  const cv=cvOf(it),yr=(String(it.release||it.end||"").match(/\d{4}/)||[""])[0];
  const rows=ORDER.filter(k=>!["title","no","orig","rating","status","kind","fmt"].includes(k)&&P(k));
- peek.innerHTML=`<div class="ptop"><div class="pl"><button class="tb" data-pnav="-1" ${i<=0?"disabled":""}>${tx(t("prevW"))}</button><button class="tb" data-pnav="1" ${i<0||i>=ORD.length-1?"disabled":""}>${tx(t("nextW"))}</button></div>
-  <div class="pl"><button class="tb lkb" data-lk title="${esc(t("lkTip"))}">${tx(t("lk"))}</button><span class="id tb">No. ${pad(it.no)}</span><button class="tb" data-pmenu title="${esc(t("more"))}">${ico("more",t("more"))}</button><button class="tb" data-pclose>${tx(t("closeW"))}</button></div></div>
+ peek.innerHTML=`<div class="ptop"><div class="pl">${icb("prev",t("prevW").replace("← ","")+"（←）",`data-pnav="-1" ${i<=0?"disabled":""}`)}${icb("next",t("nextW").replace(" →","")+"（→）",`data-pnav="1" ${i<0||i>=ORD.length-1?"disabled":""}`)}</div>
+  <div class="pl"><button class="tb icb lkb" data-lk title="${esc(t("lk"))}" aria-label="${esc(t("lk"))}">${ico("lk")}</button>${icb("cover",t("cvPickS"),"data-pcvp")}<button class="tb icb" data-pcvd${CV.get(it.id)?"":" disabled"} title="${esc(t("removeCv"))}" aria-label="${esc(t("removeCv"))}">${ico("cvdel")}</button><span class="id tb">No. ${pad(it.no)}</span><button class="tb" data-pmenu title="${esc(t("more"))}">${ico("more",t("more"))}</button>${icb("close",t("closeW"),"data-pclose")}</div></div>
   <div class="pwr"><div class="wslot">${warnLine(it)}</div>
   <div class="hero"><button class="hcv k-${colorOf("fmt",it.fmt)}" data-cvup title="${esc(cv?t("changeCover"):t("coverHint"))}">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv sf">${txo(it.orig||it.title||"")}</span><span class="hcvy m">${yr}</span><span class="hcva meta">${tx(t("addCover").replace("＋ ",""))}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>
    <div class="hbd"><textarea class="ptitle" rows="1" data-k="title" placeholder="${esc(t("untitled"))}">${esc(it.title)}</textarea>
@@ -2033,7 +2056,7 @@ function renderPeek(){const it=find(peekId);if(!it){peekId=null;showPeek(false);
     <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="—"${isBox(it)&&bxAvg(it)!=null?` readonly title="${esc(t("bxAvgT"))}"`:""}>${isBox(it)&&bxAvg(it)!=null?"":RST}<span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(it)}</div></div></div>
   <div class="hnote"><p class="meta">${tx(t("noteH"))}</p><textarea class="note" data-k="note">${esc(it.note||"")}</textarea></div>${bxPeek(it)}${plPeek(it)}
-  <details class="hall"${peek._all?" open":""}><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
+  <details class="hall"${peek._all?" open":""}><summary><span>${tx(t("allData"))}</span><span class="m chv">${ico("down")}</span></summary>
   <div>${rows.map(k=>`<div class="pr" data-k="${k}"><span class="meta pn">${tx(pn(k))}</span>${pval(it,k)}</div>${OPTT.includes(P(k).t)||P(k).t==="date"?`<div class="pxp" data-for="${k}"><div class="pxi"></div></div>`:""}`).join("")}</div></details></div>`;
  fit(peek.querySelector(".ptitle"));refreshWarn()}
 const fit=x=>{x.style.height="auto";x.style.height=x.scrollHeight+"px"};
@@ -2063,7 +2086,9 @@ peek.addEventListener("click",async e=>{const x=e.target;
  if(x.closest("[data-cvup]"))return peek.querySelector("[data-cvfile]").click();
  {const l=x.closest("[data-lk]");if(l)return openLookup(l)}
  const n=x.closest("[data-pnav]");if(n){const i=ORD.indexOf(peekId)+ +n.dataset.pnav;if(ORD[i])openPeek(ORD[i]);return}
- const m=x.closest("[data-pmenu]");if(m){const a=await menu(m,[["cvpick",t("cvPick")],...(CV.get(peekId)?[["cvdel",t("removeCv")]]:[]),["dup",t("dup")],["del",t("del"),"danger"]]);if(a==="cvpick")return openCvPick(m);if(a==="cvdel"){delCover(peekId);render();return renderPeek()}if(a==="dup"){const c=dupItems([peekId]);if(c[0])openPeek(c[0].id)}if(a==="del")delItems([peekId]);return}
+ {const cp=x.closest("[data-pcvp]");if(cp)return openCvPick(cp)}
+ {const cd=x.closest("[data-pcvd]");if(cd){if(cd.disabled||!CV.get(peekId))return;delCover(peekId);render();return renderPeek()}}
+ const m=x.closest("[data-pmenu]");if(m){const a=await menu(m,[["dup",t("dup")],["del",t("del"),"danger"]]);if(a==="dup"){const c=dupItems([peekId]);if(c[0])openPeek(c[0].id)}if(a==="del")delItems([peekId]);return}
  if(x.closest("[data-hst]")){const it=find(peekId);if(it)openPicker(x.closest("[data-hst]"),[it],"status");return}
   {const hk=x.closest("[data-hk]");if(hk){const it=find(peekId);if(it)openPicker(hk,[it],hk.dataset.hk);return}}
  const px=x.closest("[data-px]"),ch=!px&&x.closest("[data-chip]");
@@ -2236,7 +2261,7 @@ function nfDraw(){const box=nfm.querySelector(".nfbox"),head=`<div class="ptop">
    <div class="nft${g.to==="__new"?" nft2":""}"><select data-nfsel>${opts(g.to)}</select>${g.to==="__new"?`<select data-nfkind>${["影集","電影","動畫","紀錄片","其他"].map(v=>`<option${g.kind===v?" selected":""}>${v}</option>`).join("")}</select>`:""}</div><div class="nfx">${x}</div></div>`};
  const idx=new Map(gs.map((g,k)=>[g,k])),hasChg=g=>g.to&&g.to!=="__new"&&find(g.to)&&nfDesc(nfPlan(find(g.to),[g]));
  const upd=gs.filter(g=>g.to&&g.to!=="__new"&&(hasChg(g)||g.on)),none=gs.filter(g=>g.to&&g.to!=="__new"&&!upd.includes(g)),nw=gs.filter(g=>!g.to||g.to==="__new");
- const sec=(cls,h,arr,open=true)=>arr.length?(open?`<section class="nfsec"><h3>${tx(h)}</h3>${arr.map(g=>row(g,idx.get(g))).join("")}</section>`:`<details class="nfsec"><summary>${tx(h)} ▾</summary>${arr.map(g=>row(g,idx.get(g))).join("")}</details>`):"";
+ const sec=(cls,h,arr,open=true)=>arr.length?(open?`<section class="nfsec"><h3>${tx(h)}</h3>${arr.map(g=>row(g,idx.get(g))).join("")}</section>`:`<details class="nfsec"><summary>${tx(h)} <span class="chv">${ico("down")}</span></summary>${arr.map(g=>row(g,idx.get(g))).join("")}</details>`):"";
  const n=gs.filter(g=>g.on&&g.to).length;
  box.innerHTML=head+`<p>${tx(t("nfSum",NF.n,new Set(gs.filter(g=>g.to&&g.to!=="__new").map(g=>g.to)).size,nw.length))}</p>`+sec("u",t("nfSecUpd"),upd)+sec("n",t("nfSecNew"),nw)+sec("x",t("nfSecNone",none.length),none,false)
   +`<div class="nfact"><button class="lb pri" data-nfgo>${tx(n?t("nfApply",n):t("nfOnlyLog"))}</button></div>`}
@@ -2337,7 +2362,7 @@ function plWork(w,compact){const rs=w.rs,act=new Set(rs.map(r=>r.d)).size,tot=rs
   `<div class="plpk"><div><h3 class="sf">${tx(w.name)}</h3><p class="plsum">${tx(sum)}</p>${bars?`<div class="plbars">${bars}</div><div class="plbl meta m"><span>${plShort(w.first)}</span><span>${plShort(w.last)}</span></div>`:""}${w.id?`<button class="lb plop" data-id="${esc(w.id)}">${tx(t("plOpen"))}</button>`:`<p class="meta">${tx(t("plNotIn"))}</p>`}</div><ol class="plep">${li}</ol></div>`}
 /* 作品視窗裡的那一段 */
 function plPeek(it){if(!(D.plays||[]).length)return"";const P=plData();const w=P&&P.W.get(it.id);if(!w)return"";
- return`<details class="plk"${peek._pl?" open":""}><summary><span>${tx(t("plPeekH",w.rs.length))}</span><span class="m">⌄</span></summary><div>${plWork(w,true)}</div></details>`}
+ return`<details class="plk"${peek._pl?" open":""}><summary><span>${tx(t("plPeekH",w.rs.length))}</span><span class="m chv">${ico("down")}</span></summary><div>${plWork(w,true)}</div></details>`}
 /* 開啟紀錄頁 */
 function drawPlays(el,pillsH){const P=plData(),back=`<div class="band"><div class="in sttop"><button class="tb stbk" data-sback><span>←</span><span>${tx(t("stBack"))}</span></button>${pillsH}</div></div>`;
  if(!P){el.innerHTML=back+`<div class="empty">${tx(t("plNone"))}</div>`;return}
@@ -2483,16 +2508,16 @@ function seasonEps(S){const it=S._box,n=S._n,w=bxW(it,n),l=bxLast(it),pk=!!peek.
  <div class="sedg${pk?" pick":""}">${Array.from({length:S.eps},(_,k)=>{const e=k+1,on=w.has(e),c=l&&l.s===n&&l.e===e;return`<button class="sge m${on?" on":""}${c?" cur":""}" data-ge="${e}" aria-pressed="${on}" title="S${n}E${e}${c?" · "+esc(t("bxCurT")):""}">${e}</button>`}).join("")}</div>`:""}`}
 function seasonPeek(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id),cv=cu||cvOf(it),yr=(String(S.release||"").match(/\d{4}/)||[""])[0];
  if(peek._for!==S.id){peek._for=S.id;peek._pick=false}
- peek.innerHTML=`<div class="ptop"><div class="pl"><button class="tb" data-psn="-1" ${n<=1?"disabled":""}>${tx(t("prevS"))}</button><button class="tb" data-psn="1" ${n>=N?"disabled":""}>${tx(t("nextS"))}</button></div>
-  <div class="pl"><button class="tb" data-pbox>${tx(t("toBox"))}</button><button class="tb" data-pscvp>${tx(t("cvPickS"))}</button><span class="id tb">No. ${S.noTxt}</span><button class="tb" data-pscv${cu?"":` disabled title="${esc(t("cvNoOwnS"))}"`}>${tx(t("removeCv"))}</button><button class="tb" data-pclose>${tx(t("closeW"))}</button></div></div>
+ peek.innerHTML=`<div class="ptop"><div class="pl">${icb("prev",t("prevS").replace("← ","")+"（←）",`data-psn="-1" ${n<=1?"disabled":""}`)}${icb("next",t("nextS").replace(" →","")+"（→）",`data-psn="1" ${n>=N?"disabled":""}`)}</div>
+  <div class="pl">${icb("box",t("toBox"),"data-pbox")}${icb("cover",t("cvPickS"),"data-pscvp")}<button class="tb icb" data-pscv${cu?` title="${esc(t("removeCv"))}"`:` disabled title="${esc(t("removeCv")+"（"+t("cvNoOwnS")+"）")}"`} aria-label="${esc(t("removeCv"))}">${ico("cvdel")}</button><span class="id tb">No. ${S.noTxt}</span>${icb("close",t("closeW"),"data-pclose")}</div></div>
   <div class="pwr"><div class="hero"><button class="hcv k-default" data-cvup title="${esc(cu?t("changeCover"):t("coverHint"))}">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv sf">${txo(it.orig||it.title||"")}</span><span class="hcvy m">${yr}</span><span class="hcva meta">${tx(t("addCover").replace("＋ ",""))}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>
    <div class="hbd"><p class="ptitle">${tx(it.title||t("untitled"))} <span class="sf">S${n}</span></p>
     <p class="hor sf">${tx(t("bxSeasonOf",N))}${it.orig?tx(" · ")+txo(it.orig):""}</p>
     <label class="hrt"><input class="pin hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" value="${S.rating!=null?(+S.rating).toFixed(1):""}" placeholder="—">${RST}<span class="meta">${tx(t("ratingL"))}</span></label>
     <div class="hinfo">${heroInner(S)}</div></div></div>
   <div class="hnote"><p class="meta">${tx(t("noteH"))}</p><textarea class="note" data-k="note">${esc(S.note||"")}</textarea></div>
-  <details class="plk bxpk" open><summary><span>${tx(t("bxEpsH"))}</span><span class="m">⌄</span></summary><div>${seasonEps(S)}</div></details>
-  <details class="hall" open><summary><span>${tx(t("allData"))}</span><span class="m">⌄</span></summary>
+  <details class="plk bxpk" open><summary><span>${tx(t("bxEpsH"))}</span><span class="m chv">${ico("down")}</span></summary><div>${seasonEps(S)}</div></details>
+  <details class="hall" open><summary><span>${tx(t("allData"))}</span><span class="m chv">${ico("down")}</span></summary>
   <div>${["release","start","end"].map(k=>`<div class="pr" data-k="${k}"><span class="meta pn">${tx(pn(k))}</span>${pval(S,k)}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`).join("")}</div></details></div>`}
 /* 一季的作品頁：換季、回書盒、拿掉這季的封面、勾集數 */
 peek.addEventListener("click",e=>{const S=find(peekId);if(!S||!S._box)return;const x=e.target,it=S._box,n=S._n;
@@ -2510,11 +2535,11 @@ peek.addEventListener("change",e=>{if(e.target.dataset.sk!=="eps")return;const S
 function bxPeek(it){const box=isBox(it);
  /* 單季作品：跟分季頁同一個樣子。先填集數，填了才出現看過幾集和格子；加一季、TVmaze 放在最下面 */
  if(!box){const e=+it.eps||0,op=peek._bx!=null?peek._bx:it.kind!=="電影"||e>1;
-  return`<details class="plk bxpk"${op?" open":""}><summary><span>${tx(t("bxEpsH"))}</span><span class="m">⌄</span></summary><div>
+  return`<details class="plk bxpk"${op?" open":""}><summary><span>${tx(t("bxEpsH"))}</span><span class="m chv">${ico("down")}</span></summary><div>
   <div class="sedr"><span class="meta">${tx(t("bxEpsL"))}</span>${epPick(e,"data-bxe=\"0\"")}</div>
   ${e>1?s1Grid(it):""}
   <div class="s1x"><button class="dpsplit" data-bxadd><span>${tx(t("bxAddS"))}</span></button><button class="dpsplit bxtvb" data-bxtv><span>${tx(t("bxTv"))}</span><span class="dpar" aria-hidden="true">↗</span></button></div></div></details>`}
- return`<details class="plk bxpk" open><summary><span>${tx(t("bxPeekH",it.seasons.length))+(it.ep>0?tx("・")+bxHTML(it):"")}</span><span class="m">⌄</span></summary><div>
+ return`<details class="plk bxpk" open><summary><span>${tx(t("bxPeekH",it.seasons.length))+(it.ep>0?tx("・")+bxHTML(it):"")}</span><span class="m chv">${ico("down")}</span></summary><div>
   <div class="bxeps" role="group" aria-label="${esc(t("bxPh"))}">${it.seasons.map((e,i,a)=>`<label class="bxe"><span class="meta m">S${i+1}</span><input class="m" data-bxe="${i}" inputmode="numeric" value="${esc(e)}" aria-label="${esc(t("bxEpsOf",i+1))}">${i===a.length-1?`<button class="bxex" data-bxdel aria-label="${esc(t("bxDel",i+1))}">×</button>`:""}</label>`).join("")}<button class="bxe bxadd" data-bxadd><span class="meta">＋</span><span class="meta">${tx(t("bxAdd"))}</span></button></div>
   <button class="dpsplit bxtvb" data-bxtv><span>${tx(t("bxTv"))}</span><span class="dpar" aria-hidden="true">↗</span></button>
   <div class="bxl2">${bxList(it,bxCur(it))}</div></div></details>`}
@@ -2837,7 +2862,7 @@ async function cvSave(id,url){try{const ac=new AbortController(),tm=setTimeout((
  try{if(idb)idb.transaction("c","readwrite").objectStore("c").put(url,id)}catch(e){}CV.set(id,url)}
 let CVJ=null;const cvm=$("#cvm");
 function cvDraw(){const j=CVJ,box=cvm.querySelector(".cvbox");if(!j)return;const n=j.list.length;
- const head=`<div class="ptop"><span class="w5" id="cvt">${tx(t("cvTitle"))}</span><button class="tb" data-cvx>${tx(t("cvClose"))}</button></div>`,tmRow=`<div class="cvtm"><span class="meta">${tx(t(tmKey()?"cvTmOn":"cvTmOff"))}</span><button class="qabt" data-cvtm>${tx(t("tmMenu"))}</button></div>`;
+ const head=`<div class="ptop"><span class="w5" id="cvt">${tx(t("cvTitle"))}</span>${icb("close",t("cvClose"),"data-cvx")}</div>`,tmRow=`<div class="cvtm"><span class="meta">${tx(t(tmKey()?"cvTmOn":"cvTmOff"))}</span><button class="qabt" data-cvtm>${tx(t("tmMenu"))}</button></div>`;
  if(j.phase==="ask")box.innerHTML=head+`<p>${tx(n?t("cvIntro",n,Math.max(1,Math.round(n*3/60))):t("cvNone"))}</p><div class="cvact">${n?`<button class="fb pri" data-cvgo>${tx(t("cvStart"))}</button>`:""}</div>`+tmRow;
  else if(j.phase==="run")box.innerHTML=head+`<div class="cvbar"><i style="width:${(j.i/n*100).toFixed(1)}%"></i></div><div class="cvnow"><span class="cvnt">${tx(j.wait?t("cvWait",j.wait):j.cur||"")}</span><span class="cvnc m">${Math.min(j.i+1,n)} / ${n}<span class="cvnp">${(j.i/n*100).toFixed(1)}%</span></span></div><div class="cvact"><button class="fb" data-cvstop>${tx(t("cvStop"))}</button></div>`;
  else{const miss=j.miss.map(find).filter(Boolean);box.innerHTML=head+`<p>${tx(j.offline?t("cvOffline"):j.stopped?t("cvStopped",j.got,n-j.i):t("cvDone",j.got,miss.length,j.sgot||0))}</p>${miss.length&&!j.offline?`<p class="meta">${tx(t("cvMiss"))}</p><ul class="cvmiss">${miss.map(i=>`<li><button data-cvopen="${esc(i.id)}"><span>${tx(i.title)}</span><span class="meta">${txo(i.orig||"")}</span></button></li>`).join("")}</ul>`:""}`+tmRow}}
@@ -3138,7 +3163,7 @@ async function ixPick(i){const X=QA.ix,e=X.ents&&X.ents[i];if(!e)return;const my
 function ixRes(){const X=QA.ix,r=qam.querySelector(".ixr");if(!r)return;let h="";
  const img=u=>`<span class="lkc">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</span>`;
  if(X.busy)h=`<p class="meta qam">${tx(t("lkBusy"))}</p>`;
- else if(X.works){h=`<div class="ixh"><button class="qabt" data-ixback>${tx(t("ixBack"))}</button><span class="w5">${tx(X.ent.name)}</span><span class="meta">${tx(t("ixN",X.works.length))}</span>${X.works.length?`<button class="qabt" data-ixall>${tx(t("ixAll"))}</button>`:""}</div>`
+ else if(X.works){h=`<div class="ixh"><button class="qabt qabl" data-ixback>${ico("back")}${tx(t("ixBack"))}</button><span class="w5">${tx(X.ent.name)}</span><span class="meta">${tx(t("ixN",X.works.length))}</span>${X.works.length?`<button class="qabt" data-ixall>${tx(t("ixAll"))}</button>`:""}</div>`
   +(X.works.length?X.works.map((w,i)=>{const d=X.done.get(i),hv=X.have[i],f=w.x.f;
    return`<div class="qai">${img(w.x.img)}<span class="lkx"><span class="lkt">${tx(w.x.title)}${f.orig&&f.orig!==w.x.title?` <span class="sf qao"${KANA.test(f.orig)?' lang="ja"':""}>${txo(f.orig)}</span>`:""}</span><span class="meta">${tx([f.kind==="動畫"?f.fmt:f.kind,(f.release||"").slice(0,4),f.eps>1?t("lkEps",f.eps):"",hv?t("qaHave",pad(hv.no)):""].filter(Boolean).join(" · "))}</span></span><span class="qab">${d?`<button data-qaopen="${esc(d)}">${tx(t("qaOpenIt"))}</button>`:`<input type="checkbox" data-ixck="${i}"${X.sel.has(i)?" checked":""} aria-label="${esc(w.x.title)}">`}</span></div>`}).join("")
    :`<p class="meta qam">${tx(X.err?t("lkFail"):t("lkNone"))}</p>`)}
@@ -3227,7 +3252,7 @@ $("#help").addEventListener("click",e=>{if(e.target.id==="help"||e.target.closes
 /* bulk */
 const bulk=$("#bulk");
 function renderBulk(){for(const id of[...SEL])if(!find(id))SEL.delete(id);bulk.hidden=!SEL.size;if(!SEL.size)return;
- bulk.innerHTML=`<span class="sel">${wc(t("selected",SEL.size))}</span><button data-b="status">${tx(pn("status"))}</button><button data-b="platforms">${tx(pn("platforms"))}</button>${SEL.size>=2?`<button data-b="box">${tx(t("bxMerge"))}</button>`:""}<button data-b="dup">${tx(t("dup"))}</button><button data-b="del" class="danger">${tx(t("del"))}</button><button data-b="clear">${tx(t("clearSel"))}</button>`}
+ bulk.innerHTML=`<span class="sel">${wc(t("selected",SEL.size))}</span><button data-b="status" class="bi" title="${esc(pn("status"))}" aria-label="${esc(pn("status"))}">${ico("status")}</button><button data-b="platforms" class="bi" title="${esc(pn("platforms"))}" aria-label="${esc(pn("platforms"))}">${ico("tv")}</button>${SEL.size>=2?`<button data-b="box" class="bi" title="${esc(t("bxMerge"))}" aria-label="${esc(t("bxMerge"))}">${ico("box")}</button>`:""}<button data-b="dup" class="bi" title="${esc(t("dup"))}" aria-label="${esc(t("dup"))}">${ico("copy")}</button><button data-b="del" class="bi danger" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">${ico("trash")}</button><button data-b="clear" class="bi" title="${esc(t("clearSel"))}" aria-label="${esc(t("clearSel"))}">${ico("close")}</button>`}
 bulk.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const ids=[...SEL],a=b.dataset.b;
  if(a==="status"||a==="platforms")openPicker(b,ids.map(find),a);if(a==="dup")dupItems(ids);if(a==="box")mergeBox(ids);if(a==="del")delItems(ids);if(a==="clear"){SEL.clear();render()}});
 
@@ -3399,7 +3424,16 @@ document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
  if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();return undo()}
  if(typing||e.metaKey||e.ctrlKey||e.altKey||POPS.length)return;
  if(e.key==="/"){e.preventDefault();$("#bq").click()}
+ if(peekId&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const b=peek.querySelector(e.key==="ArrowLeft"?'[data-pnav="-1"],[data-psn="-1"]':'[data-pnav="1"],[data-psn="1"]');if(b&&!b.disabled){e.preventDefault();b.click()}return}
  if(peekId&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();const i=ORD.indexOf(peekId)+(e.key==="ArrowUp"?-1:1);if(ORD[i])openPeek(ORD[i])}});
+
+/* 重新排序時（改了觀看狀態、評分或排序方式），作品從舊位置平滑滑到新位置。換分頁、搜尋時不動 */
+render=(base=>function(){const v=V(),key=v.id+"|"+Q+"|"+STATS+"|"+(v.type==="gallery"?"":JSON.stringify(v.filters)),o=$("#out"),old=new Map();
+ const ok=!noMotion()&&o&&o._fk===key;if(ok)for(const el of o.querySelectorAll("[data-id]")){const id=el.dataset.id;if(old.has(id))continue;const r=el.getBoundingClientRect();if(r.height&&r.bottom>-200&&r.top<innerHeight+200)old.set(id,r)}
+ base.apply(this,arguments);o&&(o._fk=key);if(!old.size)return;let n=0;const seen=new Set();
+ for(const el of o.querySelectorAll("[data-id]")){const id=el.dataset.id;if(seen.has(id))continue;seen.add(id);const a=old.get(id);if(!a)continue;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+  if(Math.abs(dx)<2&&Math.abs(dy)<2)continue;if(!inView(a)&&!inView(b))continue;if(++n>150)break;
+  el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})}})(render);
 
 /* 安全檢查：匯入的檔案可能被改過。顏色只能是內建的幾種，編號只能是英數字，免得混進網頁程式碼 */
 (function safeD(){const ok=s=>typeof s==="string"&&/^[\w-]{1,64}$/.test(s),seen=new Set();

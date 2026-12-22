@@ -1408,22 +1408,23 @@ button.ssc{cursor:pointer}@media(hover:hover){button.ssc:not(:first-child):hover
 /* 表格捲到上方時，工具列後面是實心的，不會透出資料列 */
 body.stuck:has(.thf) .tbar::before,body.stuck:has(.thf) .tbar::after{display:none}body.stuck:has(.thf) .tbar{background:var(--page)}
 #home2{display:none}
-@media(max-width:833.9px),(max-height:499.9px){#home2{display:block;position:relative;z-index:1;flex:none;margin-right:auto;padding:4px 0;border:0;background:none;color:var(--ink);line-height:0;pointer-events:auto}#home2 .logo{height:34px;width:auto;display:block}#home2+#btitle:not(.seln){display:none}#home2:has(+#btitle.seln),.tbar:has(.qbox.open) #home2{display:none}}
+@media(max-width:833.9px),(max-height:499.9px){#home2{display:block;position:relative;z-index:1;flex:none;margin-right:auto;padding:4px 0;border:0;background:none;color:var(--ink);line-height:0;pointer-events:auto}#home2 .logo{height:32px;width:auto;display:block}#home2+#btitle:not(.seln){display:none}#home2:has(+#btitle.seln),.tbar:has(.qbox.open) #home2{display:none}}
 @media(max-width:374px){#home2 .logo{height:28px}}
 .ipd h2.sh2>small{margin-left:8px;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--mute)}
 .sst.face .ssc img{object-position:50% 22%}
 @property --sw{syntax:"<length>";inherits:true;initial-value:0px}
 @media(min-width:834px) and (min-height:500px){
- :root.rail{--sw:calc(74px + env(safe-area-inset-left,0px))}
- :root.railing{transition:--sw .3s cubic-bezier(.3,.7,.2,1);overflow-x:clip}
- .railing #side{transition:width .3s cubic-bezier(.3,.7,.2,1)}.railing #side .sdh,.railing #side .sb b,.railing #side .figb b,.railing #side span:not(.tic):not(.tg):not(.tg *:not(span)){transition:opacity .16s ease}
- .railing #home,.railing #home .logo{transition:all .3s cubic-bezier(.3,.7,.2,1)}
- #side{overflow-x:hidden}#home{overflow:hidden;height:66px;box-sizing:border-box;width:172px;flex:none;border-radius:10px}#home .logo{max-width:none}
- .tab,.sb,#figs .figb,#bset,#bhelp,.sdh{white-space:nowrap;overflow:hidden}.tab>*,.sb>*,#figs .figb>*,#bset>*,#bhelp>*{flex:none}
- .rail #side{width:62px}
- .rail #home{width:38px;padding:12px 0 24px 2px}.rail #home .logo{height:30px}
- .rail #side .tab,.rail #figs .figb,.rail #bset,.rail #bhelp{padding:0 8.5px}
- .rail .sdh,.rail #side .sb b,.rail .sb .tg>span,.rail #figs .figb b,.rail #side .tab>span:not(.tic),.rail #figs .figb>span,.rail #bset>span,.rail #bhelp>span{opacity:0}
+ #side{overflow-x:hidden;bottom:auto;height:calc(100vh - 20px - var(--st));height:calc(100dvh - 20px - var(--st))}#side>*{min-width:222px}
+ #side #home{min-width:0;box-sizing:border-box;height:66px;border-radius:10px;transform-origin:0 0}
+ .tbar{padding-left:calc(var(--gx) + var(--sl) + var(--pl,0px))}
+ :root.rail{--sw:0px;--pl:145px}.rail #lead{padding-top:14px}
+ .rail #side{top:calc(6px + var(--st));height:48px;width:157px;padding:0 12px;border-radius:24px;overflow:hidden}
+ .rail #side #home{height:48px;padding:8px 6px 8px 10px}.rail #home .logo{height:32px}
+ .rail #side>:not(#home){opacity:0;visibility:hidden}
+ :root.railing{transition:--sw .36s cubic-bezier(.3,.7,.2,1);overflow-x:clip}
+ .railing #side{overflow:hidden;transition:top .36s cubic-bezier(.3,.7,.2,1),height .36s cubic-bezier(.3,.7,.2,1),width .36s cubic-bezier(.3,.7,.2,1),padding .36s cubic-bezier(.3,.7,.2,1),border-radius .36s ease}
+ .railing #side #home,.railing #home .logo{transition:height .36s cubic-bezier(.3,.7,.2,1),padding .36s cubic-bezier(.3,.7,.2,1)}
+ .railing #side>:not(#home){transition:opacity .2s ease,visibility .2s}.railing #lead{transition:padding-top .36s cubic-bezier(.3,.7,.2,1)}.railing .tbar{transition:padding-left .36s cubic-bezier(.3,.7,.2,1)}
 }
 </style>
 
@@ -1490,7 +1491,7 @@ body.stuck:has(.thf) .tbar::before,body.stuck:has(.thf) .tbar::after{display:non
  </ul>
  <h4>側欄</h4>
  <ul>
-  <li>按一下標誌來收合或展開側欄。收合後會顯示圖示，內容會使用整個寬度。</li>
+  <li>按一下標誌來收合或展開側欄。收合後只顯示標誌，內容會使用整個寬度。</li>
  </ul>
  <h4>清單</h4>
  <ul>
@@ -4720,7 +4721,7 @@ vSeries=(base=>function(v,arr){if(!(IPV&&!Q))return base(v,arr);const m=ipOf(IPV
 render=(base=>function(){base.apply(this,arguments);document.body.classList.toggle("serp",!!out.querySelector(".shr")&&STATS==null&&V().id==="ip")})(render);
 out.addEventListener("click",e=>{if(e.target.closest("[data-ipedit2]"))return openIP(IPV);const b=e.target.closest("[data-ipop]");if(b){e.stopPropagation();openPeek(b.dataset.ipop)}});
 /* 窄畫面沒有側邊欄，logo 放在工具列左邊 */
-{const h=document.createElement("button");h.id="home2";h.setAttribute("aria-label","存檔點 Checkpoint");h.innerHTML=$("#home").innerHTML;h.onclick=()=>$("#home").click();$("#bback").after(h)}
+{const h=document.createElement("button");h.id="home2";h.setAttribute("aria-label","存檔點 Checkpoint");h.innerHTML=$("#home").innerHTML;h.querySelector("svg").setAttribute("viewBox","0 0 134 123.38");h.onclick=()=>$("#home").click();$("#bback").after(h)}
 
 /* ---------- 系列代表封面：整個系列一張，儘量不和各季的封面重複（存在 "ip:系列名稱"） ---------- */
 const ipK=n=>"ip:"+n,ipTry={get(){try{return JSON.parse(localStorage.getItem("kanei-ipcv"))||{}}catch(e){return{}}},set(n,k){const o=this.get();o[n]=[Date.now(),k];try{localStorage.setItem("kanei-ipcv",JSON.stringify(o))}catch(e){}}};
@@ -4789,16 +4790,13 @@ async function ipFaces(name){const out=[],add=(src,lab,logo)=>{if(src&&!/default
 async function faceBlob(o){if(!o.logo)return ipBlob(o.src);try{const r=await fetch(o.src);if(!r.ok)return null;const u=URL.createObjectURL(await r.blob()),im=new Image();im.src=u;await im.decode();const c=document.createElement("canvas"),x=c.getContext("2d");c.width=600;c.height=900;x.fillStyle="#fff";x.fillRect(0,0,600,900);const k=Math.min(400/im.width,400/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(600-w)/2,(900-h)/2,w,h);URL.revokeObjectURL(u);return await new Promise(r=>c.toBlob(r,"image/jpeg",.9))}catch(e){return null}}
 async function faceAuto(name){if(CV.get(ipK(name)))return false;const{c,err}=await ipFaces(name);let far=null;for(const o of c.slice(0,6)){const b=await faceBlob(o);if(CV.get(ipK(name))||!ipOf(name).length)return false;if(b){await ipPut(name,b);return true}if(!o.logo)far=far||o.src}
  if(far){await ipPut(name,far);return true}if(!err)ipTry.set(name,ipOf(name).length);return false}
-/* 點 logo 收合側欄：剩一排圖示，內容跟著變寬。窄畫面沒有側欄，點 logo 還是回資料庫 */
+/* 點 logo：側欄往上收到只剩 logo，內容用整個寬度；再點一次展開。窄畫面沒有側欄，點 logo 還是回資料庫 */
 const RAIL=document.documentElement,railOn=()=>RAIL.classList.contains("rail"),railLab=()=>{const h=$("#home"),l=railOn()?"展開側欄":"收合側欄";h.setAttribute("aria-label",l);h.setAttribute("aria-expanded",String(!railOn()));delete h.dataset.tip;h.title=l};
 {if(UI.rail)RAIL.classList.add("rail");railLab();let tm=0;
- $("#home").addEventListener("click",e=>{if(compact())return;e.stopImmediatePropagation();hideTip();UI.rail=!railOn();uiSave();clearTimeout(tm);
-  const done=()=>{RAIL.classList.remove("railing");if(out.classList.contains("sx"))render();tabInd()};
+ $("#home").addEventListener("click",e=>{if(compact())return;e.stopImmediatePropagation();hideTip();UI.rail=!railOn();uiSave();clearTimeout(tm);$("#side").scrollTop=0;
+  const done=()=>{RAIL.classList.remove("railing");if(out.classList.contains("sx"))render();TI.jump=true;tabInd()};
   if(noMotion()){RAIL.classList.toggle("rail",UI.rail);railLab();return done()}
-  RAIL.classList.add("railing");void RAIL.offsetWidth;RAIL.classList.toggle("rail",UI.rail);railLab();tm=setTimeout(done,340)},true);
- new ResizeObserver(()=>{if(!compact()){TI.jump=true;tabInd()}}).observe($("#tabs"));
- /* 只剩圖示時，游標停著會顯示名稱 */
- addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("#tabs .tab,#sts .sb,#figs .figb,#bset,#bhelp");if(!b)return;if(railOn()&&!compact()){if(!b.dataset.tip){const c=b.cloneNode(true);c.querySelectorAll("b,svg").forEach(x=>x.remove());b.dataset.tip=c.textContent.trim();b.dataset.rl=1}}else if(b.dataset.rl){delete b.dataset.tip;delete b.dataset.rl}},true)}
+  RAIL.classList.add("railing");void RAIL.offsetWidth;RAIL.classList.toggle("rail",UI.rail);railLab();tm=setTimeout(done,400)},true)}
 
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

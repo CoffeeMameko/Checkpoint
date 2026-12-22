@@ -3388,10 +3388,10 @@ async function bxShowOf(it){try{const r=await cvShow(it);if(r)return r}catch(e){
 async function openSCvPick(anchor,S){const it=S._box,n=S._n,key=S.id;closePops();
  const el=mkPop(`<div class="cvp"><p class="meta cvpm">${tx(t("cvLooking"))}</p></div>`,520);place(el,anchor.getBoundingClientRect(),false,anchor);
  const c=[],add=(u,l)=>{if(u&&!c.some(o=>o.src===u))c.push({src:u,lab:l})};
- if(tmKey())try{const h=await tmIdOf(it);if(h&&h.type==="tv")for(const u of await tmPosters(`/tv/${h.id}/season/${n}/images`))add(u,`TMDB S${n}`)}catch(e){}
  try{const sh=await bxShowOf(it);if(sh){const ss=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/seasons`)||[],s1=ss.find(x=>x.number===n);if(s1&&s1.image)add(s1.image.original||s1.image.medium,`TVmaze S${n}`);
   for(const o of await sCands(sh.name,n))add(o.src,o.lab)}
   for(const nm of [it.orig,it.title].filter(Boolean))if(!sh||cvBase(nm)!==cvBase(sh.name))for(const o of await sCands(cvBase(nm),n))add(o.src,o.lab)}catch(e){}
+ if(tmKey())try{const h=await tmIdOf(it);if(h&&h.type==="tv")for(const u of await tmPosters(`/tv/${h.id}/season/${n}/images`,h.lang))add(u,`TMDB S${n}`)}catch(e){}
  if(!el.isConnected)return;const box=el.querySelector(".cvp");
  box.innerHTML=`<p class="meta cvpm">${tx(c.length?t("cvPickHint"):t("cvNoCandS"))}</p><div class="cvpg">${c.map((o,i)=>`<button class="cvpi" data-cvp="${i}" title="${esc(o.lab)}"><img src="${esc(o.src)}" alt="" loading="lazy"><span class="meta">${tx(o.lab)}</span></button>`).join("")}<button class="cvpi cvup" data-cvpu><span class="cvupi">${ico("plus",t("cvUpload"))}</span><span class="meta">${tx(t("cvUpload"))}</span></button></div>`;
  el.addEventListener("click",async e=>{if(e.target.closest("[data-cvpu]")){closePops();const f=peek.querySelector("[data-cvfile]");if(f)f.click();return}
@@ -3562,7 +3562,7 @@ async function tmIdOf(it){if(TMID.has(it.id))return TMID.get(it.id);const type=c
  for(const n of names){const r=await tm(`/search/${type}`,{query:n});const rs=(r&&r.results)||[];if(!rs.length)continue;
   const nm=x=>[x.title,x.name,x.original_title,x.original_name].filter(Boolean),yr=x=>String(x.release_date||x.first_air_date||"").slice(0,4);
   hit=rs.find(x=>nm(x).some(a=>cvDice(a,n)>=.8)&&(!y||yr(x)===String(y)))||rs.find(x=>nm(x).some(a=>cvDice(a,n)>=.8))||rs[0];if(hit)break}
- const v=hit?{type,id:hit.id,poster:hit.poster_path}:null;TMID.set(it.id,v);return v}
+ const v=hit?{type,id:hit.id,poster:hit.poster_path,lang:hit.original_language||""}:null;TMID.set(it.id,v);return v}
 async function tmPoster(it){const h=await tmIdOf(it);if(!h)return null;const sn=h.type==="tv"&&(cvSeason(it.orig)||cvSeason(it.title));
  if(sn){const d=await tm(`/tv/${h.id}`);const se=d&&(d.seasons||[]).find(x=>x.season_number===sn);if(se&&se.poster_path)return tmImg(se.poster_path)}
  return tmImg(h.poster)||null}
@@ -3585,8 +3585,7 @@ tmm.addEventListener("click",async e=>{const x=e.target;if(x===tmm||x.closest("[
   tmm.querySelector(".tmmsg").textContent=t("tmTesting");const ok=await tm("/configuration");TMID.clear();
   if(ok&&ok.images){tmOpen(t("tmOk"))}else{try{old?localStorage.setItem(TMK,old):localStorage.removeItem(TMK)}catch(e){}tmOpen(t("tmBad"))}}});
 tmm.addEventListener("keydown",e=>{if(e.target.matches(".tmi")&&e.key==="Enter"){e.preventDefault();tmm.querySelector("[data-tmsave]").click()}});
-async function cvCands(it){const out=[],add=(src,lab)=>{if(src&&!out.some(o=>o.src===src))out.push({src,lab})};
- if(tmKey())try{const h=await tmIdOf(it);if(h){const sn=h.type==="tv"&&(cvSeason(it.orig)||cvSeason(it.title));if(sn)for(const u of await tmPosters(`/tv/${h.id}/season/${sn}/images`))add(u,`TMDB · ${t("cvSeasonN",sn)}`);for(const u of await tmPosters(`/${h.type}/${h.id}/images`))add(u,"TMDB")}}catch(e){}
+async function cvCands0(it){const out=[],add=(src,lab)=>{if(src&&!out.some(o=>o.src===src))out.push({src,lab})};
  if(it.kind==="動畫"){const qs=[String(it.orig||it.title).split(" / ")[0].trim()];const b=cvBase(qs[0]);if(b&&b!==qs[0])qs.push(b);
   for(const q of qs){const j=await cvJSON("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:AL_C,variables:{q}})});
    for(const m of (j&&j.data?j.data.Page.media:[]).slice(0,8))add(m.coverImage.extraLarge||m.coverImage.large,[m.title.native||m.title.romaji,m.startDate&&m.startDate.year].filter(Boolean).join(" · "))}
@@ -3600,6 +3599,9 @@ async function cvCands(it){const out=[],add=(src,lab)=>{if(src&&!out.some(o=>o.s
   if(sh.image)add(sh.image.original||sh.image.medium,`TVmaze · ${sh.name}`);
   if(sn)try{add(await cvWikiImg(`${sh.name} season ${sn}`),`${t("cvWiki")} · ${t("cvSeasonN",sn)}`)}catch(e){}
   try{add(await cvWikiImg(sh.name+" (TV series)")||await cvWikiImg(sh.name),t("cvWiki"))}catch(e){}}
+ return out}
+async function cvCands(it){let out=[];try{out=await cvCands0(it)}catch(e){}const add=(src,lab)=>{if(src&&!out.some(o=>o.src===src))out.push({src,lab})};
+ if(tmKey())try{const h=await tmIdOf(it);if(h){const sn=h.type==="tv"&&(cvSeason(it.orig)||cvSeason(it.title));if(sn)for(const u of await tmPosters(`/tv/${h.id}/season/${sn}/images`,h.lang))add(u,`TMDB · ${t("cvSeasonN",sn)}`);for(const u of await tmPosters(`/${h.type}/${h.id}/images`,h.lang))add(u,"TMDB")}}catch(e){}
  return out}
 async function openCvPick(anchor){const it=find(peekId);if(!it)return;const id=it.id;closePops();
  const el=mkPop(`<div class="cvp"><p class="meta cvpm">${tx(t("cvLooking"))}</p></div>`,520);place(el,anchor.getBoundingClientRect(),false,anchor);
@@ -3641,7 +3643,7 @@ function cvFind(){if(CVJ&&CVJ.phase==="run"){cvm.classList.add("open");return}
  CVJ={phase:"ask",list:D.items.filter(i=>(i.orig||i.title)&&(!CV.get(i.id)||bxMissS(i).length)).map(i=>i.id),i:0,got:0,sgot:0,miss:[]};cvDraw();cvm.classList.add("open")}
 async function cvRun(){const j=CVJ;j.phase="run";cvDraw();let fails=0;
  for(;j.i<j.list.length;j.i++){if(j.stop){j.stopped=true;break}const it=find(j.list[j.i]);if(!it||(CV.get(it.id)&&!bxMissS(it).length))continue;j.cur=it.title;cvDraw();
-  let u=null,hit=false;if(!CV.get(it.id)){try{if(tmKey()&&it.kind!=="動畫")u=await tmPoster(it);if(!u)u=it.kind==="動畫"?await cvAni(it):cvIsFilm(it)?await cvFilm(it):await cvTV(it);if(!u&&tmKey()&&it.kind==="動畫")u=await tmPoster(it);fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}
+  let u=null,hit=false;if(!CV.get(it.id)){try{u=await cvAuto(it);fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}
    if(u){await cvSave(it.id,u);j.got++;hit=true;if(j.got%5===0)render()}}
   /* 書盒：缺哪一季就補哪一季，已經有的不動 */
   if(bxMissS(it).length){try{const r=await bxFetch(it);if(r){const k=await bxFillS(it.id,r);j.sgot+=k;if(k)hit=true}fails=0}catch(e){fails++;if(fails>=3){j.offline=true;break}}}
@@ -3835,13 +3837,14 @@ async function qaBg(g,x,id){const done=()=>(find(id)||{}).status==="已完成";
  /* 封面和每季集數在背景補，補完重畫 */
  try{if(g==="a"&&x.big)await cvSave(id,x.big);
   else if(g==="w"&&x.img)await cvSave(id,x.img);
-  else if(g==="m"){if(x.big)await cvSave(id,x.big);
-   if(!x.mv){const d=await tm(`/tv/${x.x.id}`),ss=((d&&d.seasons)||[]).filter(z=>z.season_number>0&&z.episode_count>0).sort((a,b)=>a.season_number-b.season_number),cur=find(id);
+  else if(g==="m"){let u=null;try{u=await cvAuto(find(id),async()=>await tmPoster(find(id))||x.big)}catch(e){}if(!u)u=x.big;if(u&&find(id))await cvSave(id,u);
+   if(!x.mv){const d=await tm(`/tv/${x.x.id}`,x.x.original_language?{language:x.x.original_language}:{}),ss=((d&&d.seasons)||[]).filter(z=>z.season_number>0&&z.episode_count>0).sort((a,b)=>a.season_number-b.season_number),cur=find(id);
     if(cur&&d){const pl=(d.networks||[]).map(z=>z.name).filter(z=>qaOpt("platforms",z));if(pl.length&&!(cur.platforms||[]).length)cur.platforms=pl;
      if(ss.length===1){cur.eps=ss[0].episode_count;if(done())cur.ep=cur.eps;save()}
      else if(ss.length>=2){bxSetSeasons(cur,ss.map(z=>z.episode_count),true);const b=find(id);if(b&&isBox(b)){b.bxcv=3;ss.forEach((z,k)=>{if(z.air_date)bxSet1(b,k+1,"release",z.air_date)});
       if(done()){const c0=bxCounts(b);for(let n=1;n<=b.seasons.length;n++)bxSetW(b,n,new Set(Array.from({length:+b.seasons[n-1]||0},(_,e)=>e+1)));b.cur=[b.seasons.length,+b.seasons[b.seasons.length-1]||0];bxSync(b,c0);b.ep=bxTot(b)}save();
-      for(let k=0;k<ss.length;k++)if(ss[k].poster_path)try{await cvSave(id+"#s"+(k+1),tmImg(ss[k].poster_path))}catch(e){}}}}}}
+      try{const r=await bxFetch(find(id));if(r)await bxFillS(id,r)}catch(e){}
+      for(let k=0;k<ss.length;k++)if(ss[k].poster_path&&!CV.get(id+"#s"+(k+1)))try{await cvSave(id+"#s"+(k+1),tmImg(ss[k].poster_path))}catch(e){}}}}}}
   else if(g==="t"){const sh=x.sh,ss=(await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/seasons`)||[]).filter(s=>s.number>0&&(s.episodeOrder>0||s.premiereDate)).sort((a,b)=>a.number-b.number);
    let eps=ss.map(s=>s.episodeOrder||0);if(eps.some(n=>!n)){const all=await cvJSON(`https://api.tvmaze.com/shows/${sh.id}/episodes`)||[];eps=ss.map(s=>s.episodeOrder||all.filter(e=>e.season===s.number&&e.type!=="insignificant_special").length)}
    const cur=find(id);if(cur&&eps.length===1&&eps[0]>0){cur.eps=eps[0];if(done())cur.ep=eps[0];save()}
@@ -4730,17 +4733,17 @@ async function ipPut(n,b){try{if(idb)idb.transaction("c","readwrite").objectStor
 async function ipOld(prints){const ids=new Set(D.items.map(i=>i.id));for(const k of [...CV.keys()]){if(k.includes("#")||k.startsWith("ip:")||ids.has(k))continue;
   let hit=false;for(let s=1;s<=30&&!hit;s++){const u=CV.get(k+"#s"+s);if(!u){if(s>12)break;continue}const p=await cvPrint(u);hit=!!p&&prints.some(q=>cvFar(p,q)<2)}
   if(!hit)continue;const p=await cvPrint(CV.get(k));if(p)return{k,ok:prints.every(q=>cvFar(p,q)>=8)}}return null}
-/* 可以代表整個系列的圖：TMDB 的影集或電影系列海報、TVmaze 的整部海報、維基百科的系列條目 */
+/* 可以代表整個系列的圖：TVmaze 的整部海報、維基百科的系列條目，最後才是 TMDB */
 async function ipCands(name,m){const out=[],bad=new Set(),add=(src,lab)=>{if(src&&!/\.svg$/i.test(src)&&!out.some(o=>o.src===src))out.push({src,lab})};let err=0;const go=async f=>{try{await f()}catch(e){err++}};
  const main=m.filter(i=>(i.pos||"本番")==="本番"),tv=main.find(i=>!cvIsFilm(i)&&i.fmt!=="劇場版"),r=tv||main[0]||m[0],bs=x=>cvBase(String(x||"").split(" / ")[0]).replace(/\s+S\d+$/i,"").trim(),names=[...new Set([bs(r.orig),bs(name),bs(r.title)].filter(Boolean))];
  const like=(...a)=>a.filter(Boolean).some(x=>names.some(n=>cvDice(x,n)>=.6)),it={id:ipK(name),title:names[names.length-1],orig:names[0],kind:r.kind,fmt:r.fmt,release:r.release};
- if(tmKey())await go(async()=>{for(const q of names){if(tv){const x=await tm("/search/tv",{query:q}),h=((x&&x.results)||[]).find(y=>like(y.name,y.original_name));if(h){for(const u of await tmPosters(`/tv/${h.id}/images`))add(u,"TMDB");break}}
-   else{const x=await tm("/search/collection",{query:q}),h=((x&&x.results)||[]).find(y=>like(String(y.name||"").replace(/\s*(collection|（?系列）?|シリーズ)\s*$/i,""),y.original_name));if(h){add(tmImg(h.poster_path),"TMDB");for(const u of await tmPosters(`/collection/${h.id}/images`))add(u,"TMDB");break}}}});
  if(tv)await go(async()=>{const x=await bxFetch(it);if(!x)return;for(const s of x.ss)if(s.image){bad.add(s.image.original);bad.add(s.image.medium)}const u=x.sh.image&&(x.sh.image.original||x.sh.image.medium);add(u,"TVmaze");
   for(const g of (await cvJSON(`https://api.tvmaze.com/shows/${x.sh.id}/images`)||[]).filter(g=>g.type==="poster").slice(0,8))add(g.resolutions&&g.resolutions.original&&g.resolutions.original.url,"TVmaze")});
  let en=[];await go(async()=>{const w=await cvWiki(it);en=w.names;add(w.img,t("cvWiki"))});
  await go(async()=>{for(const q of [...new Set([...en,...names])].slice(0,2)){const x=await wikiQ("en.wikipedia.org",{action:"query",generator:"search",gsrsearch:q+(tv?" series":" film series franchise"),gsrlimit:"6",gsrnamespace:"0",prop:"pageimages",piprop:"original",pilicense:"any"});
    for(const pg of ((x&&x.query&&x.query.pages)||[]).sort((a,b)=>(a.index||0)-(b.index||0)))if(pg.original&&cvDice(cvParen(pg.title),q)>=.8&&!/season|\(\d{4} film\)|\(film\)/i.test(pg.title))add(pg.original.source,t("cvWiki"))}});
+ if(tmKey())await go(async()=>{for(const q of names){if(tv){const x=await tm("/search/tv",{query:q}),h=((x&&x.results)||[]).find(y=>like(y.name,y.original_name));if(h){for(const u of await tmPosters(`/tv/${h.id}/images`,h.original_language))add(u,"TMDB");break}}
+   else{const x=await tm("/search/collection",{query:q}),h=((x&&x.results)||[]).find(y=>like(String(y.name||"").replace(/\s*(collection|（?系列）?|シリーズ)\s*$/i,""),y.original_name));if(h){for(const u of await tmPosters(`/collection/${h.id}/images`,h.original_language))add(u,"TMDB");add(tmImg(h.poster_path),"TMDB");break}}}});
  return{c:out.sort((a,b)=>bad.has(a.src)-bad.has(b.src)),bad,err}}
 async function ipBlob(u){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000),r=await fetch(u,{signal:ac.signal});clearTimeout(tm);return r.ok?await shrink(await r.blob()):null}catch(e){return null}}
 /* 一張一張比，挑和各季都不像的；只剩很像的就不放，畫面會用正在看的那一季 */
@@ -4781,9 +4784,9 @@ async function ipFaces(name){const out=[],add=(src,lab,logo)=>{if(src&&!/default
    const lg=wdC(e,"P154");if(lg.length){hit=true;for(const f of lg.slice(0,2))add(await wdFile(f),t("cvWiki"),true);for(const f of wdC(e,"P18").slice(0,1))add(await wdFile(f),t("cvWiki"))}}return hit};
  let hit=false;await go(async()=>{hit=await wd(ids)});
  if(!hit)await go(async()=>{const l=/[^\x00-\x7f]/.test(name)?"ja":"en",r=await cvJSON(WD+new URLSearchParams({action:"wbsearchentities",search:name,language:l,uselang:l,limit:"6",format:"json",origin:"*"}));await wd(((r&&r.search)||[]).filter(x=>is(x.label)||is(x.match&&x.match.text)).map(x=>x.id).filter(x=>!ids.includes(x)))});
- if(tmKey())await go(async()=>{for(const n of names.slice(0,3)){const x=await tm("/search/person",{query:n}),h=((x&&x.results)||[]).filter(p=>p.profile_path&&(is(p.name)||is(p.original_name)));for(const p of h.slice(0,2))add(tmImg(p.profile_path,"h632"),"TMDB");if(h.length)break}});
  await go(async()=>{for(const n of names.slice(0,3)){const d=await alQ("query($q:String){Page(perPage:6){staff(search:$q){name{full native alternative}image{large}}}}",{q:n}),h=((d&&d.Page&&d.Page.staff)||[]).filter(s=>s.image&&s.image.large&&!/default\.(jpg|png)/i.test(s.image.large)&&[s.name.full,s.name.native,...(s.name.alternative||[])].some(is));for(const s of h.slice(0,2))add(s.image&&s.image.large,"AniList");if(h.length)break;await sleep(700)}});
  for(const n of names.filter(n=>!/[^\x00-\x7f]/.test(n)).slice(0,1))await go(async()=>{for(const x of(await cvJSON("https://api.tvmaze.com/search/people?q="+encodeURIComponent(n))||[]).filter(x=>x.person&&is(x.person.name)).slice(0,2))add(x.person.image&&(x.person.image.original||x.person.image.medium),"TVmaze")});
+ if(tmKey())await go(async()=>{for(const n of names.slice(0,3)){const x=await tm("/search/person",{query:n}),h=((x&&x.results)||[]).filter(p=>p.profile_path&&(is(p.name)||is(p.original_name)));for(const p of h.slice(0,2))add(tmImg(p.profile_path,"h632"),"TMDB");if(h.length)break}});
  return{c:out,err}}
 /* 標誌放在白底中間，圓形和直式都不會切到 */
 async function faceBlob(o){if(!o.logo)return ipBlob(o.src);try{const r=await fetch(o.src);if(!r.ok)return null;const u=URL.createObjectURL(await r.blob()),im=new Image();im.src=u;await im.decode();const c=document.createElement("canvas"),x=c.getContext("2d");c.width=600;c.height=900;x.fillStyle="#fff";x.fillRect(0,0,600,900);const k=Math.min(400/im.width,400/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(600-w)/2,(900-h)/2,w,h);URL.revokeObjectURL(u);return await new Promise(r=>c.toBlob(r,"image/jpeg",.9))}catch(e){return null}}
@@ -4799,6 +4802,18 @@ const RAIL=document.documentElement,railOn=()=>RAIL.classList.contains("rail"),r
  new ResizeObserver(()=>{if(!compact()){TI.jump=true;tabInd()}}).observe($("#tabs"));
  /* 只剩圖示時，游標停著會顯示名稱 */
  addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("#tabs .tab,#sts .sb,#figs .figb,#bset,#bhelp");if(!b)return;if(railOn()&&!compact()){if(!b.dataset.tip){const c=b.cloneNode(true);c.querySelectorAll("b,svg").forEach(x=>x.remove());b.dataset.tip=c.textContent.trim();b.dataset.rl=1}}else if(b.dataset.rl){delete b.dataset.tip;delete b.dataset.rl}},true)}
+/* ---------- 封面來源：AniList、TVmaze、維基百科優先，TMDB 備用 ---------- */
+Object.assign(TR,{cvTmOn:"其他來源找不到時，會搜尋 TMDB。"});
+/* TMDB 的海報：片名是原文的優先，再來是英文、沒有文字的；中文版（多半是簡體）排最後。原文就是中文時，標明台灣和香港的先排 */
+const tmRank=(p,o)=>{const l=p.iso_639_1,r=p.iso_3166_1;if(l==="zh")return o==="zh"?(r==="TW"||r==="HK"?0:1):r==="TW"||r==="HK"?5:9;return l&&l===o?0:l==="en"?2:l?4:3};
+tmPosters=async function(path,o){const r=await tm(path,{include_image_language:[...new Set([o,"ja","en","ko","zh","null"].filter(Boolean))].join(",")});return((r&&r.posters)||[]).map((p,i)=>[p,tmRank(p,o),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).slice(0,8).map(x=>tmImg(x[0].file_path))};
+tmPoster=(base=>async function(it){const h=await tmIdOf(it);if(!h)return null;const sn=h.type==="tv"&&(cvSeason(it.orig)||cvSeason(it.title));
+ if(sn){const u=(await tmPosters(`/tv/${h.id}/season/${sn}/images`,h.lang))[0];if(u)return u}return(await tmPosters(`/${h.type}/${h.id}/images`,h.lang))[0]||base(it)})(tmPoster);
+tmSeasonMap=async function(it){const h=await tmIdOf(it);if(!h||h.type!=="tv")return{};const d=await tm(`/tv/${h.id}`,h.lang?{language:h.lang}:{}),m={};for(const se of(d&&d.seasons)||[])if(se.season_number>0&&se.poster_path)m[se.season_number]=tmImg(se.poster_path);return m};
+/* 一部作品自動找封面；tmdb 是備用時要拿哪一張 */
+async function cvAuto(it,tmdb=()=>tmPoster(it)){const src=it.kind==="動畫"?[cvAni,cvIsFilm(it)||it.fmt==="劇場版"?cvFilm:cvTV]:[cvIsFilm(it)?cvFilm:cvTV];let bad=0,er;
+ for(const f of src){try{const u=await f(it);if(u)return u}catch(e){bad++;er=e}}
+ if(tmKey()){const u=await tmdb();if(u)return u}if(bad===src.length)throw er;return null}
 
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

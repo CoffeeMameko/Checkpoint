@@ -1506,6 +1506,27 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 #ipbox.ipnw .ptop [data-ipclose]{width:44px;height:44px;border-radius:50%;background:var(--fill);color:#fff}#ipbox.ipnw .ptop [data-ipclose] .ic{color:#fff;width:20px;height:20px}
 .ipbox textarea{resize:none}
 #ipbox.ipnw .ptop #ipt{grid-column:1/-1;grid-row:1;justify-self:center;text-align:center;pointer-events:none}#ipbox.ipnw .ptop [data-ipclose]{grid-column:-2;grid-row:1;justify-self:end}
+
+/* ---------- 選項選單：已選的一個一個分開，列高放寬 ---------- */
+.pop:has(>.pkt){display:flex;flex-direction:column;overflow:hidden!important;padding:10px!important}
+.pop>.pkt{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px;border:0;max-height:min(176px,30vh);overflow-y:auto}.pop>.pkt[hidden]{display:none}
+.pkt .pkc{max-width:100%;height:36px;gap:2px;padding:0 4px 0 12px;border-radius:18px;background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.13));font-size:.9375rem}.pkt .pkc>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkt .pkc .x{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;opacity:.7}.pkt .pkc .x:hover{opacity:1;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.14))}
+.pop>.pkt~.pki{flex:none;height:44px;border-radius:14px}.pop>.pkt~.ol{flex:1;min-height:0;overflow-y:auto;margin-top:8px;padding-bottom:2px}
+.pkt~.ol .op{min-height:46px;margin-top:2px;padding:0 8px 0 12px}.pkt~.ol .op>:first-child{min-width:0;overflow:hidden}.pkt~.ol .rel{gap:12px;min-width:0}.pkt~.ol .rel>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkt~.ol .pkg:not(p){padding:16px 12px 6px}.pkt~.ol .pkg:first-child{padding-top:8px}
+.op .oe{width:32px;height:32px;border-radius:50%;opacity:.55}.op:hover .oe,.oe:focus-visible{opacity:1}
+/* 資訊列：多個值各自成一個標籤 */
+.fr.pr.mv{height:auto;min-height:48px;padding-top:7px;padding-bottom:7px}.fr.pr.mv .fv{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;overflow:visible;white-space:normal}.fvt{display:inline-block;max-width:100%;padding:5px 12px;border-radius:15px;background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1));color:var(--ink);font-size:.9375rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- 標示人物 ---------- */
+.nfbox>.nfh>.nfb.pri:disabled{background:var(--ctl);color:var(--mute);cursor:default}.nfbox>.nfh>.nfb.pri:disabled .ic{color:var(--mute)}
+.tgp{flex:none;height:2px;background:transparent;margin-top:-2px;position:relative;z-index:1}.tgp i{display:block;height:100%;background:var(--ink);transition:width .4s var(--sp)}
+.tgs{margin-top:20px}.tgh{display:flex;align-items:center;gap:12px;padding:0 4px 10px}.tgh h3{flex:1;min-width:0;margin:0;font:600 1.0625rem/1.3 var(--sans);color:var(--ink)}.tgh button,.tgn button{border:0;background:none;color:var(--mute);font:500 .9375rem/1 var(--sans);padding:8px 4px}.tgh button:hover,.tgn button:hover{color:var(--ink)}
+.tgf{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--ctl);color:var(--mute);flex:none}.tgf img{width:100%;height:100%;object-fit:cover}.tgf .ri{width:19px;height:19px}
+.tge{display:grid;justify-items:center;gap:14px;padding:72px 16px;color:var(--mute)}.tge .ri{width:44px;height:44px;stroke-width:1.4}.tge b{color:var(--ink);font-weight:600;font-size:1.0625rem}.tgn{display:flex;align-items:center;gap:12px;margin-top:20px;padding:6px 16px;border-radius:16px;background:var(--cell)}.tgn p{flex:1;margin:0;font-size:.9375rem}.nfsc>.tgq{color:var(--mute);padding:0 4px;font-size:.875rem}
+.tgi .ri{width:18px;height:18px;color:#fff;stroke:#fff}#out .sh2.tgw{display:flex;align-items:center;justify-content:space-between}.tgb{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--ctl);color:var(--ink)}.tgb .ic{width:18px;height:18px;stroke-width:2.1}
+/* ---------- 摘要：關聯圖 ---------- */
+#rg{position:fixed;z-index:2;inset:0 0 0 var(--sw);display:block}#rg[hidden]{display:none}body.rgm #statsp{display:none}body.rgm{overflow:hidden}
 </style>
 
 </head>
@@ -1608,6 +1629,7 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
   <li>按 ＋ 並輸入片名，然後選擇「加入」。封面、集數和上映日期會自動填入。</li>
   <li>使用「貼上清單」一次加入多個片名，或使用「系列或人物」加入工作室、導演、演員或電影系列的作品。</li>
   <li>在「系列」中按 ＋ 來新增系列，可以一次勾選多部作品。</li>
+  <li>選擇「人物」旁的搜尋按鈕，可以把已存的人物標示到資料庫中的其他作品。</li>
   <li>點選星號來評分，或左右拖移來調整 0.1 分。也可以直接輸入分數。</li>
   <li>在作品頁選擇 ⋯，可以從網路補齊資料、更換封面或刪除。</li>
  </ul>
@@ -1648,7 +1670,8 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
  </ul>
 
 </div></details><details class="hp"><summary><span>觀看記錄和評分</span></summary><div> <ul>
-  <li>在側邊欄選擇「觀看記錄」或「評分」。在手機上，選擇右上角的 ⋯。</li>
+  <li>在側邊欄選擇「觀看記錄」、「評分」或「關聯圖」。在手機上，選擇右上角的 ⋯。</li>
+  <li>「關聯圖」以連線顯示作品所屬的系列和人物。選擇圓點來檢視詳細資料，拖移背景來移動，捲動或開合手指來縮放。</li>
   <li>選擇標題的年份來切換年份。</li>
  </ul>
 
@@ -2473,7 +2496,7 @@ function sortBtn(v){const ks=Object.keys(QS).filter(k=>QS[k].includes(v.id));if(
 function render(){needR=false;requestAnimationFrame(obDraw);JAO=new Set(D.items.filter(i=>i.region==="日本"&&i.orig).map(i=>String(i.orig)));const v=V(),arr=rows(v);ORD=[];document.body.classList.toggle("vst",v.id==="status"&&STATS==null);if(v.id==="status")document.documentElement.style.setProperty("--tbh",$("#tbar").offsetHeight+"px");{const b=$("#bn"),l=t({ip:"newIP",row:"newRow",work:"newWork"}[fabKind()]);if(b._l!==l){b.innerHTML=ico("plus",l);b.title=l;b._l=l}}
  const cnt=s=>D.items.filter(i=>i.status===s).length,rated=D.items.filter(i=>i.rating!=null),y=new Date().getFullYear(),kinds=kindCount(D.items);
  const avg=rated.length?(rated.reduce((s,i)=>s+i.rating,0)/rated.length).toFixed(2):"—";
- $("#figs").innerHTML=[[`data-stats="${y}"`,"hist",t("stTitle"),D.items.filter(i=>i.status==="已完成"&&Math.floor(tkey(i.end)/100)===y).length,STATS!=null&&STATS!=="rate"],["data-rate","star",t("rtTitle"),avg,STATS==="rate"]]
+ $("#figs").innerHTML=[[`data-stats="${y}"`,"hist",t("stTitle"),D.items.filter(i=>i.status==="已完成"&&Math.floor(tkey(i.end)/100)===y).length,STATS!=null&&STATS!=="rate"&&STATS!=="graph"],["data-rate","star",t("rtTitle"),avg,STATS==="rate"],["data-graph","graph","關聯圖","",STATS==="graph"]]
   .map(([d,ic,l,n,on])=>`<button class="figb" ${d} aria-pressed="${on}">${ico(ic)}<span>${tx(l)}</span><b class="m">${n}</b></button>`).join("");
  const sf=v.filters.find(f=>f.k==="status");
  {const st=$("#sts"),sh=P("status").o.map(([s])=>`<button class="sb" data-st="${esc(s)}">${stag(s)}<b class="m">${cnt(s)}</b></button>`).join("");if(st._h!==sh){st._h=sh;st.innerHTML=sh}
@@ -2564,7 +2587,7 @@ const optOrd=k=>k==="series"?[...P(k).o].sort((a,b)=>((a[1]||"work")==="person")
 /* 分組標題：觀看狀態照待辦、進行中、完成；IP list 照作品、人物 */
 const optGrp=(k,o)=>P(k).t==="status"?o[2]:k==="series"?t(o[1]||"work"):null;
 function openPicker(anchor,its,k){const p=P(k),it=its[0],multi=p.t==="multi"||p.t==="relation",canNew=p.t!=="status";
- const el=mkPop(`<div class="pkt"></div><input class="pki" aria-label="${esc(t("pickPhS"))}" placeholder="${esc(canNew?t("pickPh"):t("pickPhS"))}"><div class="ol"></div>`,P(k).t==="relation"?240:210);
+ const el=mkPop(`<div class="pkt"></div><input class="pki" aria-label="${esc(t("pickPhS"))}" placeholder="${esc(canNew?t("pickPh"):t("pickPhS"))}"><div class="ol"></div>`,P(k).t==="relation"?340:multi?280:230);
  const inp=el.querySelector(".pki"),ol=el.querySelector(".ol"),top=el.querySelector(".pkt");
  const cur=()=>multi?(it[k]||[]).filter(x=>its.every(i=>(i[k]||[]).includes(x))):(it[k]&&its.every(i=>i[k]===it[k])?[it[k]]:[]);
  const draw=()=>{const q=inp.value.trim(),ql=q.toLowerCase();
@@ -2621,7 +2644,7 @@ let STATS=null;
 function openStats(y){const was=STATS;STATS=y;document.body.classList.add("stm");try{render()}catch(e){console.error(e);drawStats()}if(was!==y)anim($("#statsp"));scrollTo(0,0)}
 function closeStats(){STATS=null;document.body.classList.remove("stm");render();document.querySelectorAll("body>header.hd,body>.band,body>section.band").forEach(anim);anim($("#out"));scrollTo(0,0)}
 /* 觀看紀錄出錯時不留白頁：顯示原因和返回按鈕 */
-function drawStats(){try{drawStats0()}catch(e){console.error(e);const el=$("#statsp");if(el)el.innerHTML=`<div class="band"><div class="in sttop"><button class="tb stbk" data-sback><span>←</span><span>${tx(t("stBack"))}</span></button></div></div><div class="empty">${tx(t("stErr"))}<br><span class="m">${esc(String(e&&e.message||e))}</span></div>`}}
+function drawStats(){if(STATS==="graph")return RG.draw();try{drawStats0()}catch(e){console.error(e);const el=$("#statsp");if(el)el.innerHTML=`<div class="band"><div class="in sttop"><button class="tb stbk" data-sback><span>←</span><span>${tx(t("stBack"))}</span></button></div></div><div class="empty">${tx(t("stErr"))}<br><span class="m">${esc(String(e&&e.message||e))}</span></div>`}}
 /* 時間軸：上面每個月看完的封面，下面每部作品從開始畫到完成。日期只記到月的就算整個月，有日就算到日；只記到年份的不畫線 */
 const tlD=(s,last)=>{const seg=String(s||"").split(/\s*[,、]\s*/).filter(Boolean),x=last?seg[seg.length-1]:seg[0];const m=String(x||"").match(/(\d{4})(?:[\/-](\d{1,2}|[A-Za-z]{3,4}))?(?:[\/-](\d{1,2}))?/);if(!m)return null;
  const mo=m[2]?(isNaN(m[2])?MON[m[2].toLowerCase()]||0:+m[2]):0;return{y:+m[1],m:mo,d:m[3]&&mo?+m[3]:0}};
@@ -3794,9 +3817,9 @@ const qi=$("#q");
 /* 搜尋：放大鏡往左移、帶出輸入欄；空的時候離開就往右收回 */
 const qbox=$("#qbox"),qOpen=on=>{qbox.classList.toggle("open",on);$("#qx").tabIndex=on?0:-1;if(on)qi.focus({preventScroll:true})};
 $("#bq").addEventListener("mousedown",e=>{if(qbox.classList.contains("open"))e.preventDefault()});
-$("#bq").onclick=()=>{if(STATS!=null)closeStats();qOpen(true)};qi.addEventListener("focus",()=>{if(STATS!=null)closeStats();if(!qbox.classList.contains("open"))qOpen(true)});
+$("#bq").onclick=()=>{if(STATS!=null&&STATS!=="graph")closeStats();qOpen(true)};qi.addEventListener("focus",()=>{if(STATS!=null&&STATS!=="graph")closeStats();if(!qbox.classList.contains("open"))qOpen(true)});
 qi.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();if(qi.value){qi.value="";Q="";render()}qi.blur()}});
-qi.addEventListener("input",()=>{Q=qi.value;render()});
+qi.addEventListener("input",()=>{if(STATS==="graph")return;Q=qi.value;render()});
 qi.addEventListener("blur",()=>{if(!qi.value)qOpen(false)});
 /* 叉叉：有字就清掉、游標留在搜尋欄；已經是空的就收起來 */
 const qx=$("#qx");qx.addEventListener("mousedown",e=>e.preventDefault());
@@ -4481,7 +4504,7 @@ $("#ipm").addEventListener("click",async e=>{if(!e.target.closest("[data-ipdel]"
  if(await ask(`刪除「${IPN}」？`,"系列中的作品不會刪除。","刪除",true)){if(IPV===IPN)IPV=null;b.dispatchEvent(new MouseEvent("click",{bubbles:true,detail:-1}))}},true);
 /* Esc：由上往下一層一層關 */
 function apEsc(){if(ALR){ALR(false);return true}if($("#setm").classList.contains("open")){$("#setm").classList.remove("open");return true}
- if(document.querySelector(".modal.open")||POPS.length)return false;if(peekId){if(SEL.size&&!peek.querySelector(".pxp.open")){closePeek();return true}return false}if(SELM||SEL.size){selEnd();return true}if(IPV&&V().id==="ip"&&STATS==null&&!Q){ipBack();return true}return false}
+ if(document.querySelector(".modal.open")||POPS.length)return false;if(peekId){if(SEL.size&&!peek.querySelector(".pxp.open")){closePeek();return true}return false}if(STATS==="graph"&&RG.esc())return true;if(SELM||SEL.size){selEnd();return true}if(IPV&&V().id==="ip"&&STATS==null&&!Q){ipBack();return true}return false}
 
 /* ---------- 選取 ---------- */
 let SELM=false,SELA=null;
@@ -4583,8 +4606,8 @@ out.addEventListener("click",e=>{const h=e.target.closest(".sch");if(!h||!compac
 rail=(base=>function(v){const h=base(v),Y=new Date().getFullYear(),kf=v.filters.find(f=>f.k==="kind"),n=D.items.filter(i=>(!kf||!kf.v.length||kf.v.includes(i.kind||""))&&i.status==="已完成"&&Math.floor(tkey(i.end)/100)===Y).length;return h.replace('<span class="rlb">',`<b class="rlbig">${n}<small> 部</small></b><span class="rlb">`)})(rail);
 
 /* ---------- 更多選單、設定 ---------- */
-$("#bmore").onclick=async e=>{const an=e.currentTarget,a=await menu(an,[...(D.items.length&&STATS==null&&(V().id!=="ip"||IPV)?[["sel","選取作品","","sel"],["-",""]]:[]),["h","觀看記錄","","hist"],["r","評分","","star"],["-",""],["d","設定","","gear"],["q","使用手冊","","help"]],230);
- if(a==="sel")$("#bsel").click();if(a==="h")openStats(new Date().getFullYear());if(a==="r")openStats("rate");if(a==="d")openMainMenu();if(a==="q")$("#bhelp").click()};
+$("#bmore").onclick=async e=>{const an=e.currentTarget,a=await menu(an,[...(D.items.length&&STATS==null&&(V().id!=="ip"||IPV)?[["sel","選取作品","","sel"],["-",""]]:[]),["h","觀看記錄","","hist"],["r","評分","","star"],["g","關聯圖","","graph"],["-",""],["d","設定","","gear"],["q","使用手冊","","help"]],230);
+ if(a==="sel")$("#bsel").click();if(a==="h")openStats(new Date().getFullYear());if(a==="r")openStats("rate");if(a==="g")openStats("graph");if(a==="d")openMainMenu();if(a==="q")$("#bhelp").click()};
 const setm=$("#setm"),ftr=document.querySelector("footer.ft");$("#setbox").appendChild(ftr);
 openMainMenu=async function(){const r=(a,ic,c,l,s)=>`<button class="fr" data-set="${a}"><i class="si" style="--c:${c}">${ico(ic)}</i><span>${tx(l)}</span><span class="fv">${s?tx(s):""}</span>${ico("next")}</button>`,miss=D.items.filter(i=>!cvOf(i)).length;
  $("#setbox").innerHTML=`<div class="ptop"><span class="w5" id="sett">設定</span><button data-setx title="關閉" aria-label="關閉">${ico("close")}</button></div>
@@ -4618,7 +4641,7 @@ heroInner=function(it){if(it._box)return seasonHero(it);const y=yOf(it.release),
 seasonHero=function(S){return`<p class="hmeta">${tx([yOf(S.release),S.eps?S.eps+" 集":""].filter(Boolean).join(" · "))}</p><div class="hact"><button class="big sec" data-stm3>${stag(S.status,(S._box||S).kind)}${ico("updn")}</button></div>${S.ep>0&&S.ep<S.eps?`<div class="hpr">${pbar(S.ep,S.eps)}<span>${tx(`${S.ep} / ${S.eps} 集`)}</span></div>`:""}`};
 const gh=(l,x="")=>`<h3 class="gh">${tx(l)}${x}</h3>`;
 const frow=(it,k)=>{const p=P(k),miss=missing(it).includes(k)&&unfinished(it);
- if(OPTT.includes(p.t)){const v=Array.isArray(it[k])?it[k].join("、"):it[k];return`<button class="fr pr${miss?" wrow":""}" data-k="${k}" data-hk="${k}"><span>${tx(pn(k))}</span><span class="fv${miss?" wn":""}">${tx(v||(miss?t("required"):"無"))}</span>${ico("updn")}</button>`}
+ if(OPTT.includes(p.t)){const mv=Array.isArray(it[k])&&it[k].length>1,v=Array.isArray(it[k])?it[k].join("、"):it[k];return`<button class="fr pr${mv?" mv":""}${miss?" wrow":""}" data-k="${k}" data-hk="${k}"><span>${tx(pn(k))}</span><span class="fv${miss?" wn":""}">${mv?it[k].map(x=>`<span class="fvt">${tx(x)}</span>`).join(""):tx(v||(miss?t("required"):"無"))}</span>${ico("updn")}</button>`}
  if(p.t==="date")return`<div class="pr fr dt" data-k="${k}"><span>${tx(pn(k))}</span>${pval(it,k)}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`;
  return`<label class="pr fr" data-k="${k}"><span>${tx(pn(k))}</span><input class="pin fi" ${p.t==="number"?'type="number" min="0" inputmode="numeric"':""} data-k="${k}" value="${esc(it[k]??"")}" placeholder="${p.t==="number"?"—":"無"}"></label>`};
 const cover=(cv,it)=>`<button class="hcv k-${colorOf("kind",it.kind)}" data-cvm aria-label="封面">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv">${txo(it.orig||it.title||"")}</span><span class="hcva">${ico("cvs")}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>`;
@@ -4836,7 +4859,7 @@ async function ipAuto(name){const m=ipOf(name);if(!m.length||CV.get(ipK(name)))r
   const u=URL.createObjectURL(b),p=await cvPrint(u);URL.revokeObjectURL(u);const d=prints.length?Math.min(...prints.map(q=>cvFar(p,q))):255;if(d>far){far=d;best=b}if(d>=22)break}
  if(CV.get(ipK(name))||!ipOf(name).length)return false;const pick=far>=8?best:blind;if(pick){await ipPut(name,pick);return true}if(old){await bxCopyCover(old.k,ipK(name));return true}if(!err)ipTry.set(name,m.length);return false}
 const ipQ=[],ipSeen=new Set();let ipBusy=false;
-async function ipRun(){if(ipBusy)return;ipBusy=true;while(ipQ.length){if(V().id!=="ip"||STATS!=null){for(const n of ipQ)ipSeen.delete(n);ipQ.length=0;break}const n=ipQ.shift();let ok=false;try{ok=await(rtype(n)==="person"?faceAuto(n):ipAuto(n))}catch(e){}if(ok)render();await sleep(600)}ipBusy=false}
+async function ipRun(){if(ipBusy)return;ipBusy=true;while(ipQ.length){if((V().id!=="ip"||STATS!=null)&&STATS!=="graph"){for(const n of ipQ)ipSeen.delete(n);ipQ.length=0;break}const n=ipQ.shift();let ok=false;try{ok=await(rtype(n)==="person"?faceAuto(n):ipAuto(n))}catch(e){}if(ok)render();await sleep(600)}ipBusy=false}
 function ipWant(names,first){const tr=ipTry.get();for(const n of names){if(CV.get(ipK(n)))continue;const pe=rtype(n)==="person";const k=ipOf(n).length,x=tr[n];if(k<(pe?1:2)||x&&x[1]===k&&Date.now()-x[0]<12096e5)continue;
   const i=ipQ.indexOf(n);if(first&&i>0)ipQ.unshift(...ipQ.splice(i,1));if(ipSeen.has(n))continue;ipSeen.add(n);first||pe?ipQ.unshift(n):ipQ.push(n)}if(ipQ.length)ipRun()}
 if(SERONE)render=(base=>function(){base.apply(this,arguments);if(V().id==="ip"&&STATS==null&&!Q&&idb&&CV.size)IPV?ipWant([IPV],true):ipWant([...out.querySelectorAll("[data-ipv]")].map(b=>b.dataset.ipv))})(render);
@@ -5194,6 +5217,270 @@ $("#ipm").addEventListener("keydown",e=>{if(e.target.matches("[data-ipq]")&&e.ke
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!$("#ipm").classList.contains("open")||!ipNewOn()||ALR||IPC||POPS.length)return;e.preventDefault();e.stopImmediatePropagation();ipCancel()},true);
 /* 系列剛建立、還沒有作品就去網路上找時，先留著這個系列；沒加入任何作品就收掉 */
 qaClose=(base=>function(){const c=QA&&QA.ctx;base();if(c&&IPV!==c&&!D.items.some(i=>(i.series||[]).includes(c))&&!ipNote(c)){const p=P("series"),n=p.o.length;p.o=p.o.filter(o=>o[0]!==c);if(p.o.length<n){save();render()}}})(qaClose);
+/* ---------- 系列標籤：沒有作品的就一起收掉 ---------- */
+let TDT=0;
+const tidyBusy=()=>POPS.length||PV||QA||IPNEW||["ipm","ipcm"].some(i=>$("#"+i).classList.contains("open"));
+function tidySeries(){if(tidyBusy())return;const p=P("series");if(!p||!D.items.length)return;const used=new Set(D.items.flatMap(i=>i.series||[])),gone=new Set(p.o.map(o=>o[0]).filter(n=>!used.has(n)&&n!==IPV&&!ipNote(n)));if(!gone.size)return;
+ p.o=p.o.filter(o=>!gone.has(o[0]));const m=ipMeta();gone.forEach(n=>delete m[n]);
+ for(const v of D.views)if(v.filters)v.filters=v.filters.filter(f=>{if(f.k!=="series"||!Array.isArray(f.v)||!f.v.length)return true;f.v=f.v.filter(x=>!gone.has(x));return f.v.length});
+ save();render()}
+/* 等選單和視窗都關上才整理，免得勾錯想改回來時標籤已經不見 */
+const tidySoon=()=>{clearTimeout(TDT);TDT=setTimeout(tidySeries,350)};
+save=(base=>function(){base();tidySoon()})(save);
+document.addEventListener("click",tidySoon,true);document.addEventListener("keyup",e=>{if(e.key==="Escape"||e.key==="Enter")tidySoon()},true);tidySoon();
+/* ---------- 標示人物：查已存人物的作品，列出資料庫裡還沒標示的，勾選後一次加上 ---------- */
+let TG=null;
+const TGJ={Director:"導演","Series Director":"導演",Writer:"編劇",Screenplay:"編劇",Story:"編劇","Original Story":"原作",Author:"原作",Creator:"原創",Producer:"製作","Executive Producer":"製作","Original Music Composer":"配樂","Director of Photography":"攝影",Editor:"剪輯"},TGV={亞:"亜",惠:"恵",澤:"沢",瀧:"滝",濱:"浜",廣:"広",齋:"斎",邊:"辺",渡邉:"渡辺",櫻:"桜",國:"国",眞:"真",聰:"聡",實:"実",圓:"円",龍:"竜"};
+const tgN=s=>[...ipNorm(s)].map(c=>TGV[c]||c).join(""),tgPeople=()=>P("series").o.filter(o=>o[1]==="person"&&ipOf(o[0]).length).map(o=>o[0]);
+const tgm=document.createElement("div");tgm.className="modal";tgm.id="tgm";tgm.setAttribute("role","dialog");tgm.setAttribute("aria-labelledby","tgt");tgm.innerHTML='<div class="mbox nfbox"></div>';document.body.appendChild(tgm);
+const tgFilm=x=>x.f.kind==="電影"||x.f.fmt==="劇場版",tgSea=(i,x)=>!tgFilm(x)&&/\sS\d+$/i.test(i.title)&&[moBase(i.title),moBase(i.orig)].filter(Boolean).some(n=>[x.title,x.f.orig].some(m=>cvNorm(m)===cvNorm(n)));
+const tgRole=w=>{const r=w.g==="m"&&w.x.x;return!r?"":r.job?TGJ[r.job]||"":r.character?"飾演 "+String(r.character).split(/\s*\/\s*/)[0].replace(/\s*\(.*\)$/,""):""};
+/* 一個人物的結果：[作品編號, 說明, 是否先勾選]。分季的作品查不到是哪一季，留給使用者勾 */
+function tgHits(name,works){const out=new Map(),k=tgN(name);for(const i of D.items)if(!(i.series||[]).includes(name)&&k.length>1&&[i.credits,i.title,i.orig].some(s=>tgN(s).includes(k)))out.set(i.id,[tgN(i.credits).includes(k)?"主創欄":"片名",true]);
+ for(const w of works){const few=w.g==="m"&&w.x.x&&w.x.x.media_type==="tv"&&w.x.x.character&&w.x.x.episode_count>0&&w.x.x.episode_count<=2;for(const i of D.items){if((i.series||[]).includes(name)||out.has(i.id))continue;const s=tgSea(i,w.x);if(s||moEq(i,w.x))out.set(i.id,[[tgRole(w),few?`客串 ${w.x.x.episode_count} 集`:""].filter(Boolean).join(" · "),!s&&!few])}}
+ return[...out].map(([id,v])=>[id,...v]).sort((a,b)=>String(find(a[0]).release||"9").localeCompare(String(find(b[0]).release||"9")))}
+/* 記下有沒有連線失敗或被限制次數；有的話這個人物算沒查完，不能當成找不到 */
+let TGB=0;window.fetch=(f0=>async function(u){const h=/anilist|themoviedb|tvmaze/.test(String(u&&u.url||u));try{const r=await f0.apply(window,arguments);if(h&&(r.status===429||r.status>=500))TGB++;return r}catch(e){if(h)TGB++;throw e}})(window.fetch);
+async function tgFind(name){TGB=0;const ents=await ixFind(name).catch(()=>{TGB++;return[]}),hit=ents.filter(e=>moName(e,name)),one=[...new Map(hit.map(e=>[e.src,e]).reverse()).values()],w=(await Promise.all(one.map(e=>moPerson(e).catch(()=>[])))).flat();return{w,bad:TGB>0,none:!one.length}}
+const tgWait=ms=>new Promise(r=>setTimeout(r,ms));
+/* 一次查一位，免得被網站限制次數；沒查完的等一下自動再試一次 */
+async function tgRun(names,again){const J=TG;J.busy=true;J.wait=false;J.all=names.length;J.done=0;J.fail=[];J.none=(J.none||[]).filter(n=>!names.includes(n));tgDraw();
+ for(const n of names){const r=await tgFind(n);if(TG!==J)return;if(r.bad)J.fail.push(n);else if(r.none)J.none.push(n);const was=new Set((J.res.get(n)||[]).map(x=>x[0])),h=tgHits(n,r.w);if(h.length&&h.length>=was.size){J.res.set(n,h);for(const[id,,on]of h)if(on&&!was.has(id))J.sel.add(n+"\n"+id)}J.done++;tgDraw()}
+ if(J.fail.length&&!again){J.wait=true;tgDraw();await tgWait(window.TGMS||35000);if(TG===J)return tgRun(J.fail,true);return}J.busy=false;tgDraw()}
+function tgOpen(names=tgPeople()){TG={res:new Map(),sel:new Set()};tgm.querySelector(".nfbox").innerHTML="";tgm.classList.add("open");tgRun(names)}
+function tgClose(){TG=null;tgm.classList.remove("open")}
+function tgDraw(){const box=tgm.querySelector(".nfbox"),J=TG;if(!J)return;const sc=box.querySelector(".nfsc"),y=sc?sc.scrollTop:0,n=J.sel.size,ord=tgPeople().filter(p=>J.res.has(p)),a=document.activeElement,fk=a&&box.contains(a)&&a.dataset.tgr;
+ const st=J.wait?`${J.fail.length} 位稍後重試`:J.busy?`正在搜尋 ${Math.min(J.all,J.done+1)} / ${J.all}`:n?`已選取 ${n} 項`:"";
+ const row=(p,[id,why])=>{const i=find(id);if(!i)return"";const on=J.sel.has(p+"\n"+id),u=cvOf(i);return`<button class="ipo${on?" on":""}" role="checkbox" aria-checked="${on}" data-tgr="${esc(p+"\n"+id)}"><span class="lkc k-${colorOf("kind",i.kind)}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt">${tx(nm(i))}</span><span class="meta">${tx([i.kind,yOf(i.release),why].filter(Boolean).join(" · "))}</span></span><span class="pvck">${on?ico("check"):""}</span></button>`};
+ const sec=p=>{const l=J.res.get(p),u=CV.get("ip:"+p),all=l.every(([id])=>J.sel.has(p+"\n"+id));return`<section class="tgs"><div class="tgh"><span class="tgf">${u?`<img src="${esc(u)}" alt="">`:RI.person}</span><h3>${tx(p)}</h3><button data-tga="${esc(p)}">${all?"取消全選":"全選"}</button></div><div class="card">${l.map(r=>row(p,r)).join("")}</div></section>`};
+ box.innerHTML=`<div class="ptop nfh"><button class="nfb" data-tgx title="取消" aria-label="取消">${ico("close")}</button><div class="nfht"><span class="w5" id="tgt">標示人物</span><span class="nfhs" aria-live="polite">${st}</span></div><button class="nfb pri" data-tgo title="標示" aria-label="標示"${n?"":" disabled"}>${ico("check")}</button></div><div class="tgp"${J.busy?"":" hidden"}><i style="width:${J.done/Math.max(1,J.all)*100}%"></i></div><div class="nfsc">${ord.map(sec).join("")||(J.busy?"":`<div class="tge">${RI.person}<b>${tgPeople().length?"沒有可以標示的作品":"沒有人物"}</b></div>`)}${!J.busy&&J.fail.length?`<div class="tgn"><p>無法連線，未完成：${tx(J.fail.join("、"))}</p><button data-tgre>重試</button></div>`:""}${!J.busy&&J.none.length?`<p class="tgq">找不到這些人物：${tx(J.none.join("、"))}</p>`:""}${!J.busy&&!tmKey()?`<p class="tgq">加入 TMDB 金鑰後，才能搜尋真人電影。</p>`:""}</div>`;
+ box.querySelector(".nfsc").scrollTop=y;if(fk){const f=[...box.querySelectorAll("[data-tgr]")].find(b=>b.dataset.tgr===fk);if(f)f.focus({preventScroll:true})}}
+function tgApply(){const J=TG;if(!J||!J.sel.size)return;snap();const its=new Set();for(const k of J.sel){const[p,id]=k.split("\n"),i=find(id);if(i&&rtype(p)==="person"&&!(i.series||[]).includes(p)){i.series=[...(i.series||[]),p];its.add(id)}}tgClose();save();render();if(peekId)renderPeek();toast(`已標示 ${its.size} 部作品`,true)}
+tgm.addEventListener("click",e=>{const x=e.target;if(!TG)return;if(x.closest("[data-tgx]")||x===tgm&&!TG.sel.size)return tgClose();if(x.closest("[data-tgo]"))return tgApply();if(x.closest("[data-tgre]"))return void tgRun(TG.fail,true);
+ const r=x.closest("[data-tgr]");if(r){const k=r.dataset.tgr;TG.sel.has(k)?TG.sel.delete(k):TG.sel.add(k);return tgDraw()}
+ const a=x.closest("[data-tga]");if(a){const p=a.dataset.tga,ks=TG.res.get(p).map(([id])=>p+"\n"+id),all=ks.every(k=>TG.sel.has(k));ks.forEach(k=>all?TG.sel.delete(k):TG.sel.add(k));tgDraw()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&TG){e.preventDefault();e.stopImmediatePropagation();tgClose()}},true);
+/* 入口：設定，以及系列頁的人物標題旁 */
+openMainMenu=(base=>async function(){await base.apply(this,arguments);const n=tgPeople().length,h=[...$("#setbox").querySelectorAll("h3.gh")].find(h=>h.textContent==="輸入觀看記錄");if(n&&h)h.insertAdjacentHTML("beforebegin",`<h3 class="gh">人物</h3><div class="card"><button class="fr" data-tgset><i class="si tgi" style="--c:#48484A">${RI.person}</i><span>標示人物</span><span class="fv">${n} 位</span>${ico("next")}</button></div><p class="gf">搜尋已存人物的作品，加到資料庫中尚未標示的作品。</p>`)})(openMainMenu);
+setm.addEventListener("click",e=>{if(e.target.closest("[data-tgset]")){setm.classList.remove("open");tgOpen()}});
+render=(base=>function(){base.apply(this,arguments);if(V().id!=="ip"||IPV||STATS!=null)return;const h=[...document.querySelectorAll("#out h2.sh2")].find(h=>h.textContent.trim()==="人物");if(h&&!h.querySelector("[data-tgop]")){h.classList.add("tgw");h.insertAdjacentHTML("beforeend",`<button class="tgb" data-tgop title="標示人物" aria-label="標示人物">${ico("search")}</button>`)}})(render);
+$("#out").addEventListener("click",e=>{if(e.target.closest("[data-tgop]")){e.stopPropagation();tgOpen()}},true);
+render();
+/* 摘要 → 關聯圖。圖放在 shadow root 裡，樣式和網頁互不影響；只讀資料，不寫入 */
+/* 作品關聯圖。relGraph(容器, {items, schema}, {cover:作品=>圖片網址或 Promise, open:作品編號=>{}})。只讀資料，不寫入。 */
+function relGraph(root,data,opt={}){
+const KC={動畫:["#FF3B30","#FF453A"],影集:["#28A745","#30D158"],電影:["#E0A800","#FFD60A"],紀錄片:["#007AFF","#0A84FF"],其他:["#8E8E93","#98989D"],work:["#48484A","#E5E5EA"],person:["#8E8E93","#8E8E93"],platform:["#C7C7CC","#48484A"]},KN=["動畫","影集","電影","紀錄片","其他"],KX={其他:0,動畫:1,影集:2,電影:3,紀錄片:4},TN={work:"系列",person:"人物",platform:"平台"};
+const mq=matchMedia("(prefers-color-scheme:dark)"),dk=()=>opt.dark?opt.dark():mq.matches,TH=()=>dk()?{bg:"#000000",line:"#3A3A3C",on:"#AEAEB2",tx:"#F5F5F7",tx2:"#AEAEB2"}:{bg:"#F5F5F7",line:"#D1D1D6",on:"#636366",tx:"#1D1D1F",tx2:"#6E6E73"};let T=TH();const col=n=>KC[n.ck][+dk()];
+/* 圖示和主網頁同一套 */
+const GP={work:'<rect x="3" y="9.6" width="18" height="10.8" rx="2.8"/><path d="M5.2 6.5h13.6M7.6 3.5h8.8"/>',person:'<circle cx="12" cy="7.8" r="4"/><path d="M4.4 19.2c.5-3.6 3.7-5.4 7.6-5.4s7.1 1.8 7.6 5.4c.1.7-.4 1.2-1.1 1.2h-13c-.7 0-1.2-.5-1.1-1.2z"/>',platform:'<rect x="3" y="4.6" width="18" height="12.4" rx="2.6"/><path d="M8.4 20.4h7.2"/>'};
+const I={...GP,search:'<circle cx="10.4" cy="10.4" r="6.4"/><path d="M15.2 15.2 20.5 20.5"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',play:'<path class="fl" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.400L9.200 4.500A.8.8 0 0 0 8 5.200z"/>',stop:'<rect class="fl" x="6.500" y="6.500" width="11" height="11" rx="2.400"/>',fit:'<path d="M4 9V6.200A2.200 2.200 0 0 1 6.200 4H9M15 4h2.800A2.200 2.200 0 0 1 20 6.200V9M20 15v2.800a2.200 2.200 0 0 1-2.200 2.200H15M9 20H6.200A2.200 2.200 0 0 1 4 17.800V15"/>',plus:'<path d="M12 4.500v15M4.500 12h15"/>',minus:'<path d="M5 12h14"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',lone:'<circle cx="12" cy="12" r="3.200"/><path d="M12 3.500v.01M20.500 12v.01M12 20.500v.01M3.500 12v.01" stroke-width="2.600"/>',file:'<path d="M3.500 8.500V7A2.500 2.500 0 0 1 6 4.500h3.200l2 2.300H18A2.500 2.500 0 0 1 20.500 9.300V17a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 17z"/><path d="M3.500 10.500h17"/>',star:'<path d="M12 3.600l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`,esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const btn=(a,n,l,g="")=>`<button class="smb ${g}" data-${a} title="${l}" aria-label="${l}">${ic(n)}</button>`;
+root.classList.add("sm");if(opt.input)root.classList.add("emb");const PD=opt.pad||(()=>[0,0]);
+root.innerHTML=`<canvas tabindex="0" role="img" aria-label="作品關聯圖"></canvas><div class="smt"><div class="smh"><div><h1>關聯圖</h1><p aria-live="polite"></p></div>${opt.input?"":`<div class="smq"><label class="smg">${ic("search")}<input type="search" placeholder="搜尋" aria-label="搜尋作品、系列或人物" autocomplete="off"></label><div class="smr smg b" hidden></div></div>`}${opt.load?`<label class="smb smg" title="輸入" aria-label="輸入匯出檔" style="cursor:pointer">${ic("file")}<input type="file" accept=".json,application/json"></label>`:""}${btn("set","set","顯示方式","smg")}</div><div><div class="sms" role="group" aria-label="類別"></div></div></div>${opt.input?`<div class="smr smg b" hidden></div>`:""}<p class="sme" hidden>尚無作品</p><div class="smp smg b" role="dialog" aria-label="顯示方式" hidden></div><div class="smd smg b" role="region" aria-label="詳細資料" hidden></div><div class="smz">${btn("play","play","依時間播放","smg")}<div class="smg">${btn("in","plus","放大")}${btn("out","minus","縮小")}</div>${btn("fit","fit","顯示全部","smg")}</div><div class="smk smg"></div>`;
+const $=s=>root.querySelector(s),cv=$("canvas"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const O={work:true,person:true,platform:false,lone:true,kind:"",size:1,line:1,label:1,pull:1,push:1,len:1};
+let N=[],L=[],A=[],E=[],W=0,H=0,R=1,cam={x:0,y:0,k:1},to=null,alpha=0,hov=null,sel=null,adj=new Map(),tm=null,raf=0,last=0,dead=false,q="";
+const O0={...O},old=new Map();
+/* ---- 系列的封面、人物的頭像：先裁好幾種大小，畫的時候直接貼上 ---- */
+const PX=new Map(),pic=n=>{if(n.t!=="work"&&n.t!=="person"||!opt.hub)return null;const u=opt.hub(n.name,n.t);if(!u)return null;let p=PX.get(n.id);if(p&&p.u===u)return p.bad?null:p;p={u,t:p&&p.t||null,a:p&&p.t?p.a:0,w:n.t==="work"};PX.set(n.id,p);const im=new Image;im.onload=()=>{if(PX.get(n.id)!==p)return;p.t=cutPic(im,p.w);if(calm)p.a=1;kick()};im.onerror=()=>{if(PX.get(n.id)!==p)return;p.bad=1;p.t=null;for(const x of N)if(x.id===n.id)x.pic=null;view(.1)};im.src=u;return p};
+function cutPic(im,w){const out=[],as=w?2/3:1;let sw=im.width,sh=im.height;if(sw/sh>as)sw=sh*as;else sh=sw/as;let src=im,x0=(im.width-sw)/2,y0=(im.height-sh)*(w?.5:.22);
+ for(const h of[384,192,96,48]){const c=document.createElement("canvas"),x=c.getContext("2d");c.height=h;c.width=Math.round(h*as);x.imageSmoothingQuality="high";x.beginPath();if(w)x.roundRect(0,0,c.width,h,h*.075);else x.arc(h/2,h/2,h/2,0,7);x.clip();x.drawImage(src,x0,y0,sw,sh,0,0,c.width,h);out.push(c);src=c;x0=y0=0;sw=c.width;sh=h}return out}
+const HH=n=>n.pic?n.K*(n.pic.w?1.22:1):n.K,shp=(n,r,o=0)=>{g.beginPath();if(n.pic.w){const h=r*1.22+o,w=r*.8133+o;g.roundRect(n.X-w,n.Y-h,w*2,h*2,h*.15)}else g.arc(n.X,n.Y,r+o,0,7)};
+/* ---- 資料變成圓點和連線 ---- */
+const yr=s=>{const m=String(s||"").match(/(\d{4})(?:[-\/](\d{1,2}))?/);return m?+m[1]+(m[2]?(+m[2]-1)/12:.5):null};
+function build(soft,heat=1){const kept=[];N=[];L=[];const hub=new Map(),ty=new Map(((data.schema&&data.schema.series&&data.schema.series.o)||[]).map(o=>[o[0],o[1]||"work"]));
+ const H1=(t,n)=>{const id=t+":"+n;if(!hub.has(id)){hub.set(id,{id,t,name:n,deg:0,ck:t});}return hub.get(id)};
+ for(const i of data.items||[]){const n={id:"i:"+i.id,t:"item",it:i,name:i.title||"未命名",deg:0,kind:KN.includes(i.kind)?i.kind:"其他",ck:KN.includes(i.kind)?i.kind:"其他",st:i.status,tm:yr(i.end)??yr(i.start)};N.push(n);
+  for(const s of i.series||[])L.push([n,H1(ty.get(s)==="person"?"person":"work",s)]);for(const p of i.platforms||[])L.push([n,H1("platform",p)])}
+ N.push(...hub.values());for(const n of hub.values())n.pic=pic(n);for(const[a,b]of L){a.deg++;b.deg++}
+ N.forEach((n,i)=>{const o=old.get(n.id),r=26*Math.sqrt(i+.5),th=i*2.39996;n.x=o?o.x:r*Math.cos(th);n.y=o?o.y:r*Math.sin(th);n.vx=n.vy=0;n.l=o?o.l:1;n.a=o?o.a:0;n.ph=i*1.7%6.28;if(soft&&o){n.had=1;kept.push(n)}old.set(n.id,n)});
+ /* 有連結的從中間開始，沒有連結的從外圈開始 */
+ for(const n of N)if(!n.had){const f=n.deg&&!(n.t==="item"&&!(n.it.series||[]).length)?.6:1.9;n.x*=f;n.y*=f}if(soft)A=kept;
+ /* 作品先放在所屬系列旁邊，排開時比較快 */
+ for(const[a,b]of L)if(b.t!=="platform"&&!a.put&&!a.had){a.put=1;a.x=b.x+(a.x-b.x)*.08;a.y=b.y+(a.y-b.y)*.08}
+ const ks=KN.filter(k=>N.some(n=>n.kind===k));if(!ks.includes(O.kind))O.kind="";$(".sms").innerHTML=[["","全部"],...ks.map(k=>[k,k])].map(([k,l])=>`<button class="${k?"k"+KX[k]:"all"}" data-kind="${k}" aria-pressed="${O.kind===k}">${l}</button>`).join("");view(heat)}
+function vis(n){if(n.t==="item"){if(O.kind&&n.kind!==O.kind)return false;if(tm&&!(n.tm!=null&&n.tm<=tm.t))return false;return O.lone||n.lk>0}return O[n.t]&&n.lk>0}
+function view(heat){for(const n of N)n.lk=0;const okI=n=>(!O.kind||n.kind===O.kind)&&(!tm||(n.tm!=null&&n.tm<=tm.t));
+ for(const[a,b]of L)if(O[b.t]&&okI(a)){a.lk++;b.lk++}
+ const was=new Set(A);A=N.filter(vis);const S=new Set(A);E=L.filter(([a,b])=>S.has(a)&&S.has(b));adj=new Map(A.map(n=>[n,new Set()]));for(const[a,b]of E){adj.get(a).add(b);adj.get(b).add(a)}
+ for(const n of A){if(!was.has(n)){n.a=calm?1:0;if(tm){const h=[...adj.get(n)].find(x=>was.has(x));if(h){n.x=h.x+(Math.sin(n.ph)*14);n.y=h.y+Math.cos(n.ph)*14}}}n.r=(n.t==="item"?3.6+Math.sqrt(n.lk)*.5:n.pic?17+Math.sqrt(n.lk)*2.6:6+Math.sqrt(n.lk)*1.7)*O.size}
+ if(sel&&!S.has(sel))pick(null);if(hov&&!S.has(hov))hov=null;alpha=Math.max(alpha,heat);
+ const c=A.filter(n=>n.t==="item").length;$(".smh p").textContent=`${c} 部作品`;$(".sme").hidden=!!(data.items||[]).length;kick()}
+/* ---- 力：互斥、連線拉力、向心、碰撞 ---- */
+/* 四元樹：遠處的一群點當成一個來算，作品上千部也順 */
+const wt=n=>n.t==="item"?.55:n.pic?2.6:1.5;
+function tree(){const[a,b,c,d]=boxOf(A),z=Math.max(c-a,d-b)+1,rt={x:a,y:b,z,m:0,cx:0,cy:0,k:null,p:null};
+ const add=(t,n,q)=>{for(let dep=0;;dep++){const m=q;t.cx=(t.cx*t.m+n.x*m)/(t.m+m);t.cy=(t.cy*t.m+n.y*m)/(t.m+m);t.m+=m;if(!t.k&&!t.p){t.p=[n];return}if(!t.k){if(dep>18||t.p.length<4){t.p.push(n);return}const old=t.p;t.p=null;t.k=[];for(const o of old)put(t,o,wt(o))}t=kid(t,n)}},
+ kid=(t,n)=>{const h=t.z/2,i=(n.x>=t.x+h?1:0)+(n.y>=t.y+h?2:0);return t.k[i]||(t.k[i]={x:t.x+(i&1?h:0),y:t.y+(i&2?h:0),z:h,m:0,cx:0,cy:0,k:null,p:null})},put=(t,n,q)=>add(kid(t,n),n,q);
+ for(const n of A)add(rt,n,wt(n));return rt}
+function step(){const rep=150*O.push,al=alpha,st=[];if(!A.length){alpha=0;return}const rt=tree();for(const a of A){st.length=0;st.push(rt);while(st.length){const t=st.pop();let dx=a.x-t.cx,dy=a.y-t.cy,d=dx*dx+dy*dy;
+   if(t.k&&t.z*t.z<d*.8){if(d<360000){const w=rep*al*t.m/d;a.vx+=dx*w;a.vy+=dy*w}continue}if(t.k){for(const c of t.k)if(c)st.push(c);continue}
+   for(const b of t.p){if(b===a)continue;dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;if(d>360000)continue;if(d<1){dx=Math.cos(a.ph*7+a.x);dy=Math.sin(a.ph*7+a.x);d=1}const w=rep*al*wt(b)/Math.max(d,60);a.vx+=dx*w;a.vy+=dy*w;const m=a.r+b.r+5;if(d<m*m){const s=Math.sqrt(d),o=(m-s)/s*.25;a.vx+=dx*o;a.vy+=dy*o}}}}
+ /* 有圖的圓點比較大，彼此多留一點距離，也不讓作品的點躲在圖後面 */
+ const PN=A.filter(n=>n.pic);for(let i=0;i<PN.length;i++){const a=PN[i];for(let j=i+1;j<PN.length;j++){const b=PN[j];let dx=a.x-b.x,dy=a.y-b.y;const m=(a.r+b.r)*1.45+14;if(Math.abs(dx)>m||Math.abs(dy)>m)continue;const d=Math.hypot(dx,dy)||1;if(d<m){const o=(m-d)/d*.16*Math.min(1,al*4);a.vx+=dx*o;a.vy+=dy*o;b.vx-=dx*o;b.vy-=dy*o}}
+  for(const b of A){if(b.pic)continue;const dx=b.x-a.x,dy=b.y-a.y,m=a.r*1.5+b.r+6;if(Math.abs(dx)>m||Math.abs(dy)>m)continue;const d=Math.hypot(dx,dy)||1;if(d<m){const o=(m-d)/d*.22*Math.min(1,al*4);b.vx+=dx*o;b.vy+=dy*o}}}
+ for(const[a,b]of E){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,want=(b.t==="platform"?120:46+Math.sqrt(b.lk)*7)*O.len+(b.pic?b.r*1.1:0),s=(d-want)/d*al*(1/Math.max(1,Math.min(a.lk,b.lk)))*.9,f=a.lk/(a.lk+b.lk);a.vx+=dx*s*(1-f);a.vy+=dy*s*(1-f);b.vx-=dx*s*f;b.vy-=dy*s*f}
+ const G=.045*O.pull*al,asp=W?Math.max(.7,Math.min(1.7,W/H)):1.4;for(const p of A){const q=p.lk?G*1.3:G*.8;p.vx-=p.x*q;p.vy-=p.y*q*asp;if(p.fx!=null){p.x=p.fx;p.y=p.fy;p.vx=p.vy=0}else{p.vx*=.6;p.vy*=.6;p.x+=p.vx;p.y+=p.vy}}
+ alpha+=((drag&&drag.n?.25:0)-alpha)*.022;if(alpha<.004)alpha=0}
+/* ---- 畫面 ---- */
+function size(){const b=root.getBoundingClientRect();if(!b.width)return;const f=!W;W=b.width;H=b.height;R=Math.min(devicePixelRatio||1,2);cv.width=W*R;cv.height=H*R;if(f)fit(0);else if(auto)aim();kick()}
+const GL=Object.fromEntries(Object.entries({work:"M5.800 9.600h12.400a2.800 2.800 0 0 1 2.800 2.800v5.200a2.800 2.800 0 0 1-2.800 2.800H5.800A2.800 2.800 0 0 1 3 17.600v-5.200A2.800 2.800 0 0 1 5.800 9.600zM5.200 6.500h13.600M7.600 3.500h8.800",person:"M16 7.800a4 4 0 1 1-8 0a4 4 0 1 1 8 0zM4.400 19.200c.5-3.600 3.700-5.400 7.600-5.400s7.100 1.800 7.600 5.400c.1.7-.4 1.200-1.100 1.200h-13c-.7 0-1.200-.5-1.100-1.200z",platform:"M5.600 4.600h12.800a2.600 2.600 0 0 1 2.600 2.600v7.200a2.600 2.600 0 0 1-2.600 2.600H5.600A2.600 2.600 0 0 1 3 14.400V7.200A2.600 2.600 0 0 1 5.600 4.600zM8.400 20.400h7.200"}).map(([k,d])=>[k,new Path2D(d)]));
+const cut=t=>t.length>22?t.slice(0,21)+"…":t;
+function draw(){g.setTransform(R,0,0,R,0,0);g.globalAlpha=1;g.fillStyle=T.bg;g.fillRect(0,0,W,H);
+ const k=cam.k,ox=W/2-cam.x*k,oy=H/2-cam.y*k,F=hov||sel,near=F&&adj.get(F);
+ for(const n of A){const want=!F||n===F||near.has(n)?1:.16;n.l+=(want-n.l)*(calm?1:.18);n.a+=(1-n.a)*.09;n.z=(n.z||1)+((n===sel?(n.pic?1.2:1.45):n===hov?1.18:1)-(n.z||1))*(calm?1:.2);n.X=ox+n.x*k;n.Y=oy+n.y*k;n.K=n.r*Math.pow(k,.72)*n.z}
+ g.lineWidth=Math.max(.7,1.05*Math.pow(k,.5))*O.line;for(const[a,b]of E){if(Math.max(a.X,b.X)<0||Math.min(a.X,b.X)>W||Math.max(a.Y,b.Y)<0||Math.min(a.Y,b.Y)>H)continue;const on=F&&(a===F||b===F);g.strokeStyle=on?T.on:T.line;g.globalAlpha=(on?1:.75*Math.min(a.l,b.l))*Math.min(a.a,b.a);g.beginPath();g.moveTo(a.X,a.Y);g.lineTo(b.X,b.Y);g.stroke()}
+ for(const n of A){if(n.X<-30||n.X>W+30||n.Y<-30||n.Y>H+30)continue;const r=n.K*(.4+.6*n.a);if(n.pic){const p=n.pic;g.globalAlpha=n.a;g.fillStyle=T.bg;shp(n,r,1.5);g.fill();if(p.t&&p.a<1)p.a=Math.min(1,p.a+.08);g.globalAlpha=n.a*Math.max(.22,n.l);if(p.a<1){g.fillStyle=T.line;shp(n,r);g.fill()}if(p.t){const h=r*(p.w?2.44:2),t=p.t.reduce((a,c)=>c.height>=h*R*.9?c:a,p.t[0]),w=h*t.width/t.height;g.globalAlpha*=p.a;g.imageSmoothingQuality="high";g.drawImage(t,n.X-w/2,n.Y-h/2,w,h)}if(n===F){g.globalAlpha=n.a;g.lineWidth=2;g.strokeStyle=T.on;shp(n,r,3);g.stroke()}continue}g.globalAlpha=n.l*n.a;g.fillStyle=col(n);g.beginPath();g.arc(n.X,n.Y,r,0,7);g.fill();if(GP[n.t]&&r>9){const z=r*1.12/24;g.save();g.globalAlpha*=Math.min(1,(r-9)/2);g.translate(n.X-12*z,n.Y-12*z);g.scale(z,z);g.lineWidth=2;g.lineCap=g.lineJoin="round";g.strokeStyle=n.t==="work"&&dk()?"#1C1C1E":n.t==="platform"&&!dk()?"#1C1C1E":"#fff";g.stroke(GL[n.t]);g.restore()}}
+ /* 名稱：重要的先寫，會疊在一起的就不寫 */
+ const box=[],ls=[...A].sort((a,b)=>(b===F)-(a===F)||(near?near.has(b)-near.has(a):0)||(b.t!=="item")-(a.t!=="item")||b.lk-a.lk);g.textAlign="center";g.textBaseline="top";for(const n of A)if(n.pic&&(!F||n.l>.5)){const h=HH(n)-2,w=n.K*(n.pic.w?.81:1)-2;box.push([n.X-w,n.Y-h,n.X+w,n.Y+h])}
+ for(const n of ls){if(n.X<-80||n.X>W+80||n.Y<-30||n.Y>H+20)continue;const nb=F&&(n===F||near.has(n)),h=n.t!=="item";let al=nb?1:h?Math.min(1,(k*O.label*(1+Math.min(n.lk,12)/9)-.42)/.15):Math.min(1,(k*O.label-1.15)/.4);if(al<=0.02)continue;al*=n.l*n.a;if(al<.05)continue;
+  const fs=n===F?15:h?13:12;g.font=`${h||n===F?600:400} ${fs}px -apple-system,"SF Pro Text","PingFang TC",Inter,"Noto Sans TC","Noto Sans CJK TC",sans-serif`;const s=cut(n.name),w=g.measureText(s).width/2+1,x=n.X,rr=HH(n);let y=n.Y+rr+6;
+  const hit=()=>box.some(b=>x-w<b[2]&&x+w>b[0]&&y<b[3]&&y+fs+4>b[1]);if(n!==F&&hit()){y=n.Y-rr-fs-8;if(hit())continue}box.push([x-w,y,x+w,y+fs+4]);g.globalAlpha=al;g.lineWidth=3.5;g.lineJoin="round";g.strokeStyle=T.bg;g.strokeText(s,x,y);g.fillStyle=h||n===F?T.tx:T.tx2;g.fillText(s,x,y)}
+ g.globalAlpha=1}
+const busy=()=>{const F=hov||sel,s=F&&adj.get(F);return A.some(n=>n.a<.98||n.pic&&n.pic.t&&n.pic.a<1||Math.abs(n.l-(!F||n===F||s&&s.has(n)?1:.16))>.02||Math.abs(n.z-(n===sel?(n.pic?1.2:1.45):n===hov?1.18:1))>.01)};
+function frame(ts){raf=0;if(dead||off){last=0;return}const live=alpha>0||to||drag||tm||busy();
+ const raw=last?ts-last:16,dt=Math.min(60,raw);last=ts;if(tm)tick(Math.min(400,raw));if(alpha>0)step();if(auto&&alpha>0&&!drag)aim();
+ if(to){const s=calm?1:1-Math.pow(.86,dt/16);cam.x+=(to.x-cam.x)*s;cam.y+=(to.y-cam.y)*s;cam.k*=Math.pow(to.k/cam.k,s);if(Math.abs(to.k/cam.k-1)<.002&&Math.hypot(to.x-cam.x,to.y-cam.y)*cam.k<.4){cam={...to};to=null}}
+ draw();if(live)raf=requestAnimationFrame(frame);else last=0}
+let off=false;const kick=()=>{if(!raf&&!dead&&!off&&!document.hidden)raf=requestAnimationFrame(frame)};
+/* ---- 視角 ---- */
+let auto=true;function boxOf(l){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const n of l){a=Math.min(a,n.x);b=Math.min(b,n.y);c=Math.max(c,n.x);d=Math.max(d,n.y)}return[a,b,c,d]}
+function aim(l=A,max=1.6){if(!l.length||!W)return;const[a,b,c,d]=boxOf(l),s=W<=600,open=!$(".smd").hidden,I0=s?[34,146,34,open?H*.46+24:40]:[open?400:56,132,84,48];I0[1]=opt.input&&H<500?70:I0[1]+PD()[0];I0[3]+=PD()[1];const iw=Math.max(120,W-I0[0]-I0[2]),ih=Math.max(120,H-I0[1]-I0[3]),k=Math.max(.08,Math.min(max,iw/Math.max(60,c-a),ih/Math.max(60,d-b)));to={x:(a+c)/2-(I0[0]-I0[2])/2/k,y:(b+d)/2-(I0[1]-I0[3])/2/k,k}}
+function fit(an=1){auto=true;aim();if(!an&&to){cam={...to};to=null}kick()}
+function zoom(f,x=W/2,y=H/2,an){auto=false;const c=to&&an?to:cam,k=Math.min(6,Math.max(.08,c.k*f)),wx=c.x+(x-W/2)/c.k,wy=c.y+(y-H/2)/c.k,t={k,x:wx-(x-W/2)/k,y:wy-(y-H/2)/k};if(an)to=t;else{cam=t;to=null}kick()}
+/* ---- 滑鼠、觸控 ---- */
+let drag=null;const pts=new Map(),at=(x,y,m)=>{let b=null,bd=1e9;for(const n of A){const d=Math.hypot(n.X-x,n.Y-y);if(d<Math.max(n.K+5,m)&&d<bd){bd=d;b=n}}return b},xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener("pointerdown",e=>{const[x,y]=xy(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[x,y]);cv.focus({preventScroll:true});shut();if(pts.size===2){if(drag&&drag.n)drag.n.fx=null;const[a,b]=[...pts.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,mv:9};return}
+ drag={x,y,sx:x,sy:y,n:at(x,y,e.pointerType==="touch"?20:9),mv:0};to=null;kick()});
+cv.addEventListener("pointermove",e=>{const[x,y]=xy(e);if(!drag){if(e.pointerType!=="touch"){const n=at(x,y,9);if(n!==hov){hov=n;cv.classList.toggle("pt",!!n);kick()}}return}
+ if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[x,y]);if(drag.pinch){if(pts.size<2)return;const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;cam.x-=(cx-drag.cx)/cam.k;cam.y-=(cy-drag.cy)/cam.k;zoom(d/drag.pinch,cx,cy);drag.pinch=d;drag.cx=cx;drag.cy=cy;return}
+ drag.mv=Math.max(drag.mv,Math.hypot(x-drag.sx,y-drag.sy));if(drag.mv<4)return;auto=false;cv.classList.add("gr");if(drag.n){const n=drag.n;hov=n;n.fx=cam.x+(x-W/2)/cam.k;n.fy=cam.y+(y-H/2)/cam.k;n.x=n.fx;n.y=n.fy;alpha=Math.max(alpha,.2)}else{cam.x-=(x-drag.x)/cam.k;cam.y-=(y-drag.y)/cam.k}drag.x=x;drag.y=y;kick()});
+const up=e=>{pts.delete(e.pointerId);if(!drag)return;const d=drag;if(d.pinch){if(!pts.size)drag=null;return}drag=null;cv.classList.remove("gr");if(d.n){d.n.fx=d.n.fy=null}if(e.type==="pointerup"&&d.mv<4)pick(d.n===sel?null:d.n,W<=600);if(e.pointerType==="touch")hov=null;kick()};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{if(!drag&&hov){hov=null;kick()}});
+cv.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=xy(e);if(e.ctrlKey||Math.abs(e.deltaX)<1&&Math.abs(e.deltaY)>=40)zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*(e.ctrlKey?.012:.0022)),x,y);else{auto=false;to=null;cam.x+=e.deltaX/cam.k;cam.y+=e.deltaY/cam.k;kick()}},{passive:false});
+cv.addEventListener("dblclick",e=>{const[x,y]=xy(e);if(!at(x,y,9))zoom(1.8,x,y,1)});
+cv.addEventListener("keydown",e=>{const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m){e.preventDefault();auto=false;const c=to||{...cam};to={k:c.k,x:c.x+m[0]/c.k,y:c.y+m[1]/c.k};kick()}else if(e.key==="+"||e.key==="=")zoom(1.35,W/2,H/2,1);else if(e.key==="-")zoom(1/1.35,W/2,H/2,1);else if(e.key==="0")fit()});
+/* ---- 詳細資料 ---- */
+const mk=n=>`<svg class="mk k${KX[n.kind]}" viewBox="0 0 20 20" aria-hidden="true">${SM[n.st]||SM.未開始}</svg>`,yr4=n=>String(n.it.release||"").slice(0,4),bdg=n=>n.pic?`<span class="bdg im${n.pic.w?" po":""}"><img src="${esc(n.pic.u)}" alt=""></span>`:`<span class="bdg">${n.t==="item"?mk(n):ic(n.t)}</span>`;
+const row=n=>`<button class="smi" data-go="${esc(n.id)}">${bdg(n)}<span class="smx"><b>${esc(n.name)}</b><small>${n.t==="item"?esc([n.kind,yr4(n)].filter(Boolean).join(" · ")):`${TN[n.t]} · ${n.lk} 部`}</small></span></button>`;
+const pst=(n,b)=>`<span class="pst k${KX[n.kind]}" data-cv="${esc(n.id)}"><span>${esc(b?n.it.orig||n.name:n.name)}</span></span>`,shelf=(t,l)=>l.length?`<h3 class="sgh">${t}</h3><div class="shf">${l.map(n=>`<button data-go="${esc(n.id)}" title="${esc(n.name)}">${pst(n)}<small>${mk(n)}${esc(yr4(n))}</small><b>${esc(n.name)}</b></button>`).join("")}</div>`:"";
+const byY=(a,b)=>String(a.it.release||"9").localeCompare(String(b.it.release||"9"));
+function pick(n,go){const was=sel;sel=n;const d=$(".smd");root.classList.toggle("det",!!n);if(!n){d.hidden=true;d.classList.remove("lg");kick();return}const nb=[...adj.get(n)],i=n.it,cl=btn("cls","close","關閉","cl");
+ if(n.t==="item"){const by=nb.filter(x=>x.t!=="platform").map(h=>[h,[...adj.get(h)].filter(x=>x!==n).sort(byY)]);
+  d.innerHTML=`<div class="gbr"></div><div class="hd">${pst(n,1)}<div class="hdx"><h2>${esc(n.name)}</h2><p>${esc([n.kind,yr4(n)].filter(Boolean).join(" · "))}</p><p>${mk(n)}${esc(n.st||"")}</p>${i.rating?`<p>${ic("star")}${i.rating}</p>`:""}</div>${cl}</div>${opt.open?'<button class="big" data-open>打開作品</button>':""}${nb.length?`<h3 class="sgh">連結</h3><div class="crd">${nb.map(h=>`<button class="row" data-go="${esc(h.id)}">${bdg(h)}<span>${esc(h.name)}</span><small>${h.lk}</small></button>`).join("")}</div>`:""}${by.map(([h,l])=>shelf(esc(h.name),l)).join("")}`}
+ else{const l=nb.sort(byY);d.innerHTML=`<div class="gbr"></div><div class="hd">${bdg(n)}<div class="hdx"><h2>${esc(n.name)}</h2><p>${TN[n.t]} · ${n.lk} 部作品</p></div>${cl}</div>${opt.go&&n.t!=="platform"?`<button class="big" data-hub>打開${TN[n.t]}</button>`:""}${KN.map(k=>shelf(k,l.filter(x=>x.kind===k))).join("")}`}
+ if(opt.cover)for(const e of d.querySelectorAll("[data-cv]")){const w=byId(e.dataset.cv);w&&Promise.resolve(opt.cover(w.it)).then(u=>{if(!u||!e.isConnected)return;const im=new Image;im.alt="";im.src=u;e.append(im)},()=>{})}
+ if(!was){d.hidden=true;void d.offsetWidth}d.hidden=false;d.scrollTop=0;if(go){auto=false;aim([n,...nb],2.2)}kick()}
+/* 手機：往上拉變大，往下拉變小或關閉 */
+let gy=null;$(".smd").addEventListener("pointerdown",e=>{const b=e.target.closest(".gbr");if(b){gy=e.clientY;b.setPointerCapture(e.pointerId)}});$(".smd").addEventListener("pointerup",e=>{if(gy==null)return;const y=e.clientY-gy,d=$(".smd");gy=null;if(y<-24)d.classList.add("lg");else if(y>24)d.classList.contains("lg")?d.classList.remove("lg"):pick(null);else d.classList.toggle("lg")});
+const byId=id=>A.find(n=>n.id===id);
+$(".smd").addEventListener("click",e=>{const x=e.target;if(x.closest("[data-cls]"))return pick(null);if(x.closest("[data-open]"))return opt.open(sel.it.id);if(x.closest("[data-hub]"))return opt.go(sel.name);const b=x.closest("[data-go]");if(b){const n=byId(b.dataset.go);if(n){hov=null;pick(n,1)}}});
+$(".smd").addEventListener("pointerover",e=>{const b=e.target.closest("[data-go]");hov=b&&e.pointerType!=="touch"?byId(b.dataset.go)||null:null;kick()});$(".smd").addEventListener("pointerleave",()=>{hov=null;kick()});
+/* ---- 搜尋 ---- */
+const qi=opt.input||$(".smq input"),qr=$(".smr"),norm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");let qx=0,ql=[];
+function seek(){if(off)return;const v=norm(qi.value);if(!v){qr.hidden=true;ql=[];return}ql=A.filter(n=>norm(n.name).includes(v)||n.it&&norm(n.it.orig).includes(v)).sort((a,b)=>(b.t!=="item")-(a.t!=="item")||b.lk-a.lk).slice(0,40);qx=0;qr.innerHTML=ql.map(row).join("")||`<p class="smn">沒有結果</p>`;mark();qr.hidden=false}
+const mark=()=>[...qr.querySelectorAll(".smi")].forEach((b,i)=>{b.classList.toggle("on",i===qx);if(i===qx)b.scrollIntoView({block:"nearest"})});
+const goto=n=>{if(!n)return;qr.hidden=true;if(opt.input)qi.value="";qi.blur();hov=null;pick(n,1)};
+qi.addEventListener("input",seek);qi.addEventListener("focus",seek);qi.addEventListener("keydown",e=>{if(off)return;if(opt.input&&e.key==="Escape")return shut();if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();qx=Math.max(0,Math.min(ql.length-1,qx+(e.key==="ArrowDown"?1:-1)));mark()}else if(e.key==="Enter"&&!e.isComposing)goto(ql[qx])});
+qr.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goto(byId(b.dataset.go))});
+/* ---- 設定 ---- */
+const pn=$(".smp"),sb=$("[data-set]");function shut(){pn.hidden=true;qr.hidden=true;sb.classList.remove("go");root.classList.remove("pan");sb.setAttribute("aria-expanded","false")}
+function panel(){const cnt=t=>N.filter(n=>n.t===t).length,tg=(k,l,c)=>`<label class="row"><span class="bdg">${ic(k)}</span><span>${l}</span>${c!=null?`<small>${c}</small>`:""}<input type="checkbox" role="switch" data-o="${k}"${O[k]?" checked":""}></label>`,sl=(k,l,a,b)=>`<label class="row sld"><span>${l}</span><input type="range" data-r="${k}" min="${a}" max="${b}" step="any" value="${O[k]}" style="--v:${(O[k]-a)/(b-a)*100}%" aria-label="${l}"></label>`;
+ pn.innerHTML=`<h2>顯示方式</h2><h3 class="sgh">連結</h3><div class="crd">${["work","person","platform"].map(k=>tg(k,TN[k],cnt(k))).join("")}${tg("lone","沒有連結的作品")}</div><h3 class="sgh">外觀</h3><div class="crd">${sl("label","名稱",.3,3)}${sl("size","圓點大小",.5,2)}${sl("line","連線粗細",.3,3)}</div><h3 class="sgh">排列</h3><div class="crd">${sl("pull","聚集",.2,3)}${sl("push","分散",.2,3)}${sl("len","連線長度",.4,2.5)}</div><div class="crd" style="margin-top:18px"><button class="row rst" data-rst>還原預設值</button></div>`;same()}
+const same=()=>{const b=pn.querySelector("[data-rst]");if(b)b.disabled=Object.keys(O0).every(k=>k==="kind"||O[k]===O0[k])};
+sb.addEventListener("click",()=>{const o=pn.hidden;shut();if(o){panel();pn.hidden=false;pn.scrollTop=0;root.classList.add("pan");sb.classList.add("go");sb.setAttribute("aria-expanded","true")}});
+pn.addEventListener("input",e=>{const o=e.target.dataset.o,r=e.target.dataset.r;if(o){O[o]=e.target.checked;auto=true;view(.5)}if(r){const x=e.target;O[r]=+x.value;x.style.setProperty("--v",(x.value-x.min)/(x.max-x.min)*100+"%");view(["pull","push","len"].includes(r)?.4:0)}same()});
+pn.addEventListener("click",e=>{if(!e.target.closest("[data-rst]"))return;const k=O.kind;Object.assign(O,O0,{kind:k});const y=pn.scrollTop;panel();pn.scrollTop=y;auto=true;view(.6)});
+$(".sms").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(!b)return;O.kind=b.dataset.kind;for(const x of $(".sms").children)x.setAttribute("aria-pressed",x===b);b.scrollIntoView({block:"nearest",inline:"nearest"});if(tm)stop();auto=true;view(.5);aim()});
+/* ---- 依時間播放：看完或開始看的日期 ---- */
+const pb=$("[data-play]"),yk=$(".smk");function stop(){tm=null;yk.classList.remove("on");pb.innerHTML=ic("play");pb.title="依時間播放";pb.setAttribute("aria-label","依時間播放");auto=true;view(.3)}
+function play(){if(tm)return stop();const t=N.filter(n=>n.tm!=null).map(n=>n.tm);if(!t.length)return;pick(null);shut();const now=new Date,a=Math.min(...t),b=Math.min(Math.max(...t),now.getFullYear()+1);tm={t:a-.01,a,b,ord:t.filter(x=>x<=b).sort((x,y)=>x-y),i:0,w:0};pb.innerHTML=ic("stop");pb.title="停止";pb.setAttribute("aria-label","停止");yk.classList.add("on");auto=true;A=[];view(.6)}
+/* 每部作品出現的間隔大致相同，總長約 16 秒 */
+function tick(dt){tm.w+=dt*tm.ord.length/16000;if(tm.i>=tm.ord.length){if((tm.w-=0)>tm.ord.length*1.08)stop();return}let ch=false;while(tm.i<tm.ord.length&&tm.i<tm.w){tm.t=tm.ord[tm.i++];ch=true}while(tm.i<tm.ord.length&&tm.ord[tm.i]===tm.t&&tm.i<tm.w)tm.i++;if(ch){yk.textContent=Math.floor(tm.t);view(.35)}}
+pb.addEventListener("click",play);$("[data-fit]").addEventListener("click",()=>fit());$("[data-in]").addEventListener("click",()=>zoom(1.5,W/2,H/2,1));$("[data-out]").addEventListener("click",()=>zoom(1/1.5,W/2,H/2,1));
+const esc1=()=>{if(!qr.hidden||!pn.hidden){shut();return true}if(sel){pick(null);return true}if(tm){stop();return true}return false};
+const key=e=>{if(!root.isConnected||opt.input)return;if(e.key==="Escape"){if(!qr.hidden||!pn.hidden){shut();qi.blur()}else if(sel)pick(null);else if(tm)stop();else if(opt.close)opt.close()}else if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();qi.focus()}};
+addEventListener("keydown",key);document.addEventListener("visibilitychange",kick);const thm=()=>{T=TH();kick()};mq.addEventListener("change",thm);const ro=new ResizeObserver(size);ro.observe(root);
+const fi=root.querySelector("input[type=file]");if(fi)fi.addEventListener("change",()=>{if(fi.files[0])opt.load(fi.files[0]);fi.value=""});
+build();for(let i=0;i<140&&alpha>0;i++)step();for(const n of A)n.a=calm?1:0;size();
+return{theme:thm,esc:esc1,seek,run(on){off=!on;if(on){size();kick()}else{if(tm)stop();shut();hov=null;cancelAnimationFrame(raf);raf=last=0}},sync(d,heat){data=d;const s=sel&&sel.id;hov=null;sel=null;drag=null;build(1,heat);const n=s&&byId(s);if(n){const y=$(".smd").scrollTop;sel=n;pick(n);$(".smd").scrollTop=y}else pick(null)},set(d){data=d;sel=hov=null;if(tm)stop();$(".smd").hidden=true;auto=true;build();for(let i=0;i<140;i++)step();fit()},destroy(){dead=true;cancelAnimationFrame(raf);ro.disconnect();mq.removeEventListener("change",thm);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",kick);root.innerHTML="";root.classList.remove("sm","det")},state:()=>({N,A,E,O,cam,sel,hov,alpha,tm,auto}),pick,fit}}
+
+IC.graph='<circle cx="6.200" cy="6.800" r="2.900"/><circle cx="17.800" cy="9.400" r="2.900"/><circle cx="9.400" cy="18" r="2.900"/><path d="M9 7.500l6 1.300M7 9.600l1.600 5.600M15.700 11.500l-4.300 4.500"/>';
+const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
+ const D1=()=>({items:D.items,schema:D.schema}),S1=()=>JSON.stringify([D.items.map(i=>[i.id,i.kind,i.series,i.platforms]),P("series").o.map(o=>[o[0],o[1]])]),hub=(n,t)=>{const u=CV.get("ip:"+n);if(u||t==="person")return u||null;const m=ipOf(n),f=m.length&&(serNext(m)||m[0]);return f&&(cvOf(f)||m.map(cvOf).find(Boolean))||null},HN=()=>[...new Set(D.items.flatMap(i=>i.series||[]))],S2=()=>JSON.stringify(D.items.map(i=>[i.title,i.orig,i.status,i.rating,i.start,i.end,i.release]))+HN().map(n=>hub(n,rtype(n))).join();
+ const make=()=>{box=document.createElement("section");box.id="rg";box.setAttribute("aria-label","關聯圖");$("#statsp").after(box);const r=box.attachShadow({mode:"open"});r.innerHTML=`<style>/* 和主網頁同一套：玻璃只給浮在圖上的控制項，內容用群組清單，輔色是 graphite */
+.sm{--page:light-dark(#F5F5F7,#000);--ink:light-dark(#1D1D1F,#F5F5F7);--mute:light-dark(#6E6E73,#98989D);--fill:light-dark(#636366,#6E6E73);--cell:light-dark(rgba(255,255,255,.78),rgba(118,118,128,.2));--ctl:light-dark(rgba(120,120,128,.14),rgba(120,120,128,.28));--seg:light-dark(#fff,#636366);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--hv:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));
+ --glass:light-dark(rgba(255,255,255,.62),rgba(38,38,42,.58));--glass2:light-dark(rgba(246,246,250,.82),rgba(30,30,33,.8));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.42));--lo:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.08));
+ --lift:0 0 0 .5px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.6)),0 1px 2px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.3)),0 10px 30px light-dark(rgba(0,0,0,.13),rgba(0,0,0,.5));--inner:inset 0 1px 1px var(--hi),inset 0 -1px 1px var(--lo);
+ --sp:cubic-bezier(.22,1,.36,1);--spb:cubic-bezier(.3,1.4,.5,1);--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC",Inter,"Noto Sans TC","Noto Sans CJK TC",sans-serif;
+ position:relative;width:100%;height:100%;overflow:hidden;background:var(--page);color:var(--ink);font:400 1rem/1.4 var(--sans);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.sm{--sp:inherit;--spb:inherit}
+.sm *{box-sizing:border-box}.sm canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default;outline:none}.sm canvas.pt{cursor:pointer}.sm canvas.gr{cursor:grabbing}
+.sm button,.sm input{font:inherit;color:inherit}.sm button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.sm button:focus-visible,.sm input[type=checkbox]:focus-visible,.sm input[type=range]:focus-visible{outline:2px solid var(--mute);outline-offset:2px}
+.sm .ic{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}.sm .ic .fl{fill:currentColor;stroke:none}.sm [hidden]{display:none!important}
+.k0{--s:light-dark(#8E8E93,#98989D);--p:light-dark(#DCDCE1,#3A3A3C)}.k1{--s:light-dark(#FF3B30,#FF453A);--p:light-dark(#FAD3D0,#54201D)}.k2{--s:light-dark(#28A745,#30D158);--p:light-dark(#CBEBD3,#163F22)}.k3{--s:light-dark(#E0A800,#FFD60A);--p:light-dark(#F8EABB,#4A3F0E)}.k4{--s:light-dark(#007AFF,#0A84FF);--p:light-dark(#CBE1FB,#12365E)}
+.mk{width:15px;height:15px;flex:none}.mk .f{fill:var(--s)}.mk .o{fill:none;stroke:var(--s);stroke-width:1.9}.mk .d{fill:none;stroke:var(--s);stroke-width:1.9;stroke-dasharray:2.6 2.43;stroke-linecap:round}.mk .w{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.mk .wf{fill:#fff}.mk.k3 .w{stroke:#241800}.mk.k3 .wf{fill:#241800}
+/* 玻璃和亮邊 */
+.smg{position:relative;isolation:isolate;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:var(--lift),var(--inner)}
+.smg.b{background:var(--glass2);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+.smg:not(.b)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(135deg,var(--hi),var(--lo) 32%,transparent 50%,var(--lo) 68%,var(--hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* 標題和工具列 */
+.smt{position:absolute;z-index:3;inset:0 0 auto 0;padding:calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 28px calc(28px + env(safe-area-inset-left));pointer-events:none}.smt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--page) 88%,transparent),color-mix(in srgb,var(--page) 60%,transparent) 62%,transparent)}
+.smt>div>*{pointer-events:auto}.smh{display:flex;gap:10px;align-items:flex-start}.smh>div:first-child{margin-right:auto;pointer-events:none;padding-top:22px;min-width:0}.smh h1{margin:0;font-size:2.25rem;font-weight:700;letter-spacing:-.022em;line-height:1.15;white-space:nowrap}.smh p{margin:4px 0 0;color:var(--mute);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.smb{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;flex:none;transition:transform .5s var(--spb),background-color .18s}.smb:active{transform:scale(1.06)}.smb.go{background:var(--fill);color:#fff}
+.smq{position:relative;width:260px}.smq>label{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;border-radius:22px;cursor:text}.smq label .ic{width:18px;height:18px;stroke-width:2.2;opacity:.75}.smq input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:1rem}.smq input::placeholder{color:var(--mute)}.smq input::-webkit-search-cancel-button{display:none}.smq label:focus-within{background:light-dark(rgba(255,255,255,.9),rgba(58,58,62,.85))}
+.smr{position:absolute!important;top:52px;right:0;width:320px;max-height:min(420px,56vh);overflow:auto;border-radius:20px;padding:7px;scrollbar-width:none;transform-origin:80% 0;animation:smpop .32s var(--sp)}.smr::-webkit-scrollbar,.smp::-webkit-scrollbar,.smd::-webkit-scrollbar,.shf::-webkit-scrollbar,.sms::-webkit-scrollbar{display:none}
+.smi{display:flex!important;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 12px 6px 8px!important;border-radius:13px;text-align:left}.smi.on{background:var(--hv)}@media(hover:hover){.smi:hover{background:var(--hv)}}.smx{flex:1;min-width:0}.smx b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.smx small{display:block;color:var(--mute);font-size:.8125rem;margin-top:1px}.smn{margin:0;padding:22px 12px;color:var(--mute);text-align:center}
+.bdg{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ctl);color:var(--ink)}.bdg .ic{width:17px;height:17px}.bdg .mk{width:16px;height:16px}
+/* 類別：和資料庫同一個分段控制項 */
+.sms{display:flex;width:max-content;max-width:100%;margin-top:14px;padding:2px;border-radius:18px;background:var(--ctl);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow-x:auto;scrollbar-width:none}.sms button{display:flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:16px;font-size:.875rem;font-weight:500;white-space:nowrap;transition:background-color .2s,box-shadow .2s}.sms button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--s)}.sms button.all::before{display:none}.sms button[aria-pressed=true]{background:var(--seg);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+/* 顯示方式 */
+.smp{position:absolute!important;z-index:4;top:calc(64px + env(safe-area-inset-top));right:20px;width:340px;max-height:calc(100% - 84px);overflow:auto;border-radius:28px;padding:0 16px 18px;scrollbar-width:none;transform-origin:92% 0;animation:smpop .42s var(--sp)}
+@keyframes smpop{from{opacity:0;transform:scale(.86)}}
+.smp h2{margin:0 -16px;padding:18px 16px 4px;text-align:center;font-size:1.0625rem;font-weight:600}.sgh{margin:18px 0 0;padding:0 16px 7px;font-size:.9375rem;font-weight:600;color:var(--mute)}
+.crd{background:var(--cell);border-radius:18px;overflow:hidden}.sm .row{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px 0 12px;width:100%;text-align:left}.row+.row::before{content:"";position:absolute;left:52px;right:0;top:0;border-top:.5px solid var(--sep)}.row>span:not(.bdg){flex:1}.row>small{color:var(--mute);font-size:.9375rem;font-variant-numeric:tabular-nums}.row .bdg{width:28px;height:28px}.row .bdg .ic{width:16px;height:16px}label.row{cursor:pointer}
+.sld>span:not(.bdg){flex:0 0 88px}.sld+.sld::before{left:14px}.sm .sld{padding:0 14px}
+.sm input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:31px;margin:0;border-radius:16px;background:light-dark(rgba(120,120,128,.2),rgba(120,120,128,.36));position:relative;flex:none;cursor:pointer;transition:background-color .25s}.sm input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.12);transition:transform .35s var(--sp)}.sm input[type=checkbox]:checked{background:light-dark(#636366,#8E8E93)}.sm input[type=checkbox]:checked::after{transform:translateX(20px)}
+.sm input[type=range]{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:32px;margin:0;background:none;cursor:pointer}.sm input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(to right,var(--fill) var(--v,50%),var(--ctl) var(--v,50%))}.sm input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--ctl)}.sm input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:var(--fill)}.sm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:20px;margin-top:-7.5px;border-radius:10px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.22)}.sm input[type=range]::-moz-range-thumb{width:26px;height:20px;border:0;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.rst{justify-content:center;font-weight:500}.rst:disabled{color:var(--mute);opacity:.6;cursor:default}
+/* 右下：像地圖那樣直排 */
+.smz{position:absolute;z-index:2;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center}.smz>div{border-radius:22px;display:grid}.smz>div .smb+.smb::before{content:"";position:absolute;width:24px;margin-top:-44px;border-top:.5px solid var(--sep)}
+.smk{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);padding:8px 22px;border-radius:24px;font-size:1.375rem;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s;pointer-events:none}.smk.on{opacity:1}.smk{position:absolute!important}
+/* 資料卡 */
+.smd{position:absolute!important;z-index:3;left:calc(20px + env(safe-area-inset-left));bottom:20px;width:348px;max-height:calc(100% - 172px);overflow:auto;border-radius:28px;padding:16px;scrollbar-width:none;animation:smup .5s var(--sp)}@keyframes smup{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.smd .hd{display:flex;gap:14px;align-items:flex-start}.pst{width:84px;aspect-ratio:2/3;border-radius:12px;flex:none;overflow:hidden;background:var(--p,var(--ctl));display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative}.pst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pst span{padding:8px;font-size:.75rem;font-weight:600;line-height:1.3;place-self:start;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.hdx{flex:1;min-width:0;padding-top:4px}.hdx h2{margin:0;font-size:1.25rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.hdx p{margin:5px 0 0;color:var(--mute);font-size:.9375rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hdx .ic{width:14px;height:14px;fill:currentColor}.smd .cl{width:32px;height:32px;background:var(--ctl)}.smd .cl .ic{width:15px;height:15px;stroke-width:2.6}.smd .hd .bdg{width:52px;height:52px}.smd .hd .bdg .ic{width:26px;height:26px}
+.smd .big{width:100%;height:44px;margin-top:14px;border-radius:22px;background:var(--fill);color:#fff;font-weight:600}
+.shf{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}.shf button{flex:none;width:84px;text-align:left;scroll-snap-align:start}.shf .pst{box-shadow:none;transition:transform .4s var(--sp)}@media(hover:hover){.shf button:hover .pst{transform:scale(1.03)}}.shf small{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:.8125rem;color:var(--mute)}.shf .mk{width:12px;height:12px}.shf b{display:block;margin-top:2px;font-size:.8125rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbr{display:none}
+.sm input[type=file]{position:absolute;opacity:0;width:1px;height:1px}.sm.drop::after{content:"";position:absolute;inset:10px;border-radius:24px;border:2px dashed var(--mute);z-index:9;pointer-events:none}
+@media(max-width:833.9px),(max-height:499.9px){.smt{padding-left:16px;padding-right:12px;padding-top:calc(8px + env(safe-area-inset-top))}.smh{align-items:center;gap:8px}.smh>div:first-child{padding:0}.smh h1{font-size:1.375rem}.smh p{display:none}.smq{width:auto;flex:1;max-width:240px;min-width:0}.smr{right:-104px;width:min(340px,calc(100vw - 24px))}.sms{margin-top:10px}.smp{right:12px;left:12px;width:auto;max-width:380px;margin-left:auto}.smz{right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}}
+.sm.pan .smz{visibility:hidden}
+@media(max-width:600px){.smd{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:46%;padding-top:20px;border-radius:34px}.gbr{display:block;position:absolute;left:50%;top:0;width:80px;height:22px;margin-left:-40px;touch-action:none;cursor:grab}.gbr::after{content:"";position:absolute;left:21px;top:7px;width:38px;height:5px;border-radius:3px;background:light-dark(rgba(60,60,67,.32),rgba(235,235,245,.34))}.smd.lg{max-height:calc(100% - 128px)}.sm.det .smz{visibility:hidden}.smd{transition:max-height .5s var(--sp)}}
+@media(prefers-reduced-motion:reduce){.sm *,.sm *::before,.sm *::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.smg,.smg.b{background:light-dark(#fff,#1C1C1E);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){.sm{--mute:light-dark(#48484A,#C7C7CC);--sep:light-dark(rgba(60,60,67,.4),rgba(235,235,245,.4))}}
+/* 放在主網頁裡：上面讓出工具列，下面讓出分頁列，搜尋用網頁原本的 */
+.emb{--tp:52px;--bt:var(--dock,0px)}.emb .smt{padding-top:calc(var(--st,0px) + 52px);padding-right:32px;padding-left:32px}.emb .smh>div:first-child{padding-top:18px}.emb .smh>.smb{margin-top:18px}
+.sme{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute);pointer-events:none}
+.emb>.smr{z-index:4;top:calc(var(--st,0px) + 62px);right:86px}.emb>.smp{top:calc(var(--st,0px) + 124px);right:32px;max-height:calc(100% - var(--st,0px) - 144px - var(--bt))}
+.emb .smz{right:32px;bottom:calc(32px + var(--bt) + env(safe-area-inset-bottom))}.emb .smk{bottom:calc(32px + var(--bt) + env(safe-area-inset-bottom))}.emb .smd{left:32px;bottom:calc(20px + var(--bt));max-height:calc(100% - var(--st,0px) - 208px - var(--bt))}
+@media(max-width:833.9px),(max-height:499.9px){.emb .smt{padding:calc(var(--st,0px) + 52px) calc(20px + env(safe-area-inset-right)) 24px calc(20px + env(safe-area-inset-left))}.emb .smh>div:first-child{padding-top:10px}.emb .smh>.smb{margin-top:0}.emb .smh h1{font-size:2.125rem}.emb .smh p{display:block;margin-top:0}.emb>.smr{right:12px}.emb>.smp{left:12px;right:12px}.emb .smz{right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + var(--bt) + env(safe-area-inset-bottom))}}
+@media(max-height:499.9px){.emb .smt{padding-top:calc(var(--st,0px) + 8px);padding-bottom:12px}.emb .smh{display:none}.emb .sms{margin:0 0 0 64px;max-width:calc(100% - 320px)}.emb .smz>div{display:none}.emb .smd{bottom:calc(8px + var(--bt));max-height:calc(100% - 72px - var(--bt))}}
+@media(max-width:600px){.emb .smd{left:8px;right:8px;bottom:calc(8px + var(--bt) + env(safe-area-inset-bottom));max-height:42%}.emb .smd.lg{max-height:calc(100% - var(--st,0px) - 72px - var(--bt))}}
+/* 系列封面、人物頭像 */
+.bdg.im{overflow:hidden;background:var(--ctl)}.bdg.im img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}.sm .bdg.po{width:28px;height:42px;border-radius:6px;margin:3px 2px}.bdg.po img{object-position:50% 50%}.sm .row .bdg.po{width:24px;height:36px;border-radius:5px;margin:6px 2px}
+.sm .smd .hd .bdg.im{width:84px;height:84px;box-shadow:0 4px 14px rgba(0,0,0,.18)}.sm .smd .hd .bdg.po{width:84px;height:126px;border-radius:12px;margin:0}</style><div></div>`;
+  G=relGraph(r.lastElementChild,D1(),{input:qi,dark:()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,hub,cover:i=>cvOf(find(i.id)||i),open:id=>openPeek(id),go:n=>jumpIP(n),
+   pad:()=>{const c=getComputedStyle(document.documentElement);return[50+(parseFloat(c.getPropertyValue("--st"))||0),parseFloat(c.getPropertyValue("--dock"))||0]}});
+  r.addEventListener("mouseover",e=>{const a=e.target.closest("[title],[data-tip]");if(a===htA)return;hideTip();if(!a)return;if(a.title){a.dataset.tip=a.title;a.removeAttribute("title")}htA=a;htT=setTimeout(()=>showTip(a),300)});r.addEventListener("mouseleave",hideTip);
+  new MutationObserver(()=>G.theme()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  $("#qx").addEventListener("click",()=>{if(on)G.seek()});RG.G=G};
+ return{esc:()=>on&&G.esc(),draw(){const s=S1(),t=S2(),was=on;on=true;if(!G){make();sig=s;st=t}else{box.hidden=false;if(!was)G.run(true);if(s!==sig||t!==st){const h=s!==sig?.35:0;sig=s;st=t;G.sync(D1(),h)}}if(!was){qi.value="";Q="";qOpen(false);anim(box)}if(idb&&CV.size)ipWant(HN())},
+  hide(){if(!on)return;on=false;G.run(false);box.hidden=true;qi.value="";Q="";qOpen(false)}}})();
+render=(base=>function(){const g=STATS==="graph";if(!g)RG.hide();document.body.classList.toggle("rgm",g);base.apply(this,arguments);if(g)$("#btitle").innerHTML=tx("關聯圖")})(render);
+$("#figs").addEventListener("click",e=>{if(e.target.closest("[data-graph]"))openStats("graph")});
 
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

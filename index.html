@@ -1425,6 +1425,16 @@ body.stuck:has(.thf) .tbar::before,body.stuck:has(.thf) .tbar::after{display:non
  .rail #side .tab,.rail #figs .figb,.rail #bset,.rail #bhelp{padding:0 8.5px}
  .rail .sdh,.rail #side .sb b,.rail .sb .tg>span,.rail #figs .figb b,.rail #side .tab>span:not(.tic),.rail #figs .figb>span,.rail #bset>span,.rail #bhelp>span{opacity:0}
 }
+.modal .nfbox{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:calc(100vh - 2*max(5vh,20px));max-height:calc(100dvh - 2*max(5vh,20px))}
+.nfbox>.nfh{position:relative;flex:none;margin:0;height:68px;padding:0 16px;grid-template-columns:minmax(76px,1fr) auto minmax(76px,1fr);border-bottom:.5px solid var(--r2)}
+.nfbox>.nfh>.nfht:nth-child(2){grid-column:2;grid-row:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}.nfhs{font-size:.75rem;font-weight:400;color:var(--mute)}
+.nfbox>.nfh>.nfb{grid-row:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;color:var(--ink);background:none;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.18));transition:transform .3s var(--sp),background-color .15s ease}.nfbox>.nfh>.nfb .ic{width:20px;height:20px;stroke-width:2.2}.nfbox>.nfh>.nfb:active{transform:scale(.94)}
+.nfbox>.nfh>.nfb:first-child{grid-column:1;justify-self:start}.nfbox>.nfh>.nfb.pri{grid-column:3;justify-self:end;background:var(--fill);color:#fff;box-shadow:none}.nfbox>.nfh>.nfb.pri .ic{color:#fff}
+@media(hover:hover){.nfbox>.nfh>.nfb:hover{background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08))}.nfbox>.nfh>.nfb.pri:hover{background:color-mix(in srgb,var(--fill) 88%,#fff)}}
+.nfsc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 24px;scrollbar-width:none}.nfsc::-webkit-scrollbar{display:none}.nfsc>p{font-size:.875rem;line-height:1.6;margin:14px 0 0}.nfsc>.nfact{position:static;justify-content:center;padding:0}
+.nfr select{height:36px;border:0;border-radius:10px;padding:0 30px 0 12px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;background:light-dark(rgba(120,120,128,.12),rgba(120,120,128,.24)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9.5l4-4 4 4M8 14.5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center/16px}.nfr select option{background:var(--sheet);color:var(--ink)}
+.nfr input[type=checkbox]{width:18px;height:18px}
+@media(max-width:833.9px),(max-height:499.9px){.modal:not(.alert)>.nfbox{padding:0;max-height:calc(100dvh - 24px - var(--st))}.nfsc{padding:4px 16px calc(28px + var(--sb))}.nfbox>.nfh{padding:0 12px;grid-template-columns:auto minmax(0,1fr) auto}.nfbox>.nfh .w5{font-size:.9375rem}}
 </style>
 
 </head>
@@ -3038,20 +3048,20 @@ function nfDraw(){const box=nfm.querySelector(".nfbox"),head=`<div class="ptop">
   +`<div class="nfact"><button class="lb pri" data-nfgo>${tx(n?t("nfApply",n):t("nfOnlyLog"))}</button></div>`}
 function nfImport(){NF={phase:"pick"};nfDraw();nfm.classList.add("open")}
 async function nfLoad(text){let p;try{p=nfParse(text)}catch(e){return toast(t("nfBad"))}if(!p.groups.length)return toast(t("nfBad"));
- NF={phase:"match",n:p.n,gs:p.groups,plays:p.plays,i:0};nfDraw();const map=D.nfmap||{};
+ const J={phase:"match",n:p.n,gs:p.groups,plays:p.plays,i:0};NF=J;nfDraw();const map=D.nfmap||{};
  for(const g of NF.gs){g.kind=g.film?"電影":"影集";const m=map[g.key];
   if(m&&m!=="__skip"&&find(m)){g.to=m;g.sure=true}
   /* 之前略過的、或對到的作品已經不在：照名稱重新找一次，作品可能是之後才加的 */
   else{let r=nfText(g);if(!r){try{r=await nfWiki(g)}catch(e){}}if(r){g.to=r.id;g.sure=r.sure;
    /* 單部（電影、總集篇）配到影集，或反過來，都先當作不確定 */
    const it=find(r.id),fm=it.fmt==="劇場版"||it.kind==="電影";if(g.film!==fm&&!(g.film&&!(it.eps>1)))g.sure=false;if(m==="__skip")g.was=1}else{g.to="";g.sure=true}}
-  NF.i++;if(NF.phase==="match")nfDraw()}
+  if(NF!==J)return;NF.i++;nfDraw()}
  /* 對到書盒的：到 TVmaze 拿每一集的名稱，把 Netflix 上的集名換成第幾季第幾集 */
- for(const id of new Set(NF.gs.filter(g=>g.to&&g.to!=="__new").map(g=>g.to))){const it=find(id);if(!isBox(it))continue;
+ for(const id of new Set(J.gs.filter(g=>g.to&&g.to!=="__new").map(g=>g.to))){const it=find(id);if(!isBox(it))continue;
   try{const r=await bxFetch(it);if(!r)continue;const all=await cvJSON(`https://api.tvmaze.com/shows/${r.sh.id}/episodes`)||[],nm=x=>cvNorm(String(x||"")),M=new Map();
    for(const e of all)if(e.season>=1&&e.number>=1){const k=nm(e.name);if(k&&!M.has(k+"|"+e.season))M.set(k+"|"+e.season,e.number)}
-   for(const g of NF.gs.filter(g=>g.to===id)){const sn=cvSeason(g.sea)||1;g.epn=[...g.eps].map(x=>M.get(nm(x)+"|"+sn)).filter(Boolean)}}catch(e){}}
- for(const g of NF.gs)g.on=!!(g.to&&g.sure&&nfDesc(nfPlan(find(g.to),[g])));
+   for(const g of J.gs.filter(g=>g.to===id)){const sn=cvSeason(g.sea)||1;g.epn=[...g.eps].map(x=>M.get(nm(x)+"|"+sn)).filter(Boolean)}}catch(e){}}
+ if(NF!==J)return;for(const g of J.gs)g.on=!!(g.to&&g.sure&&nfDesc(nfPlan(find(g.to),[g])));
  NF.phase="ready";nfDraw()}
 function nfApply(){const gs=NF.gs.filter(g=>g.on&&g.to);snap();D.nfmap=D.nfmap||{};let up=0,nw=0;const byIt=new Map();
  for(const g of gs){if(g.to==="__new"){const film=g.film,no=Math.max(0,...D.items.map(i=>i.no||0))+1,anime=g.kind==="動畫",name=g.show+(g.sea?" "+g.sea:"");
@@ -4814,6 +4824,15 @@ tmSeasonMap=async function(it){const h=await tmIdOf(it);if(!h||h.type!=="tv")ret
 async function cvAuto(it,tmdb=()=>tmPoster(it)){const src=it.kind==="動畫"?[cvAni,cvIsFilm(it)||it.fmt==="劇場版"?cvFilm:cvTV]:[cvIsFilm(it)?cvFilm:cvTV];let bad=0,er;
  for(const f of src){try{const u=await f(it);if(u)return u}catch(e){bad++;er=e}}
  if(tmKey()){const u=await tmdb();if(u)return u}if(bad===src.length)throw er;return null}
+/* ---------- 輸入 Netflix 觀看記錄：取消在左上、輸入在右上，清單在中間捲動 ---------- */
+nfDraw=(base=>function(){const box=nfm.querySelector(".nfbox"),ph=NF?NF.phase:"pick",sc=box.querySelector(".nfsc"),y=sc?sc.scrollTop:0,op=!!box.querySelector("details.nfsec[open]"),a=document.activeElement,fk=a&&box.contains(a)&&a.closest(".nfr")&&[a.closest(".nfr").dataset.g,["data-nfck","data-nfsel","data-nfkind"].find(k=>a.hasAttribute(k))];
+ base.apply(this,arguments);const go=ph==="ready",n=go?NF.gs.filter(g=>g.on&&g.to).length:0,hd=box.querySelector(".ptop"),act=box.querySelector("[data-nfgo]");if(act)act.parentElement.remove();
+ hd.className="ptop nfh";hd.innerHTML=`<button class="nfb" data-nfx title="取消" aria-label="取消">${ico("close")}</button><div class="nfht"><span class="w5" id="nft">${tx(t("nfTitle"))}</span>${go?`<span class="nfhs" aria-live="polite">${n?`已選取 ${n} 項`:"只輸入開啟記錄"}</span>`:""}</div>${go?`<button class="nfb pri" data-nfgo title="輸入" aria-label="輸入">${ico("check")}</button>`:""}`;
+ const w=document.createElement("div");w.className="nfsc";while(hd.nextSibling)w.appendChild(hd.nextSibling);box.appendChild(w);
+ const de=w.querySelector("details.nfsec");if(de&&op)de.open=true;w.scrollTop=y;if(fk&&fk[1]){const f=w.querySelector(`.nfr[data-g="${fk[0]}"] [${fk[1]}]`);if(f)f.focus({preventScroll:true})}})(nfDraw);
+/* 正在比對或已經選好時，按到視窗外面不會關掉 */
+nfm.addEventListener("click",e=>{if(e.target===nfm&&NF&&NF.phase!=="pick")e.stopImmediatePropagation()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nfm.classList.contains("open")&&!POPS.length){e.preventDefault();e.stopImmediatePropagation();nfm.querySelector("[data-nfx]").click()}},true);
 
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

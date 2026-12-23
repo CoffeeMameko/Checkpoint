@@ -1435,6 +1435,26 @@ body.stuck:has(.thf) .tbar::before,body.stuck:has(.thf) .tbar::after{display:non
 .nfr select{height:36px;border:0;border-radius:10px;padding:0 30px 0 12px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;background:light-dark(rgba(120,120,128,.12),rgba(120,120,128,.24)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9.5l4-4 4 4M8 14.5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center/16px}.nfr select option{background:var(--sheet);color:var(--ink)}
 .nfr input[type=checkbox]{width:18px;height:18px}
 @media(max-width:833.9px),(max-height:499.9px){.modal:not(.alert)>.nfbox{padding:0;max-height:calc(100dvh - 24px - var(--st))}.nfsc{padding:4px 16px calc(28px + var(--sb))}.nfbox>.nfh{padding:0 12px;grid-template-columns:auto minmax(0,1fr) auto}.nfbox>.nfh .w5{font-size:.9375rem}}
+
+/* ---------- 加入作品前的預覽 ---------- */
+#pvm{--pk:0px;--cw:min(720px,calc(100vw - 2*var(--pk)));position:fixed;inset:0;z-index:56;display:flex;flex-direction:column;padding:max(16px,var(--st)) 0 max(20px,var(--sb));background:light-dark(rgba(60,60,64,.42),rgba(0,0,0,.62));-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+#pvm.open{opacity:1;visibility:visible;transition:opacity .22s ease}#pvm.many{--pk:clamp(76px,9vw,150px)}
+.pvh{flex:none;align-self:center;width:var(--cw);display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:0 4px 14px;color:#fff}
+.pvht{text-align:center;min-width:0}.pvht h2{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.3;color:#fff}.pvpos{display:block;font-size:.8125rem;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}.pvpos:empty{display:none}
+.pvh .nfb,.pvn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;border:0;color:#fff;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);transition:transform .3s var(--sp),background-color .15s ease,opacity .2s ease}.pvh .nfb .ic,.pvn .ic{width:20px;height:20px;stroke-width:2.2;color:#fff}
+.pvh .nfb.pri{background:var(--fill);box-shadow:0 0 0 1px rgba(255,255,255,.16)}.pvh .nfb:disabled{opacity:.4}.pvh .nfb:active,.pvn:active{transform:scale(.94)}
+.pvt{flex:1;min-height:0;display:flex;gap:18px;padding:0 calc((100% - var(--cw))/2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0}.pvt::-webkit-scrollbar,.pvs::-webkit-scrollbar{display:none}
+.pvc{flex:0 0 var(--cw);width:var(--cw);min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;border-radius:28px;background:var(--sheet);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.24);transform:scale(.96);opacity:.72;transition:transform .4s var(--sp),opacity .25s ease}.pvc.on{transform:none;opacity:1}
+.pvs{height:100%;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:28px 32px 36px;transition:opacity .2s ease}.pvc.no .pvs>:not(.hero),.pvc.no .hcv{opacity:.42}
+.pvs .hero{margin-top:0}.pvs textarea{resize:none}.pvs .pvsel.off{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px light-dark(rgba(0,0,0,.2),rgba(255,255,255,.28))}
+.pvs .card>button.fr[data-pd]{cursor:pointer}.pvs .ptitle.wt::placeholder{color:var(--warn)}
+.pvhv{display:flex;align-items:center;gap:8px;margin:22px 0 0;padding:12px 16px;border-radius:14px;background:var(--cell);font-size:.9375rem;line-height:1.4}.pvhv .ic{width:18px;height:18px;display:block}
+.pvtx{margin:22px 4px 0;padding-top:18px;border-top:.5px solid var(--sep);font-size:.9375rem;line-height:1.55;color:light-dark(#515156,#C7C7CC);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.pvtx.all{display:block}
+.pvn{position:absolute;top:50%;margin-top:-22px;background:rgba(40,40,42,.5);z-index:2}.pvn.l{left:calc((100vw - var(--cw))/4 - 22px)}.pvn.r{right:calc((100vw - var(--cw))/4 - 22px)}.pvn:disabled{opacity:0;pointer-events:none}
+body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{display:none}body.pvo #alm{z-index:80}body.pvo #ipcm{z-index:75}body.pvo #toast{z-index:85}
+@media(hover:hover){.pvh .nfb:hover,.pvn:hover{background:rgba(255,255,255,.16)}.pvh .nfb.pri:hover:not(:disabled){background:color-mix(in srgb,var(--fill) 86%,#fff)}}
+@media(max-width:833.9px),(max-height:499.9px){#pvm{padding-top:calc(10px + var(--st));padding-bottom:0}#pvm,#pvm.many{--pk:12px}#pvm.many{--pk:30px}.pvh{width:auto;align-self:stretch;padding:0 16px 10px}.pvt{gap:10px}.pvc{border-radius:26px 26px 0 0;transform:scale(.985);opacity:.85}.pvs{padding:22px 18px calc(32px + var(--sb))}.pvn{display:none}}
+@media(prefers-reduced-motion:reduce){.pvc,#pvm{transition:none}}
 </style>
 
 </head>
@@ -1554,6 +1574,7 @@ body.stuck:has(.thf) .tbar::before,body.stuck:has(.thf) .tbar::after{display:non
 
 </div></details><details class="hp"><summary><span>各季</span></summary><div> <ul>
   <li>每一季都是獨立的作品，各自有狀態、評分、短評、集數和日期。</li>
+  <li>加入前會先顯示預覽，可以修改名稱、封面和其他資料。一次加入多部作品時，左右滑動來檢查每一部。按打勾後才會加入。</li>
   <li>從搜尋結果加入多季的影集時，每一季會分別加入，並收進同名的系列。</li>
   <li>舊資料中的多季作品可以拆開。前往「設定」選擇「全部拆開」，或在該作品的「更多」選單中選擇「拆開各季」。</li>
  </ul>
@@ -2044,7 +2065,7 @@ const V=()=>D.views.find(v=>v.id===D.active)||D.views[D.views.length-1];
 const find=id=>{const m=/^(.+)#s(\d+)$/.exec(id||"");if(m){const b=D.items.find(i=>i.id===m[1]);return isBox(b)&&+m[2]>=1&&+m[2]<=b.seasons.length?bxSeason(b,+m[2]):undefined}return D.items.find(i=>i.id===id)};
 /* 電影和劇場版：總集數沒填就當 1 集；已完成的看過集數也補 1 */
 function filmEps(i){if((i.kind==="電影"||i.fmt==="劇場版")&&!(+i.eps>0)){i.eps=1;if(i.status==="已完成"&&!(+i.ep>0))i.ep=1}}
-const save=()=>{try{D.items.forEach(i=>{if(isBox(i)){bxRec(i);bxRate(i)}else{filmEps(i);if(i.wx)s1Rec(i)}})}catch(e){}store.set(KEY,D)};
+let save=()=>{try{D.items.forEach(i=>{if(isBox(i)){bxRec(i);bxRate(i)}else{filmEps(i);if(i.wx)s1Rec(i)}})}catch(e){}store.set(KEY,D)};
 const KRED=o=>o[0]==="動畫"&&o[1]==="purple"&&!(store.get("kanei-apple-ui")||{}).kp?"red":o[1];
 const colorOf=(k,v)=>{let o=(P(k).o||[]).find(o=>o[0]===v);if(o&&k==="kind")o=[o[0],KRED(o)];return o&&COLORS.includes(o[1])?o[1]:"default"};
 const nextColor=p=>COLORS[1+(p.o.length%(COLORS.length-1))];
@@ -4833,6 +4854,123 @@ nfDraw=(base=>function(){const box=nfm.querySelector(".nfbox"),ph=NF?NF.phase:"p
 /* 正在比對或已經選好時，按到視窗外面不會關掉 */
 nfm.addEventListener("click",e=>{if(e.target===nfm&&NF&&NF.phase!=="pick")e.stopImmediatePropagation()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nfm.classList.contains("open")&&!POPS.length){e.preventDefault();e.stopImmediatePropagation();nfm.querySelector("[data-nfx]").click()}},true);
+/* ---------- 加入作品前的預覽：一部一張卡片，可以先修改，多部時左右滑動，按下打勾才加入 ---------- */
+const pvm=document.createElement("div");pvm.id="pvm";pvm.setAttribute("role","dialog");pvm.setAttribute("aria-modal","true");pvm.setAttribute("aria-labelledby","pvh1");document.body.appendChild(pvm);
+let PV=null;
+/* 建立草稿：跟真的加入走同一段程式，但不放進資料庫 */
+function pvDraft(g,x,k,f){const was=QA.bulk;QA.bulk=true;try{const it=g?qaMakeX(g,x,k):qaMake(f);D.items.splice(D.items.indexOf(it),1);filmEps(it);return it}finally{QA.bulk=was}}
+const pvE=(g,x,k,d,done)=>({g,x,k,d,done,on:true,cv:(x&&(x.big||g==="w"&&x.img))||"",img:x&&x.img||"",cu:0,sea:null,st:0});
+/* o：{upd:只更新系列和平台的現有作品, ip:系列, sch:開啟前的欄位選項, end:加入後要做的事} */
+function pvOpen(list,o={}){if(!list.length)return;closePops();$("#toast").classList.remove("on");
+ PV={list,i:0,upd:o.upd||[],ip:o.ip||"",end:o.end,sch:o.sch||JSON.stringify(D.schema),h:HIST.slice(),nip:new Set(),foc:document.activeElement};
+ if(QA&&QA.ipNew){PV.nip.add(QA.ipNew);QA.ipNew=null}
+ for(const e of list)e.o=JSON.stringify(e.d);const many=list.length>1;
+ pvm.className=many?"many":"";pvm.innerHTML=`<div class="pvh"><button class="nfb" data-pvx title="取消" aria-label="取消">${ico("close")}</button><div class="pvht"><h2 id="pvh1"></h2><span class="pvpos" aria-live="polite"></span></div><button class="nfb pri" data-pvok title="加入" aria-label="加入">${ico("check")}</button></div>
+ <div class="pvt" tabindex="-1">${list.map((e,i)=>`<article class="pvc" data-i="${i}"><div class="pvs"></div></article>`).join("")}</div>
+ ${many?`<button class="pvn l" data-pvgo="-1" title="上一部" aria-label="上一部">${ico("prev")}</button><button class="pvn r" data-pvgo="1" title="下一部" aria-label="下一部">${ico("next")}</button>`:""}`;
+ list.forEach((_,i)=>pvDraw(i));document.body.classList.add("pvo");qam.inert=true;pvm.offsetWidth;pvm.classList.add("open");pvT().scrollLeft=0;pvAt(0,true);
+ const nt=list.length===1&&!list[0].d.title&&pvm.querySelector(".ptitle");(nt||pvT()).focus({preventScroll:true})}
+const pvT=()=>pvm.querySelector(".pvt"),pvC=i=>pvm.querySelector(`.pvc[data-i="${i}"]`);
+const pvStep=()=>{const c=pvm.querySelectorAll(".pvc");return c.length>1?c[1].offsetLeft-c[0].offsetLeft:1};
+function pvGo(i,now){if(!PV)return;i=Math.max(0,Math.min(PV.list.length-1,i));pvT().scrollTo({left:i*pvStep(),behavior:now||noMotion()?"auto":"smooth"})}
+/* 捲到哪一張，就由那一張接手；前後的只露出邊緣 */
+function pvAt(i,first){if(!PV||!first&&i===PV.i)return;if(!first)closePops();PV.i=i;pvm.querySelectorAll(".pvc").forEach((c,k)=>{c.classList.toggle("on",k===i);c.inert=k!==i});
+ const l=pvm.querySelector(".pvn.l"),r=pvm.querySelector(".pvn.r");if(l){l.disabled=i===0;r.disabled=i===PV.list.length-1}
+ pvHead();for(const k of[i,i+1,i-1])if(PV.list[k])pvLoad(PV.list[k])}
+function pvHead(){const n=PV.list.filter(e=>e.on).length,m=PV.list.length;pvm.querySelector("#pvh1").textContent=m>1?`加入 ${n} 部作品`:"加入作品";
+ pvm.querySelector(".pvpos").textContent=[m>1?`${PV.i+1} / ${m}`:"",PV.upd.length?`另更新 ${PV.upd.length} 部現有作品`:""].filter(Boolean).join(" · ");pvm.querySelector("[data-pvok]").disabled=!n&&!PV.upd.length}
+const pvText=e=>{const x=e.x||{},s=(x.x&&x.x.overview)||(x.sh&&x.sh.summary)||"";return s?new DOMParser().parseFromString(s,"text/html").body.textContent.trim():""};
+function pvCard(e){const it=e.d,many=PV.list.length>1,hv=!e.dupOk&&qaHave([it.orig,it.title].filter(Boolean)),S=e.sea&&e.sea.length>1?e.sea:null,tx0=pvText(e);
+ const m=[it.kind,it.kind==="動畫"&&it.fmt!=="TVアニメ"&&it.fmt,yOf(it.release),it.region,S?S.length+" 季":it.eps>1?it.eps+" 集":""].filter(Boolean);
+ return`<div class="hero">${cover(e.cv,it).replace(/<input[^>]*>$/,"")}<div class="hbd"><textarea class="ptitle" rows="1" data-k="title" placeholder="名稱" aria-label="名稱">${esc(it.title)}</textarea><input class="pin hor" data-k="orig"${isJa(it.orig||"")?' lang="ja"':""} value="${esc(it.orig||"")}" placeholder="原文名稱" aria-label="原文名稱">
+ <div class="hinfo"><p class="hmeta">${m.map(tx).join(" · ")}</p><div class="hact">${many?`<button class="big pvsel${e.on?"":" off"}" data-pvon aria-pressed="${e.on}">${e.on?ico("check"):""}<span>${e.on?"已選取":"未選取"}</span></button>`:`<button class="big" data-pvok>${ico("plus")}<span>加入</span></button>`}<button class="big sec" data-pk="status">${it.status?stag(it.status):tx("狀態")}${ico("updn")}</button></div></div>${rate(it)}</div></div>
+ ${hv?`<p class="pvhv"><span class="wm">${ico("warn")}</span><span>資料庫已有「${tx(hv.title||hv.orig)}」，編號 ${pad(hv.no)}</span></p>`:""}
+ ${tx0?`<p class="pvtx${e.more?" all":""}" data-pvtx>${tx(tx0)}</p>`:""}
+ ${S?`${gh("各季")}<div class="card">${S.map(s=>`<div class="fr"><span>第 ${s.n} 季</span><span class="fv">${tx([yOf(s.release),s.eps?s.eps+" 集":""].filter(Boolean).join(" · ")||"—")}</span></div>`).join("")}</div><p class="gf">每一季會成為獨立的作品，並收進同名的系列。</p>`:""}
+ ${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>
+ ${gh("資訊")}<div class="card">${ORDER.filter(k=>P(k)&&!["title","no","orig","rating","status","note","ep"].includes(k)&&!(k==="fmt"&&noFmt(it))&&!(k==="eps"&&S)).map(k=>pvRow(it,k)).join("")}</div>`}
+/* 日期列也做成按鈕，和其他列一樣點開 */
+const pvRow=(it,k)=>P(k).t==="date"?`<button class="fr" data-pd="${k}"><span>${tx(pn(k))}</span><span class="fv">${tx(it[k]?ddisp(it[k]):"無")}</span>${ico("updn")}</button>`:frow(it,k).replace(/ data-hk="/,' data-pk="').replace(/\b(wrow|wn)\b/g,"");
+function pvDraw(i){const e=PV&&PV.list[i],c=pvC(i);if(!e||!c)return;const s=c.firstElementChild,y=s.scrollTop,a=document.activeElement,fk=a&&s.contains(a)&&(a.dataset.k?`[data-k="${a.dataset.k}"]`:a.dataset.pk?`[data-pk="${a.dataset.pk}"]`:a.dataset.pd?`[data-pd="${a.dataset.pd}"]`:a.hasAttribute("data-pvon")?"[data-pvon]":""),sel=fk&&a.selectionStart!=null&&a.type!=="number"?[a.selectionStart,a.selectionEnd]:null;
+ s.innerHTML=pvCard(e);c.classList.toggle("no",!e.on);c.setAttribute("aria-label",e.d.title||t("untitled"));fit(s.querySelector(".ptitle"));s.scrollTop=y;
+ const im=s.querySelector(".hcv img");if(im)im.onerror=()=>{if(e.cv===e.img||!e.img||e.cu)im.remove();else im.src=e.img};
+ if(fk){const f=s.querySelector(fk);if(f){f.focus({preventScroll:true});if(sel)try{f.setSelectionRange(...sel)}catch(_){}}}}
+/* 正在按住或用輸入法組字時先不重畫，等放開再補 */
+let pvHold=0;const pvRe=e=>{if(!PV||!PV.list.includes(e))return;if(pvHold)return void setTimeout(()=>pvRe(e),120);pvDraw(PV.list.indexOf(e))};
+pvm.addEventListener("compositionstart",()=>{pvHold=1});pvm.addEventListener("compositionend",()=>{pvHold=0});pvm.addEventListener("pointerdown",()=>{pvHold=1},true);for(const k of["pointerup","pointercancel"])addEventListener(k,()=>{setTimeout(()=>{pvHold=0},30)},true);
+/* 看到這張時才去查各季和封面 */
+async function pvLoad(e){if(e.st)return;e.st=1;try{
+ if(e.g==="t"){const id=e.x.sh.id,ss=(await cvJSON(`https://api.tvmaze.com/shows/${id}/seasons`)||[]).filter(s=>s.number>0&&(s.episodeOrder>0||s.premiereDate)).sort((a,b)=>a.number-b.number);e.sea=ss.map(s=>({n:s.number,eps:s.episodeOrder||0,release:s.premiereDate||""}))}
+ else if(e.g==="m"){if(!e.x.mv){const d=await tm(`/tv/${e.x.x.id}`,e.x.x.original_language?{language:e.x.x.original_language}:{});e.sea=((d&&d.seasons)||[]).filter(z=>z.season_number>0&&z.episode_count>0).sort((a,b)=>a.season_number-b.season_number).map(z=>({n:z.season_number,eps:z.episode_count,release:z.air_date||""}));
+   const pl=((d&&d.networks)||[]).map(z=>z.name).filter(z=>qaOpt("platforms",z));if(pl.length&&!e.d.platforms.length)pvAuto(e,"platforms",pl)}
+  if(!e.cu){const u=await cvAuto(e.d,async()=>e.x.big);if(u&&!e.cu)e.cv=u}}
+ if(e.sea&&e.sea.length===1&&e.sea[0].eps>0&&!(+e.d.eps>0)){pvAuto(e,"eps",e.sea[0].eps);if(e.d.status==="已完成")pvAuto(e,"ep",e.sea[0].eps)}}catch(_){}
+ pvRe(e)}
+/* 自動查到的值也算原始值，不算使用者改的 */
+function pvAuto(e,k,v){const o=JSON.parse(e.o);e.d[k]=v;o[k]=v;e.o=JSON.stringify(o)}
+const pvEd=e=>{const o=JSON.parse(e.o);return Object.keys(e.d).filter(k=>JSON.stringify(e.d[k])!==JSON.stringify(o[k]))};
+function pvShut(){const f=PV&&PV.foc;PV=null;closePops("cancel");document.body.classList.remove("pvo");qam.inert=false;pvm.classList.remove("open");setTimeout(()=>{if(!PV)pvm.innerHTML=""},260);if(f&&f.isConnected&&f.focus)f.focus({preventScroll:true})}
+async function pvCancel(){if(!PV)return;const p=PV;closePops("cancel");if(p.list.some(e=>e.cu||pvEd(e).length)&&!await ask("放棄預覽中的修改？","這些作品不會加入。","放棄",true))return;if(PV!==p)return;
+ D.schema=JSON.parse(p.sch);HIST.splice(0,HIST.length,...p.h);pvShut();save();render();if(QA)qaRes()}
+/* 加入：全部算一次復原，封面和各季在背景補 */
+async function pvAdd(){if(!PV)return;closePops("enter");const p=PV,on=p.list.filter(e=>e.on);if(!on.length&&!p.upd.length)return;
+ const bad=on.find(e=>!String(e.d.title||"").trim());if(bad){if(String(bad.d.orig||"").trim())bad.d.title=bad.d.orig.trim();else{const i=p.list.indexOf(bad);pvGo(i);pvAt(i);const x=pvC(i).querySelector(".ptitle");x.classList.add("wt");x.focus({preventScroll:true});return toast("請輸入名稱")}}
+ const sc=D.schema;D.schema=JSON.parse(p.sch);HIST.splice(0,HIST.length,...p.h);snap();D.schema=sc;
+ for(const h of p.upd)qaTag(h.it,p.ip),h.done(h.it.id);
+ let no=Math.max(0,...D.items.map(i=>i.no||0));for(const e of on){e.ed=pvEd(e);e.d.no=++no;D.items.push(e.d);e.done&&e.done(e.d.id)}
+ /* 預覽中新增、最後沒有作品用到的系列不留 */
+ const old=new Set(JSON.parse(p.sch).series.o.map(o=>o[0])),used=new Set(D.items.flatMap(i=>i.series||[]));P("series").o=P("series").o.filter(o=>old.has(o[0])||used.has(o[0]));
+ pvShut();p.end&&p.end();save();render();if(QA)qaRes();toast(on.length===1&&!p.upd.length?t("qaDone",on[0].d.title):t("qaBulkDone",on.length,p.upd.length),true);
+ for(const n of p.nip)if(P("series").o.some(o=>o[0]===n))ipAfterNew(n);
+ await qaPool(on.map(e=>()=>pvBg(e)));render();if(QA)qaRes()}
+async function pvBg(e){const id=e.d.id,keep={};for(const k of e.ed)keep[k]=JSON.parse(JSON.stringify(e.d[k]));if(e.g)await qaBg(e.g,e.x,id);const ids=(QGRP.get(id)||[id]).filter(find),many=ids.length>1;if(!ids.length)return;
+ for(const k of many?["kind","fmt","region","credits","platforms"]:Object.keys(keep))if(k in keep)for(const i of ids)find(i)[k]=JSON.parse(JSON.stringify(keep[k]));if(many&&keep.release!=null)find(ids[0]).release=keep.release;save();
+ if(e.cu===2)for(const i of ids)delCover(i);
+ else if(e.cv&&(e.cu===1||e.g==="m"&&!many)){await cvSave(ids[0],e.cv);const s=many&&(find(ids[0]).series||[]).find(n=>rtype(n)!=="person");if(s)await cvSave("ip:"+s,e.cv)}}
+
+/* 各種加入方式都先到預覽 */
+const pvGet=key=>{const[g,i,k]=key.split(":"),x=QA.res&&(QA.res[{a:"al",t:"tv",w:"wk",m:"tm"}[g]]||[])[+i];return x&&pvE(g,x,k,pvDraft(g,x,k),id=>{if(QA)QA.added[g+i]=id,QA.sel.delete(g+":"+i)})};
+qaAdd=function(key){const e=pvGet(key);if(e)pvOpen([e])};
+qaAddSel=function(){pvOpen([...QA.sel].filter(k=>!QA.added[k.replace(":","")]).map(pvGet).filter(Boolean))};
+/* 清單和系列：已經在資料庫的不出現在卡片裡，只更新系列和平台 */
+function pvMany(rows){const sch=JSON.stringify(D.schema),ip=qaIpUse(),sv=[QA.rt,QA.dt],list=[],upd=[];QA.rt=null;QA.dt="";
+ for(const r of rows){if(r.have){upd.push({it:r.have,done:r.done});continue}const d=pvDraft(r.g,r.x,r.k,r.f);qaTag(d,ip);if(r.ex)qaRowEx(d,...r.ex);list.push(pvE(r.g,r.x,r.k,d,r.done))}
+ [QA.rt,QA.dt]=sv;const o={upd,ip,sch,end:()=>{if(QA)qaSetDraw()}};if(list.length)return pvOpen(list,o);
+ D.schema=JSON.parse(sch);snap();const n=qaIpUse();for(const h of upd)qaTag(h.it,n),h.done(h.it.id);save();render();qaSetDraw();qaRes();toast(t("qaBulkDone",0,upd.length),true);qaIpAfter()}
+lsAdd=function(){const todo=QA.ls.rows.filter(r=>r.on&&!r.added&&!r.busy);if(todo.length)pvMany(todo.map(r=>{const c=r.cands[r.pick];return{have:r.have,g:c&&c.g,x:c&&c.x,k:r.kind,f:{title:r.q,kind:r.kind,fmt:r.kind==="動畫"?"TVアニメ":""},ex:[r.rt,r.dt],done:id=>{r.added=id}}}))};
+ixAdd=function(){const X=QA.ix,todo=[...X.sel].sort((a,b)=>a-b).filter(i=>!X.done.has(i));if(todo.length)pvMany(todo.map(i=>({have:X.have[i],g:X.works[i].g,x:X.works[i].x,k:null,done:id=>X.done.set(i,id)})))};
+qam.addEventListener("click",e=>{const w=e.target.closest("[data-qaraw]"),b=e.target.closest("[data-qablank]");if(!QA||!w&&!b)return;e.stopImmediatePropagation();const k=w?w.dataset.qaraw:"動畫",d=pvDraft(null,null,null,{title:w?QA.q.trim():"",kind:k,fmt:k==="動畫"?"TVアニメ":""});
+ if(b)for(const f of V().filters){const p=P(f.k);if(OPTT.includes(p.t)&&f.v&&f.v.length===1&&f.v[0])d[f.k]=p.t==="multi"||p.t==="relation"?[f.v[0]]:f.v[0]}
+ pvOpen([pvE(null,null,null,d)],{end:()=>qaClose()})},true);
+
+/* 選項、日期用的是編輯頁的選單，改完重畫這張卡片 */
+save=(base=>function(){const r=base.apply(this,arguments),p=PV;if(p&&!p.q){p.q=1;setTimeout(()=>{p.q=0;if(PV===p){const e=p.list[p.i];pvDraw(p.i);pvHead();if(e.d.status==="已完成"&&+e.d.eps>0)e.d.ep=+e.d.eps}},0)}return r})(save);
+ipAfterNew=(base=>function(n){if(PV&&n){PV.nip.add(n);return}return base.apply(this,arguments)})(ipAfterNew);
+pvm.addEventListener("input",ev=>{const x=ev.target,k=x.dataset.k,e=PV&&PV.list[PV.i];if(!e||!k)return;const num=x.type==="number";let v=num?x.value===""?null:Math.max(0,+x.value||0):x.value;if(k==="title"){v=v.replace(/\n/g," ");fit(x);x.classList.remove("wt")}
+ if(k==="rating"){if(v!=null)v=Math.min(5,Math.round(v*10)/10);const s=x.parentElement.querySelector(".stars .on");if(s)s.style.clipPath=`inset(0 ${(100-(v||0)*20).toFixed(1)}% 0 0)`}e.d[k]=v;if(k==="eps"&&e.d.status==="已完成")e.d.ep=v});
+pvm.addEventListener("change",ev=>{const x=ev.target,e=PV&&PV.list[PV.i];if(!e||!x.dataset.k)return;if(x.dataset.k==="rating"&&e.d.rating!=null)x.value=e.d.rating.toFixed(1);if(/title|orig|eps/.test(x.dataset.k)&&!ev.isTrusted)pvDraw(PV.i)});
+pvm.addEventListener("click",async ev=>{const x=ev.target;if(!PV)return;if(x.closest("[data-pvx]"))return pvCancel();if(x.closest("[data-pvok]"))return pvAdd();const g=x.closest("[data-pvgo]");if(g)return pvGo(PV.i+ +g.dataset.pvgo);
+ const e=PV.list[PV.i],c=x.closest(".pvc.on");if(!c){if(x.closest(".pvt")&&PV.list.length>1){const r=pvC(PV.i).getBoundingClientRect();if(ev.clientX<r.left)pvGo(PV.i-1);else if(ev.clientX>r.right)pvGo(PV.i+1)}return}
+ if(x.closest("[data-pvon]")){e.on=!e.on;pvDraw(PV.i);return pvHead()}
+ if(x.closest("[data-pvtx]")){e.more=!e.more;return x.closest("[data-pvtx]").classList.toggle("all",e.more)}
+ const pk=x.closest("[data-pk]");if(pk)return openPicker(pk,[e.d],pk.dataset.pk);const pd=x.closest("[data-pd]");if(pd)return openDateEd(pd,e.d,pd.dataset.pd);
+ const cm=x.closest("[data-cvm]");if(!cm)return;const a=await menu(cm,[["file","選擇圖片…","","cvs"],["find","尋找封面…","","search"],...(e.cv?[["rm","移除封面","danger","cvdel"]]:[])],230);if(!a||!PV)return;
+ const put=(u,n)=>{e.cv=u;e.cu=n;pvRe(e)};if(a==="rm")return put("",2);if(a==="file"){const f=await pickFile("image/*");if(f)put(URL.createObjectURL(f),1);return}
+ const an=pvC(PV.i).querySelector("[data-cvm]"),el=mkPop(`<div class="cvp"><p class="meta cvpm">${tx(t("cvLooking"))}</p></div>`,520);place(el,an.getBoundingClientRect(),false,an);let l=[];try{l=await cvCands(e.d)}catch(_){}if(!el.isConnected)return;const box=el.querySelector(".cvp");
+ if(!l.length){box.innerHTML=`<p class="meta cvpm">${tx(t("cvNoCand"))}</p>`;return}
+ box.innerHTML=`<p class="meta cvpm">${tx(t("cvPickHint"))}</p><div class="cvpg">${l.map((o,i)=>`<button class="cvpi" data-cvp="${i}" title="${esc(o.lab)}"><img src="${esc(o.src)}" alt="" loading="lazy"><span class="meta">${tx(o.lab)}</span></button>`).join("")}</div>`;place(el,an.getBoundingClientRect(),false,an);
+ el.addEventListener("click",z=>{const b=z.target.closest("[data-cvp]");if(b){closePops();put(l[+b.dataset.cvp].src,1)}})});
+/* 星等：點一下半顆，拖移 0.1 */
+{let d=null;const val=(el,x,fine)=>{const r=el.getBoundingClientRect(),v=Math.max(0,Math.min(5,(x-r.left)/r.width*5));return fine?Math.round(v*10)/10:Math.max(.5,Math.ceil(v*2)/2)},put=(el,v)=>{const e=PV&&PV.list[PV.i];if(!e)return;e.d.rating=v;el.querySelector(".on").style.clipPath=`inset(0 ${(100-v*20).toFixed(1)}% 0 0)`;el.setAttribute("aria-valuenow",v);el.parentElement.querySelector(".hrate").value=v.toFixed(1)};
+ pvm.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-stars]");if(!el||e.button)return;d={el,x:e.clientX,id:e.pointerId};el.setPointerCapture(e.pointerId)});
+ pvm.addEventListener("pointermove",e=>{if(!d||e.pointerId!==d.id||!d.m&&Math.abs(e.clientX-d.x)<5)return;d.m=true;put(d.el,val(d.el,e.clientX,true))});
+ pvm.addEventListener("pointerup",e=>{if(!d||e.pointerId!==d.id)return;put(d.el,val(d.el,e.clientX,d.m));d=null});pvm.addEventListener("pointercancel",()=>{d=null});
+ pvm.addEventListener("keydown",e=>{const el=e.target.closest("[data-stars]");if(!el||!/^Arrow/.test(e.key))return;e.preventDefault();e.stopPropagation();put(el,Math.max(0,Math.min(5,Math.round(((+el.getAttribute("aria-valuenow")||0)+(/Right|Up/.test(e.key)?.1:-.1))*10)/10)))})}
+pvm.addEventListener("scroll",e=>{if(PV&&e.target===pvT())pvAt(Math.max(0,Math.min(PV.list.length-1,Math.round(e.target.scrollLeft/pvStep()))))},{passive:true,capture:true});
+addEventListener("resize",()=>{if(PV)pvGo(PV.i,true)});
+document.addEventListener("keydown",e=>{if(!PV||ALR||IPC||POPS.length)return;const ty=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName),m=e.metaKey||e.ctrlKey,s=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ if(e.key==="Escape"){s();return pvCancel()}if(m&&e.key==="Enter"){s();return pvAdd()}if(e.key==="Enter"&&e.target.matches(".ptitle,.pin")){s();return e.target.blur()}
+ if(ty)return;if(m&&e.key.toLowerCase()==="z"||e.key==="/")return s();if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest("[data-stars]")){s();pvGo(PV.i+(e.key==="ArrowLeft"?-1:1))}},true);
 
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

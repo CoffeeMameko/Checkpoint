@@ -1570,6 +1570,23 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 
 /* 資料庫裡的「獨」 */
 .acm .nxi,.lrx .nxi,.nwx .nxi,.tbl .nxi{width:17px;height:17px;margin:-3px 0}.acm .tg{min-width:0}.lrx .nxi{margin-left:6px;vertical-align:-1px}.nwx .nxi{margin-left:5px;vertical-align:-1px;color:#D9836A}.tbl .nxi{margin-left:-4px;vertical-align:-1px}
+
+/* 載入示範、移除示範：同一套墨色樣式，淺色是黑、深色是白；同一排的其他按鈕退成灰色 */
+:root{--dmk:light-dark(#111113,#F5F5F7);--dmt:light-dark(#fff,#111113)}
+.ob .lb.pri:not([data-dml]){background:var(--ctl);color:var(--ink);box-shadow:none}.ob .lb.pri:not([data-dml]) .c{color:inherit}
+.ob .lb[data-dml],.dmx{background:var(--dmk);color:var(--dmt);font-weight:600;border:0;box-shadow:none;transition:opacity .18s,transform .18s}
+.dmx{min-height:30px;padding:0 14px;border-radius:15px}
+#lsub .dmx .c,.ob .lb[data-dml] .c{color:inherit;font-weight:inherit;font-size:inherit;letter-spacing:inherit}
+@media(hover:hover){.ob .lb[data-dml]:hover,.dmx:hover{opacity:.86}}
+.ob .lb[data-dml]:active,.dmx:active{opacity:.75;transform:scale(.97)}
+.dmg{position:fixed;inset:0;z-index:60;pointer-events:none;color:var(--dmt);font-weight:600;white-space:nowrap}.dmg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.dmg path{fill:var(--dmk);stroke:light-dark(rgba(255,255,255,.85),#fff);stroke-width:1.2;filter:drop-shadow(0 6px 14px rgba(0,0,0,.16))}.dmg span{position:absolute;translate:-50% -50%}.dmg span .c{color:inherit;position:static;translate:none}.dmfly .dmx{visibility:hidden}
+/* 預覽卡片的人物 */
+.ppl{display:flex;flex-wrap:wrap;gap:8px}.ppc{display:flex;align-items:center;gap:9px;min-height:44px;max-width:100%;padding:5px 12px 5px 6px;border:0;border-radius:22px;background:var(--cell);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:opacity .2s}
+.ppi{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--ctl);color:var(--mute)}.ppi img{width:100%;height:100%;object-fit:cover}.ppi svg{width:19px;height:19px}
+.ppc span{min-width:0}.ppc b{display:block;font-size:.9375rem;font-weight:500;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppc small{display:block;font-size:.75rem;line-height:1.3;color:var(--mute)}
+.ppc em{flex:none;width:16px;height:16px;margin-left:2px;color:var(--mute);transition:transform .28s cubic-bezier(.3,1.3,.5,1)}.ppc em svg{width:100%;height:100%;display:block}.ppc.off{opacity:.5}.ppc.off b{text-decoration:line-through;text-decoration-thickness:1px}.ppc.off em{transform:rotate(45deg)}
+.ppw{margin:0 4px;font-size:.875rem;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.ppc,.ppc em{transition:none}}
 </style>
 
 </head>
@@ -1645,7 +1662,7 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
  </ul>
  <h4>關聯</h4>
  <p>關聯會將有共同點的作品放在一起。一部作品可以有多個關聯。</p>
-  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家。</li><li><b>工作室</b>：製作動畫的公司。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>從網路取得的導演、作者和工作室會自動加入。「整理主創」會列出舊資料中的主創，確認後加入關聯。</li></ul>
+  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家。</li><li><b>工作室</b>：製作動畫的公司。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，會自動搜尋人物並列在預覽中：動畫是作者，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇人物來排除。動畫的工作室也會自動加入。「整理主創」會列出舊資料中的主創，確認後加入關聯。</li></ul>
  <ul>
   <li>檢視同一系列或人物的作品，依劇情定位和形式分區。播放按鈕會標示下一集為已看。</li>
   <li>選擇「編輯」可以更改名稱、類型、說明和作品。</li>
@@ -4994,8 +5011,11 @@ function pvOpen(list,o={}){if(!list.length)return;closePops();$("#toast").classL
  pvm.className=many?"many":"";pvm.innerHTML=`<div class="pvh"><button class="nfb" data-pvx title="取消" aria-label="取消">${ico("close")}</button><div class="pvht"><h2 id="pvh1"></h2><span class="pvpos" aria-live="polite"></span></div><button class="nfb pri" data-pvok title="加入" aria-label="加入">${ico("check")}</button></div>
  <div class="pvt" tabindex="-1">${list.map((e,i)=>`<article class="pvc" data-i="${i}"><div class="pvs"></div></article>`).join("")}</div>
  ${many?`<button class="pvn l" data-pvgo="-1" title="上一部" aria-label="上一部">${ico("prev")}</button><button class="pvn r" data-pvgo="1" title="下一部" aria-label="下一部">${ico("next")}</button>`:""}`;
- list.forEach((_,i)=>pvDraw(i));document.body.classList.add("pvo");qam.inert=true;pvm.offsetWidth;pvm.classList.add("open");pvT().scrollLeft=0;pvAt(0,true);qaPool(list.map(e=>()=>PV&&PV.list===list?pvSea(e):null),3);
+ list.forEach((_,i)=>pvDraw(i));document.body.classList.add("pvo");pvIn(true);pvm.offsetWidth;pvm.classList.add("open");pvT().scrollLeft=0;pvAt(0,true);qaPool(list.map(e=>()=>PV&&PV.list===list?pvSea(e):null),3);
  const nt=list.length===1&&!list[0].d.title&&pvm.querySelector(".ptitle");(nt||pvT()).focus({preventScroll:true})}
+/* Chrome 會讓播過動畫的元素記住舊的 inert，關閉預覽後按不到；切換時結束動畫，並改一下樣式讓它重算 */
+const pvNudge=()=>{const l=[...qam.querySelectorAll(".qabody,.qabody>*")];for(const e of l)e.style.setProperty("--pvi","1");void qam.offsetWidth;for(const e of l)e.style.removeProperty("--pvi")};
+function pvIn(v){for(const a of qam.getAnimations({subtree:true}))if(a.id==="uni")a.finish();qam.inert=v;pvNudge();if(!v)setTimeout(pvNudge,420)}
 const pvT=()=>pvm.querySelector(".pvt"),pvC=i=>pvm.querySelector(`.pvc[data-i="${i}"]`);
 const pvStep=()=>{const c=pvm.querySelectorAll(".pvc");return c.length>1?c[1].offsetLeft-c[0].offsetLeft:1};
 function pvGo(i,now){if(!PV)return;i=Math.max(0,Math.min(PV.list.length-1,i));PV.to=i;clearTimeout(PV.tt);
@@ -5009,7 +5029,7 @@ function pvAt(i,first){if(!PV||!first&&i===PV.i)return;if(!first)closePops();PV.
  pvHead();for(const k of[i,i+1,i-1])if(PV.list[k])pvLoad(PV.list[k])}
 /* 有各季時算選取的季數，沒有就算一部 */
 const pvS=e=>e.sea&&e.sea.length>1?e.sea:null,pvN=e=>!e.on?0:pvS(e)?pvS(e).filter(s=>s.on).length:1;
-function pvHead(){const m=PV.list.length,n=PV.list.reduce((a,e)=>a+pvN(e),0);pvm.querySelector("#pvh1").textContent=PV.busy?"正在取得各季資料⋯":m>1||n>1?`加入 ${n} 部作品`:"加入作品";
+function pvHead(){const m=PV.list.length,n=PV.list.reduce((a,e)=>a+pvN(e),0);pvm.querySelector("#pvh1").textContent=PV.busy?"正在取得資料⋯":m>1||n>1?`加入 ${n} 部作品`:"加入作品";
  pvm.querySelector(".pvpos").textContent=[m>1?`${PV.i+1} / ${m}`:"",PV.upd.length?`另更新 ${PV.upd.length} 部現有作品`:""].filter(Boolean).join(" · ");pvm.querySelector("[data-pvok]").disabled=PV.busy||!n&&!PV.upd.length;const b=pvC(PV.i)&&pvC(PV.i).querySelector(".hact [data-pvok]");if(b)b.disabled=PV.busy||!n}
 const pvText=e=>{const x=e.x||{},s=(x.x&&x.x.overview)||(x.sh&&x.sh.summary)||"";return s?new DOMParser().parseFromString(s,"text/html").body.textContent.trim():""};
 function pvCard(e){const it=e.d,many=PV.list.length>1,S=pvS(e),hv=!(S&&S.some(s=>s.have))&&(QA&&QA.ctx?D.items.find(i=>moEq(i,{title:it.title,f:it})):qaHave([it.orig,it.title].filter(Boolean))),st=S?S.every(s=>s.d.status===S[0].d.status)?S[0].d.status:"":it.status,tx0=pvText(e);
@@ -5019,6 +5039,7 @@ function pvCard(e){const it=e.d,many=PV.list.length>1,S=pvS(e),hv=!(S&&S.some(s=
  ${hv?`<p class="pvhv"><span class="wm">${ico("warn")}</span><span>資料庫已有「${tx(hv.title||hv.orig)}」，編號 ${pad(hv.no)}</span></p>`:""}
  ${tx0?`<p class="pvtx${e.more?" all":""}" data-pvtx>${tx(tx0)}</p>`:""}
  ${S?`<h3 class="gh pvsh">${tx("各季")}<button data-psall>${S.every(s=>s.on)?"取消全選":"全選"}</button></h3><div class="card">${S.map((s,i)=>`<div class="fr pvsr${s.on?"":" off"}"><button class="pvck" data-psn="${i}" aria-pressed="${s.on}" aria-label="加入第 ${s.n} 季">${s.on?ico("check"):""}</button><span class="pvsl"><b>第 ${s.n} 季</b><small>${tx([s.have?"已在資料庫":"",yOf(s.release),s.eps?s.eps+" 集":""].filter(Boolean).join(" · ")||"—")}</small></span><input class="pvra" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-psr="${i}" value="${s.d.rating!=null?s.d.rating.toFixed(1):""}" placeholder="評分" aria-label="第 ${s.n} 季評分"${s.on?"":" disabled"}><button class="pvst" data-pst="${i}" aria-label="第 ${s.n} 季狀態"${s.on?"":" disabled"}>${stag(s.d.status)}${ico("updn")}</button></div>`).join("")}</div><p class="gf">選取的每一季會加入成獨立的作品，並收進同名的系列。</p>`:`${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>`}
+ ${ppHtml(e)}
  ${gh("資訊")}<div class="card">${ORDER.filter(k=>P(k)&&!["title","no","orig","rating","status","note","ep","credits"].includes(k)&&!(k==="fmt"&&noFmt(it))&&!(S&&["eps","start","end","release"].includes(k))).map(k=>pvRow(it,k)).join("")}</div>`}
 /* 日期列也做成按鈕，和其他列一樣點開 */
 const pvRow=(it,k)=>P(k).t==="date"?`<button class="fr" data-pd="${k}"><span>${tx(pn(k))}</span><span class="fv">${tx(it[k]?ddisp(it[k]):"無")}</span>${ico("updn")}</button>`:frow(it,k).replace(/ data-hk="/,' data-pk="').replace(/\b(wrow|wn)\b/g,"");
@@ -5045,17 +5066,17 @@ async function pvLoad(e){if(e.st)return;e.st=1;await pvSea(e);if(e.g==="m"&&!e.c
 /* 自動查到的值也算原始值，不算使用者改的 */
 function pvAuto(e,k,v){const o=JSON.parse(e.o);e.d[k]=v;o[k]=v;e.o=JSON.stringify(o)}
 const pvEd=e=>{const o=JSON.parse(e.o);return Object.keys(e.d).filter(k=>JSON.stringify(e.d[k])!==JSON.stringify(o[k]))};
-function pvShut(){const f=PV&&PV.foc;PV=null;closePops("cancel");document.body.classList.remove("pvo");qam.inert=false;pvm.classList.remove("open");setTimeout(()=>{if(!PV)pvm.innerHTML=""},260);if(f&&f.isConnected&&f.focus)f.focus({preventScroll:true})}
+function pvShut(){const f=PV&&PV.foc;PV=null;closePops("cancel");document.body.classList.remove("pvo");pvIn(false);pvm.classList.remove("open");setTimeout(()=>{if(!PV)pvm.innerHTML=""},260);if(f&&f.isConnected&&f.focus)f.focus({preventScroll:true})}
 async function pvCancel(){if(!PV)return;const p=PV;closePops("cancel");if(p.list.some(e=>e.cu||pvEd(e).length||e.so&&e.so!==pvSk(e.sea))&&!await ask("放棄預覽中的修改？","這些作品不會加入。","放棄",true))return;if(PV!==p)return;
  D.schema=JSON.parse(p.sch);HIST.splice(0,HIST.length,...p.h);pvShut();save();render();if(QA)qaRes()}
 /* 加入：全部算一次復原，封面和各季在背景補 */
 async function pvAdd(){if(!PV)return;closePops("enter");const p=PV;if(p.busy)return;
- const lag=p.list.filter(e=>e.on&&!e.sd);if(lag.some(e=>e.g==='t'||e.g==='m')){p.busy=true;pvHead();await Promise.race([qaPool(lag.map(e=>()=>pvSea(e))),new Promise(r=>setTimeout(r,8000))]);if(PV!==p)return;p.busy=false;pvHead()}
+ const lag=p.list.filter(e=>e.on&&(!e.sd&&(e.g==='t'||e.g==='m')||e.pp&&!e.pl));if(lag.length){p.busy=true;pvHead();await Promise.race([qaPool(lag.map(e=>()=>Promise.all([pvSea(e),Promise.race([e.pp,new Promise(r=>setTimeout(r,4000))])]))),new Promise(r=>setTimeout(r,8000))]);if(PV!==p)return;p.busy=false;pvHead()}
  const on=p.list.filter(e=>pvN(e)>0);if(!on.length&&!p.upd.length)return;
  const bad=on.find(e=>!String(e.d.title||"").trim());if(bad){if(String(bad.d.orig||"").trim())bad.d.title=bad.d.orig.trim();else{const i=p.list.indexOf(bad);pvGo(i);pvAt(i);const x=pvC(i).querySelector(".ptitle");x.classList.add("wt");x.focus({preventScroll:true});return toast("請輸入名稱")}}
  const sc=D.schema;D.schema=JSON.parse(p.sch);HIST.splice(0,HIST.length,...p.h);snap();D.schema=sc;
  for(const h of p.upd)qaTag(h.it,p.ip),h.done(h.it.id);
- let no=Math.max(0,...D.items.map(i=>i.no||0));let made=0;for(const e of on){e.ed=pvEd(e);if(pvS(e)){const l=pvSplit(e,no);no+=l.length;made+=l.length}else{e.d.no=++no;D.items.push(e.d);made++}e.done&&e.done(e.d.id)}
+ let no=Math.max(0,...D.items.map(i=>i.no||0));let made=0;for(const e of on){ppPut(e);e.ed=pvEd(e);if(pvS(e)){const l=pvSplit(e,no);no+=l.length;made+=l.length}else{e.d.no=++no;D.items.push(e.d);made++}e.done&&e.done(e.d.id)}
  /* 預覽中新增、最後沒有作品用到的系列不留 */
  const old=new Set(JSON.parse(p.sch).series.o.map(o=>o[0])),used=new Set(D.items.flatMap(i=>i.series||[]));P("series").o=P("series").o.filter(o=>old.has(o[0])||used.has(o[0]));
  pvShut();p.end&&p.end();save();render();if(QA)qaRes();toast(on.length===1&&!p.upd.length?pvS(on[0])?`已加入「${on[0].nm}」的 ${made} 季`:t("qaDone",on[0].d.title):t("qaBulkDone",made,p.upd.length),true);
@@ -5299,7 +5320,7 @@ save=(base=>function(){base();tidySoon()})(save);
 document.addEventListener("click",tidySoon,true);document.addEventListener("keyup",e=>{if(e.key==="Escape"||e.key==="Enter")tidySoon()},true);tidySoon();
 /* ---------- 標示人物：查已存人物的作品，列出資料庫裡還沒標示的，勾選後一次加上 ---------- */
 let TG=null;
-const TGJ={Director:"導演","Series Director":"導演",Writer:"編劇",Screenplay:"編劇",Story:"編劇","Original Story":"原作",Author:"原作",Creator:"原創",Producer:"製作","Executive Producer":"製作","Original Music Composer":"配樂","Director of Photography":"攝影",Editor:"剪輯"},TGV={亞:"亜",惠:"恵",澤:"沢",瀧:"滝",濱:"浜",廣:"広",齋:"斎",邊:"辺",渡邉:"渡辺",櫻:"桜",國:"国",眞:"真",聰:"聡",實:"実",圓:"円",龍:"竜"};
+const TGJ={Director:"導演","Series Director":"導演",Writer:"編劇",Screenplay:"編劇",Story:"編劇","Original Story":"原作",Author:"原作",Creator:"原創",Producer:"製作","Executive Producer":"製作","Original Music Composer":"配樂","Director of Photography":"攝影",Editor:"剪輯"},TGV={亞:"亜",惠:"恵",澤:"沢",瀧:"滝",濱:"浜",廣:"広",齋:"斎",邊:"辺",渡邉:"渡辺",櫻:"桜",國:"国",眞:"真",聰:"聡",實:"実",圓:"円",龍:"竜",寬:"寛",﨑:"崎",髙:"高",黑:"黒",藏:"蔵",榮:"栄",壽:"寿",增:"増",德:"徳",彌:"弥",關:"関",戶:"戸",條:"条",橫:"横",來:"来",豐:"豊",鐵:"鉄",靜:"静",學:"学",淺:"浅",繪:"絵",淸:"清",吳:"呉",遙:"遥",瀨:"瀬",賴:"頼",壯:"壮",會:"会",將:"将",邉:"辺"};
 const tgN=s=>[...ipNorm(s)].map(c=>TGV[c]||c).join(""),tgPeople=()=>P("series").o.filter(o=>o[1]==="person"&&ipOf(o[0]).length).map(o=>o[0]);
 const tgm=document.createElement("div");tgm.className="modal";tgm.id="tgm";tgm.setAttribute("role","dialog");tgm.setAttribute("aria-labelledby","tgt");tgm.innerHTML='<div class="mbox nfbox"></div>';document.body.appendChild(tgm);
 const tgFilm=x=>x.f.kind==="電影"||x.f.fmt==="劇場版",tgSea=(i,x)=>!tgFilm(x)&&/\sS\d+$/i.test(i.title)&&[moBase(i.title),moBase(i.orig)].filter(Boolean).some(n=>[x.title,x.f.orig].some(m=>cvNorm(m)===cvNorm(n)));
@@ -5409,6 +5430,45 @@ render=(base=>function(){base.apply(this,arguments);if(V().id==="ip"&&!IPV&&STAT
 /* 評分頁：點柱子，捲到該分數的作品；收合的組先展開 */
 $("#statsp").addEventListener("click",e=>{const b=e.target.closest("[data-rbin]");if(!b)return;const k=b.dataset.rbin,v=D.views.find(x=>x.id==="rb"),q=()=>[...document.querySelectorAll("#statsp [data-rgs]")].find(s=>s.dataset.rgs===k);if(v&&v.collapsed&&v.collapsed["rg:"+k]){delete v.collapsed["rg:"+k];save();render()}const s=q();if(!s)return;const go=b=>s.scrollIntoView({behavior:b,block:"start"});go(noMotion()?"auto":"smooth");
  /* 途中圖片載入會讓版面移動：停下來後再對齊一次 */let y=-1,n=0,k9=0;const stop=()=>{k9=1};for(const x of["wheel","touchstart","keydown","pointerdown"])addEventListener(x,stop,{once:true,passive:true});const chk=()=>{if(k9||!s.isConnected||n++>40)return;if(Math.abs(scrollY-y)<1){const m=parseFloat(getComputedStyle(s).scrollMarginTop)||0;if(Math.abs(s.getBoundingClientRect().top-m)>3&&n<36&&!s._al){s._al=1;go("smooth");y=-1;return setTimeout(chk,160)}delete s._al;return}y=scrollY;setTimeout(chk,100)};if(!noMotion())setTimeout(chk,200)});
+/* ---------- 加入作品時帶入人物：動畫抓作者，電影抓導演和主要演員，影集抓主要演員 ----------
+   先列在預覽卡片上，按下打勾才寫進關聯；拿掉的不會加入。每張卡片的 e.pp 是查詢，e.pl 是查完了，e.ppl 是結果 */
+const PPN=3,ppCJ=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s||""),ppTrim=s=>{s=String(s||"").normalize("NFC").trim();return ppCJ(s)?s.replace(/([^\x00-\x7f])\s+(?=[^\x00-\x7f])/g,"$1"):s};
+/* 名稱用原文；原文不是中日文或拉丁字母時，用另一個寫法 */
+const ppName=(nat,oth)=>ppTrim(nat&&(ppCJ(nat)||/^[\p{Script=Latin}\p{P}\p{Zs}\p{M}]+$/u.test(nat))?nat:oth||nat);
+const PP_ST="staff(sort:RELEVANCE,perPage:12){edges{role node{name{full native alternative}}}}",ppStaff=m=>((m&&m.staff&&m.staff.edges)||[]).filter(x=>x&&x.node&&/^Original (Creator|Story|Work)\b/i.test(x.role||"")).map(x=>({n:ppName(x.node.name.native,x.node.name.full),alt:[x.node.name.full,...(x.node.name.alternative||[])],r:"org"}));
+/* 同一次加入的動畫一起問 AniList；整批失敗就一部一部問 */
+const ppAlQ={q:[],t:0};
+function ppAl(id){return new Promise((ok,no)=>{ppAlQ.q.push({id,ok,no});clearTimeout(ppAlQ.t);ppAlQ.t=setTimeout(ppAlRun,30)})}
+async function ppAlRun(){const q=ppAlQ.q.splice(0),ask=async l=>{const d=await alQ(`query($ids:[Int]){Page(perPage:${l.length}){media(id_in:$ids,type:ANIME){id ${PP_ST}}}}`,{ids:l.map(o=>o.id)}),m=(d.Page&&d.Page.media)||[];for(const o of l)o.ok(m.find(x=>x.id===o.id)||null)};
+ for(let i=0;i<q.length;i+=6){const l=q.slice(i,i+6);if(i)await sleep(700);try{await ask(l)}catch(e){for(const o of l){if(l.length===1||!PV){o.no(e);continue}await sleep(2100);try{await ask([o])}catch(x){o.no(x)}}}}}
+/* 日本和華語演員在 TVmaze、TMDB 常只有英文拼音，用維基百科換成原文 */
+async function ppNat(l){const g={ja:l.filter(o=>o.c==="JP"&&!ppCJ(o.n)),zh:l.filter(o=>/^(TW|HK|CN)$/.test(o.c||"")&&!ppCJ(o.n))};
+ await Promise.all(Object.entries(g).map(async([lg,a])=>{if(!a.length)return;try{const q=((await wikiQ("en.wikipedia.org",{action:"query",titles:a.map(o=>o.n).join("|"),prop:"langlinks|pageprops",lllang:lg,lllimit:"max",redirects:"1"}))||{}).query||{},to=n=>{for(const k of["normalized","redirects"])for(const r of q[k]||[])if(r.from===n)n=r.to;return n};
+  for(const o of a){const p=(q.pages||[]).find(p=>p.title===to(o.n)),v=p&&!(p.pageprops&&"disambiguation"in p.pageprops)&&p.langlinks&&p.langlinks[0]&&ppTrim(cvParen(p.langlinks[0].title));if(v&&ppCJ(v)){o.alt=[o.n,...(o.alt||[])];o.n=v}}}catch(e){}}));return l}
+const ppSelf=c=>/^\s*(self|himself|herself|themselves|本人|自己)\b|^(本人|自己)/i.test(c||"");
+async function ppFind(e,k){const it=e.d,x=e.x||{};
+ if(k==="動畫"){if(e.g==="a")return ppStaff(await ppAl(x.m?x.m.id:x.f&&x.f.id));const n=it.orig||it.title;if(!n)return[];
+  const d=await alQ(`query($q:String){Page(perPage:4){media(search:$q,type:ANIME,sort:SEARCH_MATCH){title{native romaji english} ${PP_ST}}}}`,{q:n}),m=((d.Page&&d.Page.media)||[]).find(m=>m.title&&Object.values(m.title).some(t=>t&&[it.orig,it.title].some(s=>s&&cvNorm(s)===cvNorm(t))));return ppStaff(m)}
+ if(k!=="電影"&&k!=="影集")return[];
+ if(e.g==="t"&&k==="影集"){const l=(await cvJSON(`https://api.tvmaze.com/shows/${x.sh.id}/cast`,{},1)||[]).filter(c=>c&&c.person&&!c.self&&!c.voice);return ppNat(l.map(c=>({n:ppTrim(c.person.name),c:c.person.country&&c.person.country.code,r:"cast"})).filter((o,i,a)=>a.findIndex(z=>z.n===o.n)===i).slice(0,PPN))}
+ if(!tmKey())return[];const h=e.g==="m"?{type:x.mv?"movie":"tv",id:x.x.id,lang:x.x.original_language}:await tmIdOf(it);if(!h)return[];
+ /* 用片名查到的要再核對，名稱或年份不對就不帶入，免得認錯片 */
+ if(e.g!=="m"){const f=await tm(`/${h.type}/${h.id}`),y=yOf(it.release),z=yOf((f&&(f.release_date||f.first_air_date))||"");if(!f||y&&z&&Math.abs(y-z)>1||![f.title,f.name,f.original_title,f.original_name].some(t=>t&&[it.orig,it.title].some(n=>n&&cvNorm(n)===cvNorm(t))))return[]}
+ const mv=h.type==="movie",d=await tm(mv?`/movie/${h.id}/credits`:`/tv/${h.id}/aggregate_credits`);if(!d)return[];const c={ja:"JP",zh:"TW",cn:"HK"}[h.lang],one=r=>p=>({n:ppName(p.original_name,p.name),alt:[p.name],c,r}),by=(a,b)=>(a.order??99)-(b.order??99),ch=p=>p.character||((p.roles||[])[0]||{}).character;
+ return ppNat([...(mv?(d.crew||[]).filter(p=>p.job==="Director").slice(0,2).map(one("dir")):[]),...(d.cast||[]).slice().sort(by).filter(p=>!ppSelf(ch(p))).slice(0,PPN).map(one("cast"))])}
+/* 已經存過的人用原本的名稱；同一個人有兩種身分時合成一筆 */
+function ppMerge(l){const out=[];for(const o of l){if(!o.n)continue;const n=[o.n,...(o.alt||[])].filter(Boolean).map(a=>crHave(a,o.r)).find(Boolean)||o.n,h=out.find(z=>tgN(z.n)===tgN(n));if(h){if(!h.rs.includes(o.r))h.rs.push(o.r)}else out.push({n,rs:[o.r],on:true})}return out}
+function ppGo(e){const k=e.d.kind;if(e.pk===k)return e.pp;const off=new Set((e.ppl||[]).filter(p=>!p.on).map(p=>p.n));e.pk=k;e.pl=0;e.ppl=[];
+ return e.pp=(async()=>{let l=[];try{l=ppMerge(await ppFind(e,k))}catch(_){}if(e.pk!==k)return;for(const p of l)if(off.has(p.n))p.on=false;e.ppl=l;e.pl=1;pvRe(e)})()}
+pvOpen=(base=>function(list,o){const r=base(list,o);if(PV&&PV.list===list)qaPool(list.map(e=>()=>PV&&PV.list===list?ppGo(e):null),4);return r})(pvOpen);
+const ppList=e=>(e.ppl||[]).filter(p=>!(e.d.series||[]).some(s=>tgN(s)===tgN(p.n)));
+const ppAsk=e=>e.d.kind==="動畫"||e.d.kind==="電影"||e.d.kind==="影集";
+function ppHtml(e){if(e.pk&&e.pk!==e.d.kind)queueMicrotask(()=>{if(PV&&PV.list.includes(e)&&e.pk!==e.d.kind){ppGo(e);pvRe(e)}});
+ const l=ppList(e);if(!l.length)return!e.pl&&e.g&&ppAsk(e)?`${gh("人物")}<p class="ppw">${tx("正在搜尋⋯")}</p>`:e.pl&&e.g&&e.d.kind==="電影"&&!tmKey()?`${gh("人物")}<p class="ppw">${tx("設定 TMDB 金鑰後，會列出導演和演員。")}</p>`:"";
+ return`${gh("人物")}<div class="ppl">${l.map(p=>{const u=CV.get("ip:"+p.n),r=p.rs.map(r=>RON[r]).join("、");return`<button class="ppc${p.on?"":" off"}" data-ppn="${esc(p.n)}" aria-pressed="${p.on}" aria-label="${esc(p.n)}，${r}"><i class="ppi">${u?`<img src="${esc(u)}" alt="">`:RI.person}</i><span><b>${tx(p.n)}</b><small>${tx(r)}</small></span><em>${ico("close")}</em></button>`}).join("")}</div>`}
+pvm.addEventListener("click",ev=>{const b=ev.target.closest("[data-ppn]"),e=PV&&PV.list[PV.i],p=b&&e&&(e.ppl||[]).find(p=>p.n===b.dataset.ppn);if(!p||!b.closest(".pvc.on"))return;p.on=!p.on;b.classList.toggle("off",!p.on);b.setAttribute("aria-pressed",p.on)});
+/* 打勾之後才寫進關聯 */
+function ppPut(e){if(e.pl&&e.pk===e.d.kind)for(const p of ppList(e))if(p.on)for(const r of p.rs)crTag(e.d,p.n,r)}
 /* ---------- Netflix 獨播：作品的 nfx 欄位，只在平台包含 Netflix 時有作用；圖示同 Icons/netflix-獨播.svg ---------- */
 const isNx=it=>!!it.nfx&&(it.platforms||[]).includes("Netflix");
 const NXI='<svg class="nxi" viewBox="0 0 100 100" role="img" aria-label="Netflix 獨播"><title>Netflix 獨播</title><circle cx="50" cy="50" r="47.5" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M48.47 62.22Q48.47 62.4 47.83 62.83Q47.19 63.26 46.18 63.56Q45.17 63.87 44.01 63.87H43.28V50.86V48.53L48.84 50.86H64.79V52.51H48.47ZM61.79 50.86 64.24 48.29 69.31 52.14Q69.12 52.38 68.67 52.66Q68.21 52.93 67.47 53.05V61.18Q67.47 61.36 66.74 61.73Q66.01 62.1 65.03 62.37Q64.05 62.65 63.2 62.65H62.28V50.86ZM48.23 38.02Q48.23 38.27 47.46 38.7Q46.7 39.12 45.57 39.46Q44.44 39.8 43.22 39.8H42.36V24.4V21.89L48.59 24.4H73.71V26.17H48.23ZM69.55 24.4 72.3 21.53 78.04 25.8Q77.56 26.6 76.09 26.84V37.41Q76.09 37.6 75.23 37.96Q74.38 38.33 73.22 38.64Q72.06 38.94 71.08 38.94H70.04V24.4ZM54.15 40.35Q53.97 40.84 53.39 41.17Q52.81 41.51 51.83 41.51Q49.69 45.23 46.24 48.93Q42.79 52.63 38.76 54.95L37.96 54.34Q39.61 52.32 41.11 49.57Q42.61 46.82 43.86 43.71Q45.11 40.59 45.85 37.66ZM61.24 62.46Q64.42 63.26 66.19 64.45Q67.96 65.64 68.6 66.96Q69.25 68.27 69.03 69.4Q68.82 70.53 67.96 71.23Q67.11 71.93 65.95 71.93Q64.79 71.93 63.63 70.9Q63.69 69.49 63.26 67.99Q62.83 66.5 62.13 65.15Q61.43 63.81 60.63 62.83ZM41.32 67.23Q43.46 67.17 47.13 66.89Q50.79 66.62 55.47 66.25Q60.14 65.89 65.09 65.4L65.21 66.19Q62.04 67.47 57.36 69.15Q52.69 70.84 46.03 72.97Q45.54 74.13 44.38 74.32ZM59.84 45.97Q59.78 46.4 59.47 46.73Q59.16 47.07 58.37 47.19V67.66L52.81 68.27V45.3ZM70.53 42.91 73.95 39.43 80 44.62Q79.63 44.99 79.05 45.26Q78.47 45.54 77.49 45.66Q77.43 53.6 77.31 59.13Q77.19 64.66 76.88 68.24Q76.58 71.81 76 73.89Q75.42 75.97 74.44 76.95Q73.1 78.29 71.23 78.69Q69.37 79.08 66.99 79.08Q66.99 77.92 66.77 77.1Q66.56 76.27 65.95 75.66Q65.27 74.93 63.96 74.47Q62.65 74.01 60.94 73.65V72.79Q61.98 72.85 63.26 72.94Q64.54 73.03 65.7 73.1Q66.86 73.16 67.47 73.16Q68.21 73.16 68.64 73Q69.06 72.85 69.37 72.48Q70.16 71.69 70.53 68.33Q70.9 64.97 71.02 58.68Q71.14 52.38 71.2 42.91ZM74.32 42.91V44.68H47.74L48.59 42.91ZM66.07 24.58V36.44H61.06V24.58ZM57.27 24.58V36.44H52.32V24.58ZM64.79 59.65V61.36H45.66V59.65ZM73.4 35.46V37.17H45.72V35.46ZM35.4 48.9Q33.87 51.04 31.58 53.18Q29.29 55.32 26.48 57.27Q23.67 59.23 20.55 60.75L20 60.14Q22.99 57.33 25.5 53.88Q28 50.43 29.87 46.67Q31.73 42.91 32.77 39.19ZM42.73 25.19Q42.48 25.62 41.97 25.9Q41.45 26.17 40.35 25.99Q38.45 28.8 35.76 32.04Q33.08 35.27 29.71 38.3Q26.35 41.32 22.38 43.71L21.77 43.03Q24.64 39.92 27.15 36.01Q29.65 32.1 31.58 28.13Q33.5 24.15 34.54 20.92ZM23.97 22.99Q28.68 25.87 31.64 29.26Q34.6 32.65 36.25 36.53Q37.9 40.41 38.57 44.71Q39.25 49.02 39.37 53.79Q39.55 57.88 39.28 61.95Q39 66.01 38.21 69.37Q37.41 72.73 35.89 74.99Q34.85 76.52 32.89 77.22Q30.94 77.92 28.19 77.92Q28.19 74.26 27.15 73.03Q26.72 72.48 25.77 71.93Q24.83 71.38 23.48 71.08V70.22Q23.48 70.22 24.49 70.29Q25.5 70.35 26.84 70.44Q28.19 70.53 29.16 70.53Q30.39 70.53 30.94 69.74Q31.73 68.51 32.19 66.04Q32.65 63.56 32.8 60.33Q32.95 57.09 32.95 53.73Q32.95 47.8 32.25 42.55Q31.55 37.29 29.5 32.56Q27.45 27.82 23.3 23.54Z"/></svg>';
@@ -5463,8 +5523,45 @@ async function dmDrop(){const l=dmAll();if(!l.length||!await ask("移除示範�
  if(peekId&&ids.has(peekId)){peekId=null;showPeek(false)}setm.classList.remove("open");save();render();toast(`已移除 ${ids.size} 部示範作品`,true)}
 undo=(base=>function(){const r=base.apply(this,arguments);if(dmAll().length)dmCov();return r})(undo);
 render=(base=>function(){base.apply(this,arguments);const n=dmAll().length,s=$("#lsub");if(n&&STATS==null&&!IPV&&s&&s.innerHTML)s.insertAdjacentHTML("beforeend",`<button class="dmx" data-dmx>${tx("移除示範")}</button>`)})(render);
-openMainMenu=(base=>async function(){await base.apply(this,arguments);const n=dmAll().length,h=$("#setbox .gh");if(n&&h)h.insertAdjacentHTML("beforebegin",`<h3 class="gh">示範</h3><div class="card"><button class="fr" data-dmx><i class="si" style="--c:#8E8E93">${ico("trash")}</i><span>${tx("移除示範")}</span><span class="fv">${tx(n+" 部")}</span>${ico("next")}</button></div>`)})(openMainMenu);
-document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-dmx],[data-dml]");if(!x)return;x.matches("[data-dml]")?dmLoad():dmDrop()});
+openMainMenu=(base=>async function(){await base.apply(this,arguments);const n=dmAll().length,h=$("#setbox .gh");if(n&&h)h.insertAdjacentHTML("beforebegin",`<h3 class="gh">示範</h3><div class="card"><button class="fr" data-dmx><i class="si" style="--c:#48484A">${ico("trash")}</i><span>${tx("移除示範")}</span><span class="fv">${tx(n+" 部")}</span>${ico("next")}</button></div>`)})(openMainMenu);
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-dmx],[data-dml]");if(!x)return;x.matches("[data-dml]")?dmFly(x):dmDrop()});
+/* 「載入示範」像墨一樣流到標題下方，聚成「移除示範」。
+   整團墨先往前湧，拉成一滴，尾端收尖跟上，落在終點攤平成新按鈕。
+   每一格算出「離墨面多遠」，再描出等於零的那條線，所以相接處會自然黏在一起，頭尾剛好是兩顆按鈕 */
+let DMF=null;
+/* DMV 是播放速度，越大越快 */
+const DMV=1.6,DMT=[740,900,1540],dmC=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),dmIO=x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2,dmSm=x=>x*x*(3-2*x);
+const dmPath=(a,b)=>{const c=r=>[r.left+r.width/2,r.top+r.height/2],A=c(a),B=c(b),dx=B[0]-A[0],dy=B[1]-A[1],n=Math.hypot(dx,dy)||1;return{A,B,ra:a.height/2,rb:b.height/2,la:a.width/2-a.height/2,lb:b.width/2-b.height/2,n,Q:[A[0]+dx*.55,A[1]+dy*.18],x0:Math.min(a.left,b.left)-26,y0:Math.min(a.top,b.top)-26,x1:Math.max(a.right,b.right)+26,y1:Math.max(a.bottom,b.bottom)+26}};
+/* 落地後的晃動：衝過頭、彈回、再小晃一次，1 是最扁最長，負的是縮回變高 */
+const dmWob=t=>{const w=(t-DMT[0])/DMV/1000;return w<=0?0:Math.exp(-6.2*w)*Math.sin(w*25)*(1-dmC(t,DMT[2]-160,DMT[2]-10))};
+/* 這一刻有哪些墨：每項是 [x1,y1,x2,y2,半徑1,半徑2]；S 是兩端的墨池，C 是中間的墨流 */
+function dmInk(R,t){const S=[],C=[],at=u=>{const v=1-u;return[0,1].map(i=>v*v*R.A[i]+2*v*u*R.Q[i]+u*u*R.B[i])};
+ const h=dmSm(dmC(t,10,540)),e=dmSm(dmC(t,140,660)),d=dmSm(dmC(t,40,430)),g=dmC(t,470,DMT[0]);
+ if(d<1){const r=R.ra*Math.sqrt(1-d),l=R.la*(1-dmSm(dmC(t,20,330))),c=at(e*(.8+.2*d));if(r>.5)S.push([c[0]-l,c[1],c[0]+l,c[1],r,r])}
+ if(h>0&&e<1){const st=h-e,z=R.ra+(R.rb-R.ra)*h,B=z*(.96-.2*st),A=z*(.72-.62*st)*(1-.35*e),N=14,P=Array.from({length:N+1},(_,i)=>{const v=i/N,q=at(e+(h-e)*v);return[q[0],q[1],A+(B-A)*Math.pow(v,1.25)]}),k=Math.min(1,dmC(t,10,120));for(let i=0;i<N;i++)C.push([P[i][0],P[i][1],P[i+1][0],P[i+1][1],P[i][2]*k,P[i+1][2]*k])}
+ if(g>0){const b=dmWob(t),r=R.rb*Math.sqrt(dmSm(dmC(t,470,650)))*(1-.2*b),l=R.lb*Math.pow(dmC(t,450,DMT[0]),1.6)+10*b,x=R.B[0]+4*b*Math.sign(R.B[0]-R.A[0]);if(r>.5)S.push([x-l,R.B[1],x+l,R.B[1],r,r])}
+ return[S,C]}
+function dmShape(R,t){const[LS,LC]=dmInk(R,t),K=26*dmSm(dmC(t,0,130))*(1-dmSm(dmC(t,600,DMT[0]+20)))+.01,G=4,W=Math.ceil((R.x1-R.x0)/G)+1,H=Math.ceil((R.y1-R.y0)/G)+1,V=new Float32Array(W*H);
+ const sd=([a,b,c,e,r0,r1],x,y)=>{const X=c-a,Y=e-b,m=X*X+Y*Y,u=m?Math.max(0,Math.min(1,((x-a)*X+(y-b)*Y)/m)):0;return Math.hypot(x-a-X*u,y-b-Y*u)-r0-(r1-r0)*u};
+ const f=(x,y)=>{let d=1e3;for(const q of LC)d=Math.min(d,sd(q,x,y));for(const z of LS){const q=sd(z,x,y),h=Math.max(0,K-Math.abs(d-q))/K;d=Math.min(d,q)-h*h*K*.25}return d};
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++)V[j*W+i]=f(R.x0+i*G,R.y0+j*G);
+ /* 邊的編號：橫的 2n，直的 2n+1；每格把進入的邊接到離開的邊，墨永遠在同一側 */
+ const nx=new Map(),pt=e=>{const n=e>>1,i=n%W,j=(n-i)/W,o=e&1?n+W:n+1,q=V[n]/(V[n]-V[o]);return e&1?[R.x0+i*G,R.y0+(j+q)*G]:[R.x0+(i+q)*G,R.y0+j*G]};
+ const T={1:[3,0],2:[0,1],3:[3,1],4:[1,2],6:[0,2],7:[3,2],8:[2,3],9:[2,0],11:[2,1],12:[1,3],13:[1,0],14:[0,3],5:[3,0,1,2],10:[0,1,2,3]};
+ for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const n=j*W+i,c=(V[n]<0)|(V[n+1]<0)<<1|(V[n+W+1]<0)<<2|(V[n+W]<0)<<3,q=T[c];if(!q)continue;const E=[2*n,2*(n+1)+1,2*(n+W),2*n+1];for(let k=0;k<q.length;k+=2)nx.set(E[q[k]],E[q[k+1]])}
+ let D="";const F=v=>v.toFixed(2),M=(a,b)=>F((a[0]+b[0])/2)+" "+F((a[1]+b[1])/2);while(nx.size){const P=[];let e=nx.keys().next().value;while(nx.has(e)){P.push(pt(e));const z=nx.get(e);nx.delete(e);e=z}if(P.length>2)D+="M"+M(P[P.length-1],P[0])+P.map((p,i)=>"Q"+F(p[0])+" "+F(p[1])+" "+M(p,P[(i+1)%P.length])).join("")+"Z"}
+ return D}
+/* 流動時透一點光，像液態玻璃；起點和終點是實色 */
+function dmDraw(el,R,t){const q=dmSm(dmC(t,60,260))*(1-dmSm(dmC(t,520,DMT[0])));el.setAttribute("d",dmShape(R,t));el.style.fillOpacity=(1-.34*q).toFixed(3);el.style.strokeOpacity=(.5*q).toFixed(3)}
+function dmFly(btn){const a=btn.getBoundingClientRect(),fs=getComputedStyle(btn).fontSize;dmLoad();if(DMF)DMF();const to=$("#lsub [data-dmx]");if(!to||noMotion()||!a.width)return;
+ const b=to.getBoundingClientRect(),R=dmPath(a,b),g=document.createElement("div"),lb=(r,f,x)=>`<span style="left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;font-size:${f}">${tx(x)}</span>`;
+ g.className="dmg";g.setAttribute("aria-hidden","true");g.innerHTML=`<svg><path/></svg>${lb(a,fs,"載入示範")}${lb(b,getComputedStyle(to).fontSize,"移除示範")}`;document.body.appendChild(g);document.body.classList.add("dmfly");
+ const pa=g.querySelector("path"),[t1,t2]=g.querySelectorAll(":scope>span");dmDraw(pa,R,0);
+ t1.animate([{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(3px)"}],{duration:150/DMV,easing:"ease-out",fill:"both"});t2.animate([{opacity:0,filter:"blur(3px)"},{opacity:1,filter:"blur(0)"}],{duration:260/DMV,delay:(DMT[0]-150)/DMV,easing:"ease-out",fill:"both"});
+ for(const s of["#cf","#nowband","#pills","#out"]){const e=$(s);if(e)e.animate([{opacity:0},{opacity:1}],{duration:620/DMV,easing:"ease-out"})}
+ let t0=0,raf=0;const end=()=>{if(DMF!==end)return;DMF=null;cancelAnimationFrame(raf);removeEventListener("scroll",end,true);removeEventListener("resize",end);document.body.classList.remove("dmfly");g.remove()};
+ const tick=n=>{if(DMF!==end)return;t0=t0||n;const t=(n-t0)*DMV;if(t>=DMT[2])return end();dmDraw(pa,R,t);const b=dmWob(t);t2.style.transform=b?`translateX(${(4*b*Math.sign(R.B[0]-R.A[0])).toFixed(2)}px) scale(${(1+.1*b).toFixed(3)},${(1-.16*b).toFixed(3)})`:"";raf=requestAnimationFrame(tick)};
+ DMF=end;raf=requestAnimationFrame(tick);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(DMF===end){addEventListener("scroll",end,true);addEventListener("resize",end)}}))}
 
 /* ---------- 系列封面是標誌的時候：完整顯示，不裁切 ---------- */
 /* lg 標誌、lgt 去背、dk 深色、lt 淺色；一般海報是空字串 */

@@ -1495,6 +1495,17 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 @media(max-width:480px){.qali{grid-template-columns:36px minmax(0,1fr)}.qali .qab{grid-column:2;justify-content:flex-start}.qali .qab>:last-child{margin-left:auto}}
 @media(max-width:480px){.qali .qab{width:100%}.qali .pvra:first-child{margin-left:-8px}#qam .qaset [data-qapf]{flex:1 1 auto;font-size:.8125rem;padding:0 4px}}
 @media(max-width:480px){#qam .qali{grid-template-columns:36px minmax(0,1fr)}#qam .qali .qab{grid-column:2;grid-row:auto;justify-self:stretch;width:auto;padding:0}#qam .qali .qab>:last-child{margin-left:auto}}
+
+/* ---------- 新增和編輯系列：勾選作品 ---------- */
+.iphd{display:flex;align-items:center;justify-content:space-between;padding:0 16px 7px;min-height:24px}.iphd>.meta{font-size:.9375rem;font-weight:600;color:var(--mute)}.ipn{font-weight:400;margin-left:10px;font-variant-numeric:tabular-nums}.iphd button{border:0;background:none;padding:6px 0;font:500 .9375rem/1 var(--sans);color:var(--mute)}.iphd button:hover{color:var(--ink)}
+.ipl{margin-top:10px;max-height:min(384px,44vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.ipl::-webkit-scrollbar{display:none}
+.ipo{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 26px;gap:12px;align-items:center;width:100%;min-height:64px;padding:7px 16px;border:0;background:none;text-align:left;color:var(--ink);font:400 1rem/1.3 var(--sans)}.ipo+.ipo::before{content:"";position:absolute;left:64px;right:0;top:0;border-top:.5px solid var(--sep)}
+.ipo .lkc{background:var(--p)}.ipo .lkt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ipo .pvck{pointer-events:none}.ipo:not(.on) .pvck{background:none;box-shadow:inset 0 0 0 1.5px light-dark(rgba(0,0,0,.25),rgba(255,255,255,.32))}.ipo:focus-visible{outline-offset:-3px;border-radius:12px}@media(hover:hover){.ipo:hover{background:light-dark(rgba(0,0,0,.03),rgba(255,255,255,.04))}}
+.ipnone{padding:22px 16px;margin:0;text-align:center}.ipnet{margin-top:10px!important;border-radius:16px!important;background:var(--cell)!important;color:var(--ink)!important}.ipnet .ic{width:18px;height:18px;color:var(--ink)}
+#ipbox .ptop .ipx{grid-column:1;grid-row:1;justify-self:start;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.18))}#ipbox .ptop .ipx .ic{width:20px;height:20px;stroke-width:2.2}
+#ipbox.ipnw .ptop [data-ipclose]{width:44px;height:44px;border-radius:50%;background:var(--fill);color:#fff}#ipbox.ipnw .ptop [data-ipclose] .ic{color:#fff;width:20px;height:20px}
+.ipbox textarea{resize:none}
+#ipbox.ipnw .ptop #ipt{grid-column:1/-1;grid-row:1;justify-self:center;text-align:center;pointer-events:none}#ipbox.ipnw .ptop [data-ipclose]{grid-column:-2;grid-row:1;justify-self:end}
 </style>
 
 </head>
@@ -1596,9 +1607,9 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 </div></details><details class="hp"><summary><span>加入和編輯作品</span></summary><div> <ul>
   <li>按 ＋ 並輸入片名，然後選擇「加入」。封面、集數和上映日期會自動填入。</li>
   <li>使用「貼上清單」一次加入多個片名，或使用「系列或人物」加入工作室、導演、演員或電影系列的作品。</li>
-  <li>在「系列」中按 ＋ 來加入系列。</li>
+  <li>在「系列」中按 ＋ 來新增系列，可以一次勾選多部作品。</li>
   <li>點選星號來評分，或左右拖移來調整 0.1 分。也可以直接輸入分數。</li>
-  <li>在作品頁選擇 ⋯，可以從網路補齊資料、更換封面、製作副本或刪除。</li>
+  <li>在作品頁選擇 ⋯，可以從網路補齊資料、更換封面或刪除。</li>
  </ul>
  <h4>資料不完整的作品</h4>
  <ul>
@@ -2931,7 +2942,7 @@ peek.addEventListener("click",async e=>{const x=e.target;
  const n=x.closest("[data-pnav]");if(n){const i=ORD.indexOf(peekId)+ +n.dataset.pnav;if(ORD[i])openPeek(ORD[i]);return}
  {const cp=x.closest("[data-pcvp]");if(cp)return openCvPick(cp)}
  {const cd=x.closest("[data-pcvd]");if(cd){if(cd.disabled||!CV.get(peekId))return;delCover(peekId);render();return renderPeek()}}
- const m=x.closest("[data-pmenu]");if(m){const a=await menu(m,[["dup",t("dup"),"","copy"],["del",t("del"),"danger","trash"]]);if(a==="dup"){const c=dupItems([peekId]);if(c[0])openPeek(c[0].id)}if(a==="del")delItems([peekId]);return}
+ const m=x.closest("[data-pmenu]");if(m){const a=await menu(m,[["del",t("del"),"danger","trash"]]);if(a==="dup"){const c=dupItems([peekId]);if(c[0])openPeek(c[0].id)}if(a==="del")delItems([peekId]);return}
  if(x.closest("[data-hst]")){const it=find(peekId);if(it)openPicker(x.closest("[data-hst]"),[it],"status");return}
   {const hk=x.closest("[data-hk]");if(hk){const it=find(peekId);if(it)openPicker(hk,[it],hk.dataset.hk);return}}
  const px=x.closest("[data-px]"),ch=!px&&x.closest("[data-chip]");
@@ -2977,7 +2988,7 @@ out.addEventListener("click",async e=>{const x=e.target;if(x.matches("input[type
  const rs=x.closest("[data-rstats]");if(rs)return openStats(+rs.dataset.rstats);
  const sm=x.closest("[data-smore]");if(sm){const v=V();v.expanded=v.expanded||{};v.expanded[sm.dataset.smore]=!v.expanded[sm.dataset.smore];save();return render()}
  const ln=x.closest("[data-lane]");if(ln){const v=V();v.collapsed=v.collapsed||{};v.collapsed[ln.dataset.lane]=!v.collapsed[ln.dataset.lane];save();return render()}
- const rm=x.closest("[data-rowmenu]");if(rm){const id=rm.closest("tr").dataset.id;const a=await menu(rm,[["open",t("openSide"),"","out"],["dup",t("dup"),"","copy"],["del",t("del"),"danger","trash"]]);
+ const rm=x.closest("[data-rowmenu]");if(rm){const id=rm.closest("tr").dataset.id;const a=await menu(rm,[["open",t("openSide"),"","out"],["del",t("del"),"danger","trash"]]);
   if(a==="open")openPeek(id);if(a==="dup")dupItems([id]);if(a==="del")delItems([id]);return}
  const ie=x.closest("[data-ipedit]");if(ie)return openIP(ie.dataset.ipedit);
  const jb=x.closest("[data-jump]");if(jb)return jumpIP(jb.dataset.jump);
@@ -4122,7 +4133,7 @@ const bulk=$("#bulk");
 function renderBulk(){for(const id of[...SEL])if(!find(id))SEL.delete(id);bulk.hidden=!SEL.size;if(!SEL.size)return;
  bulk.innerHTML=`<span class="sel">${wc(t("selected",SEL.size))}</span><button data-b="status" class="bi" title="${esc(pn("status"))}" aria-label="${esc(pn("status"))}">${ico("status")}</button><button data-b="platforms" class="bi" title="${esc(pn("platforms"))}" aria-label="${esc(pn("platforms"))}">${ico("tv")}</button>${SEL.size>=2?`<button data-b="box" class="bi" title="${esc(t("bxMerge"))}" aria-label="${esc(t("bxMerge"))}">${ico("box")}</button>`:""}<button data-b="dup" class="bi" title="${esc(t("dup"))}" aria-label="${esc(t("dup"))}">${ico("copy")}</button><button data-b="del" class="bi danger" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">${ico("trash")}</button><button data-b="clear" class="bi" title="${esc(t("clearSel"))}" aria-label="${esc(t("clearSel"))}">${ico("close")}</button>`}
 bulk.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const ids=[...SEL],a=b.dataset.b;
- if(a==="status"||a==="platforms")openPicker(b,ids.map(find),a);if(a==="dup")dupItems(ids);if(a==="box")mergeBox(ids);if(a==="del")delItems(ids);if(a==="clear"){SEL.clear();render()}});
+ if(a==="status"||a==="platforms"||a==="series")openPicker(b,ids.map(find),a);if(a==="dup")dupItems(ids);if(a==="box")mergeBox(ids);if(a==="del")delItems(ids);if(a==="clear"){SEL.clear();render()}});
 
 
 
@@ -4457,7 +4468,7 @@ Object.assign(TR,{stHint:"狀態",prevW:"上一部",nextW:"下一部",prevS:"上
  unfinishedN:n=>`${n} 部資料不完整`,sMore:n=>`顯示其他 ${n} 部`,sLess:"顯示較少",rgOpen:"顯示",rgClose:"隱藏",rlMonth:"今年看完",rlNext:"即將推出",rlRecent:"最近看完",autoDone:"已看完",plusDone:(n,e)=>`已標示「${n}」第 ${e} 集`,bxPlus:(n,x)=>`已標示「${n}」${x}`,
  deletedN:n=>`已刪除 ${n} 部作品`,dupN:()=>"已製作副本",moved:(a,b)=>`「${a}」已移到「${b}」`,selected:n=>`已選取 ${n} 部`,nothingUndo:"沒有可以還原的動作",undone:"已還原",coverSaved:"已更新封面",del:"刪除",bxEpsL:"總集數",bxEpL:"已看",s1All:"全部標示為已看",bxAll:"全部標示為已看",bxNoneAll:"全部標示為未看",bxPickCur:"設定目前集數",
  bxAddS:"加入另一季",bxTv:"從 TVmaze 取得各季資料",bxPeekH:()=>"各季",qaHave:n=>"已在資料庫",qaOpenIt:"打開",qaAs:"狀態",qaRaw:q=>`直接加入「${q}」`,qaBlank:"手動輸入資料",qaWarn:"搜尋結果可能不完整，加入後可以再修改。",qaHint:"搜尋 AniList、TVmaze 和維基百科。",qaHintTm:"搜尋 TMDB、AniList、TVmaze 和維基百科。",
- lk:"從網路補齊資料",cvPick:"尋找封面⋯",cvPickS:"尋找封面⋯",cvFind:"尋找封面",dataM:"設定",new:"加入",newIP:"加入系列",newWork:"加入作品",ipTitle:"編輯系列",ipDel:"刪除系列",ipEmpty:"沒有作品",ipAdd:"加入作品",stTitle:"觀看記錄",stBack:"返回",stAll:"全部",pfMenu:"輸入海報",tmMenu:"TMDB 金鑰",nfMenu:"Netflix 觀看記錄"});
+ lk:"從網路補齊資料",cvPick:"尋找封面⋯",cvPickS:"尋找封面⋯",cvFind:"尋找封面",dataM:"設定",new:"加入",newIP:"新增系列",newWork:"加入作品",ipTitle:"編輯系列",ipDel:"刪除系列",ipEmpty:"沒有作品",ipAdd:"加入作品",stTitle:"觀看記錄",stBack:"返回",stAll:"全部",pfMenu:"輸入海報",tmMenu:"TMDB 金鑰",nfMenu:"Netflix 觀看記錄"});
 
 /* ---------- 警告視窗 ---------- */
 let ALR=null;const alm=$("#alm");
@@ -4480,7 +4491,7 @@ function selTog(id){SEL.has(id)?SEL.delete(id):SEL.add(id);SELA=id;renderBulk()}
 renderBulk=function(){for(const id of[...SEL])if(!find(id))SEL.delete(id);const n=SEL.size,on=SELM||n>1;bulk.hidden=!on;selMark();
  const b=$("#bsel");b.innerHTML=tx(SELM?"完成":"選取");b.title="";b.setAttribute("aria-pressed",String(SELM));b.hidden=STATS!=null||!D.items.length||V().id==="ip"&&!IPV;const wasS=$("#btitle").classList.contains("seln");$("#btitle").classList.toggle("seln",SELM);if(wasS&&!SELM&&STATS==null)$("#btitle").innerHTML=$("#ltitle").innerHTML;if(SELM)$("#btitle").innerHTML=wc(n?t("selected",n):"選取作品");
  if(!on)return;const d=n?"":" disabled",all=rows(V()).length;
- const h=`<button data-b="all">${ico("sel")}<span>${n>=all?"取消全選":"全選"}</span></button><button data-b="status"${d}>${ico("status")}<span>狀態</span></button><button data-b="platforms"${d}>${ico("tv")}<span>平台</span></button><button data-b="dup"${d}>${ico("copy")}<span>副本</span></button><button data-b="del" class="danger"${d}>${ico("trash")}<span>刪除</span></button>`;
+ const h=`<button data-b="all">${ico("sel")}<span>${n>=all?"取消全選":"全選"}</span></button><button data-b="status"${d}>${ico("status")}<span>狀態</span></button><button data-b="platforms"${d}>${ico("tv")}<span>平台</span></button><button data-b="series"${d}>${ico("v_ip")}<span>系列</span></button><button data-b="del" class="danger"${d}>${ico("trash")}<span>刪除</span></button>`;
  if(bulk._h!==h){bulk._h=h;bulk.innerHTML=h}};
 bulk.addEventListener("click",e=>{if(!e.target.closest('[data-b="all"]'))return;const ids=rows(V()).map(i=>i.id);if(ids.every(i=>SEL.has(i)))SEL.clear();else ids.forEach(i=>SEL.add(i));renderBulk()});
 $("#bsel").onclick=()=>{if(SELM)selEnd();else{SELM=true;SEL.clear();renderBulk()}render()};
@@ -4493,10 +4504,10 @@ async function stMenu(an,its){const cur=its.every(i=>i.status===its[0].status)?i
  snap();its.forEach(i=>{i.status=a;autoEp(i,"status")});save();render();if(peekId)renderPeek();toast(its.length>1?`${its.length} 部已移到「${a}」`:t("moved",nm(its[0]),a),true)}
 async function pickCover(id){const f=await pickFile("image/*");if(f)setCover(id,f)}
 async function ctx(id,x,y,el){const it=find(id);if(!it||it._box)return;const n=nextEp(it),multi=SEL.has(id)&&SEL.size>1,ids=multi?[...SEL]:[id],an=at(x,y);if(el)el.classList.add("lift");
- const p=menu(an,multi?[["st","狀態","","status",ico("next")],["dup","製作副本","","copy"],["-",""],["del",`刪除 ${ids.length} 部`,"danger","trash"]]
-  :[["open","打開","","out"],...(n!=null?[["ep",epAct(n),"","sel"]]:[]),["st","狀態","","status",ico("next")],["-",""],["cv","選擇封面圖片⋯","","cvs"],["dup","製作副本","","copy"],["sel","選取","","list"],["-",""],["del","刪除","danger","trash"]],250);
+ const p=menu(an,multi?[["st","狀態","","status",ico("next")],["se","加入系列","","v_ip",ico("next")],["-",""],["del",`刪除 ${ids.length} 部`,"danger","trash"]]
+  :[["open","打開","","out"],...(n!=null?[["ep",epAct(n),"","sel"]]:[]),["st","狀態","","status",ico("next")],["-",""],["cv","選擇封面圖片⋯","","cvs"],["se","加入系列","","v_ip",ico("next")],["sel","選取","","list"],["-",""],["del","刪除","danger","trash"]],250);
  const pop=POPS[POPS.length-1],w=new MutationObserver(()=>{if(!pop.isConnected||pop.classList.contains("out")){el&&el.classList.remove("lift");w.disconnect()}});w.observe(document.body,{childList:true});w.observe(pop,{attributes:true});
- const a=await p;if(a==="open")openPeek(id);if(a==="ep")plusEp(id);if(a==="st")stMenu(an,ids.map(find));if(a==="cv")pickCover(id);if(a==="dup")dupItems(ids);if(a==="sel"){SELM=true;SEL.clear();selTog(id);render()}if(a==="del")delItems(ids)}
+ const a=await p;if(a==="open")openPeek(id);if(a==="ep")plusEp(id);if(a==="st")stMenu(an,ids.map(find));if(a==="se")openPicker(an,ids.map(find),"series");if(a==="cv")pickCover(id);if(a==="dup")dupItems(ids);if(a==="sel"){SELM=true;SEL.clear();selTog(id);render()}if(a==="del")delItems(ids)}
 {const T="#out [data-id],#now [data-now]",key=e=>(e.dataset.id||e.dataset.now).split("#")[0];let lp=null,eat=0,held=false;
  document.addEventListener("contextmenu",e=>{const el=e.target.closest&&e.target.closest(T);if(!el||STATS!=null||e.target.closest("input,textarea"))return;e.preventDefault();if(lp||performance.now()-eat<800)return;closePops();if(V().id==="db"&&!SEL.has(key(el))&&!SELM){SEL.clear();SEL.add(key(el));renderBulk()}ctx(key(el),e.clientX,e.clientY,el)});
  const stop=()=>{if(lp){clearTimeout(lp.t);lp.el.classList.remove("press");lp=null}};
@@ -4644,7 +4655,7 @@ peek.addEventListener("click",async e=>{const x=e.target,it=find(peekId);if(!it)
   if(a==="cur"){if(it._box)peek._pick=true;else peek._p1=true;return renderPeek()}
   snap();const E=Array.from({length:full?0:it.eps},(_,k)=>k+1);if(it._box){const B=it._box,b=bxCounts(B);bxSetW(B,it._n,new Set(E));if(E.length)B.cur=[it._n,E.length];bxSync(B,b)}else{s1Set(it,new Set(E));if(E.length)it.cur=[1,E.length]}save();render();return renderPeek()}
  const cm=x.closest("[data-cvm]"),pm=x.closest("[data-pm2]");if(!cm&&!pm)return;const id=peekId,has=!!CV.get(id),cvI=[["file","選擇圖片⋯","","cvs"],["find","尋找封面⋯","","search"],...(has?[["rm","移除封面","danger","cvdel"]]:[])];
- const a=await menu(cm||pm,cm?cvI:[["lk","從網路補齊資料","","lk"],["-",""],...cvI.map(q=>q[0]==="rm"?["rm","移除封面","","cvdel"]:q),["-",""],...(isBox(it)?[["sp","拆開各季⋯","","box"]]:[]),["dup","製作副本","","copy"],["del","刪除作品","danger","trash"]],230);if(!a||peekId!==id)return;const an=peek.querySelector(cm?"[data-cvm]":"[data-pm2]");
+ const a=await menu(cm||pm,cm?cvI:[["lk","從網路補齊資料","","lk"],["-",""],...cvI.map(q=>q[0]==="rm"?["rm","移除封面","","cvdel"]:q),["-",""],...(isBox(it)?[["sp","拆開各季⋯","","box"]]:[]),["del","刪除作品","danger","trash"]],230);if(!a||peekId!==id)return;const an=peek.querySelector(cm?"[data-cvm]":"[data-pm2]");
  if(a==="file")peek.querySelector("[data-cvfile]").click();if(a==="find")it._box?openSCvPick(an,it):openCvPick(an);if(a==="rm"){delCover(id);render();renderPeek()}if(a==="lk")openLookup(an);if(a==="sp")askSplit([id]);if(a==="dup"){const c=dupItems([id]);if(c[0])openPeek(c[0].id)}if(a==="del")delItems([id])});
 
 /* ---------- 日期：先選精確度，再選日期 ---------- */
@@ -5146,6 +5157,43 @@ function uSwitch(to){const box=qam.querySelector(".qabox"),b=qam.querySelector("
  if(s0!=null&&Math.abs(s1-s0)>1)an(b.querySelector(".qaset"),[{transform:`translateY(${s0-s1}px)`},{transform:"none"}]);
  if(Math.abs(q.offsetHeight-i0)>1)an(q,[{height:i0+"px"},{height:q.offsetHeight+"px"}]);
  an(q.firstElementChild,[{opacity:0},{opacity:1}],240);for(const s of[".qarz",".qafoot"])an(b.querySelector(s),[{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:"none"}])}
+/* ---------- 新增和編輯系列：在同一個清單裡勾選多部作品 ---------- */
+let IPQ="",IPFIX=null,IPSNAP=null,IPTOP=null;
+const ipHas=i=>(i.series||[]).includes(IPN),ipNewOn=()=>IPTOP!=null;
+newIP=(base=>function(){IPTOP=null;const r=base.apply(this,arguments);IPTOP=HIST[HIST.length-1];IPSNAP=IPTOP;drawIP();const n=$("#ipbox [data-ipname]");if(n){n.focus();n.select()}return r})(newIP);
+openIP=(base=>function(n){IPQ="";IPFIX=null;IPSNAP=null;if(n!==IPNEW)IPTOP=null;return base.apply(this,arguments)})(openIP);
+/* 已選的排前面；名稱裡有系列名稱的接著；其餘照加入順序，新的在前。勾選時順序不變，免得跳來跳去 */
+function ipList(){const q=cvNorm(IPQ),nf=$("#ipbox [data-ipname]"),nv=(nf?nf.value:IPN).trim(),nm=nv===IPNEW?"":cvNorm(nv),hit=i=>nm.length>1&&[i.title,i.orig].some(s=>cvNorm(s).includes(nm)),k=[nv,IPQ].join("\n");
+ if(!IPFIX||IPFIX.k!==k)IPFIX={k,ids:D.items.filter(i=>!q||[i.title,i.orig,...(i.series||[]).filter(x=>x!==IPN)].some(s=>cvNorm(s).includes(q))).sort((a,b)=>ipHas(b)-ipHas(a)||hit(b)-hit(a)||(ipHas(a)||hit(a)?tkey(a.release)-tkey(b.release):0)||(b.no||0)-(a.no||0)).map(i=>i.id)};return IPFIX.ids.map(find).filter(Boolean)}
+function ipDrawL(){const box=$("#ipbox .ipl");if(!box)return;const l=ipList(),n=D.items.filter(ipHas).length,y=box.scrollTop;$("#ipbox .ipn").textContent=n?`已選取 ${n} 部`:"";
+ const all=$("#ipbox [data-ipall]");all.hidden=!IPQ.trim()||!l.length;all.textContent=l.every(ipHas)?"取消全選":"全選";
+ box.innerHTML=l.map(i=>{const on=ipHas(i),u=cvOf(i);return`<button class="ipo${on?" on":""}" role="checkbox" aria-checked="${on}" data-ipt="${esc(i.id)}"><span class="lkc k-${colorOf("kind",i.kind)}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:""}</span><span class="lkx"><span class="lkt">${tx(nm(i))}</span><span class="meta">${tx([i.kind,yOf(i.release),(i.series||[]).filter(s=>s!==IPN).join("、")].filter(Boolean).join(" · "))}</span></span><span class="pvck">${on?ico("check"):""}</span></button>`}).join("")||`<p class="meta ipnone">${tx(D.items.length?"資料庫中沒有符合的作品":"資料庫中沒有作品")}</p>`;box.scrollTop=y}
+drawIP=(base=>function(){base();const b=$("#ipbox"),w=b.querySelector(".ipw");if(!w)return;const f=w.closest(".ipf"),nw=ipNewOn();
+ f.innerHTML=`<div class="iphd"><span class="meta">${tx("作品")}<span class="ipn" aria-live="polite"></span></span><button data-ipall hidden></button></div><input class="pki" data-ipq type="search" value="${esc(IPQ)}" placeholder="搜尋資料庫中的作品" aria-label="搜尋資料庫中的作品"><div class="ipl card" role="group" aria-label="作品"></div><button class="fr act ipnet" data-ipnet>${ico("plus")}<span>加入資料庫沒有的作品⋯</span></button>`;
+ const no=b.querySelector("[data-ipnote]").closest(".ipf");f.after(no);
+ const h=b.querySelector(".ptop"),ok=h.querySelector("[data-ipclose]");ok.title=nw?"加入":"完成";ok.setAttribute("aria-label",ok.title);b.classList.toggle("ipnw",nw);
+ if(nw){$("#ipt").textContent="新增系列";const x=document.createElement("button");x.className="ipx";x.dataset.ipcan="";x.title="取消";x.setAttribute("aria-label","取消");x.innerHTML=ico("close");h.prepend(x);const d=b.querySelector(".ipft");if(d)d.remove()}ipDrawL()})(drawIP);
+ipSug=function(){IPQ=$("#ipbox [data-ipq]").value;const b=$("#ipbox .ipl");b.scrollTop=0;ipDrawL()};
+/* 連續勾選只算一次復原 */
+function ipSet(its,on){its=its.filter(i=>ipHas(i)!==on);if(!its.length)return;if(!IPSNAP||HIST[HIST.length-1]!==IPSNAP){snap();IPSNAP=HIST[HIST.length-1]}
+ for(const i of its)i.series=on?[...(i.series||[]),IPN]:i.series.filter(s=>s!==IPN);save();render();if(peekId)renderPeek();ipDrawL()}
+/* 輸入名稱時，名稱相符的作品排到前面；離開名稱欄時不重畫，免得剛按下的作品被換掉 */
+$("#ipm").addEventListener("input",e=>{if(e.target.matches("[data-ipname]")){$("#ipbox .ipl").scrollTop=0;ipDrawL()}});
+ipRename=(base=>function(nn){const was=IPN,r=base(nn);if(r&&was!==IPN){if(ipNewOn()){const i=HIST.lastIndexOf(IPTOP);if(i>=0)HIST.length=i+1}IPSNAP=ipNewOn()?IPTOP:null}return r})(ipRename);
+function ipCancel(){const i=HIST.lastIndexOf(IPTOP);IPTOP=null;IPNEW=null;$("#ipm").classList.remove("open");if(i>=0){HIST.length=i+1;undo();$("#toast").classList.remove("on")}}
+$("#ipm").addEventListener("click",e=>{const x=e.target,stop=()=>e.stopImmediatePropagation(),o=x.closest("[data-ipt]");
+ if(x.closest("[data-ipcan]")){stop();return ipCancel()}
+ if(o){stop();const it=find(o.dataset.ipt);if(it)ipSet([it],!ipHas(it));const n=$(`#ipbox [data-ipt="${CSS.escape(o.dataset.ipt)}"]`);if(n)n.focus({preventScroll:true});return}
+ if(x.closest("[data-ipall]")){stop();const l=ipList();return ipSet(l,!l.every(ipHas))}
+ if(x.closest("[data-ipnet]")){stop();const f=$("#ipbox [data-ipname]");if(!ipRename(f.value))return;if(IPN===IPNEW){f.focus();f.select();return toast("請先輸入系列名稱")}const n=IPN;IPTOP=null;$("#ipm").classList.remove("open");IPNEW=null;return moOpen(n)}
+ if(x.id==="ipm"&&ipNewOn()&&IPN===IPNEW&&!D.items.some(ipHas)){stop();return ipCancel()}
+ if(x.id==="ipm"||x.closest("[data-ipclose]"))setTimeout(()=>{if(!$("#ipm").classList.contains("open"))IPTOP=null},0)},true);
+/* 按住名稱欄再去按 ✕ 時，不先存名稱 */
+$("#ipm").addEventListener("mousedown",e=>{if(e.target.closest("[data-ipcan]"))e.preventDefault()});
+$("#ipm").addEventListener("keydown",e=>{if(e.target.matches("[data-ipq]")&&e.key==="Enter"){e.preventDefault();e.stopImmediatePropagation();const l=ipList();if(l.length)ipSet([l[0]],!ipHas(l[0]))}},true);
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!$("#ipm").classList.contains("open")||!ipNewOn()||ALR||IPC||POPS.length)return;e.preventDefault();e.stopImmediatePropagation();ipCancel()},true);
+/* 系列剛建立、還沒有作品就去網路上找時，先留著這個系列；沒加入任何作品就收掉 */
+qaClose=(base=>function(){const c=QA&&QA.ctx;base();if(c&&IPV!==c&&!D.items.some(i=>(i.series||[]).includes(c))&&!ipNote(c)){const p=P("series"),n=p.o.length;p.o=p.o.filter(o=>o[0]!==c);if(p.o.length<n){save();render()}}})(qaClose);
 
 applyStatic();render();loadCovers();
 /* 匯入之後重新整理過：舊檔已經照現在的格式轉好，復原可以退回匯入前 */

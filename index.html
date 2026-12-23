@@ -1668,7 +1668,7 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
  </ul>
  <h4>關聯</h4>
  <p>關聯會將有共同點的作品放在一起。一部作品可以有多個關聯。</p>
-  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家。</li><li><b>工作室</b>：製作動畫的公司。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，預覽的「關聯」會列出找到的人物：動畫是作者，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇來排除，按 ＋ 來加入其他關聯。動畫的工作室也會自動加入。</li><li>「補上人物」會為資料庫中的作品搜尋這些人物，確認後才加入。預設選取已儲存的人物，和出現在兩部以上作品的人物。在「關聯」中選擇分類標題旁的搜尋按鈕，或打開作品，在「關聯」下方選擇。「整理主創」會列出舊資料中的主創，確認後加入關聯。</li></ul>
+  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家。</li><li><b>工作室</b>：製作動畫的公司。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，預覽的「關聯」會列出找到的人物：動畫是作者，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇來排除，按 ＋ 來加入其他關聯。動畫的工作室也會自動加入。</li><li>「補上人物」會為資料庫中的作品搜尋這些人物，確認後才加入。預設選取已儲存的人物，和出現在兩部以上作品的人物。在「關聯」中選擇分類標題旁的搜尋按鈕，或打開作品，在「關聯」中選擇搜尋按鈕。「整理主創」會列出舊資料中的主創，確認後加入關聯。</li></ul>
  <ul>
   <li>檢視同一系列或人物的作品，依劇情定位和形式分區。播放按鈕會標示下一集為已看。</li>
   <li>選擇「編輯」可以更改名稱、類型、說明和作品。</li>
@@ -4733,8 +4733,8 @@ renderPeek=function(){const it=find(peekId);if(!it){peekId=null;showPeek(false);
  peek.innerHTML=`<div class="ptop"><div class="pl">${pbtn("關閉","close","data-pclose")}</div><div class="pgr"><div class="pl">${pbtn("上一部","prev",`data-pnav="-1" ${i<=0?"disabled":""}`)}${pbtn("下一部","next",`data-pnav="1" ${i<0||i>=ORD.length-1?"disabled":""}`)}</div><div class="pl">${pbtn("更多","more","data-pm2")}</div></div></div>
  <div class="pwr"><div class="hero">${cover(cv,it)}<div class="hbd"><textarea class="ptitle" rows="1" data-k="title" placeholder="名稱" aria-label="名稱">${esc(it.title)}</textarea><input class="pin hor" data-k="orig"${isJa(it.orig||"")?' lang="ja"':""} value="${esc(it.orig||"")}" placeholder="原文名稱" aria-label="原文名稱">
   <div class="hinfo">${heroInner(it)}</div>${rate(it,box&&bxAvg(it)!=null)}</div></div><div class="wslot">${warnLine(it)}</div>
- ${bxPeek(it)}${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>
- ${gh("資訊")}<div class="card">${ORDER.filter(k=>P(k)&&!["title","no","orig","rating","status"].includes(k)&&!(k==="fmt"&&noFmt(it))&&!(k==="credits"&&!it.credits)&&!(k==="ep"&&(box||it.eps>0))&&!(k==="eps")).map(k=>frow(it,k)).join("")}</div>${plPeek(it)}<p class="gf">編號 ${pad(it.no)}</p></div>`;
+ ${rlHtml(it)}${bxPeek(it)}${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>
+ ${gh("資訊")}<div class="card">${ORDER.filter(k=>P(k)&&!["title","no","orig","rating","status"].includes(k)&&!(k==="fmt"&&noFmt(it))&&!(k==="credits"&&!it.credits)&&k!=="series"&&!(k==="ep"&&(box||it.eps>0))&&!(k==="eps")).map(k=>frow(it,k)).join("")}</div>${plPeek(it)}<p class="gf">編號 ${pad(it.no)}</p></div>`;
  fit(peek.querySelector(".ptitle"));refreshWarn();peek.scrollTop=y};
 seasonPeek=function(S){const it=S._box,n=S._n,N=it.seasons.length,cu=CV.get(S.id),cv=cu||cvOf(it),y=peek._for===S.id?peek.scrollTop:0;if(peek._for!==S.id){peek._for=S.id;peek._pick=false}
  peek.style.setProperty("--cvbg",cv?`url("${cv}")`:"none");
@@ -5051,8 +5051,8 @@ function pvCard(e){const it=e.d,many=PV.list.length>1,S=pvS(e),hv=!(S&&S.some(s=
  <div class="hinfo"><p class="hmeta">${m.map(tx).join(" · ")}${nxTag(it)}</p><div class="hact">${many?`<button class="big pvsel${e.on?"":" off"}" data-pvon aria-pressed="${e.on}">${e.on?ico("check"):""}<span>${e.on?"已選取":"未選取"}</span></button>`:`<button class="big" data-pvok>${ico("plus")}<span>加入</span></button>`}<button class="big sec" data-pk="status">${st?stag(st):tx(S?"各季不同":"狀態")}${ico("updn")}</button></div></div>${S?"":rate(it)}</div></div>
  ${hv?`<p class="pvhv"><span class="wm">${ico("warn")}</span><span>資料庫已有「${tx(hv.title||hv.orig)}」，編號 ${pad(hv.no)}</span></p>`:""}
  ${tx0?`<p class="pvtx${e.more?" all":""}" data-pvtx>${tx(tx0)}</p>`:""}
- ${S?`<h3 class="gh pvsh">${tx("各季")}<button data-psall>${S.every(s=>s.on)?"取消全選":"全選"}</button></h3><div class="card">${S.map((s,i)=>`<div class="fr pvsr${s.on?"":" off"}"><button class="pvck" data-psn="${i}" aria-pressed="${s.on}" aria-label="加入第 ${s.n} 季">${s.on?ico("check"):""}</button><span class="pvsl"><b>第 ${s.n} 季</b><small>${tx([s.have?"已在資料庫":"",yOf(s.release),s.eps?s.eps+" 集":""].filter(Boolean).join(" · ")||"—")}</small></span><input class="pvra" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-psr="${i}" value="${s.d.rating!=null?s.d.rating.toFixed(1):""}" placeholder="評分" aria-label="第 ${s.n} 季評分"${s.on?"":" disabled"}><button class="pvst" data-pst="${i}" aria-label="第 ${s.n} 季狀態"${s.on?"":" disabled"}>${stag(s.d.status)}${ico("updn")}</button></div>`).join("")}</div><p class="gf">選取的每一季會加入成獨立的作品，並收進同名的系列。</p>`:`${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>`}
  ${ppHtml(e)}
+ ${S?`<h3 class="gh pvsh">${tx("各季")}<button data-psall>${S.every(s=>s.on)?"取消全選":"全選"}</button></h3><div class="card">${S.map((s,i)=>`<div class="fr pvsr${s.on?"":" off"}"><button class="pvck" data-psn="${i}" aria-pressed="${s.on}" aria-label="加入第 ${s.n} 季">${s.on?ico("check"):""}</button><span class="pvsl"><b>第 ${s.n} 季</b><small>${tx([s.have?"已在資料庫":"",yOf(s.release),s.eps?s.eps+" 集":""].filter(Boolean).join(" · ")||"—")}</small></span><input class="pvra" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-psr="${i}" value="${s.d.rating!=null?s.d.rating.toFixed(1):""}" placeholder="評分" aria-label="第 ${s.n} 季評分"${s.on?"":" disabled"}><button class="pvst" data-pst="${i}" aria-label="第 ${s.n} 季狀態"${s.on?"":" disabled"}>${stag(s.d.status)}${ico("updn")}</button></div>`).join("")}</div><p class="gf">選取的每一季會加入成獨立的作品，並收進同名的系列。</p>`:`${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>`}
  ${gh("資訊")}<div class="card">${ORDER.filter(k=>P(k)&&!["title","no","orig","rating","status","note","ep","credits"].includes(k)&&k!=="series"&&!(k==="fmt"&&noFmt(it))&&!(S&&["eps","start","end","release"].includes(k))).map(k=>pvRow(it,k)).join("")}</div>`}
 /* 日期列也做成按鈕，和其他列一樣點開 */
 const pvRow=(it,k)=>P(k).t==="date"?`<button class="fr" data-pd="${k}"><span>${tx(pn(k))}</span><span class="fv">${tx(it[k]?ddisp(it[k]):"無")}</span>${ico("updn")}</button>`:frow(it,k).replace(/ data-hk="/,' data-pk="').replace(/\b(wrow|wn)\b/g,"");
@@ -5483,12 +5483,21 @@ const ppAsk=e=>e.d.kind==="動畫"||e.d.kind==="電影"||e.d.kind==="影集";
 const ppRank=n=>rtype(n)!=="person"?0:roOf(n).includes("stu")?3:1;
 function ppRel(e){const cur=e.d.series||[],gone=(e.gone||[]).filter(n=>!cur.includes(n)&&P("series").o.some(o=>o[0]===n)),l=[...cur.map(n=>[n,true]),...gone.map(n=>[n,false])].map(([n,on])=>({n,on,r:roName(n),ic:roIcon(n),k:ppRank(n)}));
  for(const p of ppList(e))if(!gone.some(n=>tgN(n)===tgN(p.n)))l.push({n:p.n,on:p.on,r:p.rs.map(r=>RON[r]).join("、"),ic:RI.person,k:2});return l.sort((a,b)=>a.k-b.k)}
-const ppChip=p=>{const u=CV.get("ip:"+p.n);return`<button class="ppc${p.on?"":" off"}${p.k?"":" ppsr"}" data-ppn="${esc(p.n)}" aria-pressed="${p.on}" aria-label="${esc(p.n)}，${p.r}"><i class="ppi">${u?`<img src="${esc(u)}" alt="">`:p.ic}</i><span><b>${tx(p.n)}</b><small>${tx(p.r)}</small></span><em>${ico("close")}</em></button>`};
+const ppChip=(p,a="ppn")=>{const u=CV.get("ip:"+p.n);return`<button class="ppc${p.on?"":" off"}${p.k?"":" ppsr"}" data-${typeof a==="string"?a:"ppn"}="${esc(p.n)}" aria-pressed="${p.on}" aria-label="${esc(p.n)}，${p.r}"><i class="ppi">${u?`<img src="${esc(u)}" alt="">`:p.ic}</i><span><b>${tx(p.n)}</b><small>${tx(p.r)}</small></span><em>${ico("close")}</em></button>`};
 function ppHtml(e){if(e.pk&&e.pk!==e.d.kind)queueMicrotask(()=>{if(PV&&PV.list.includes(e)&&e.pk!==e.d.kind){ppGo(e);pvRe(e)}});
  return`${gh("關聯")}<div class="ppl">${ppRel(e).map(ppChip).join("")}<button class="ppa" data-pk="series" title="加入關聯" aria-label="加入關聯">${ico("plus")}</button>${!e.pl&&e.g&&ppAsk(e)?`<span class="ppw">${tx("正在搜尋人物⋯")}</span>`:""}</div>${e.pl&&e.g&&e.d.kind==="電影"&&!tmKey()?`<p class="gf">設定 TMDB 金鑰後，會列出導演和演員。</p>`:""}`}
 pvm.addEventListener("click",ev=>{const b=ev.target.closest("[data-ppn]"),e=PV&&PV.list[PV.i];if(!b||!e||!b.closest(".pvc.on"))return;const n=b.dataset.ppn,s=e.d.series||[],p=(e.ppl||[]).find(p=>p.n===n);let on;
  if(s.includes(n)){e.d.series=s.filter(x=>x!==n);e.gone=[...new Set([...(e.gone||[]),n])];on=false}else if((e.gone||[]).includes(n)){e.d.series=[...s,n];e.gone=e.gone.filter(x=>x!==n);on=true}else if(p)on=p.on=!p.on;else return;
  b.classList.toggle("off",!on);b.setAttribute("aria-pressed",on)});
+/* 作品頁的「關聯」：在封面和集數之間，長相和操作跟預覽卡片一樣，但點了就存。拿掉的先留在原位，關掉作品頁之前都能點回來 */
+const rlGone=it=>peek._gone&&peek._gone.id===it.id?peek._gone.l:(peek._gone={id:it.id,l:[]}).l;
+function rlHtml(it){const cur=it.series||[],l=[...cur.map(n=>({n,on:true,r:roName(n),ic:roIcon(n),k:ppRank(n)})),...rlGone(it).filter(g=>!cur.includes(g.n)).map(g=>({...g,on:false}))].sort((a,b)=>a.k-b.k);
+ return`${gh("關聯")}<div class="ppl">${l.map(p=>ppChip(p,"rln")).join("")}<button class="ppa" data-hk="series" title="加入關聯" aria-label="加入關聯">${ico("plus")}</button>${fpKind(it)?`<button class="ppa" data-fpone title="補上人物" aria-label="補上人物">${ico("search")}</button>`:""}</div>`}
+peek.addEventListener("click",e=>{const b=e.target.closest("[data-rln]"),it=b&&find(peekId);if(!it)return;const n=b.dataset.rln,G=rlGone(it),P1=P("series"),me=ipMeta(),on=!(it.series||[]).includes(n);snap();
+ if(on){const g=G.find(g=>g.n===n);if(!P1.o.some(o=>o[0]===n)){P1.o.push(g?[...g.o]:[n,"work"]);if(g&&g.m)me[n]=JSON.parse(g.m)}it.series=[...(it.series||[]),n]}
+ else{const g={n,r:roName(n),ic:roIcon(n),k:ppRank(n),o:P1.o.find(o=>o[0]===n)||[n,"work"],m:me[n]?JSON.stringify(me[n]):""},i=G.findIndex(g=>g.n===n);if(i<0)G.push(g);else G[i]=g;it.series=it.series.filter(x=>x!==n)}
+ save();render();b.classList.toggle("off",!on);b.setAttribute("aria-pressed",on)});
+closePeek=(base=>function(){peek._gone=null;return base.apply(this,arguments)})(closePeek);
 /* 打勾之後才寫進關聯 */
 function ppPut(e){if(e.pl&&e.pk===e.d.kind)for(const p of ppList(e))if(p.on)for(const r of p.rs)crTag(e.d,p.n,r)}
 /* ---------- 補上人物：查資料庫裡每部作品的作者、導演和演員，確認後才寫進關聯 ----------
@@ -5549,7 +5558,7 @@ function nxTag(it){return isNx(it)?NXI:""}
 function nxLib(it){return V().id!=="ip"?nxTag(it):""}
 /* 接在「Netflix」這個字後面 */
 function nxIn(it,h,end=""){return isNx(it)?h.replace("Netflix"+end,m=>m+NXI):h}
-function nxRow(it,k){return k==="platforms"&&(it.platforms||[]).includes("Netflix")?`<button class="fr nxr" role="switch" aria-checked="${!!it.nfx}" data-nx><span>Netflix 獨播</span><span class="fv"></span><i class="nxs" aria-hidden="true"></i></button>`:k==="series"&&fpKind(it)?`<button class="fr" data-fpone><span>補上人物</span><span class="fv"></span>${ico("search")}</button>`:""}
+function nxRow(it,k){return k==="platforms"&&(it.platforms||[]).includes("Netflix")?`<button class="fr nxr" role="switch" aria-checked="${!!it.nfx}" data-nx><span>Netflix 獨播</span><span class="fv"></span><i class="nxs" aria-hidden="true"></i></button>`:""}
 const nxSet=it=>{if(it.nfx)delete it.nfx;else it.nfx=true};
 /* 開關不重畫整個面板，直接在原本的按鈕上改，滑動才接得起來，連按也會從目前位置折返 */
 function nxFx(root,it){const b=root.querySelector("[data-nx]"),m=root.querySelector(".hmeta"),on=!!it.nfx;if(b)b.setAttribute("aria-checked",on);if(!m)return;let i=m.querySelector(".nxi:not(.out)");

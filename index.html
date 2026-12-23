@@ -1531,6 +1531,17 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 #bback{padding:0}#bback>button{width:44px;height:44px;border-radius:50%}
 .ipc:not(.pe) .ipa{aspect-ratio:1;background:none;border-radius:0}.ipc:not(.pe) .ipa>.sst{--iw:66.667cqw;width:var(--iw);height:100cqw}.ipc:not(.pe) .ipa .ssc{width:100%;height:100%;border-radius:12px}
 @media(max-width:833.9px),(max-height:499.9px){#tbar .gl:not(#bback):not(.go){padding:0 2px}}
+/* 標誌類的系列封面：完整顯示，不裁切，去背的不加底 */
+.sst.lg .ssc{display:grid;place-items:center;overflow:visible;background:none;box-shadow:none;border-radius:0}.sst.lg .ssc::after{display:none}
+.sst.lg .ssc img,.ipa .sst.lg .ssc img{width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 0 0 .5px var(--edge),0 6px 18px rgba(0,0,0,.24)}.sst.lgt .ssc img,.ipa .sst.lgt .ssc img{border-radius:0;box-shadow:none}
+.ipc:not(.pe) .ipa>.sst.lg{--iw:92cqw}
+.shr .sst.lg{--w:260px;height:auto}.shr .sst.lg .ssc{position:relative;height:auto;min-height:44px}.shr .sst.lg .ssc img{max-height:300px}
+@media(max-width:833.9px) and (min-height:500px){.shr .sst.lg{--w:min(260px,70vw)}}@media(max-height:499.9px){.shr .sst.lg{--w:180px}.shr .sst.lg .ssc img{max-height:195px}}
+.cvpi.lg img{object-fit:contain;padding:8px}
+:root[data-theme=dark] .dk img,:root[data-theme=light] .lt img{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dk img{filter:invert(1) hue-rotate(180deg)}}@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .lt img{filter:invert(1) hue-rotate(180deg)}}
+/* 關聯圖：整頁不捲動、不回彈 */
+:root:has(body.rgm){overflow:hidden;overscroll-behavior:none}body.rgm{overscroll-behavior:none}
 </style>
 
 </head>
@@ -5270,6 +5281,25 @@ setm.addEventListener("click",e=>{if(e.target.closest("[data-tgset]")){setm.clas
 render=(base=>function(){base.apply(this,arguments);if(V().id!=="ip"||IPV||STATS!=null)return;const h=[...document.querySelectorAll("#out h2.sh2")].find(h=>h.textContent.trim()==="人物");if(h&&!h.querySelector("[data-tgop]")){h.classList.add("tgw");h.insertAdjacentHTML("beforeend",`<button class="tgb" data-tgop title="標示人物" aria-label="標示人物">${ico("search")}</button>`)}})(render);
 $("#out").addEventListener("click",e=>{if(e.target.closest("[data-tgop]")){e.stopPropagation();tgOpen()}},true);
 render();
+
+/* ---------- 系列封面是標誌的時候：完整顯示，不裁切 ---------- */
+/* lg 標誌、lgt 去背、dk 深色、lt 淺色；一般海報是空字串 */
+const LGC=new Map();
+function lgLook(im){const w=im.naturalWidth||im.width||1,h=im.naturalHeight||im.height||1,S=64,c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=c.height=S;x.drawImage(im,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let a=0,l=0,e=0,en=0;const r=[0,0,0],at=i=>[d[i],d[i+1],d[i+2]];
+ for(let i=0;i<d.length;i+=4){const o=d[i+3]/255;a+=o;l+=o*(d[i]*.299+d[i+1]*.587+d[i+2]*.114)}
+ if(a<S*S*.88){if(!a)return"";l/=a;return"lg lgt"+(l<75?" dk":l>190?" lt":"")}
+ if(w/h<1.15)return"";
+ /* 不去背的橫式圖：四邊幾乎同一個顏色才當成標誌 */
+ const ed=[];for(let k=0;k<S;k++)for(const[X,Y]of[[k,0],[k,S-1],[0,k],[S-1,k]])ed.push(at((Y*S+X)*4));for(const q of ed)for(let k=0;k<3;k++)r[k]+=q[k]/ed.length;for(const q of ed){en++;if(Math.max(...q.map((v,k)=>Math.abs(v-r[k])))>18)e++}return e/en<.06?"lg":""}
+async function lgOf(im,u){if(LGC.has(u))return LGC.get(u);let r="";try{r=lgLook(im)}catch(_){try{const i=new Image;i.crossOrigin="anonymous";i.src=u;await i.decode();r=lgLook(i)}catch(_){}}LGC.set(u,r);return r}
+const lgPut=(b,r)=>{for(const k of["lg","lgt","dk","lt"])b.classList.toggle(k,r.split(" ").includes(k))};
+serOne=(base=>function(name,m,act){const h=base(name,m,act),r=LGC.get(CV.get("ip:"+name));return r?h.replace('class="sst','class="'+r+' sst'):h})(serOne);
+/* 首頁背景：標誌糊掉只剩一片黑，改用作品的封面 */
+const lgBg=(s,n)=>{const m=ipOf(n),u=[serNext(m)||m[0],...m].map(i=>i&&cvOf(i)).find(Boolean);u?s.style.setProperty("--cvbg",`url("${u}")`):s.style.removeProperty("--cvbg")};
+document.addEventListener("load",async e=>{const i=e.target;if(!i.matches||!i.matches(".ssc img,.cvpi img"))return;const u=i.getAttribute("src"),b=i.closest(".sst,.cvpi"),r=await lgOf(i,u);if(!r||!i.isConnected||b.matches(".face"))return;lgPut(b,r);const s=b.closest(".shr");if(s&&IPV&&u===CV.get("ip:"+IPV))lgBg(s,IPV)},true);
+/* 去背的圖存成 PNG，不然透明的地方會變黑 */
+shrink=(base=>async function(f){try{const bm=await createImageBitmap(f),S=48,c=document.createElement("canvas"),x=c.getContext("2d");c.width=c.height=S;x.drawImage(bm,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i]<250;
+  if(a>S*S*.12){const k=Math.min(1,960/Math.max(bm.width,bm.height));c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/png"));if(b)return b}}catch(_){}return base(f)})(shrink);
 /* 摘要 → 關聯圖。圖放在 shadow root 裡，樣式和網頁互不影響；只讀資料，不寫入 */
 /* 作品關聯圖。relGraph(容器, {items, schema}, {cover:作品=>圖片網址或 Promise, open:作品編號=>{}})。只讀資料，不寫入。 */
 function relGraph(root,data,opt={}){
@@ -5287,8 +5317,8 @@ const O={work:true,person:true,platform:false,lone:true,kind:"",size:1,line:1,la
 let N=[],L=[],A=[],E=[],W=0,H=0,R=1,cam={x:0,y:0,k:1},to=null,alpha=0,hov=null,sel=null,adj=new Map(),tm=null,raf=0,last=0,dead=false,q="";
 const O0={...O},old=new Map();
 /* ---- 系列的封面、人物的頭像：先裁好幾種大小，畫的時候直接貼上 ---- */
-const PX=new Map(),pic=n=>{if(n.t!=="work"&&n.t!=="person"||!opt.hub)return null;const u=opt.hub(n.name,n.t);if(!u)return null;let p=PX.get(n.id);if(p&&p.u===u)return p.bad?null:p;p={u,t:p&&p.t||null,a:p&&p.t?p.a:0,w:n.t==="work"};PX.set(n.id,p);const im=new Image;im.onload=()=>{if(PX.get(n.id)!==p)return;p.t=cutPic(im,p.w);if(calm)p.a=1;kick()};im.onerror=()=>{if(PX.get(n.id)!==p)return;p.bad=1;p.t=null;for(const x of N)if(x.id===n.id)x.pic=null;view(.1)};im.src=u;return p};
-function cutPic(im,w){const out=[],as=w?2/3:1;let sw=im.width,sh=im.height;if(sw/sh>as)sw=sh*as;else sh=sw/as;let src=im,x0=(im.width-sw)/2,y0=(im.height-sh)*(w?.5:.22);
+const PX=new Map(),pic=n=>{if(n.t!=="work"&&n.t!=="person"||!opt.hub)return null;const u=opt.hub(n.name,n.t);if(!u)return null;let p=PX.get(n.id);if(p&&p.u===u)return p.bad?null:p;p={u,t:p&&p.t||null,a:p&&p.t?p.a:0,w:n.t==="work"};PX.set(n.id,p);const im=new Image;im.onload=async()=>{p.lg=p.w&&opt.logo&&await opt.logo(im,u)||"";if(PX.get(n.id)!==p)return;p.t=cutPic(im,p.w,p.lg);if(calm)p.a=1;kick()};im.onerror=()=>{if(PX.get(n.id)!==p)return;p.bad=1;p.t=null;for(const x of N)if(x.id===n.id)x.pic=null;view(.1)};im.src=u;return p};
+function cutPic(im,w,lg){/* 標誌：放在底色卡片中間，不裁切 */if(lg){const c=document.createElement("canvas"),x=c.getContext("2d"),iw=im.width||300,ih=im.height||150,k=Math.min(448/iw,640/ih);c.width=512;c.height=768;x.fillStyle=/\blt\b/.test(lg)?"#2C2C2E":"#fff";x.fillRect(0,0,512,768);x.drawImage(im,(512-iw*k)/2,(768-ih*k)/2,iw*k,ih*k);im=c}const out=[],as=w?2/3:1;let sw=im.width,sh=im.height;if(sw/sh>as)sw=sh*as;else sh=sw/as;let src=im,x0=(im.width-sw)/2,y0=(im.height-sh)*(w?.5:.22);
  for(const h of[384,192,96,48]){const c=document.createElement("canvas"),x=c.getContext("2d");c.height=h;c.width=Math.round(h*as);x.imageSmoothingQuality="high";x.beginPath();if(w)x.roundRect(0,0,c.width,h,h*.075);else x.arc(h/2,h/2,h/2,0,7);x.clip();x.drawImage(src,x0,y0,sw,sh,0,0,c.width,h);out.push(c);src=c;x0=y0=0;sw=c.width;sh=h}return out}
 const HH=n=>n.pic?n.K*(n.pic.w?1.22:1):n.K,shp=(n,r,o=0)=>{g.beginPath();if(n.pic.w){const h=r*1.22+o,w=r*.8133+o;g.roundRect(n.X-w,n.Y-h,w*2,h*2,h*.15)}else g.arc(n.X,n.Y,r+o,0,7)};
 /* ---- 資料變成圓點和連線 ---- */
@@ -5343,8 +5373,9 @@ function draw(){g.setTransform(R,0,0,R,0,0);g.globalAlpha=1;g.fillStyle=T.bg;g.f
   const hit=()=>box.some(b=>x-w<b[2]&&x+w>b[0]&&y<b[3]&&y+fs+4>b[1]);if(n!==F&&hit()){y=n.Y-rr-fs-8;if(hit())continue}box.push([x-w,y,x+w,y+fs+4]);g.globalAlpha=al;g.lineWidth=3.5;g.lineJoin="round";g.strokeStyle=T.bg;g.strokeText(s,x,y);g.fillStyle=h||n===F?T.tx:T.tx2;g.fillText(s,x,y)}
  g.globalAlpha=1}
 const busy=()=>{const F=hov||sel,s=F&&adj.get(F);return A.some(n=>n.a<.98||n.pic&&n.pic.t&&n.pic.a<1||Math.abs(n.l-(!F||n===F||s&&s.has(n)?1:.16))>.02||Math.abs(n.z-(n===sel?(n.pic?1.2:1.45):n===hov?1.18:1))>.01)};
-function frame(ts){raf=0;if(dead||off){last=0;return}const live=alpha>0||to||drag||tm||busy();
+function frame(ts){raf=0;if(dead||off){last=0;return}const live=alpha>0||to||zm||drag||tm||busy();
  const raw=last?ts-last:16,dt=Math.min(60,raw);last=ts;if(tm)tick(Math.min(400,raw));if(alpha>0)step();if(auto&&alpha>0&&!drag)aim();
+ if(to)zm=null;if(zm){/* 游標底下的點一直固定在原位 */const s=calm?1:1-Math.pow(.8,dt/16);let k=cam.k*Math.pow(zm.k/cam.k,s);if(Math.abs(zm.k/k-1)<.001)k=zm.k;cam={k,x:zm.wx-(zm.x-W/2)/k,y:zm.wy-(zm.y-H/2)/k};if(k===zm.k)zm=null}
  if(to){const s=calm?1:1-Math.pow(.86,dt/16);cam.x+=(to.x-cam.x)*s;cam.y+=(to.y-cam.y)*s;cam.k*=Math.pow(to.k/cam.k,s);if(Math.abs(to.k/cam.k-1)<.002&&Math.hypot(to.x-cam.x,to.y-cam.y)*cam.k<.4){cam={...to};to=null}}
  draw();if(live)raf=requestAnimationFrame(frame);else last=0}
 let off=false;const kick=()=>{if(!raf&&!dead&&!off&&!document.hidden)raf=requestAnimationFrame(frame)};
@@ -5352,21 +5383,24 @@ let off=false;const kick=()=>{if(!raf&&!dead&&!off&&!document.hidden)raf=request
 let auto=true;function boxOf(l){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const n of l){a=Math.min(a,n.x);b=Math.min(b,n.y);c=Math.max(c,n.x);d=Math.max(d,n.y)}return[a,b,c,d]}
 function aim(l=A,max=1.6){if(!l.length||!W)return;const[a,b,c,d]=boxOf(l),s=W<=600,open=!$(".smd").hidden,I0=s?[34,146,34,open?H*.46+24:40]:[open?400:56,132,84,48];I0[1]=opt.input&&H<500?70:I0[1]+PD()[0];I0[3]+=PD()[1];const iw=Math.max(120,W-I0[0]-I0[2]),ih=Math.max(120,H-I0[1]-I0[3]),k=Math.max(.08,Math.min(max,iw/Math.max(60,c-a),ih/Math.max(60,d-b)));to={x:(a+c)/2-(I0[0]-I0[2])/2/k,y:(b+d)/2-(I0[1]-I0[3])/2/k,k}}
 function fit(an=1){auto=true;aim();if(!an&&to){cam={...to};to=null}kick()}
-function zoom(f,x=W/2,y=H/2,an){auto=false;const c=to&&an?to:cam,k=Math.min(6,Math.max(.08,c.k*f)),wx=c.x+(x-W/2)/c.k,wy=c.y+(y-H/2)/c.k,t={k,x:wx-(x-W/2)/k,y:wy-(y-H/2)/k};if(an)to=t;else{cam=t;to=null}kick()}
+let zm=null;function zoom(f,x=W/2,y=H/2,an){auto=false;const k=Math.min(6,Math.max(.08,(an&&zm?zm.k:cam.k)*f)),wx=cam.x+(x-W/2)/cam.k,wy=cam.y+(y-H/2)/cam.k;to=null;if(an)zm={k,x,y,wx,wy};else{zm=null;cam={k,x:wx-(x-W/2)/k,y:wy-(y-H/2)/k}}kick()}
 /* ---- 滑鼠、觸控 ---- */
 let drag=null;const pts=new Map(),at=(x,y,m)=>{let b=null,bd=1e9;for(const n of A){const d=Math.hypot(n.X-x,n.Y-y);if(d<Math.max(n.K+5,m)&&d<bd){bd=d;b=n}}return b},xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener("pointerdown",e=>{const[x,y]=xy(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[x,y]);cv.focus({preventScroll:true});shut();if(pts.size===2){if(drag&&drag.n)drag.n.fx=null;const[a,b]=[...pts.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,mv:9};return}
+cv.addEventListener("pointerdown",e=>{const[x,y]=xy(e);zm=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[x,y]);cv.focus({preventScroll:true});shut();if(pts.size===2){if(drag&&drag.n)drag.n.fx=null;const[a,b]=[...pts.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,mv:9};return}
  drag={x,y,sx:x,sy:y,n:at(x,y,e.pointerType==="touch"?20:9),mv:0};to=null;kick()});
 cv.addEventListener("pointermove",e=>{const[x,y]=xy(e);if(!drag){if(e.pointerType!=="touch"){const n=at(x,y,9);if(n!==hov){hov=n;cv.classList.toggle("pt",!!n);kick()}}return}
  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[x,y]);if(drag.pinch){if(pts.size<2)return;const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;cam.x-=(cx-drag.cx)/cam.k;cam.y-=(cy-drag.cy)/cam.k;zoom(d/drag.pinch,cx,cy);drag.pinch=d;drag.cx=cx;drag.cy=cy;return}
  drag.mv=Math.max(drag.mv,Math.hypot(x-drag.sx,y-drag.sy));if(drag.mv<4)return;auto=false;cv.classList.add("gr");if(drag.n){const n=drag.n;hov=n;n.fx=cam.x+(x-W/2)/cam.k;n.fy=cam.y+(y-H/2)/cam.k;n.x=n.fx;n.y=n.fy;alpha=Math.max(alpha,.2)}else{cam.x-=(x-drag.x)/cam.k;cam.y-=(y-drag.y)/cam.k}drag.x=x;drag.y=y;kick()});
 const up=e=>{pts.delete(e.pointerId);if(!drag)return;const d=drag;if(d.pinch){if(!pts.size)drag=null;return}drag=null;cv.classList.remove("gr");if(d.n){d.n.fx=d.n.fy=null}if(e.type==="pointerup"&&d.mv<4)pick(d.n===sel?null:d.n,W<=600);if(e.pointerType==="touch")hov=null;kick()};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{if(!drag&&hov){hov=null;kick()}});
-cv.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=xy(e);if(e.ctrlKey||Math.abs(e.deltaX)<1&&Math.abs(e.deltaY)>=40)zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*(e.ctrlKey?.012:.0022)),x,y);else{auto=false;to=null;cam.x+=e.deltaX/cam.k;cam.y+=e.deltaY/cam.k;kick()}},{passive:false});
+/* 滾輪和觸控板只縮放，不捲動；資訊卡這類自己有內容可以捲的除外 */
+root.addEventListener("wheel",e=>{if(!e.ctrlKey&&e.target.closest(".smd,.smp,.smr,.sms"))return;e.preventDefault();if(e.target!==cv||drag)return;const[x,y]=xy(e),d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?H:1);if(d)zoom(Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.012:.0022)),x,y,1)},{passive:false});
+/* Mac Safari 的觸控板開合 */
+let gs=1;for(const t of["gesturestart","gesturechange","gestureend"])root.addEventListener(t,e=>{e.preventDefault();if(pts.size||t==="gestureend")return;if(t==="gesturestart"){gs=e.scale||1;return}const[x,y]=xy(e);zoom(e.scale/gs,x,y,1);gs=e.scale},{passive:false});
 cv.addEventListener("dblclick",e=>{const[x,y]=xy(e);if(!at(x,y,9))zoom(1.8,x,y,1)});
 cv.addEventListener("keydown",e=>{const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m){e.preventDefault();auto=false;const c=to||{...cam};to={k:c.k,x:c.x+m[0]/c.k,y:c.y+m[1]/c.k};kick()}else if(e.key==="+"||e.key==="=")zoom(1.35,W/2,H/2,1);else if(e.key==="-")zoom(1/1.35,W/2,H/2,1);else if(e.key==="0")fit()});
 /* ---- 詳細資料 ---- */
-const mk=n=>`<svg class="mk k${KX[n.kind]}" viewBox="0 0 20 20" aria-hidden="true">${SM[n.st]||SM.未開始}</svg>`,yr4=n=>String(n.it.release||"").slice(0,4),bdg=n=>n.pic?`<span class="bdg im${n.pic.w?" po":""}"><img src="${esc(n.pic.u)}" alt=""></span>`:`<span class="bdg">${n.t==="item"?mk(n):ic(n.t)}</span>`;
+const mk=n=>`<svg class="mk k${KX[n.kind]}" viewBox="0 0 20 20" aria-hidden="true">${SM[n.st]||SM.未開始}</svg>`,yr4=n=>String(n.it.release||"").slice(0,4),bdg=n=>n.pic?`<span class="bdg im${n.pic.w?" po":""}${n.pic.lg?" lo"+(/\blt\b/.test(n.pic.lg)?" ld":""):""}"><img src="${esc(n.pic.u)}" alt=""></span>`:`<span class="bdg">${n.t==="item"?mk(n):ic(n.t)}</span>`;
 const row=n=>`<button class="smi" data-go="${esc(n.id)}">${bdg(n)}<span class="smx"><b>${esc(n.name)}</b><small>${n.t==="item"?esc([n.kind,yr4(n)].filter(Boolean).join(" · ")):`${TN[n.t]} · ${n.lk} 部`}</small></span></button>`;
 const pst=(n,b)=>`<span class="pst k${KX[n.kind]}" data-cv="${esc(n.id)}"><span>${esc(b?n.it.orig||n.name:n.name)}</span></span>`,shelf=(t,l)=>l.length?`<h3 class="sgh">${t}</h3><div class="shf">${l.map(n=>`<button data-go="${esc(n.id)}" title="${esc(n.name)}">${pst(n)}<small>${mk(n)}${esc(yr4(n))}</small><b>${esc(n.name)}</b></button>`).join("")}</div>`:"";
 const byY=(a,b)=>String(a.it.release||"9").localeCompare(String(b.it.release||"9"));
@@ -5475,8 +5509,10 @@ const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
 @media(max-width:600px){.emb .smd{left:8px;right:8px;bottom:calc(8px + var(--bt) + env(safe-area-inset-bottom));max-height:42%}.emb .smd.lg{max-height:calc(100% - var(--st,0px) - 72px - var(--bt))}}
 /* 系列封面、人物頭像 */
 .bdg.im{overflow:hidden;background:var(--ctl)}.bdg.im img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}.sm .bdg.po{width:28px;height:42px;border-radius:6px;margin:3px 2px}.bdg.po img{object-position:50% 50%}.sm .row .bdg.po{width:24px;height:36px;border-radius:5px;margin:6px 2px}
-.sm .smd .hd .bdg.im{width:84px;height:84px;box-shadow:0 4px 14px rgba(0,0,0,.18)}.sm .smd .hd .bdg.po{width:84px;height:126px;border-radius:12px;margin:0}</style><div></div>`;
-  G=relGraph(r.lastElementChild,D1(),{input:qi,dark:()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,hub,cover:i=>cvOf(find(i.id)||i),open:id=>openPeek(id),go:n=>jumpIP(n),
+.sm .smd .hd .bdg.im{width:84px;height:84px;box-shadow:0 4px 14px rgba(0,0,0,.18)}.sm .smd .hd .bdg.po{width:84px;height:126px;border-radius:12px;margin:0}
+.bdg.lo{background:#fff}.bdg.lo.ld{background:#2C2C2E}.bdg.lo img{object-fit:contain;padding:6%}
+.smd,.smp,.smr,.sms{overscroll-behavior:contain}</style><div></div>`;
+  G=relGraph(r.lastElementChild,D1(),{input:qi,dark:()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,hub,logo:lgOf,cover:i=>cvOf(find(i.id)||i),open:id=>openPeek(id),go:n=>jumpIP(n),
    pad:()=>{const c=getComputedStyle(document.documentElement);return[50+(parseFloat(c.getPropertyValue("--st"))||0),parseFloat(c.getPropertyValue("--dock"))||0]}});
   r.addEventListener("mouseover",e=>{const a=e.target.closest("[title],[data-tip]");if(a===htA)return;hideTip();if(!a)return;if(a.title){a.dataset.tip=a.title;a.removeAttribute("title")}htA=a;htT=setTimeout(()=>showTip(a),300)});r.addEventListener("mouseleave",hideTip);
   new MutationObserver(()=>G.theme()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});

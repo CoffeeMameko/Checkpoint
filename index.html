@@ -1549,6 +1549,19 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 .crt{min-width:0;display:grid;gap:2px}.crt b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crt small{font-size:.8125rem;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crk{justify-self:start;border:0;background:none;padding:4px 0;color:var(--ink);font:500 .8125rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
 .crr.off .crt,.crr.off .crs{opacity:.45}.crr.off .pvck{background:none;box-shadow:inset 0 0 0 1.5px light-dark(rgba(0,0,0,.25),rgba(255,255,255,.32))}
 .crs{position:relative;display:flex;align-items:center;gap:4px;height:36px;padding:0 10px;border-radius:18px;background:var(--ctl)}.crs select{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--ink);font:500 .9375rem/1 var(--sans);height:36px;padding:0 2px;outline:none}.crs select option{color:initial;background:initial}.crs .ic{width:14px;height:14px;pointer-events:none}.crs:focus-within{box-shadow:0 0 0 2px var(--mute)}
+
+/* 摘要的數字卡：項目在上，數字居中，補充在下 */
+#statsp .hd .fig{flex-direction:column;justify-content:flex-start;gap:4px}#statsp .hd .fig>.figl{font-size:.9375rem;font-weight:600;color:var(--ink)}#statsp .hd .fig b small{font:600 1.0625rem/1 var(--sans);letter-spacing:0;color:var(--mute);margin-left:4px}
+.ipc.pe .ipa em .ri{display:block;width:44px;height:44px;margin:0;stroke-width:1.5;opacity:.9}
+/* 柱狀圖：柱子窄一些；評分頁的柱子可以點 */
+.stcc i{width:min(28px,62%);justify-self:center}.stcc>.stcn,.stcc>.meta{text-align:center}
+.stbn{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}.stbn:disabled{cursor:default}.stbn i{transition:background-color .2s ease,opacity .2s ease}.stbn:active:not(:disabled) i{opacity:.7}@media(hover:hover){.stbn:hover:not(:disabled) i{background:var(--ink)}.stbn:hover:not(:disabled) .meta{color:var(--ink)}}
+.rgs{scroll-margin-top:calc(var(--st,0px) + 60px)}
+/* Netflix 獨播 */
+.nxi{width:24px;height:24px;margin:-6px 0 -6px 8px;color:light-dark(#9A4632,#C46F57);display:inline-block;flex:none}.hmeta .nxi{vertical-align:middle;position:relative;top:-1px}
+.nxs{flex:none;width:51px;height:31px;border-radius:16px;background:light-dark(rgba(120,120,128,.2),rgba(120,120,128,.36));position:relative;transition:background-color .25s}.nxs::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.12);transition:transform .35s var(--sp)}.nxr[aria-checked=true] .nxs{background:light-dark(#636366,#8E8E93)}.nxr[aria-checked=true] .nxs::after{transform:translateX(20px)}
+/* 加入作品：選取的底色自成一層，才能在選項之間滑動 */
+#qam .qaset .qas{position:relative;z-index:1}#qam .qaset .qas.on{z-index:0;isolation:isolate;background:none;box-shadow:none}#qam .qaset .qas.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:var(--seg);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 </style>
 
 </head>
@@ -1643,6 +1656,7 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 </div></details><details class="hp"><summary><span>搜尋</span></summary><div> <ul>
   <li>可以搜尋名稱、原文名稱、短評、關聯、平台、地區、類別和狀態。</li>
   <li>以空格分隔多個詞，會顯示符合所有詞的作品，例如 <code>Netflix 2024</code>。在詞的前面加上 <code>-</code> 可以排除，例如 <code>-Netflix</code>。</li>
+  <li>輸入 <code>獨播</code> 來尋找 Netflix 獨播的作品。</li>
   <li>尋找缺少的資料：<code>沒封面</code>、<code>沒評分</code>、<code>沒集數</code>、<code>沒上映日期</code>、<code>沒看完日期</code>、<code>沒平台</code>、<code>沒地區</code>、<code>沒短評</code>、<code>沒系列</code>、<code>缺分季封面</code>、<code>缺資料</code>。將「沒」改為「有」，會顯示已有該資料的作品，例如 <code>有短評</code>。</li>
   <li>依評分：<code>評分>4</code>、<code>評分>=4.5</code>、<code>評分&lt;3</code>、<code>評分=5</code>。</li>
   <li>依年份：<code>2024</code> 會搜尋上映年份，也可以使用 <code>上映2024</code>、<code>開始2025</code>、<code>看完2026</code>。</li>
@@ -1651,9 +1665,10 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 
 </div></details><details class="hp"><summary><span>加入和編輯作品</span></summary><div> <ul>
   <li>按 ＋ 並輸入片名，然後選擇「加入」。封面、集數和上映日期會自動填入。</li>
-  <li>使用「貼上清單」一次加入多個片名，或使用「系列或人物」加入工作室、導演、演員或電影系列的作品。</li>
+  <li>使用「系列或人物」加入工作室、導演、演員或電影系列的作品，或使用「貼上清單」一次加入多個片名。</li>
   <li>在「關聯」中按 ＋ 來新增系列、人物或工作室，可以一次勾選多部作品。</li>
   <li>選擇分類標題旁的搜尋按鈕，可以把已存的人物標示到資料庫中的其他作品。</li>
+  <li>平台包含 Netflix 時，可以打開「Netflix 獨播」。作品頁的資料最後會顯示圈起來的「獨」。</li>
   <li>點選星號來評分，或左右拖移來調整 0.1 分。也可以直接輸入分數。</li>
   <li>在作品頁選擇 ⋯，可以從網路補齊資料、更換封面或刪除。</li>
  </ul>
@@ -1697,6 +1712,7 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
   <li>在側邊欄選擇「觀看記錄」、「評分」或「關聯圖」。在手機上，選擇右上角的 ⋯。</li>
   <li>「關聯圖」以連線顯示作品和關聯。有圖示或圖片的圓點是關聯，其餘是作品，顏色代表類別。選擇圓點來檢視詳細資料，拖移背景來移動，捲動或開合手指來縮放。</li>
   <li>選擇標題的年份來切換年份。</li>
+  <li>在「評分」中選擇柱狀圖的分數，來前往該分數的作品。</li>
  </ul>
 
 </div></details><details class="hp"><summary><span>封面</span></summary><div> <ul>
@@ -2281,7 +2297,7 @@ let ZHM=null;const zhMap=()=>{if(!ZHM){ZHM=new Map();for(const g of ZHK.split("|
 /* 換好的鍵位記下每個字從哪裡開始，比對只能從字的開頭算，免得「小市」vulg 被 ulg 對到 */
 const ZHC=new Map();const zhKeys=t=>{t=String(t||"");let r=ZHC.get(t);if(!r){const m=zhMap();let s="";const b=new Set();for(const c of t){b.add(s.length);s+=m.get(c)||c.toLowerCase()}r={s,b};ZHC.set(t,r)}return r};
 const zhHit=(it,k)=>{const z=zhKeys([it.title,...(it.series||[])].join(" "));for(let i=z.s.indexOf(k);i>=0;i=z.s.indexOf(k,i+1))if(z.b.has(i))return true;return false};
-const qHay=it=>[it.title,it.orig,it.credits,it.note,it.status,it.kind,it.fmt,it.region,...(it.series||[]),...(it.platforms||[])].join(" ").toLowerCase();
+const qHay=it=>[it.title,it.orig,it.credits,it.note,it.status,it.kind,it.fmt,it.region,isNx(it)?"獨播":"",...(it.series||[]),...(it.platforms||[])].join(" ").toLowerCase();
 function rows(v){const fs=Q.trim().split(/[\s　]+/).filter(Boolean).map(qTok);
  return sortItems(D.items.filter(it=>v.filters.every(f=>pass(it,f))&&fs.every(f=>f(it))),effSorts(v))}
 const QS={no:["status","gal","rb","db"],title:["status","gal","rb","db"],rating:["status","db"],release:["status","gal","rb","db"],status:["gal","rb","db"]},QF={no:1,title:1,rating:-1,release:-1,status:1};const qs=v=>Array.isArray(v.qsort)&&QS[v.qsort[0]]&&QS[v.qsort[0]].includes(v.id)?v.qsort:null;
@@ -2413,10 +2429,11 @@ function bkSelect(id,focus){const sh=document.querySelector("[data-shelf]");if(!
  const el=sh.querySelector(`.bk[data-bk="${CSS.escape(id)}"]`);if(!el)return;bkFit();if(focus)el.focus({preventScroll:true});
  setTimeout(()=>{const r=el.getBoundingClientRect(),sr=sh.getBoundingClientRect();sh.scrollTo({left:sh.scrollLeft+r.left-sr.left-(sr.width-r.width)/2,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},230)}
 const bucket=r=>r==null?"none":r>=5?"5":String(Math.max(0,Math.floor(r)));
-function vRGal(v,arr){return ["5","4","3","2","1","0","none"].map(b=>{const g=arr.filter(i=>bucket(i[v.group])===b);if(!g.length)return "";const key="rg:"+b,col=!!(v.collapsed||{})[key];
+const rgBin=r=>r==null?"none":r<3?"<3":r>=5?"5":String(Math.floor(r*2)/2);
+function vRGal(v,arr){return ["5","4.5","4","3.5","3","<3","none"].map(b=>{const g=arr.filter(i=>rgBin(i[v.group])===b);if(!g.length)return "";const key="rg:"+b,col=!!(v.collapsed||{})[key];
  /* 每組的開頭：左邊一個大的斜體分數，旁邊兩行小字寫範圍和部數，右邊是收起／展開 */
- const big=b==="none"?"—":b==="5"?"5.0":b+".0+";
- return `<section class="rgs"><button class="lane rl" data-lane="${key}" aria-expanded="${!col}"><span class="rn">${esc(big)}</span><span class="rlm">${b==="none"?`<b>${tx(t("noRating"))}</b>`:""}<span>${tx(t("rgCount",g.length))}</span></span><span class="rtg">${tx(col?t("rgOpen"):t("rgClose"))}<span class="rch${col?"":" up"}">${ico("down")}</span></span></button>${col?"":`<div class="gwrap"><div class="gal">${g.map(i=>{ORD.push(i.id);return gcard(v,i)}).join("")}</div></div>`}</section>`}).join("")}
+ const big=b==="none"?"—":b==="<3"?"未滿 3":(+b).toFixed(1),rng=/^[34]/.test(b)?`${(+b).toFixed(1)} 至 ${(+b+.4).toFixed(1)} 分 · `:"";
+ return `<section class="rgs" data-rgs="${b}"><button class="lane rl" data-lane="${key}" aria-expanded="${!col}"><span class="rn">${esc(big)}</span><span class="rlm">${b==="none"?`<b>${tx(t("noRating"))}</b>`:""}<span>${tx(rng+t("rgCount",g.length).replace(/<[^>]*>/g,""))}</span></span><span class="rtg">${tx(col?t("rgOpen"):t("rgClose"))}<span class="rch${col?"":" up"}">${ico("down")}</span></span></button>${col?"":`<div class="gwrap"><div class="gal">${g.map(i=>{ORD.push(i.id);return gcard(v,i)}).join("")}</div></div>`}</section>`}).join("")}
 function vSeries(v,arr){
  const grp=ty=>P("series").o.filter(o=>(o[1]||"work")===ty).map(o=>[o[0],sortItems(arr.filter(i=>(i.series||[]).includes(o[0])),v.sorts)]).filter(g=>g[1].length).sort((a,b)=>nameCmp(a[0],b[0]));
  const block=([n,m])=>{const r=m.filter(i=>i.rating!=null),av=r.length?(r.reduce((s,i)=>s+i.rating,0)/r.length).toFixed(2):"—",d=m.filter(i=>i.status==="已完成").length;
@@ -2703,7 +2720,7 @@ function drawStats0(){const el=$("#statsp");if(!el)return;
  const rated=S.filter(i=>i.rating!=null),avg=rated.length?(rated.reduce((a,i)=>a+i.rating,0)/rated.length).toFixed(2):"—";
  const seas=S.filter(i=>i.season),inS=seas.filter(i=>i.season==="當季").length,epsI=S.filter(i=>i.eps>0),eps=epsI.reduce((a,i)=>a+(+i.eps),0);
  const kinds=kindCount(S);
- const fig=(v,l,sub)=>`<div class="fig"><b class="m">${v}</b><span class="meta">${tx(l)}${sub?`<br>${wc(sub)}`:""}</span></div>`;
+ const fig=(v,l,sub,u)=>`<div class="fig"><span class="meta figl">${tx(l)}</span><b class="m">${v}${u&&v!=="—"?`<small>${u}</small>`:""}</b>${sub?`<span class="meta">${wc(sub)}</span>`:""}</div>`;
  /* 長條：數量用同一個比例尺，顏色沿用選項本身的顏色 */
  const bars=(k,rowsArr)=>{const max=Math.max(1,...rowsArr.map(r=>r[1]));return rowsArr.length?rowsArr.map(([name,c])=>`<div class="stb"><span>${name?optDisp(k,name):`<span class="ph">${tx(t("stBlank"))}</span>`}</span><span class="stbt"><i class="k-${name?colorOf(k,name):"default"}" style="width:${(c/max*100).toFixed(1)}%"></i></span><span class="m">${c}</span></div>`).join(""):`<p class="meta">—</p>`};
  const count=(k,multi,arr=S)=>{const m=new Map();for(const i of arr){const vs=multi?(i[k]||[]):[i[k]||""];(vs.length?vs:[""]).forEach(v=>m.set(v,(m.get(v)||0)+1))}
@@ -2728,18 +2745,18 @@ function drawStats0(){const el=$("#statsp");if(!el)return;
  if(STATS==="plays")return drawPlays(el,`<div class="sty">${years.map(y=>`<button class="pill" data-sy="${y}" aria-pressed="false">${tx(String(y))}</button>`).join("")}<button class="pill" data-sy="all" aria-pressed="false">${tx(t("stAll"))}</button>${plPill()}</div>`);
  if(STATS==="rate"){const R=D.items.filter(i=>i.rating!=null),av=a=>a.length?(a.reduce((x,i)=>x+ +i.rating,0)/a.length).toFixed(2):"—",hi=R.filter(i=>+i.rating>=4.5).length;
   const rb2=bins.map(b=>[b,R.filter(i=>bk(+i.rating)===b).length]),rmax=Math.max(1,...rb2.map(b=>b[1]));
-  const distH=`<div class="stc str" style="grid-template-columns:repeat(${bins.length},minmax(0,1fr))">${rb2.map(([l,c])=>`<div class="stcc"><span class="m stcn">${c||""}</span><i style="height:${(c/rmax*100).toFixed(1)}%"></i><span class="meta m">${esc(l)}</span></div>`).join("")}</div>`;
+  const distH=`<div class="stc str" style="grid-template-columns:repeat(${bins.length},minmax(0,1fr))">${rb2.map(([l,c])=>`<button class="stcc stbn" data-rbin="${esc(l)}" aria-label="${esc((l==="<3"?"未滿 3":l)+" 分，"+c+" 部")}"${c?"":" disabled"}><span class="m stcn">${c||""}</span><i style="height:${(c/rmax*100).toFixed(1)}%"></i><span class="meta m">${esc(l)}</span></button>`).join("")}</div>`;
   const kd=k=>R.filter(i=>i.kind===k),v=D.views.find(x=>x.id==="rb");ORD=[];
   el.innerHTML=`<div class="band"><div class="in sttop"><button class="tb stbk" data-sback><span>←</span><span>${tx(t("stBack"))}</span></button></div></div>
-  <header class="band hd"><div class="in g"><div class="sth"><span class="meta">${tx(t("rtTitle"))}</span><h1 class="w6 sf">${tx(av(R))}</h1></div>
-   <div class="figs">${fig(R.length,t("rtRated"),t("rtUnrated",D.items.length-R.length))}${fig(hi,t("rtHigh"),R.length?t("rtHighS",Math.round(hi/R.length*100)):"")}${fig(av(kd("動畫")),t("rtKindAvg","動畫"),t("rtKindN",kd("動畫").length))}${fig(av(kd("影集")),t("rtKindAvg","影集"),t("rtKindN",kd("影集").length))}</div></div></header>
+  <header class="band hd"><div class="in g"><div class="sth"><span class="meta">${tx("平均評分")}</span><h1 class="w6 sf">${tx(av(R))}</h1></div>
+   <div class="figs">${fig(R.length,"已評分",`尚有 ${D.items.length-R.length} 部未評分`,"部")}${fig(hi,"4.5 分以上",R.length?`佔已評分作品的 ${Math.round(hi/R.length*100)}%`:"","部")}${fig(av(kd("動畫")),"動畫平均評分",`共評分 ${kd("動畫").length} 部`,"分")}${fig(av(kd("影集")),"影集平均評分",`共評分 ${kd("影集").length} 部`,"分")}</div></div></header>
   <div class="band"><div class="in stgrid">${sec(t("stRate"),distH)}${sec(t("stTop"),[...R].sort((a,b)=>b.rating-a.rating||tkey(b.end)-tkey(a.end)).slice(0,6).map(li).join("")||`<p class="meta">—</p>`)}</div></div>
-  <div class="band"><div class="in"><h3 class="meta rth">${tx(t("rtAll"))}</h3></div></div>
+  <div class="band"><div class="in"><h3 class="meta rth">${tx("各分數的作品")}</h3></div></div>
   <div class="rtg">${v?vRGal(v,rows(v)):""}</div>`;return}
  el.innerHTML=`<div class="band"><div class="in sttop"><button class="tb stbk" data-sback><span>←</span><span>${tx(t("stBack"))}</span></button>
   <div class="sty">${years.map(y=>`<button class="pill${STATS===y?" on":""}" data-sy="${y}" aria-pressed="${STATS===y}">${tx(String(y))}</button>`).join("")}<button class="pill${all?" on":""}" data-sy="all" aria-pressed="${all}">${tx(t("stAll"))}</button>${plPill()}</div></div></div>
  <header class="band hd"><div class="in g"><div class="sth"><span class="meta">${tx(t("stTitle"))}</span><h1 class="w6 sf">${tx(all?t("stAll"):String(STATS))}</h1></div>
-  <div class="figs">${fig(n,t("stDone"),t("stSplit",kinds))}${fig(avg,t("stAvg"),t("stRated",rated.length))}${fig(seas.length?Math.round(inS/seas.length*100)+"%":"—",t("stSeason"),seas.length?t("stSeasonS",inS,seas.length):"")}${fig(eps||"—",t("stEps"),epsI.length?t("stEpsS",epsI.length):"")}</div></div></header>
+  <div class="figs">${fig(n,t("stDone"),t("stSplit",kinds),"部")}${fig(avg,t("stAvg"),`共評分 ${rated.length} 部`,"分")}${fig(seas.length?Math.round(inS/seas.length*100)+"%":"—",t("stSeason"),seas.length?`${seas.length} 部中有 ${inS} 部`:"")}${fig(eps||"—",t("stEps"),epsI.length?`來自 ${epsI.length} 部作品`:"","集")}</div></div></header>
  <div class="band"><div class="in tlin">${sec(t("tlMonthsH"),tlMonths(done,all?"all":STATS))}${all?"":sec(t("tlBarsH"),tlBars(STATS))}</div></div>
  ${n?`<div class="band"><div class="in stgrid">${sec(all?t("stByYear"):t("stByMonth"),colsH)}${sec(t("stRate"),rateH)}</div></div>
  <div class="band"><div class="in stgrid">${sec(t("stKind"),bars("kind",count("kind")))}${sec(t("stFmtA"),bars("fmt",count("fmt",false,S.filter(i=>i.kind==="動畫"))))}</div></div>
@@ -3270,10 +3287,10 @@ function drawPlays(el,pillsH){const P=plData(),back=`<div class="band"><div clas
  let best=P.D0;for(const d of P.days)if(P.byDay.get(d).length>P.byDay.get(best).length)best=d;
  let run=1,mx=1,mxEnd=P.D0;for(let i=1;i<P.days.length;i++){run=plDiff(P.days[i-1],P.days[i])===1?run+1:1;if(run>mx){mx=run;mxEnd=P.days[i]}}
  if(!PL.day||!P.byDay.has(PL.day))PL.day=best;if(!PL.w||!P.W.has(PL.w))PL.w=[...P.W.values()].sort((a,b)=>b.rs.length-a.rs.length)[0].k;
- const fig=(v,l,sub)=>`<div class="fig"><b class="m">${v}</b><span class="meta">${tx(l)}${sub?`<br>${tx(sub)}`:""}</span></div>`;
+ const fig=(v,l,sub,u)=>`<div class="fig"><span class="meta figl">${tx(l)}</span><b class="m">${v}${u&&v!=="—"?`<small>${u}</small>`:""}</b>${sub?`<span class="meta">${tx(sub)}</span>`:""}</div>`;
  const hm=plHeat(P);
  el.innerHTML=back+`<header class="band hd"><div class="in g"><div class="sth"><span class="meta">${tx(t("plTitle"))}</span><h1 class="w6 sf">Netflix</h1><p class="meta plwhy">${tx(t("plRange",plFull(P.D0),plFull(P.D1)))}${tx(t("plWhy"))}</p></div>
-  <div class="figs">${fig(P.L.length,t("plFigN"),String(P.D0.slice(0,4))===P.D1.slice(0,4)?"":`${P.D0.slice(0,4)}–${P.D1.slice(0,4)}`)}${fig(P.W.size,t("plFigW"))}${fig(P.byDay.get(best).length,t("plFigBest"),plShort(best))}${fig(mx,t("plFigRun"),t("plFigRunS",plShort(mxEnd)))}</div></div></header>
+  <div class="figs">${fig(P.L.length,t("plFigN"),String(P.D0.slice(0,4))===P.D1.slice(0,4)?"":`${P.D0.slice(0,4)} 至 ${P.D1.slice(0,4)}年`,"次")}${fig(P.W.size,"開啟的作品","","部")}${fig(P.byDay.get(best).length,t("plFigBest"),plShort(best),"次")}${fig(mx,"最長連續",t("plFigRunS",plShort(mxEnd)),"天")}</div></div></header>
  <div class="band"><div class="in plin"><section class="stsec"><h3 class="meta">${tx(t("plDays"))}</h3><div class="plheat"><div class="plg" style="--c:24px">${hm.h}</div></div>
   <div class="pllg meta"><span>${tx(t("plLess"))}</span><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>${tx(t("plMore"))}</span></div>
   <div class="plday" id="plday">${plDay(P,PL.day)}</div></section></div></div>
@@ -4215,9 +4232,9 @@ function importJSONText(text){const raw=JSON.parse(text);
   if(Array.isArray(raw.remove))for(const r of raw.remove){const k=Array.isArray(r)?r[0]+"|"+(r[1]||""):"";const gone=D.items.filter(x=>key(x)===k);if(!gone.length)continue;
    D.items=D.items.filter(x=>key(x)!==k);for(const g of gone){delCover(g.id);for(const nk of Object.keys(D.nfmap||{}))if(D.nfmap[nk]===g.id)delete D.nfmap[nk]}n++}
   /* 修改已經有的作品：只能改這幾個欄位，名稱和原文名稱要對上 */
-  if(Array.isArray(raw.update)){const OKK=["release","start","end","platforms","season","region","note","rating"];
+  if(Array.isArray(raw.update)){const OKK=["nfx","release","start","end","platforms","season","region","note","rating"];
    for(const u of raw.update){if(!u||typeof u.title!=="string"||!u.fields||typeof u.fields!=="object")continue;const it=D.items.find(x=>key(x)===key(u));if(!it)continue;
-    for(const[k,v]of Object.entries(u.fields)){if(!OKK.includes(k))continue;const ok=v==null||typeof v==="string"||typeof v==="number"||Array.isArray(v)&&v.every(x=>typeof x==="string");
+    for(const[k,v]of Object.entries(u.fields)){if(!OKK.includes(k))continue;const ok=k==="nfx"?typeof v==="boolean":v==null||typeof v==="string"||typeof v==="number"||Array.isArray(v)&&v.every(x=>typeof x==="string");
      if(ok&&JSON.stringify(it[k])!==JSON.stringify(v)){it[k]=v;n++}}}}
   /* Netflix 紀錄要對到哪一筆：用名稱｜原文名稱找 */
   if(raw.nfmap&&typeof raw.nfmap==="object"){D.nfmap=D.nfmap||{};for(const[nk,ref]of Object.entries(raw.nfmap)){const it=typeof ref==="string"&&D.items.find(x=>key(x)===ref);if(it&&D.nfmap[nk]!==it.id){D.nfmap[nk]=it.id;n++}}}
@@ -4598,7 +4615,7 @@ const ipStat=m=>{const r=m.filter(i=>i.rating!=null);return{av:r.length?(r.reduc
 vSeries=function(v,arr){
  if(IPV&&!Q){const m=ipOf(IPV),s=ipStat(m),note=ipNote(IPV);return`<div class="ipd">${note?`<p class="ipno">${tx(note)}</p>`:""}<div class="wds">${[["star","平均評分",s.av||"—"],["check","已看完",`${s.d}<small> / ${m.length}</small>`]].map(([i,l,n])=>`<div class="wd"><span>${ico(i)}${tx(l)}</span><b>${n}</b></div>`).join("")}</div>${m.length?lrows(m):`<div class="empty">${tx("沒有作品")}</div>`}</div>`}
  const cell=(n,ty)=>{const m=ipOf(n,arr);if(!m.length)return"";const s=ipStat(m),pe=rtype(n)==="person",cv=[SERONE&&CV.get("ip:"+n),...m.map(cvOf)].filter(Boolean),f=cv.slice(0,pe?1:3);
-  return`<button class="ipc${pe?" pe":""}" data-ipv="${esc(n)}"><span class="ipa n${pe?f.length:0}">${!pe?SERONE?serOne(n,m):serStack(m,serNext(m)||m[0],3):f.length?f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).reverse().join(""):`<span class="k-${colorOf("kind",m[0].kind)}"><em><span>${tx(pe?[...n][0]:n)}</span></em></span>`}</span><b>${tx(n)}</b><small>${tx((ty==="mk"?roOf(n).filter(r=>ROC[r]==="mk").map(r=>RON[r]).join("、")+" · ":"")+`${m.length} 部`+(s.av?` · ${s.av}`:""))}</small></button>`};
+  return`<button class="ipc${pe?" pe":""}" data-ipv="${esc(n)}"><span class="ipa n${pe?f.length:0}">${!pe?SERONE?serOne(n,m):serStack(m,serNext(m)||m[0],3):f.length?f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).reverse().join(""):`<span class="k-${colorOf("kind",m[0].kind)}"><em><span>${ty==="stu"?RI.stu:tx(pe?[...n][0]:n)}</span></em></span>`}</span><b>${tx(n)}</b><small>${tx((ty==="mk"?roOf(n).filter(r=>ROC[r]==="mk").map(r=>RON[r]).join("、")+" · ":"")+`${m.length} 部`+(s.av?` · ${s.av}`:""))}</small></button>`};
  const h=CATS.filter(([ty])=>!v.iptype||v.iptype===ty).map(([ty,lab])=>{const c=P("series").o.filter(o=>roCats(o[0]).includes(ty)).map(o=>o[0]).sort(nameCmp).map(n=>cell(n,ty)).join("");return c?`<h2 class="sh2">${tx(lab)}</h2><div class="ipg">${c}</div>`:""}).join("");
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`};
 let ipY=0;function ipGo(n){ipY=scrollY;IPV=n;render();scrollTo(0,0);push(1)}
@@ -4620,7 +4637,7 @@ $("#pills").addEventListener("click",async e=>{if(e.target.closest("[data-ipedit
 $("#bset").innerHTML=ico("gear")+"<span>設定</span>";$("#bset").onclick=()=>openMainMenu();
 render=(base=>function(){if(IPV&&(V().id!=="ip"||!P("series").o.some(o=>o[0]===IPV)))IPV=null;base.apply(this,arguments);const v=V(),ip=v.id==="ip"&&IPV&&!Q&&STATS==null,pl=$("#pills");
  if(ip){const m=ipOf(IPV);$("#ltitle").innerHTML=tx(IPV);$("#lsub").innerHTML=tx(`${m.length} 部作品`);$("#btitle").innerHTML=tx(IPV)}
- else{const n=rows(v).length;$("#lsub").innerHTML=D.items.length?tx(v.id==="ip"?`${P("series").o.filter(o=>D.items.some(i=>(i.series||[]).includes(o[0]))).length} 項`:`${n} 部作品`):""}
+ else{const n=rows(v).length;$("#lsub").innerHTML=D.items.length?tx(v.id==="ip"?`${new Set([...out.querySelectorAll("[data-ipv]")].map(b=>b.dataset.ipv)).size} 項`:`${n} 部作品`):""}
  $("#bback").hidden=!ip;
  /* 類別是一組分段控制，第一格是全部 */
  const seg=[...pl.querySelectorAll("[data-kind],[data-iptf]")];if(ip)pl.querySelectorAll(".pill:not(.srt)").forEach(b=>b.remove());
@@ -4663,11 +4680,11 @@ const rate=(it,ro)=>`<div class="hrt">${stars(it.rating,ro)}<input class="hrate"
  peek.addEventListener("input",e=>{if(e.target.matches(".hrate")){const el=e.target.parentElement.querySelector(".stars"),v=Math.max(0,Math.min(5,+e.target.value||0));if(el)el.querySelector(".on").style.clipPath=`inset(0 ${(100-v*20).toFixed(1)}% 0 0)`}})}
 const pbar=(a,b)=>`<span class="pgb"><i style="width:${b?Math.min(100,a/b*100).toFixed(1):0}%"></i></span>`;
 heroInner=function(it){if(it._box)return seasonHero(it);const y=yOf(it.release),m=[it.kind,it.kind==="動畫"&&it.fmt!=="TVアニメ"&&it.fmt,y,it.region,isBox(it)?it.seasons.length+" 季":it.eps>1?it.eps+" 集":""].filter(Boolean),n=nextEp(it),go=it.ep>0&&it.eps>1&&it.ep<it.eps;
- return`<p class="hmeta">${m.map(tx).join(" · ")}</p><div class="hact">${n!=null?`<button class="big" data-plus="${esc(it.id)}">${ico(n===""?"check":"play")}<span>${tx(n===""?"標示為已看":n)}</span></button>`:""}<button class="big sec" data-stm3>${it.status?stag(it.status,it.kind):tx("狀態")}${ico("updn")}</button></div>${go?`<div class="hpr">${pbar(it.ep,it.eps)}<span>${tx(`${it.ep} / ${it.eps} 集`)}</span></div>`:""}`};
+ return`<p class="hmeta">${m.map(tx).join(" · ")}${nxTag(it)}</p><div class="hact">${n!=null?`<button class="big" data-plus="${esc(it.id)}">${ico(n===""?"check":"play")}<span>${tx(n===""?"標示為已看":n)}</span></button>`:""}<button class="big sec" data-stm3>${it.status?stag(it.status,it.kind):tx("狀態")}${ico("updn")}</button></div>${go?`<div class="hpr">${pbar(it.ep,it.eps)}<span>${tx(`${it.ep} / ${it.eps} 集`)}</span></div>`:""}`};
 seasonHero=function(S){return`<p class="hmeta">${tx([yOf(S.release),S.eps?S.eps+" 集":""].filter(Boolean).join(" · "))}</p><div class="hact"><button class="big sec" data-stm3>${stag(S.status,(S._box||S).kind)}${ico("updn")}</button></div>${S.ep>0&&S.ep<S.eps?`<div class="hpr">${pbar(S.ep,S.eps)}<span>${tx(`${S.ep} / ${S.eps} 集`)}</span></div>`:""}`};
 const gh=(l,x="")=>`<h3 class="gh">${tx(l)}${x}</h3>`;
 const frow=(it,k)=>{const p=P(k),miss=missing(it).includes(k)&&unfinished(it);
- if(OPTT.includes(p.t)){const mv=Array.isArray(it[k])&&it[k].length>1,v=Array.isArray(it[k])?it[k].join("、"):it[k];return`<button class="fr pr${mv?" mv":""}${miss?" wrow":""}" data-k="${k}" data-hk="${k}"><span>${tx(pn(k))}</span><span class="fv${miss?" wn":""}">${mv?it[k].map(x=>`<span class="fvt">${tx(x)}</span>`).join(""):tx(v||(miss?t("required"):"無"))}</span>${ico("updn")}</button>`}
+ if(OPTT.includes(p.t)){const mv=Array.isArray(it[k])&&it[k].length>1,v=Array.isArray(it[k])?it[k].join("、"):it[k];return`<button class="fr pr${mv?" mv":""}${miss?" wrow":""}" data-k="${k}" data-hk="${k}"><span>${tx(pn(k))}</span><span class="fv${miss?" wn":""}">${mv?it[k].map(x=>`<span class="fvt">${tx(x)}</span>`).join(""):tx(v||(miss?t("required"):"無"))}</span>${ico("updn")}</button>`+nxRow(it,k)}
  if(p.t==="date")return`<div class="pr fr dt" data-k="${k}"><span>${tx(pn(k))}</span>${pval(it,k)}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`;
  return`<label class="pr fr" data-k="${k}"><span>${tx(pn(k))}</span><input class="pin fi" ${p.t==="number"?'type="number" min="0" inputmode="numeric"':""} data-k="${k}" value="${esc(it[k]??"")}" placeholder="${p.t==="number"?"—":"無"}"></label>`};
 const cover=(cv,it)=>`<button class="hcv k-${colorOf("kind",it.kind)}" data-cvm aria-label="封面">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv">${txo(it.orig||it.title||"")}</span><span class="hcva">${ico("cvs")}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>`;
@@ -4989,7 +5006,7 @@ const pvText=e=>{const x=e.x||{},s=(x.x&&x.x.overview)||(x.sh&&x.sh.summary)||""
 function pvCard(e){const it=e.d,many=PV.list.length>1,S=pvS(e),hv=!(S&&S.some(s=>s.have))&&(QA&&QA.ctx?D.items.find(i=>moEq(i,{title:it.title,f:it})):qaHave([it.orig,it.title].filter(Boolean))),st=S?S.every(s=>s.d.status===S[0].d.status)?S[0].d.status:"":it.status,tx0=pvText(e);
  const m=[it.kind,it.kind==="動畫"&&it.fmt!=="TVアニメ"&&it.fmt,yOf(it.release),it.region,S?S.length+" 季":it.eps>1?it.eps+" 集":""].filter(Boolean);
  return`<div class="hero">${cover(e.cv,it).replace(/<input[^>]*>$/,"")}<div class="hbd"><textarea class="ptitle" rows="1" data-k="title" placeholder="名稱" aria-label="名稱">${esc(it.title)}</textarea><input class="pin hor" data-k="orig"${isJa(it.orig||"")?' lang="ja"':""} value="${esc(it.orig||"")}" placeholder="原文名稱" aria-label="原文名稱">
- <div class="hinfo"><p class="hmeta">${m.map(tx).join(" · ")}</p><div class="hact">${many?`<button class="big pvsel${e.on?"":" off"}" data-pvon aria-pressed="${e.on}">${e.on?ico("check"):""}<span>${e.on?"已選取":"未選取"}</span></button>`:`<button class="big" data-pvok>${ico("plus")}<span>加入</span></button>`}<button class="big sec" data-pk="status">${st?stag(st):tx(S?"各季不同":"狀態")}${ico("updn")}</button></div></div>${S?"":rate(it)}</div></div>
+ <div class="hinfo"><p class="hmeta">${m.map(tx).join(" · ")}${nxTag(it)}</p><div class="hact">${many?`<button class="big pvsel${e.on?"":" off"}" data-pvon aria-pressed="${e.on}">${e.on?ico("check"):""}<span>${e.on?"已選取":"未選取"}</span></button>`:`<button class="big" data-pvok>${ico("plus")}<span>加入</span></button>`}<button class="big sec" data-pk="status">${st?stag(st):tx(S?"各季不同":"狀態")}${ico("updn")}</button></div></div>${S?"":rate(it)}</div></div>
  ${hv?`<p class="pvhv"><span class="wm">${ico("warn")}</span><span>資料庫已有「${tx(hv.title||hv.orig)}」，編號 ${pad(hv.no)}</span></p>`:""}
  ${tx0?`<p class="pvtx${e.more?" all":""}" data-pvtx>${tx(tx0)}</p>`:""}
  ${S?`<h3 class="gh pvsh">${tx("各季")}<button data-psall>${S.every(s=>s.on)?"取消全選":"全選"}</button></h3><div class="card">${S.map((s,i)=>`<div class="fr pvsr${s.on?"":" off"}"><button class="pvck" data-psn="${i}" aria-pressed="${s.on}" aria-label="加入第 ${s.n} 季">${s.on?ico("check"):""}</button><span class="pvsl"><b>第 ${s.n} 季</b><small>${tx([s.have?"已在資料庫":"",yOf(s.release),s.eps?s.eps+" 集":""].filter(Boolean).join(" · ")||"—")}</small></span><input class="pvra" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-psr="${i}" value="${s.d.rating!=null?s.d.rating.toFixed(1):""}" placeholder="評分" aria-label="第 ${s.n} 季評分"${s.on?"":" disabled"}><button class="pvst" data-pst="${i}" aria-label="第 ${s.n} 季狀態"${s.on?"":" disabled"}>${stag(s.d.status)}${ico("updn")}</button></div>`).join("")}</div><p class="gf">選取的每一季會加入成獨立的作品，並收進同名的系列。</p>`:`${gh("短評")}<textarea class="note" data-k="note" placeholder="寫下你的想法" aria-label="短評">${esc(it.note||"")}</textarea>`}
@@ -5160,7 +5177,7 @@ ixRes=(base=>function(){base();if(!QA||!QA.ctx)return;const h=$("#qat");if(h)h.i
  if(!X.works.length&&!X.err)r.querySelector(".qam").innerHTML=tx("沒有找到其他作品。")})(ixRes);
 /* ---------- 加入作品：三個畫面同一套排法。輸入、狀態、系列和平台、結果、底列，切換時字留著 ---------- */
 Object.assign(TR,{qaLHint:"將加入已選取的作品。",qaWarn:"搜尋結果可能不完整，加入前可以先修改。",ixHint:"搜尋工作室、導演、演員或系列，再選取要加入的作品。"});
-const UQ=[["one","qaM1"],["list","qaM2"],["ip","qaM3"]];
+const UQ=[["one","qaM1"],["ip","qaM3"],["list","qaM2"]];
 qaBody=function(){const box=qam.querySelector(".qabox"),b=qam.querySelector(".qabody"),tb=qam.querySelector(".qatabs"),m=QA.mode,k=UQ.findIndex(x=>x[0]===m);box.classList.toggle("wide",m!=="one");tb.style.setProperty("--i",k);
  if(tb.children.length!==3)tb.innerHTML=UQ.map(([v,l])=>`<button class="qatab" data-qamode="${v}" role="tab">${tx(t(l))}</button>`).join("");
  [...tb.children].forEach((c,i)=>{c.classList.toggle("on",i===k);c.setAttribute("aria-selected",i===k)});
@@ -5206,6 +5223,23 @@ function uSwitch(to){const box=qam.querySelector(".qabox"),b=qam.querySelector("
  if(s0!=null&&Math.abs(s1-s0)>1)an(b.querySelector(".qaset"),[{transform:`translateY(${s0-s1}px)`},{transform:"none"}]);
  if(Math.abs(q.offsetHeight-i0)>1)an(q,[{height:i0+"px"},{height:q.offsetHeight+"px"}]);
  an(q.firstElementChild,[{opacity:0},{opacity:1}],240);for(const s of[".qarz",".qafoot"])an(b.querySelector(s),[{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:"none"}])}
+
+/* 選項列：每次重畫前記下位置，重畫後選取的底色從原位滑到新位；多出來的列淡入，下方的內容和視窗高度跟著移動 */
+{let dep=0;const KS=["qas","qadt","qapf","qart"],E="cubic-bezier(.3,.7,.2,1)",rows=()=>[...qam.querySelectorAll(".qaset .qarow")].map(r=>[KS.find(k=>r.querySelector(`[data-${k}]`)),r]),val=(k,b)=>k+"="+b.dataset[k],
+ flip=()=>[["ip",qam.querySelector(".qaset .qaip")],["pf",(rows().find(r=>r[0]==="qapf")||[])[1]],["rz",qam.querySelector(".qarz")]].filter(x=>x[1]),
+ snapQ=()=>{const box=qam.querySelector(".qabox"),R=rows();if(!box||!R.length)return null;const bt=box.getBoundingClientRect(),y0=bt.top-box.scrollTop,a=document.activeElement,fk=a&&a.closest(".qaset")&&KS.find(k=>a.dataset[k]!=null);
+  return{h:bt.height,m:QA&&QA.mode,rows:new Set(R.map(r=>r[0])),on:Object.fromEntries(R.filter(r=>r[0]==="qas"||r[0]==="qadt").map(([k,r])=>{const b=r.querySelector(".qas.on");if(!b)return[k,null];const t=getComputedStyle(b,"::before").transform;return[k,[b.offsetLeft+(t&&t!=="none"?new DOMMatrix(t).m41:0),val(k,b)]]})),pf:new Set([...qam.querySelectorAll("[data-qapf].on")].map(b=>b.dataset.qapf)),top:Object.fromEntries(flip().map(([k,e])=>[k,e.getBoundingClientRect().top-y0])),fk:fk&&`[data-${fk}="${CSS.escape(a.dataset[fk])}"]`}},
+ play=(e,k,o={})=>{const a=e.animate(k,{duration:320,easing:E,...o});a.id="uni"},
+ wrap=base=>function(){if(dep||!QA)return base.apply(this,arguments);dep++;const s=snapQ();let r;try{r=base.apply(this,arguments)}finally{dep--}if(!s||!QA||QA.mode!==s.m)return r;
+  if(s.fk&&!qam.contains(document.activeElement)){const f=qam.querySelector(".qaset "+s.fk);if(f)f.focus({preventScroll:true})}
+  if(noMotion()||PV)return r;const box=qam.querySelector(".qabox"),R=rows();
+  for(const[k,el]of R){const b=el.querySelector(".qas.on"),o=s.on[k];if(b&&o&&Math.abs(o[0]-b.offsetLeft)>1)play(b,[{transform:`translateX(${o[0]-b.offsetLeft}px)`},{transform:"none"}],{pseudoElement:"::before"});
+   if(!s.rows.has(k))play(el,[{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}]);
+   if(k==="qapf")for(const b of el.querySelectorAll("[data-qapf]")){const n=b.classList.contains("on");if(n&&!s.pf.has(b.dataset.qapf))play(b,[{opacity:0,transform:"scale(.86)"},{opacity:1,transform:"none"}],{duration:220,pseudoElement:"::before"});else if(!n&&s.pf.has(b.dataset.qapf))play(b,[{backgroundColor:"var(--seg)"},{backgroundColor:"transparent"}],{duration:220})}}
+  const h=box.getBoundingClientRect().height;if(Math.abs(h-s.h)>1)play(box,[{height:s.h+"px",overflow:"hidden"},{height:h+"px",overflow:"hidden"}]);
+  const y0=box.getBoundingClientRect().top-box.scrollTop;for(const[k,e]of flip()){const d=s.top[k]-(e.getBoundingClientRect().top-y0);if(s.top[k]!=null&&Math.abs(d)>1&&Math.abs(d)<400)play(e,[{transform:`translateY(${d}px)`},{transform:"none"}])}
+  return r};
+ qaSetDraw=wrap(qaSetDraw);qaRes=wrap(qaRes)}
 /* ---------- 新增和編輯系列：在同一個清單裡勾選多部作品 ---------- */
 let IPQ="",IPFIX=null,IPSNAP=null,IPTOP=null;
 const ipHas=i=>(i.series||[]).includes(IPN),ipNewOn=()=>IPTOP!=null;
@@ -5295,7 +5329,7 @@ $("#out").addEventListener("click",e=>{if(e.target.closest("[data-tgop]")){e.sto
 /* ---------- 關聯的分類：系列、演員、創作者（導演、編劇、作者）、工作室。一個人可以有多個身分 ---------- */
 /* 身分存在 series.meta[名稱].ro；還沒指定的依說明和維基資料判斷，判斷結果只暫存在瀏覽器，不寫進作品資料 */
 const RON={cast:"演員",dir:"導演",wri:"編劇",org:"作者",stu:"工作室"},ROC={cast:"cast",dir:"mk",wri:"mk",org:"mk",stu:"stu"},CATS=[["work","系列"],["cast","演員"],["mk","創作者"],["stu","工作室"],["un","未分類"]];
-RI.stu='<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.500V5.800A2.300 2.300 0 0 1 7.300 3.500h6.400A2.300 2.300 0 0 1 16 5.800v14.700M16 10h1.700A2.300 2.300 0 0 1 20 12.300v8.200M3 20.500h18.500M8.500 8h4M8.500 12h4M8.500 16h4"/></svg>';
+RI.stu='<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.600 10h12.800a2.600 2.600 0 0 1 2.600 2.600v5.300a2.600 2.600 0 0 1-2.600 2.600H5.600A2.600 2.600 0 0 1 3 17.900v-5.300A2.600 2.600 0 0 1 5.600 10zM3.600 9.900 3 7.700a1.800 1.800 0 0 1 1.300-2.200l12.700-3.400a1.800 1.800 0 0 1 2.200 1.300l.6 2.200zM8.300 4.500l2.600 3.500M13.300 3.200l2.600 3.500"/></svg>';
 /* 只取最先提到的身分，例如「演員、製片」算演員 */
 const ROX=[["cast",/\b(actor|actress|comedian|voice actor)\b|演員|演员|俳優|女優|声優|聲優/i],["dir",/\b(director|filmmaker)\b|導演|导演|監督/i],["wri",/\b(screenwriter|scriptwriter|playwright)\b|編劇|编剧|脚本家/i],["org",/\b(manga artist|mangaka|novelist|cartoonist|author|writer)\b|漫畫家|漫画家|小說家|小説家|小说家|原作者|作家/i],["stu",/\b(studios?|production company|animation company|film company)\b|工作室|製作公司|制作公司|制作会社|スタジオ/i]];
 const roText=s=>{let b="",p=1e9;for(const[k,r]of ROX){const m=r.exec(s||"");if(m&&m.index<p){p=m.index;b=k}}return b};
@@ -5363,6 +5397,19 @@ setm.addEventListener("click",e=>{if(e.target.closest("[data-crset]")){setm.clas
 {const v=D.views.find(v=>v.id==="ip");if(v&&v.iptype&&!CATS.some(c=>c[0]===v.iptype))v.iptype=null}
 render=(base=>function(){base.apply(this,arguments);if(V().id==="ip"&&!IPV&&STATS==null||STATS==="graph")roAuto()})(render);
 
+/* 評分頁：點柱子，捲到該分數的作品；收合的組先展開 */
+$("#statsp").addEventListener("click",e=>{const b=e.target.closest("[data-rbin]");if(!b)return;const k=b.dataset.rbin,v=D.views.find(x=>x.id==="rb"),q=()=>[...document.querySelectorAll("#statsp [data-rgs]")].find(s=>s.dataset.rgs===k);if(v&&v.collapsed&&v.collapsed["rg:"+k]){delete v.collapsed["rg:"+k];save();render()}const s=q();if(!s)return;const go=b=>s.scrollIntoView({behavior:b,block:"start"});go(noMotion()?"auto":"smooth");
+ /* 途中圖片載入會讓版面移動：停下來後再對齊一次 */let y=-1,n=0,k9=0;const stop=()=>{k9=1};for(const x of["wheel","touchstart","keydown","pointerdown"])addEventListener(x,stop,{once:true,passive:true});const chk=()=>{if(k9||!s.isConnected||n++>40)return;if(Math.abs(scrollY-y)<1){const m=parseFloat(getComputedStyle(s).scrollMarginTop)||0;if(Math.abs(s.getBoundingClientRect().top-m)>3&&n<36&&!s._al){s._al=1;go("smooth");y=-1;return setTimeout(chk,160)}delete s._al;return}y=scrollY;setTimeout(chk,100)};if(!noMotion())setTimeout(chk,200)});
+/* ---------- Netflix 獨播：作品的 nfx 欄位，只在平台包含 Netflix 時有作用；圖示同 Icons/netflix-獨播.svg ---------- */
+const isNx=it=>!!it.nfx&&(it.platforms||[]).includes("Netflix");
+const NXI='<svg class="nxi" viewBox="0 0 100 100" role="img" aria-label="Netflix 獨播"><title>Netflix 獨播</title><circle cx="50" cy="50" r="47.5" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M48.47 62.22Q48.47 62.4 47.83 62.83Q47.19 63.26 46.18 63.56Q45.17 63.87 44.01 63.87H43.28V50.86V48.53L48.84 50.86H64.79V52.51H48.47ZM61.79 50.86 64.24 48.29 69.31 52.14Q69.12 52.38 68.67 52.66Q68.21 52.93 67.47 53.05V61.18Q67.47 61.36 66.74 61.73Q66.01 62.1 65.03 62.37Q64.05 62.65 63.2 62.65H62.28V50.86ZM48.23 38.02Q48.23 38.27 47.46 38.7Q46.7 39.12 45.57 39.46Q44.44 39.8 43.22 39.8H42.36V24.4V21.89L48.59 24.4H73.71V26.17H48.23ZM69.55 24.4 72.3 21.53 78.04 25.8Q77.56 26.6 76.09 26.84V37.41Q76.09 37.6 75.23 37.96Q74.38 38.33 73.22 38.64Q72.06 38.94 71.08 38.94H70.04V24.4ZM54.15 40.35Q53.97 40.84 53.39 41.17Q52.81 41.51 51.83 41.51Q49.69 45.23 46.24 48.93Q42.79 52.63 38.76 54.95L37.96 54.34Q39.61 52.32 41.11 49.57Q42.61 46.82 43.86 43.71Q45.11 40.59 45.85 37.66ZM61.24 62.46Q64.42 63.26 66.19 64.45Q67.96 65.64 68.6 66.96Q69.25 68.27 69.03 69.4Q68.82 70.53 67.96 71.23Q67.11 71.93 65.95 71.93Q64.79 71.93 63.63 70.9Q63.69 69.49 63.26 67.99Q62.83 66.5 62.13 65.15Q61.43 63.81 60.63 62.83ZM41.32 67.23Q43.46 67.17 47.13 66.89Q50.79 66.62 55.47 66.25Q60.14 65.89 65.09 65.4L65.21 66.19Q62.04 67.47 57.36 69.15Q52.69 70.84 46.03 72.97Q45.54 74.13 44.38 74.32ZM59.84 45.97Q59.78 46.4 59.47 46.73Q59.16 47.07 58.37 47.19V67.66L52.81 68.27V45.3ZM70.53 42.91 73.95 39.43 80 44.62Q79.63 44.99 79.05 45.26Q78.47 45.54 77.49 45.66Q77.43 53.6 77.31 59.13Q77.19 64.66 76.88 68.24Q76.58 71.81 76 73.89Q75.42 75.97 74.44 76.95Q73.1 78.29 71.23 78.69Q69.37 79.08 66.99 79.08Q66.99 77.92 66.77 77.1Q66.56 76.27 65.95 75.66Q65.27 74.93 63.96 74.47Q62.65 74.01 60.94 73.65V72.79Q61.98 72.85 63.26 72.94Q64.54 73.03 65.7 73.1Q66.86 73.16 67.47 73.16Q68.21 73.16 68.64 73Q69.06 72.85 69.37 72.48Q70.16 71.69 70.53 68.33Q70.9 64.97 71.02 58.68Q71.14 52.38 71.2 42.91ZM74.32 42.91V44.68H47.74L48.59 42.91ZM66.07 24.58V36.44H61.06V24.58ZM57.27 24.58V36.44H52.32V24.58ZM64.79 59.65V61.36H45.66V59.65ZM73.4 35.46V37.17H45.72V35.46ZM35.4 48.9Q33.87 51.04 31.58 53.18Q29.29 55.32 26.48 57.27Q23.67 59.23 20.55 60.75L20 60.14Q22.99 57.33 25.5 53.88Q28 50.43 29.87 46.67Q31.73 42.91 32.77 39.19ZM42.73 25.19Q42.48 25.62 41.97 25.9Q41.45 26.17 40.35 25.99Q38.45 28.8 35.76 32.04Q33.08 35.27 29.71 38.3Q26.35 41.32 22.38 43.71L21.77 43.03Q24.64 39.92 27.15 36.01Q29.65 32.1 31.58 28.13Q33.5 24.15 34.54 20.92ZM23.97 22.99Q28.68 25.87 31.64 29.26Q34.6 32.65 36.25 36.53Q37.9 40.41 38.57 44.71Q39.25 49.02 39.37 53.79Q39.55 57.88 39.28 61.95Q39 66.01 38.21 69.37Q37.41 72.73 35.89 74.99Q34.85 76.52 32.89 77.22Q30.94 77.92 28.19 77.92Q28.19 74.26 27.15 73.03Q26.72 72.48 25.77 71.93Q24.83 71.38 23.48 71.08V70.22Q23.48 70.22 24.49 70.29Q25.5 70.35 26.84 70.44Q28.19 70.53 29.16 70.53Q30.39 70.53 30.94 69.74Q31.73 68.51 32.19 66.04Q32.65 63.56 32.8 60.33Q32.95 57.09 32.95 53.73Q32.95 47.8 32.25 42.55Q31.55 37.29 29.5 32.56Q27.45 27.82 23.3 23.54Z"/></svg>';
+function nxTag(it){return isNx(it)?NXI:""}
+function nxRow(it,k){return k==="platforms"&&(it.platforms||[]).includes("Netflix")?`<button class="fr nxr" role="switch" aria-checked="${!!it.nfx}" data-nx><span>Netflix 獨播</span><span class="fv"></span><i class="nxs" aria-hidden="true"></i></button>`:""}
+const nxSet=it=>{if(it.nfx)delete it.nfx;else it.nfx=true},nxFx=(root,on)=>{const b=root.querySelector("[data-nx]");if(!b)return;b.focus({preventScroll:true});if(noMotion())return;b.setAttribute("aria-checked",!on);b.offsetWidth;b.setAttribute("aria-checked",on);const i=root.querySelector(".hmeta .nxi");if(on&&i)i.animate([{opacity:0,transform:"scale(1.5) rotate(-12deg)"},{opacity:1,transform:"none"}],{duration:360,easing:SPR()})};
+peek.addEventListener("click",e=>{if(!e.target.closest("[data-nx]"))return;const it=find(peekId);if(!it)return;snap();nxSet(it);save();render();renderPeek();nxFx(peek,!!it.nfx)});
+pvm.addEventListener("click",e=>{if(!PV||!e.target.closest("[data-nx]"))return;const i=PV.i,x=PV.list[i];nxSet(x.d);pvDraw(i);nxFx(pvC(i),!!x.d.nfx)});
+QF_HAS.獨播=isNx;QF_HAS.Netflix獨播=isNx;
+
 /* ---------- 系列封面是標誌的時候：完整顯示，不裁切 ---------- */
 /* lg 標誌、lgt 去背、dk 深色、lt 淺色；一般海報是空字串 */
 const LGC=new Map();
@@ -5384,17 +5431,17 @@ shrink=(base=>async function(f){try{const bm=await createImageBitmap(f),S=48,c=d
 /* 摘要 → 關聯圖。圖放在 shadow root 裡，樣式和網頁互不影響；只讀資料，不寫入 */
 /* 作品關聯圖。relGraph(容器, {items, schema}, {cover:作品=>圖片網址或 Promise, open:作品編號=>{}})。只讀資料，不寫入。 */
 function relGraph(root,data,opt={}){
-const KC={動畫:["#FF3B30","#FF453A"],影集:["#28A745","#30D158"],電影:["#E0A800","#FFD60A"],紀錄片:["#007AFF","#0A84FF"],其他:["#8E8E93","#98989D"],work:["#48484A","#E5E5EA"],person:["#8E8E93","#8E8E93"],platform:["#C7C7CC","#48484A"]},KN=["動畫","影集","電影","紀錄片","其他"],KX={其他:0,動畫:1,影集:2,電影:3,紀錄片:4},TN={work:"系列",person:"人物和工作室",platform:"平台"};
+const KC={動畫:["#FF3B30","#FF453A"],影集:["#28A745","#30D158"],電影:["#E0A800","#FFD60A"],紀錄片:["#007AFF","#0A84FF"],其他:["#8E8E93","#98989D"],work:["#48484A","#E5E5EA"],person:["#8E8E93","#8E8E93"],platform:["#C7C7CC","#48484A"]},KN=["動畫","影集","電影","紀錄片","其他"],KX={其他:0,動畫:1,影集:2,電影:3,紀錄片:4},TN={work:"系列",person:"人物",stu:"工作室",platform:"平台"};
 const mq=matchMedia("(prefers-color-scheme:dark)"),dk=()=>opt.dark?opt.dark():mq.matches,TH=()=>dk()?{bg:"#000000",line:"#3A3A3C",on:"#AEAEB2",tx:"#F5F5F7",tx2:"#AEAEB2"}:{bg:"#F5F5F7",line:"#D1D1D6",on:"#636366",tx:"#1D1D1F",tx2:"#6E6E73"};let T=TH();const col=n=>KC[n.ck][+dk()];
 /* 圖示和主網頁同一套 */
-const GP={work:'<rect x="3" y="9.6" width="18" height="10.8" rx="2.8"/><path d="M5.2 6.5h13.6M7.6 3.5h8.8"/>',person:'<circle cx="12" cy="7.8" r="4"/><path d="M4.4 19.2c.5-3.6 3.7-5.4 7.6-5.4s7.1 1.8 7.6 5.4c.1.7-.4 1.2-1.1 1.2h-13c-.7 0-1.2-.5-1.1-1.2z"/>',platform:'<rect x="3" y="4.6" width="18" height="12.4" rx="2.6"/><path d="M8.4 20.4h7.2"/>'};
+const GP={work:'<rect x="3" y="9.6" width="18" height="10.8" rx="2.8"/><path d="M5.2 6.5h13.6M7.6 3.5h8.8"/>',person:'<circle cx="12" cy="7.8" r="4"/><path d="M4.4 19.2c.5-3.6 3.7-5.4 7.6-5.4s7.1 1.8 7.6 5.4c.1.7-.4 1.2-1.1 1.2h-13c-.7 0-1.2-.5-1.1-1.2z"/>',stu:'<path d="M5.600 10h12.800a2.600 2.600 0 0 1 2.600 2.600v5.300a2.600 2.600 0 0 1-2.600 2.600H5.600A2.600 2.600 0 0 1 3 17.900v-5.300A2.600 2.600 0 0 1 5.600 10zM3.600 9.900 3 7.700a1.800 1.800 0 0 1 1.300-2.200l12.700-3.400a1.800 1.800 0 0 1 2.200 1.300l.6 2.200zM8.300 4.500l2.600 3.500M13.300 3.200l2.600 3.500"/>',platform:'<rect x="3" y="4.6" width="18" height="12.4" rx="2.6"/><path d="M8.4 20.4h7.2"/>'};
 const I={...GP,search:'<circle cx="10.4" cy="10.4" r="6.4"/><path d="M15.2 15.2 20.5 20.5"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',play:'<path class="fl" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.400L9.200 4.500A.8.8 0 0 0 8 5.200z"/>',stop:'<rect class="fl" x="6.500" y="6.500" width="11" height="11" rx="2.400"/>',fit:'<path d="M4 9V6.200A2.200 2.200 0 0 1 6.200 4H9M15 4h2.800A2.200 2.200 0 0 1 20 6.200V9M20 15v2.800a2.200 2.200 0 0 1-2.200 2.200H15M9 20H6.200A2.200 2.200 0 0 1 4 17.800V15"/>',plus:'<path d="M12 4.500v15M4.500 12h15"/>',minus:'<path d="M5 12h14"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',lone:'<circle cx="12" cy="12" r="3.200"/><path d="M12 3.500v.01M20.500 12v.01M12 20.500v.01M3.500 12v.01" stroke-width="2.600"/>',file:'<path d="M3.500 8.500V7A2.500 2.500 0 0 1 6 4.500h3.200l2 2.300H18A2.500 2.500 0 0 1 20.500 9.300V17a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 17z"/><path d="M3.500 10.500h17"/>',star:'<path d="M12 3.600l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`,esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const btn=(a,n,l,g="")=>`<button class="smb ${g}" data-${a} title="${l}" aria-label="${l}">${ic(n)}</button>`;
 root.classList.add("sm");if(opt.input)root.classList.add("emb");const PD=opt.pad||(()=>[0,0]);
 root.innerHTML=`<canvas tabindex="0" role="img" aria-label="作品關聯圖"></canvas><div class="smt"><div class="smh"><div><h1>關聯圖</h1><p aria-live="polite"></p></div>${opt.input?"":`<div class="smq"><label class="smg">${ic("search")}<input type="search" placeholder="搜尋" aria-label="搜尋作品、系列或人物" autocomplete="off"></label><div class="smr smg b" hidden></div></div>`}${opt.load?`<label class="smb smg" title="輸入" aria-label="輸入匯出檔" style="cursor:pointer">${ic("file")}<input type="file" accept=".json,application/json"></label>`:""}${btn("set","set","顯示方式","smg")}</div><div><div class="sms" role="group" aria-label="類別"></div></div></div>${opt.input?`<div class="smr smg b" hidden></div>`:""}<p class="sme" hidden>尚無作品</p><div class="smp smg b" role="dialog" aria-label="顯示方式" hidden></div><div class="smd smg b" role="region" aria-label="詳細資料" hidden></div><div class="smz">${btn("play","play","依時間播放","smg")}<div class="smg">${btn("in","plus","放大")}${btn("out","minus","縮小")}</div>${btn("fit","fit","顯示全部","smg")}</div><div class="smk smg"></div>`;
 const $=s=>root.querySelector(s),cv=$("canvas"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const O={work:true,person:true,platform:false,lone:true,kind:"",size:1,line:1,label:1,pull:1,push:1,len:1};
+const gk=n=>n.g||n.t,O={work:true,person:true,stu:true,platform:false,lone:true,kind:"",size:1,line:1,label:1,pull:1,push:1,len:1};
 let N=[],L=[],A=[],E=[],W=0,H=0,R=1,cam={x:0,y:0,k:1},to=null,alpha=0,hov=null,sel=null,adj=new Map(),tm=null,raf=0,last=0,dead=false,q="";
 const O0={...O},old=new Map();
 /* ---- 系列的封面、人物的頭像：先裁好幾種大小，畫的時候直接貼上 ---- */
@@ -5408,16 +5455,16 @@ function build(soft,heat=1){const kept=[];N=[];L=[];const hub=new Map(),ty=new M
  const H1=(t,n)=>{const id=t+":"+n;if(!hub.has(id)){hub.set(id,{id,t,name:n,deg:0,ck:t});}return hub.get(id)};
  for(const i of data.items||[]){const n={id:"i:"+i.id,t:"item",it:i,name:i.title||"未命名",deg:0,kind:KN.includes(i.kind)?i.kind:"其他",ck:KN.includes(i.kind)?i.kind:"其他",st:i.status,tm:yr(i.end)??yr(i.start)};N.push(n);
   for(const s of i.series||[])L.push([n,H1(ty.get(s)==="person"?"person":"work",s)]);for(const p of i.platforms||[])L.push([n,H1("platform",p)])}
- N.push(...hub.values());for(const n of hub.values())n.pic=pic(n);for(const[a,b]of L){a.deg++;b.deg++}
+ N.push(...hub.values());for(const n of hub.values()){n.pic=pic(n);if(n.t==="person"&&opt.tag&&opt.tag(n.name)==="工作室")n.g="stu"}for(const[a,b]of L){a.deg++;b.deg++}
  N.forEach((n,i)=>{const o=old.get(n.id),r=26*Math.sqrt(i+.5),th=i*2.39996;n.x=o?o.x:r*Math.cos(th);n.y=o?o.y:r*Math.sin(th);n.vx=n.vy=0;n.l=o?o.l:1;n.a=o?o.a:0;n.ph=i*1.7%6.28;if(soft&&o){n.had=1;kept.push(n)}old.set(n.id,n)});
  /* 有連結的從中間開始，沒有連結的從外圈開始 */
  for(const n of N)if(!n.had){const f=n.deg&&!(n.t==="item"&&!(n.it.series||[]).length)?.6:1.9;n.x*=f;n.y*=f}if(soft)A=kept;
  /* 作品先放在所屬系列旁邊，排開時比較快 */
  for(const[a,b]of L)if(b.t!=="platform"&&!a.put&&!a.had){a.put=1;a.x=b.x+(a.x-b.x)*.08;a.y=b.y+(a.y-b.y)*.08}
  const ks=KN.filter(k=>N.some(n=>n.kind===k));if(!ks.includes(O.kind))O.kind="";$(".sms").innerHTML=[["","全部"],...ks.map(k=>[k,k])].map(([k,l])=>`<button class="${k?"k"+KX[k]:"all"}" data-kind="${k}" aria-pressed="${O.kind===k}">${l}</button>`).join("");view(heat)}
-function vis(n){if(n.t==="item"){if(O.kind&&n.kind!==O.kind)return false;if(tm&&!(n.tm!=null&&n.tm<=tm.t))return false;return O.lone||n.lk>0}return O[n.t]&&n.lk>0}
+function vis(n){if(n.t==="item"){if(O.kind&&n.kind!==O.kind)return false;if(tm&&!(n.tm!=null&&n.tm<=tm.t))return false;return O.lone||n.lk>0}return O[gk(n)]&&n.lk>0}
 function view(heat){for(const n of N)n.lk=0;const okI=n=>(!O.kind||n.kind===O.kind)&&(!tm||(n.tm!=null&&n.tm<=tm.t));
- for(const[a,b]of L)if(O[b.t]&&okI(a)){a.lk++;b.lk++}
+ for(const[a,b]of L)if(O[gk(b)]&&okI(a)){a.lk++;b.lk++}
  const was=new Set(A);A=N.filter(vis);const S=new Set(A);E=L.filter(([a,b])=>S.has(a)&&S.has(b));adj=new Map(A.map(n=>[n,new Set()]));for(const[a,b]of E){adj.get(a).add(b);adj.get(b).add(a)}
  for(const n of A){if(!was.has(n)){n.a=calm?1:0;if(tm){const h=[...adj.get(n)].find(x=>was.has(x));if(h){n.x=h.x+(Math.sin(n.ph)*14);n.y=h.y+Math.cos(n.ph)*14}}}n.r=(n.t==="item"?3.6+Math.sqrt(n.lk)*.5:n.pic?17+Math.sqrt(n.lk)*2.6:6+Math.sqrt(n.lk)*1.7)*O.size}
  if(sel&&!S.has(sel))pick(null);if(hov&&!S.has(hov))hov=null;alpha=Math.max(alpha,heat);
@@ -5440,13 +5487,13 @@ function step(){const rep=150*O.push,al=alpha,st=[];if(!A.length){alpha=0;return
  alpha+=((drag&&drag.n?.25:0)-alpha)*.022;if(alpha<.004)alpha=0}
 /* ---- 畫面 ---- */
 function size(){const b=root.getBoundingClientRect();if(!b.width)return;const f=!W;W=b.width;H=b.height;R=Math.min(devicePixelRatio||1,2);cv.width=W*R;cv.height=H*R;if(f)fit(0);else if(auto)aim();kick()}
-const GL=Object.fromEntries(Object.entries({work:"M5.800 9.600h12.400a2.800 2.800 0 0 1 2.800 2.800v5.200a2.800 2.800 0 0 1-2.800 2.800H5.800A2.800 2.800 0 0 1 3 17.600v-5.200A2.800 2.800 0 0 1 5.800 9.600zM5.200 6.500h13.600M7.600 3.500h8.800",person:"M16 7.800a4 4 0 1 1-8 0a4 4 0 1 1 8 0zM4.400 19.200c.5-3.600 3.700-5.400 7.600-5.400s7.100 1.800 7.600 5.400c.1.7-.4 1.200-1.100 1.200h-13c-.7 0-1.200-.5-1.100-1.200z",platform:"M5.600 4.600h12.800a2.600 2.600 0 0 1 2.600 2.600v7.200a2.600 2.600 0 0 1-2.600 2.600H5.600A2.600 2.600 0 0 1 3 14.400V7.200A2.600 2.600 0 0 1 5.600 4.600zM8.400 20.400h7.200"}).map(([k,d])=>[k,new Path2D(d)]));
+const GL=Object.fromEntries(Object.entries({work:"M5.800 9.600h12.400a2.800 2.800 0 0 1 2.800 2.800v5.200a2.800 2.800 0 0 1-2.800 2.800H5.800A2.800 2.800 0 0 1 3 17.600v-5.200A2.800 2.800 0 0 1 5.800 9.600zM5.200 6.500h13.600M7.600 3.500h8.800",person:"M16 7.800a4 4 0 1 1-8 0a4 4 0 1 1 8 0zM4.400 19.200c.5-3.600 3.700-5.400 7.600-5.400s7.100 1.800 7.600 5.400c.1.7-.4 1.200-1.100 1.200h-13c-.7 0-1.200-.5-1.100-1.200z",stu:"M5.600 10h12.800a2.600 2.600 0 0 1 2.600 2.600v5.300a2.600 2.600 0 0 1-2.600 2.600H5.600A2.600 2.600 0 0 1 3 17.900v-5.300A2.600 2.600 0 0 1 5.600 10zM3.600 9.900 3 7.700a1.800 1.800 0 0 1 1.300-2.200l12.700-3.400a1.800 1.800 0 0 1 2.200 1.300l.6 2.200zM8.300 4.500l2.600 3.500M13.300 3.200l2.600 3.500",platform:"M5.600 4.600h12.800a2.600 2.600 0 0 1 2.600 2.600v7.200a2.600 2.600 0 0 1-2.600 2.600H5.600A2.600 2.600 0 0 1 3 14.400V7.200A2.600 2.600 0 0 1 5.600 4.600zM8.400 20.400h7.200"}).map(([k,d])=>[k,new Path2D(d)]));
 const cut=t=>t.length>22?t.slice(0,21)+"…":t;
 function draw(){g.setTransform(R,0,0,R,0,0);g.globalAlpha=1;g.fillStyle=T.bg;g.fillRect(0,0,W,H);
  const k=cam.k,ox=W/2-cam.x*k,oy=H/2-cam.y*k,F=hov||sel,near=F&&adj.get(F);
  for(const n of A){const want=!F||n===F||near.has(n)?1:.16;n.l+=(want-n.l)*(calm?1:.18);n.a+=(1-n.a)*.09;n.z=(n.z||1)+((n===sel?(n.pic?1.2:1.45):n===hov?1.18:1)-(n.z||1))*(calm?1:.2);n.X=ox+n.x*k;n.Y=oy+n.y*k;n.K=n.r*Math.pow(k,.72)*n.z}
  g.lineWidth=Math.max(.7,1.05*Math.pow(k,.5))*O.line;for(const[a,b]of E){if(Math.max(a.X,b.X)<0||Math.min(a.X,b.X)>W||Math.max(a.Y,b.Y)<0||Math.min(a.Y,b.Y)>H)continue;const on=F&&(a===F||b===F);g.strokeStyle=on?T.on:T.line;g.globalAlpha=(on?1:.75*Math.min(a.l,b.l))*Math.min(a.a,b.a);g.beginPath();g.moveTo(a.X,a.Y);g.lineTo(b.X,b.Y);g.stroke()}
- for(const n of A){if(n.X<-30||n.X>W+30||n.Y<-30||n.Y>H+30)continue;const r=n.K*(.4+.6*n.a);if(n.pic){const p=n.pic;g.globalAlpha=n.a;g.fillStyle=T.bg;shp(n,r,1.5);g.fill();if(p.t&&p.a<1)p.a=Math.min(1,p.a+.08);g.globalAlpha=n.a*Math.max(.22,n.l);if(p.a<1){g.fillStyle=T.line;shp(n,r);g.fill()}if(p.t){const h=r*(p.w?2.44:2),t=p.t.reduce((a,c)=>c.height>=h*R*.9?c:a,p.t[0]),w=h*t.width/t.height;g.globalAlpha*=p.a;g.imageSmoothingQuality="high";g.drawImage(t,n.X-w/2,n.Y-h/2,w,h)}if(n===F){g.globalAlpha=n.a;g.lineWidth=2;g.strokeStyle=T.on;shp(n,r,3);g.stroke()}continue}g.globalAlpha=n.l*n.a;g.fillStyle=col(n);g.beginPath();g.arc(n.X,n.Y,r,0,7);g.fill();if(GP[n.t]&&r>9){const z=r*1.12/24;g.save();g.globalAlpha*=Math.min(1,(r-9)/2);g.translate(n.X-12*z,n.Y-12*z);g.scale(z,z);g.lineWidth=2;g.lineCap=g.lineJoin="round";g.strokeStyle=n.t==="work"&&dk()?"#1C1C1E":n.t==="platform"&&!dk()?"#1C1C1E":"#fff";g.stroke(GL[n.t]);g.restore()}}
+ for(const n of A){if(n.X<-30||n.X>W+30||n.Y<-30||n.Y>H+30)continue;const r=n.K*(.4+.6*n.a);if(n.pic){const p=n.pic;g.globalAlpha=n.a;g.fillStyle=T.bg;shp(n,r,1.5);g.fill();if(p.t&&p.a<1)p.a=Math.min(1,p.a+.08);g.globalAlpha=n.a*Math.max(.22,n.l);if(p.a<1){g.fillStyle=T.line;shp(n,r);g.fill()}if(p.t){const h=r*(p.w?2.44:2),t=p.t.reduce((a,c)=>c.height>=h*R*.9?c:a,p.t[0]),w=h*t.width/t.height;g.globalAlpha*=p.a;g.imageSmoothingQuality="high";g.drawImage(t,n.X-w/2,n.Y-h/2,w,h)}if(n===F){g.globalAlpha=n.a;g.lineWidth=2;g.strokeStyle=T.on;shp(n,r,3);g.stroke()}continue}g.globalAlpha=n.l*n.a;g.fillStyle=col(n);g.beginPath();g.arc(n.X,n.Y,r,0,7);g.fill();if(GP[n.t]&&r>9){const z=r*1.12/24;g.save();g.globalAlpha*=Math.min(1,(r-9)/2);g.translate(n.X-12*z,n.Y-12*z);g.scale(z,z);g.lineWidth=2;g.lineCap=g.lineJoin="round";g.strokeStyle=n.t==="work"&&dk()?"#1C1C1E":n.t==="platform"&&!dk()?"#1C1C1E":"#fff";g.stroke(GL[n.g||n.t]);g.restore()}}
  /* 名稱：重要的先寫，會疊在一起的就不寫 */
  const box=[],ls=[...A].sort((a,b)=>(b===F)-(a===F)||(near?near.has(b)-near.has(a):0)||(b.t!=="item")-(a.t!=="item")||b.lk-a.lk);g.textAlign="center";g.textBaseline="top";for(const n of A)if(n.pic&&(!F||n.l>.5)){const h=HH(n)-2,w=n.K*(n.pic.w?.81:1)-2;box.push([n.X-w,n.Y-h,n.X+w,n.Y+h])}
  for(const n of ls){if(n.X<-80||n.X>W+80||n.Y<-30||n.Y>H+20)continue;const nb=F&&(n===F||near.has(n)),h=n.t!=="item";let al=nb?1:h?Math.min(1,(k*O.label*(1+Math.min(n.lk,12)/9)-.42)/.15):Math.min(1,(k*O.label-1.15)/.4);if(al<=0.02)continue;al*=n.l*n.a;if(al<.05)continue;
@@ -5481,8 +5528,8 @@ let gs=1;for(const t of["gesturestart","gesturechange","gestureend"])root.addEve
 cv.addEventListener("dblclick",e=>{const[x,y]=xy(e);if(!at(x,y,9))zoom(1.8,x,y,1)});
 cv.addEventListener("keydown",e=>{const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m){e.preventDefault();auto=false;const c=to||{...cam};to={k:c.k,x:c.x+m[0]/c.k,y:c.y+m[1]/c.k};kick()}else if(e.key==="+"||e.key==="=")zoom(1.35,W/2,H/2,1);else if(e.key==="-")zoom(1/1.35,W/2,H/2,1);else if(e.key==="0")fit()});
 /* ---- 詳細資料 ---- */
-const mk=n=>`<svg class="mk k${KX[n.kind]}" viewBox="0 0 20 20" aria-hidden="true">${SM[n.st]||SM.未開始}</svg>`,yr4=n=>String(n.it.release||"").slice(0,4),bdg=n=>n.pic?`<span class="bdg im${n.pic.w?" po":""}${n.pic.lg?" lo"+(/\blt\b/.test(n.pic.lg)?" ld":""):""}"><img src="${esc(n.pic.u)}" alt=""></span>`:`<span class="bdg">${n.t==="item"?mk(n):ic(n.t)}</span>`;
-const row=n=>`<button class="smi" data-go="${esc(n.id)}">${bdg(n)}<span class="smx"><b>${esc(n.name)}</b><small>${n.t==="item"?esc([n.kind,yr4(n)].filter(Boolean).join(" · ")):`${TN[n.t]} · ${n.lk} 部`}</small></span></button>`;
+const mk=n=>`<svg class="mk k${KX[n.kind]}" viewBox="0 0 20 20" aria-hidden="true">${SM[n.st]||SM.未開始}</svg>`,yr4=n=>String(n.it.release||"").slice(0,4),bdg=n=>n.pic?`<span class="bdg im${n.pic.w?" po":""}${n.pic.lg?" lo"+(/\blt\b/.test(n.pic.lg)?" ld":""):""}"><img src="${esc(n.pic.u)}" alt=""></span>`:`<span class="bdg">${n.t==="item"?mk(n):ic(n.g||n.t)}</span>`;
+const row=n=>`<button class="smi" data-go="${esc(n.id)}">${bdg(n)}<span class="smx"><b>${esc(n.name)}</b><small>${n.t==="item"?esc([n.kind,yr4(n)].filter(Boolean).join(" · ")):`${TN[gk(n)]} · ${n.lk} 部`}</small></span></button>`;
 const pst=(n,b)=>`<span class="pst k${KX[n.kind]}" data-cv="${esc(n.id)}"><span>${esc(b?n.it.orig||n.name:n.name)}</span></span>`,shelf=(t,l)=>l.length?`<h3 class="sgh">${t}</h3><div class="shf">${l.map(n=>`<button data-go="${esc(n.id)}" title="${esc(n.name)}">${pst(n)}<small>${mk(n)}${esc(yr4(n))}</small><b>${esc(n.name)}</b></button>`).join("")}</div>`:"";
 const byY=(a,b)=>String(a.it.release||"9").localeCompare(String(b.it.release||"9"));
 function pick(n,go){const was=sel;sel=n;const d=$(".smd");root.classList.toggle("det",!!n);if(!n){d.hidden=true;d.classList.remove("lg");kick();return}const nb=[...adj.get(n)],i=n.it,cl=btn("cls","close","關閉","cl");
@@ -5505,8 +5552,8 @@ qi.addEventListener("input",seek);qi.addEventListener("focus",seek);qi.addEventL
 qr.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goto(byId(b.dataset.go))});
 /* ---- 設定 ---- */
 const pn=$(".smp"),sb=$("[data-set]");function shut(){pn.hidden=true;qr.hidden=true;sb.classList.remove("go");root.classList.remove("pan");sb.setAttribute("aria-expanded","false")}
-function panel(){const cnt=t=>N.filter(n=>n.t===t).length,tg=(k,l,c)=>`<label class="row"><span class="bdg">${ic(k)}</span><span>${l}</span>${c!=null?`<small>${c}</small>`:""}<input type="checkbox" role="switch" data-o="${k}"${O[k]?" checked":""}></label>`,sl=(k,l,a,b)=>`<label class="row sld"><span>${l}</span><input type="range" data-r="${k}" min="${a}" max="${b}" step="any" value="${O[k]}" style="--v:${(O[k]-a)/(b-a)*100}%" aria-label="${l}"></label>`;
- pn.innerHTML=`<h2>顯示方式</h2><h3 class="sgh">連結</h3><div class="crd">${["work","person","platform"].map(k=>tg(k,TN[k],cnt(k))).join("")}${tg("lone","沒有連結的作品")}</div><h3 class="sgh">外觀</h3><div class="crd">${sl("label","名稱",.3,3)}${sl("size","圓點大小",.5,2)}${sl("line","連線粗細",.3,3)}</div><h3 class="sgh">排列</h3><div class="crd">${sl("pull","聚集",.2,3)}${sl("push","分散",.2,3)}${sl("len","連線長度",.4,2.5)}</div><div class="crd" style="margin-top:18px"><button class="row rst" data-rst>還原預設值</button></div>`;same()}
+function panel(){const cnt=t=>N.filter(n=>gk(n)===t).length,tg=(k,l,c)=>`<label class="row"><span class="bdg">${ic(k)}</span><span>${l}</span>${c!=null?`<small>${c}</small>`:""}<input type="checkbox" role="switch" data-o="${k}"${O[k]?" checked":""}></label>`,sl=(k,l,a,b)=>`<label class="row sld"><span>${l}</span><input type="range" data-r="${k}" min="${a}" max="${b}" step="any" value="${O[k]}" style="--v:${(O[k]-a)/(b-a)*100}%" aria-label="${l}"></label>`;
+ pn.innerHTML=`<h2>顯示方式</h2><h3 class="sgh">連結</h3><div class="crd">${["work","person","stu","platform"].map(k=>tg(k,TN[k],cnt(k))).join("")}${tg("lone","沒有連結的作品")}</div><h3 class="sgh">外觀</h3><div class="crd">${sl("label","名稱",.3,3)}${sl("size","圓點大小",.5,2)}${sl("line","連線粗細",.3,3)}</div><h3 class="sgh">排列</h3><div class="crd">${sl("pull","聚集",.2,3)}${sl("push","分散",.2,3)}${sl("len","連線長度",.4,2.5)}</div><div class="crd" style="margin-top:18px"><button class="row rst" data-rst>還原預設值</button></div>`;same()}
 const same=()=>{const b=pn.querySelector("[data-rst]");if(b)b.disabled=Object.keys(O0).every(k=>k==="kind"||O[k]===O0[k])};
 sb.addEventListener("click",()=>{const o=pn.hidden;shut();if(o){panel();pn.hidden=false;pn.scrollTop=0;root.classList.add("pan");sb.classList.add("go");sb.setAttribute("aria-expanded","true")}});
 pn.addEventListener("input",e=>{const o=e.target.dataset.o,r=e.target.dataset.r;if(o){O[o]=e.target.checked;auto=true;view(.5)}if(r){const x=e.target;O[r]=+x.value;x.style.setProperty("--v",(x.value-x.min)/(x.max-x.min)*100+"%");view(["pull","push","len"].includes(r)?.4:0)}same()});
@@ -5527,7 +5574,7 @@ return{theme:thm,esc:esc1,seek,run(on){off=!on;if(on){size();kick()}else{if(tm)s
 
 IC.graph='<circle cx="6.200" cy="6.800" r="2.900"/><circle cx="17.800" cy="9.400" r="2.900"/><circle cx="9.400" cy="18" r="2.900"/><path d="M9 7.500l6 1.300M7 9.600l1.600 5.600M15.700 11.500l-4.300 4.500"/>';
 const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
- const D1=()=>({items:D.items,schema:D.schema}),S1=()=>JSON.stringify([D.items.map(i=>[i.id,i.kind,i.series,i.platforms]),P("series").o.map(o=>[o[0],o[1]])]),hub=(n,t)=>{const u=CV.get("ip:"+n);if(u||t==="person")return u||null;const m=ipOf(n),f=m.length&&(serNext(m)||m[0]);return f&&(cvOf(f)||m.map(cvOf).find(Boolean))||null},HN=()=>[...new Set(D.items.flatMap(i=>i.series||[]))],S2=()=>JSON.stringify(D.items.map(i=>[i.title,i.orig,i.status,i.rating,i.start,i.end,i.release]))+HN().map(n=>hub(n,rtype(n))).join();
+ const D1=()=>({items:D.items,schema:D.schema}),S1=()=>JSON.stringify([D.items.map(i=>[i.id,i.kind,i.series,i.platforms]),P("series").o.map(o=>[o[0],o[1],roOf(o[0]).includes("stu")])]),hub=(n,t)=>{const u=CV.get("ip:"+n);if(u||t==="person")return u||null;const m=ipOf(n),f=m.length&&(serNext(m)||m[0]);return f&&(cvOf(f)||m.map(cvOf).find(Boolean))||null},HN=()=>[...new Set(D.items.flatMap(i=>i.series||[]))],S2=()=>JSON.stringify(D.items.map(i=>[i.title,i.orig,i.status,i.rating,i.start,i.end,i.release]))+HN().map(n=>hub(n,rtype(n))).join();
  const make=()=>{box=document.createElement("section");box.id="rg";box.setAttribute("aria-label","關聯圖");$("#statsp").after(box);const r=box.attachShadow({mode:"open"});r.innerHTML=`<style>/* 和主網頁同一套：玻璃只給浮在圖上的控制項，內容用群組清單，輔色是 graphite */
 .sm{--page:light-dark(#F5F5F7,#000);--ink:light-dark(#1D1D1F,#F5F5F7);--mute:light-dark(#6E6E73,#98989D);--fill:light-dark(#636366,#6E6E73);--cell:light-dark(rgba(255,255,255,.78),rgba(118,118,128,.2));--ctl:light-dark(rgba(120,120,128,.14),rgba(120,120,128,.28));--seg:light-dark(#fff,#636366);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--hv:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));
  --glass:light-dark(rgba(255,255,255,.62),rgba(38,38,42,.58));--glass2:light-dark(rgba(246,246,250,.82),rgba(30,30,33,.8));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.42));--lo:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.08));

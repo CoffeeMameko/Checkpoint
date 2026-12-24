@@ -1497,9 +1497,8 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 .jlec{display:block;width:36px;height:54px;border-radius:6px;overflow:hidden;background:var(--ctl)}
 .jlec img{display:block;width:100%;height:100%;object-fit:cover}
 .jlet{justify-self:stretch;min-width:0;padding:0 8px 0 12px}
-.jlet b,.jlet small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jlet b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jlet b{font-size:.9375rem;font-weight:600;line-height:1.35}
-.jlet small{font-size:.8125rem;line-height:1.35;color:var(--mute)}
 .jler i{width:6px;height:6px;border-radius:50%;background:var(--ctl)}
 .jler i.on{width:18px;height:18px;background:var(--gold)}
 .jlem{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1),opacity .16s}
@@ -5297,7 +5296,7 @@ const jlHush=(s,i)=>i&&i.status==="已完成"?"尚未選擇勝者":JLQS[s]||i&&j
 /* 每季勝者：人物橫排，季由新到舊往下排。預設最近五季，點一下往下展開；資料庫裡沒有的季也列出來 */
 let JLX=false;const jlLab=n=>tx(n>5&&!JLX?"最近 5 季":`全部 ${n} 季`);
 function jlTile(me){const its=jlIts(),have=new Set(its.map(jlS)),l=[...its.map(i=>[jlS(i),i]),...Object.keys(JLN).map(Number).filter(s=>!have.has(s)).map(s=>[s,null])].sort((a,b)=>b[0]-a[0]),more=l.length>5;
- const row=([s,i])=>{const u=i&&cvOf(i),w=i&&jlWin(i),h=jlHush(s,i),t=i&&(String(i.title).match(/^S[\d.]+:\s*(.+)/)||[])[1]||JLN[s]||(i?i.note||nm(i):"");return`<button class="jler" ${i?`data-jc="${esc(i.id)}"`:"data-jcm"} aria-label="${esc(`${s?"S"+s+" ":""}${t}，${w?`勝者：${jlNm(w)}`:h}`)}"><span class="jlec">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:JLSVG}</span><span class="jlet"><b>${s?"S"+s:tx(nm(i))}</b><small>${tx(t)}</small></span>${w?me.map(x=>`<i class="${w.includes(x.n)?"on":""}"></i>`).join(""):`<span class="jleh">${tx(h)}</span>`}</button>`};
+ const row=([s,i])=>{const u=i&&cvOf(i),w=i&&jlWin(i),h=jlHush(s,i),t=i&&(String(i.title).match(/^S[\d.]+:\s*(.+)/)||[])[1]||JLN[s]||(i?i.note||nm(i):"");return`<button class="jler" ${i?`data-jc="${esc(i.id)}"`:"data-jcm"} title="${esc(t)}" aria-label="${esc(`${s?"S"+s+" ":""}${t}，${w?`勝者：${jlNm(w)}`:h}`)}"><span class="jlec">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:JLSVG}</span><span class="jlet"><b>${s?"S"+s:tx(nm(i))}</b></span>${w?me.map(x=>`<i class="${w.includes(x.n)?"on":""}"></i>`).join(""):`<span class="jleh">${tx(h)}</span>`}</button>`};
  return`<div class="jlc jlsq${more?" can":""}${JLX?" open":""}"><button class="jlsh"${more?` aria-expanded="${JLX}"`:" disabled"}><h3>每季勝者</h3><span>${jlLab(l.length)}</span>${more?ico("down"):""}</button>
  <div class="jlek"><span></span>${me.map(x=>`<span>${jlA(x.n,"e")}${jlSh(x.n)}</span>`).join("")}</div><div>${l.slice(0,5).map(row).join("")}</div>${more?`<div class="jlem"${JLX?"":" inert"}><div>${l.slice(5).map(row).join("")}</div></div>`:""}</div>`}
 function jlToggle(){JLX=!JLX;const a=$(".jlsq"),h=a.querySelector(".jlsh");a.classList.toggle("open",JLX);h.setAttribute("aria-expanded",JLX);h.querySelector("span").innerHTML=jlLab(a.querySelectorAll(".jler").length);a.querySelector(".jlem").inert=!JLX}

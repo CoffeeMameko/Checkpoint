@@ -5704,7 +5704,8 @@ function jlmGo(map){const sg=$(".jlsg"),y=scrollY,st=$("#jls"),cur=e=>{const c=g
  const w=document.createElement("div");w.className="jlgh";w.inert=true;w.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;w.append(old);
  if(map){JLW={sg,w:old};const p=document.createElement("div");sg.after(p);JLM.put(p)}else{sg.after(nw);JLM.hide(true)}
  scrollTo(0,y);if(noMotion())return;sg.after(w);
- old.animate([c0,{opacity:0,transform:`translateX(${-24*d}px)`}],{duration:180,easing:"ease-out",fill:"forwards"}).finished.then(()=>w.remove(),()=>{});
+ /* 淡出做完要取消，不然「透明」會留在封面牆或地圖上，下次切回來就整片空白 */
+ const out=old.animate([c0,{opacity:0,transform:`translateX(${-24*d}px)`}],{duration:180,easing:"ease-out",fill:"forwards"});out.finished.then(()=>{w.remove();out.cancel()},()=>{});
  nw.animate([from||{opacity:0,transform:`translateX(${32*d}px)`},{opacity:1,transform:"none"}],{duration:320,easing:E});
  for(const x of st.getAnimations())x.cancel();const m=innerHeight,q=Math.max(-m,Math.min(m,t0-st.getBoundingClientRect().top));if(q)st.animate([{transform:`translateY(${q}px)`},{transform:"none"}],{duration:380,easing:E})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jlmv]");if(b&&!!UI.jlm!==(b.dataset.jlmv==="1"))jlmGo(b.dataset.jlmv==="1")});

@@ -1706,7 +1706,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
  </ul>
  <h4>Jet Lag: The Game</h4>
  <ul>
-  <li>系列頁會顯示頒獎台、每季勝者和組合。只計入看完的季，還沒看完的不會顯示勝者。</li>
+  <li>系列頁會顯示頒獎台、每季勝者和組合。只計入看完的季，還沒看完的會用標語擋住勝者，新的季依季名自動配上標語。</li>
   <li>看完一季後，在作品頁選擇勝者。選擇圖示來切換個人賽或團隊賽。</li>
   <li>在參賽者的頁面，選擇 ＋ 下方的飛機來顯示或隱藏戰績。</li>
  </ul>
@@ -5283,14 +5283,21 @@ const jlRec=(l,n)=>{const g=solo=>{const p=l.filter(r=>(r.t[0].length===1)===sol
 function jlData(){const l=jlIts().map(i=>{const r=jlRes(i);return r&&{...r,s:jlS(i)}}).filter(Boolean).sort((a,b)=>a.s-b.s),v=x=>x.p?x.w/x.p:0,me=JLCORE.map(n=>jlRec(l,n)).sort((a,b)=>v(b)-v(a)),m=new Map();
  for(const r of l)r.t.forEach((t,k)=>{if(t.length!==2)return;const x=t.join("|"),o=m.get(x)||{a:t,w:0,p:0,last:0};o.p++;if(k===r.k){o.w++;o.last=r.s}m.set(x,o)});
  return{l,me,duo:[...m.values()].sort((a,b)=>b.w-a.w||a.p-b.p||b.last-a.last||a.a[0].localeCompare(b.a[0])||a.a[1].localeCompare(b.a[1]))}}
-/* 還沒看完的季也列出來，但不顯示勝者，用標語擋住。JLQS 依那一季的玩法寫，沒有的用 JLQ */
+/* 還沒看完的季也列出來，但不顯示勝者，用標語擋住。JLQS 依那一季的玩法寫，之後的新季還沒寫時才用旅遊類的 JLQ */
 const JLQ=["結果還在託運","機長說先別問","卡在海關，看完放行","劇透禁止登機","行李未到，看完再領","前方亂流，禁止劇透","登機門還沒開","安全帶請繫好","行程保密中"];
-const JLQS={1:"還沒連成四格",2:"地球還沒繞完",3:"鬼還在歐洲抓人",4:"各州還在開票",7:"又要當鬼了，快跑",15:"大家還在趕火車",20:"還在躲，別出聲"};
-const jlHush=(s,st)=>st==="已完成"?"尚未選擇勝者":JLQS[s]||(st==="進行中"?"還在空中，尚未降落":JLQ[Math.floor(Math.max(0,s-1))%JLQ.length]);
+const JLQS={1:"還沒連成四格",2:"地球還沒繞完",3:"鬼還在歐洲抓人",4:"還有幾州沒搶完",5:"離世界盡頭還有一段路",6:"旗子還藏在販賣機裡",7:"又要當鬼了，快跑",8:"還在北極等班機",9:"躲在瑞士山裡，別出聲",10:"還在澳洲存錢搶地盤",11:"鬼從義大利追出來了",12:"詛咒卡還沒抽完",13:"申根國家還沒搶完",13.5:"躲在紐約地鐵站，噓",14:"蛇還在韓國鐵路上爬",15:"這次嘉賓也來抓人",16:"躲在英國，先喝杯茶",17:"台灣的車站還沒搶完",18:"美加各州還在搶",19:"還在往北海道的路上",20:"躲在義大利，別出聲"};
+/* 新的季：從季名找出地點和玩法，自動組成標語 */
+const JLPL=[["northern ireland","北愛爾蘭"],["great britain|england","英國"],["scotland","蘇格蘭"],["wales","威爾斯"],["ireland","愛爾蘭"],["uk","英國"],["usa|u\\.s\\.|america","美國"],["korea","韓國"],["au\\$tralia","澳洲"],["czechia|czech republic","捷克"],["turkey","土耳其"],["scandinavia|nordics?","北歐"],["balkans?","巴爾幹"],["baltics?","波羅的海"],["benelux","荷比盧"],["alps","阿爾卑斯山"],["schengen","申根區"],["africa","非洲"],["asia","亞洲"],["europe|eur","歐洲"],["arctic","北極"],["nyc|new york","紐約"],["london","倫敦"],["paris","巴黎"],["berlin","柏林"],["tokyo","東京"],["osaka","大阪"],["hokkaido","北海道"],["kyushu","九州"],["seoul","首爾"],["taipei","台北"],["california","加州"],["texas","德州"],["alaska","阿拉斯加"],["hawaii","夏威夷"],["chicago","芝加哥"],["toronto","多倫多"],["sydney","雪梨"]];
+const JLGM=[[/\b(hide|seek)\b|躲貓貓|捉迷藏/i,p=>p?`躲在${p}，別出聲`:"還在躲，別出聲"],[/\btag\b|鬼抓人/i,p=>`鬼還在${p}抓人`],[/snake|貪吃蛇/i,p=>`蛇還在${p||"鐵路上"}爬`],[/flag|搶旗/i,p=>p?`旗子還藏在${p}`:"旗子還沒找到"],[/circumnavigat|around the world|環遊/i,()=>"地球還沒繞完"],[/\b(battle|showdown|scramble|connect|claim|conquer|rail rush)\b|爭奪/i,p=>p?`${p}還沒搶完`:"地盤還沒搶完"],[/\b(race|rush|escape|dash|run)\b|競速/i,p=>p?`還在${p}趕路`:"離終點還有一段路"],[/./,p=>p?`還在${p}，沒那麼快回來`:""]];
+let JLCN;const jlPlace=t=>{if(!JLCN){JLCN=JLPL.map(([e,z])=>[new RegExp(`(?<![a-z])(?:${e})(?![a-z])`,"i"),z]);
+ try{const e=new Intl.DisplayNames(["en"],{type:"region"}),z=new Intl.DisplayNames(["zh-TW"],{type:"region"}),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";for(const a of A)for(const b of A){const c=a+b,n=e.of(c);if(n===c||/^(EU|EZ|UN|ZZ|QO|XA|XB)$/.test(c))continue;JLCN.push([new RegExp(`(?<![a-z])${n.replace(/[^\w ]/g,"\\$&")}(?![a-z])`,"i"),z.of(c)])}}catch(e){}}
+ let r="",k=-1;for(const[x,z]of JLCN){const m=t.match(x),v=m?m[0].length:z.length>1&&t.includes(z)?z.length:-1;if(v>k)k=v,r=z}return r.length>5?"":r};
+const jlAuto=i=>{const m=String(i.title).match(/^S[\d.]+[:：]\s*(.+)/),t=(m?m[1]:String(i.title)+" "+(i.note||"")).split(JL).join(" ").replace(/S?\d+/g," ").trim();return t?JLGM.find(g=>g[0].test(t))[1](jlPlace(t)):""};
+const jlHush=(s,i)=>i&&i.status==="已完成"?"尚未選擇勝者":JLQS[s]||i&&jlAuto(i)||(i&&i.status==="進行中"?"還在空中，尚未降落":JLQ[Math.floor(Math.max(0,s-1))%JLQ.length]);
 /* 每季勝者：人物橫排，季由新到舊往下排。預設最近五季，點一下往下展開；資料庫裡沒有的季也列出來 */
 let JLX=false;const jlLab=n=>tx(n>5&&!JLX?"最近 5 季":`全部 ${n} 季`);
 function jlTile(me){const its=jlIts(),have=new Set(its.map(jlS)),l=[...its.map(i=>[jlS(i),i]),...Object.keys(JLN).map(Number).filter(s=>!have.has(s)).map(s=>[s,null])].sort((a,b)=>b[0]-a[0]),more=l.length>5;
- const row=([s,i])=>{const u=i&&cvOf(i),w=i&&jlWin(i),h=jlHush(s,i?i.status:""),t=i&&(String(i.title).match(/^S[\d.]+:\s*(.+)/)||[])[1]||JLN[s]||(i?i.note||nm(i):"");return`<button class="jler" ${i?`data-jc="${esc(i.id)}"`:"data-jcm"} aria-label="${esc(`${s?"S"+s+" ":""}${t}，${w?`勝者：${jlNm(w)}`:h}`)}"><span class="jlec">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:JLSVG}</span><span class="jlet"><b>${s?"S"+s:tx(nm(i))}</b><small>${tx(t)}</small></span>${w?me.map(x=>`<i class="${w.includes(x.n)?"on":""}"></i>`).join(""):`<span class="jleh">${tx(h)}</span>`}</button>`};
+ const row=([s,i])=>{const u=i&&cvOf(i),w=i&&jlWin(i),h=jlHush(s,i),t=i&&(String(i.title).match(/^S[\d.]+:\s*(.+)/)||[])[1]||JLN[s]||(i?i.note||nm(i):"");return`<button class="jler" ${i?`data-jc="${esc(i.id)}"`:"data-jcm"} aria-label="${esc(`${s?"S"+s+" ":""}${t}，${w?`勝者：${jlNm(w)}`:h}`)}"><span class="jlec">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:JLSVG}</span><span class="jlet"><b>${s?"S"+s:tx(nm(i))}</b><small>${tx(t)}</small></span>${w?me.map(x=>`<i class="${w.includes(x.n)?"on":""}"></i>`).join(""):`<span class="jleh">${tx(h)}</span>`}</button>`};
  return`<div class="jlc jlsq${more?" can":""}${JLX?" open":""}"><button class="jlsh"${more?` aria-expanded="${JLX}"`:" disabled"}><h3>每季勝者</h3><span>${jlLab(l.length)}</span>${more?ico("down"):""}</button>
  <div class="jlek"><span></span>${me.map(x=>`<span>${jlA(x.n,"e")}${jlSh(x.n)}</span>`).join("")}</div><div>${l.slice(0,5).map(row).join("")}</div>${more?`<div class="jlem"${JLX?"":" inert"}><div>${l.slice(5).map(row).join("")}</div></div>`:""}</div>`}
 function jlToggle(){JLX=!JLX;const a=$(".jlsq"),h=a.querySelector(".jlsh");a.classList.toggle("open",JLX);h.setAttribute("aria-expanded",JLX);h.querySelector("span").innerHTML=jlLab(a.querySelectorAll(".jler").length);a.querySelector(".jlem").inert=!JLX}
@@ -5324,7 +5331,7 @@ const jlNeed=(i,c)=>{if(JLED&&JLED.id===i.id&&JLED.m)return JLED.m;const r=jlRes
 function jlHero(){const h=peek.querySelector(".hero .hbd"),i=h&&find(peekId);if(!h)return;let e=h.querySelector(".jlhw");
  if(!i||!jlHas(i)){if(e)e.remove();return}
  if(!e){e=document.createElement("div");e.className="jlhw";h.append(e)}
- let n;if(i.status!=="已完成")n=`<div class="jlhl"><span>勝者</span></div><div class="jlhz" aria-hidden="true"><span>?</span><span>?</span></div><span class="jleh">${tx(jlHush(jlS(i),i.status))}</span>`;
+ let n;if(i.status!=="已完成")n=`<div class="jlhl"><span>勝者</span></div><div class="jlhz" aria-hidden="true"><span>?</span><span>?</span></div><span class="jleh">${tx(jlHush(jlS(i),i))}</span>`;
  else{const w=jlWin(i),c=jlCast(i),need=jlNeed(i,c),ed=JLED&&JLED.id===i.id?JLED.p:w?null:[];
   n=ed?`<div class="jlhl"><span>${ed.length?"再選擇一位":"選擇"}</span><span class="jlmd" role="group" aria-label="賽制">${[[1,"p1","個人賽"],[2,"p2","團隊賽"]].map(([k,ic,t])=>`<button data-jlmd="${k}" class="${need===k?"on":""}" aria-pressed="${need===k}" title="${t}" aria-label="${t}">${ico(ic)}</button>`).join("")}</span>${w?`<button data-jlclr>清除</button>`:""}</div><div class="jlhe${c.length>4?" jlhn":""}" role="group" aria-label="選擇勝者">${c.map(x=>`<button class="${ed.includes(x)?"on":""}" data-jlw="${esc(x)}" aria-pressed="${ed.includes(x)}">${jlA(x,"w")}<span>${tx(jlSh(x))}</span></button>`).join("")}</div>`
    :`<div class="jlhl"><span>勝者</span></div><button class="jlhb" data-jled aria-label="${esc(`勝者：${jlNm(w)}，更改`)}">${w.map((x,k)=>`<span>${jlA(x,"h")}<b>${tx(jlSh(x))}${k===w.length-1?ico("edit"):""}</b></span>`).join("")}</button>`}

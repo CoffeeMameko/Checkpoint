@@ -1578,7 +1578,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 .jgp{background:var(--sheet)}.jgp[hidden]{display:none}.jgp.fly{position:absolute;z-index:3;left:0;right:0;overflow:hidden;padding:64px 20px 0}
 /* 標誌裡的三條線往兩邊延伸到視窗邊緣 */
 .jgh{position:relative;height:84px;margin:12px -20px 0;display:grid;place-items:center}.jgh::before{content:"";position:absolute;left:0;right:0;top:39.8px;height:15.4px;background:linear-gradient(#FBC36B 0 30%,#F58A3C 30% 57%,#E5482F 57%)}.jgh svg{position:relative;height:84px;width:auto}
-#help .jgp h2{margin:16px 0 0;text-align:center;font-size:1.375rem;font-weight:700;letter-spacing:-.01em;border:0;padding:0}#help .jgp>p{margin:4px 0 0;color:var(--mute);font-size:.9375rem;line-height:1.55}#help .jgp .jgl{text-align:center}#help .jgp .jgi{color:var(--ink);margin:16px 0 0;font-size:1rem;line-height:1.65}#help .jgp .jgn{margin:10px 16px 0;font-size:.8125rem}.jgn a{color:inherit;text-underline-offset:2px}
+#help .jgp h2{margin:16px 0 0;text-align:center;font-size:1.375rem;font-weight:700;letter-spacing:-.01em;border:0;padding:0}#help .jgp>p{margin:4px 0 0;color:var(--mute);font-size:.9375rem;line-height:1.55}#help .jgp .jgl{text-align:center}#help .jgp .jgi{color:var(--ink);max-width:27em;margin:20px auto 0;font-size:1rem;line-height:1.65}#help .jgp .jgn{margin:10px 16px 0;font-size:.8125rem}.jgn a{color:inherit;text-underline-offset:2px}
 .jgc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.jgc>*{height:44px;padding:0 20px;border-radius:22px;display:grid;place-items:center;font:600 .9375rem/1 var(--sans);white-space:nowrap;text-decoration:none;cursor:pointer}.jgc .jgy{background:#F5B93F;color:#1E2D3D}.jgc .jga{background:var(--ctl);color:var(--ink)}.jgc>:active{transform:scale(.97)}
 .jgw{display:flex;justify-content:center;gap:28px;margin-top:26px}.jgw>span{display:grid;justify-items:center;gap:6px;font-size:.9375rem}.jgw b{font-weight:600}.jgw .jla{width:72px;height:72px}
 #help .jgp .gh{border:0;padding:0}#help .jgp .card{padding:8px 16px}#help .jgp ul{margin:0;padding-left:18px}#help .jgp li{margin:7px 0;line-height:1.55}
@@ -1588,6 +1588,8 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 #help .jgp .jgg ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 0}#help .jgp .jgg li{margin:0;padding:5px 10px;border-radius:14px;background:var(--ctl);font-size:.8125rem;line-height:1.3}.jgg li b{font-weight:600}
 #help .jgp .card:has(.hp){padding:0}
 .jgz{margin:24px 16px 0}#help .jgz p{margin:0 0 6px;color:var(--mute);font-size:.8125rem;line-height:1.55}.jgz a{color:inherit;text-underline-offset:2px}
+#help .jgp .jgu{margin:-2px 16px 10px}.jgu[hidden]{display:none}.jgr{margin-top:14px}
+#help .jgp .jgk{max-width:32em;margin:12px auto 0;text-align:center;text-wrap:balance;font-size:.8125rem}.jgk[hidden]{display:none}.jgk button{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 </style>
 
 </head>
@@ -2987,13 +2989,9 @@ function foldTo(d,on){const o=FOLD.get(d);if((o?o.on:d.open)===on)return;
  const a=d.animate([{height:h0+"px"},{height:h1+"px"}],{...FOLDE,fill:"forwards"}),r={a,on};FOLD.set(d,r);
  a.onfinish=()=>{if(FOLD.get(d)!==r)return;FOLD.delete(d);if(!on)d.open=false;d.classList.remove("fshut");d.style.overflow="";a.cancel()};
  a.oncancel=()=>{if(FOLD.get(d)===r){FOLD.delete(d);d.style.overflow=""}}}
-/* 上面的段落同時在收起時，點的那一列留在原本的位置，不會跑出畫面 */
-function foldPin(s,box){const y=s.getBoundingClientRect().top,t0=performance.now();const f=()=>{const e=s.getBoundingClientRect().top-y;if(Math.abs(e)>.5)box.scrollTop+=e;if(performance.now()-t0<FOLDE.duration+60)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* 展開一段時不要自動收起其他段：兩段同時一開一合，整個畫面會上下蠕動（Ming，2026-12-24） */
 document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("summary"),d=s&&s.parentElement;if(!d||d.tagName!=="DETAILS"||e.defaultPrevented||e.target.closest("a,button,input"))return;e.preventDefault();
- const o=FOLD.get(d),on=!(o?o.on:d.open);
- /* 使用手冊一次只展開一段 */
- if(on&&d.closest("#help")){const l=[...document.querySelectorAll("#help details[open]")].filter(x=>x!==d&&x.offsetHeight);if(l.length&&!noMotion())foldPin(s,$("#help .hbox"));for(const x of document.querySelectorAll("#help details[open]"))if(x!==d)foldTo(x,false)}
- foldTo(d,on)});
+ const o=FOLD.get(d);foldTo(d,!(o?o.on:d.open))});
 /* Netflix 觀看紀錄：讀 Netflix 下載的 CSV，配對到作品，先列出要改什麼，勾選的才套用 */
 const NFSEA=/^(?:(?:Season|Series|Part|Volume|Collection|Chapter)\s+\d+|.*\bSTAGE\b|Limited Series|第\s*[\d一二三四五六七八九十]+\s*[季部]|限定影集|迷你影集)$/i;
 const nfCaps=x=>/^[A-Z0-9][A-Z0-9 '’.\-!&]{3,}$/.test(x)&&/[A-Z]{3}/.test(x);
@@ -4566,7 +4564,7 @@ document.addEventListener("keydown",e=>{if(!PV||ALR||POPS.length)return;const ty
  if(e.key==="Escape"){s();return pvCancel()}if(m&&e.key==="Enter"){s();return pvAdd()}if(e.key==="Enter"&&e.target.matches(".ptitle,.pin")){s();return e.target.blur()}
  if(ty)return;if(m&&e.key.toLowerCase()==="z"||e.key==="/")return s();if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest("[data-stars]")){s();pvGo((PV.to??PV.i)+(e.key==="ArrowLeft"?-1:1))}},true);
 /* ---------- 系列頁的 ＋：找這個系列缺的作品，或這個人物的其他作品 ---------- */
-const moOn=()=>!!IPV&&V().id==="ip"&&!Q&&STATS==null,moTxt=t=>`加入「${t}」的其他作品`;
+const moOn=()=>!!IPV&&V().id==="ip"&&!Q&&STATS==null,moTxt=t=>ipOf(t).length?`加入「${t}」的其他作品`:`加入「${t}」`;
 $("#bn").onclick=()=>moOn()?moOpen(IPV):fabNew();
 render=(base=>function(){base.apply(this,arguments);const b=$("#bn"),l=moOn()?moTxt(IPV):t(fabKind()==="ip"?"newIP":"newWork");if(b._l!==l){b.innerHTML=ico("plus",l);b.title=l;b._l=l}})(render);
 /* 名稱完全相同，或同一年而且名稱很像，才算同一部；第 2 季不會被當成第 1 季 */
@@ -5717,11 +5715,11 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    節目資料來自維基百科（2026-12 查證）。不能爆雷：不要寫任何一季的勝者。新的一季在 JGG 對應的玩法加上 [季數, 地點]。樣式在 style.css 的「Jet Lag 說明」。要換成別的打開方式時，呼叫 jgOpen() 就好 */
 const JGP='<path d="M32 7.5c2 0 3.2 2.3 3.2 5v7.3L48 27.2v4l-12.8-2.6v8l4 3.2v3L32 41l-7.2 1.8v-3l4-3.2v-8L16 31.200v-4l12.8-7.400v-7.300c0-2.700 1.200-5 3.200-5z"/>';
 const JGT=[
-["系列頁",["<b>頒獎台</b>：依勝率排列三位固定班底，勝率相同時名次相同。選擇照片來前往該人物的頁面，或選擇勝率來檢視「戰績」。","<b>戰績</b>：分別顯示個人賽和團隊賽。每一格代表一季，填滿表示獲勝。","<b>每季勝者</b>：顯示最近五季。點一下來展開所有季度，再選擇一季來打開作品。","<b>組合</b>：顯示每個雙人組合的戰績，依獲勝季數排列。","已完成的季度會在封面左下角顯示勝者的照片。將游標移到照片上來檢視名稱。"]],
+["系列頁",["完成一個季度並選擇勝者後，會顯示頒獎台和「戰績」。","<b>頒獎台</b>：依勝率排列三位固定班底，勝率相同時名次相同。選擇照片來前往該人物的頁面，或選擇勝率來檢視「戰績」。","<b>戰績</b>：分別顯示個人賽和團隊賽。每一格代表一季，填滿表示獲勝。","<b>每季勝者</b>：顯示最近五季。點一下來展開所有季度，再選擇一季來打開作品。","<b>組合</b>：顯示每個雙人組合的戰績，依獲勝季數排列。","已完成的季度會在封面左下角顯示勝者的照片。將游標移到照片上來檢視名稱。"]],
 ["拍攝地圖",["若要檢視拍攝地點，請選擇封面上方的「地圖」。","選擇地區或海報來放大，並檢視該地區的作品。選擇海域來返回整張地圖。你也可以開合手指來縮放。","選擇「跨國系列」來檢視一季到訪的所有國家。選擇箭頭來打開作品。"]],
 ["避免劇透",["只有狀態為「已完成」的季度會顯示勝者，並計入戰績。","尚未完成的季度會以標語代替勝者，標語與該季度的地點或玩法有關。","地圖不會顯示勝者。"]],
 ["選擇勝者",["部分季度已內建勝者，會在你完成該季度後自動顯示。若為其他季度，請在完成後前往作品頁選擇勝者。","個人賽可選擇一位勝者，團隊賽可選擇兩位。選擇圖示來切換個人賽或團隊賽。","若要更改勝者，請選擇勝者的照片。若要移除勝者，請選擇「清除」。","嘉賓來自作品的「關聯」。若未列出嘉賓，請先將嘉賓加入「關聯」。"]],
-["參賽者頁面",["檢視參賽者的整體勝率，以及與每位搭檔的勝率。","若要顯示或隱藏戰績，請選擇 ＋ 下方的飛機。預設會顯示固定班底的戰績，並隱藏嘉賓的戰績。"]],
+["參賽者頁面",["參賽者加入作品的「關聯」後，會有自己的頁面。","檢視參賽者的整體勝率，以及與每位搭檔的勝率。","若要顯示或隱藏戰績，請選擇 ＋ 下方的飛機。預設會顯示固定班底的戰績，並隱藏嘉賓的戰績。"]],
 ["季數和新季度",["季數和封面會依原名辨識，例如「Jet Lag: The Game 3: Tag: Eur-It」、「S20」或「第 20 季」。你可以自由更改標題。","重複加入的季度只會計算一次。","新季度會依季名自動加上標語，並從維基百科加入地圖。資料每天最多更新一次。"]]];
 /* 玩法：[名稱, 說明, [[季數, 地點]…]]，季由新到舊 */
 const JGG=[
@@ -5735,16 +5733,23 @@ const jgB=document.createElement("button");jgB.className="tb icb jgb";jgB.hidden
 const jgE=document.createElement("button");jgE.className="jge";jgE.setAttribute("aria-label","飛機");jgE.innerHTML=`<svg viewBox="14 5 36 40" aria-hidden="true">${JGP}</svg><i></i>`;jgw.append(jgE);
 const jgP=document.createElement("div");jgP.className="jgp";jgP.hidden=true;jgP.innerHTML=`<div class="jgh">${JLSVG.replaceAll("jlhc","jghc")}</div><h2>${JL}</h2><p class="jgl">整個世界都是遊戲場</p>
 <div class="jgc"><a class="jgy" href="https://www.youtube.com/c/jetlagthegame" target="_blank" rel="noopener noreferrer">在 YouTube 上觀看</a><button class="jga"></button></div>
+<p class="jgk">不需要 TMDB 金鑰也能加入。若要讓每一季顯示各自的海報，請先<button>設定 TMDB 金鑰</button>。</p>
 <div class="jgw"></div>
-<p class="jgi">還記得小時候玩的躲貓貓和鬼抓人嗎？Adam、Ben 和 Sam 到現在還在玩，只是躲的地方是整個瑞士，追的範圍是整個歐洲，連台灣的火車站都被拿來搶。看他們算準時間、衝過月台，車門卻在眼前關上，你會比他們還緊張。有些季度還有嘉賓一起加入。</p>
+<p class="jgi">小時候的躲貓貓和鬼抓人，被三個好朋友搬到一整個國家裡玩。看 Adam、Ben 和 Sam 追著火車跑，你會比他們還緊張。有些季度會有特殊來賓一起狂奔！</p>
 <h3 class="gh">依遊戲類型瀏覽</h3><div class="card jgg">${JGG.map(([h,d,l])=>`<div><h4>${h}</h4><p>${d}</p><ul>${l.map(([n,w])=>`<li><b>S${n}</b> ${w}</li>`).join("")}</ul></div>`).join("")}</div>
 <p class="jgn">每一季都是一場獨立的遊戲，不用從第一季看起。一季 3 到 8 集，英文發音。新的一集會先在 <a href="https://nebula.tv/jetlag" target="_blank" rel="noopener noreferrer">Nebula</a> 推出，一週後在 YouTube 免費觀看。</p>
 <h3 class="gh">在存檔點中記錄</h3><div class="card"><ul><li>完成一季後，封面會顯示勝者的照片，並自動更新勝率。</li><li>在地圖上檢視每一季的拍攝地點。</li><li>尚未完成的季度不會顯示勝者。</li></ul></div>
-<h3 class="gh">進一步瞭解</h3><div class="card">${JGT.map(([h,l])=>`<details class="hp"><summary><span>${h}</span></summary><div><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("")}</div>
+<h3 class="gh">進一步瞭解</h3><p class="jgn jgu">將這個系列加入資料庫後，即可使用以下功能。</p><div class="card">${JGT.map(([h,l])=>`<details class="hp"><summary><span>${h}</span></summary><div><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("")}</div>
 <div class="jgz"><p>這一頁純屬粉絲的私心推薦，與節目官方沒有合作關係。</p><p>Jet Lag: The Game 的節目資料和拍攝地點整理自<a href="https://en.wikipedia.org/wiki/Jet_Lag:_The_Game" target="_blank" rel="noopener noreferrer">維基百科</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>），地圖輪廓改自 <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener noreferrer">Natural Earth</a>。</p></div>`;jgw.append(jgP);
 /* 資料庫裡已經有這個系列就前往系列頁，沒有就打開 ＋ 找各季 */
-const jgHas=()=>D.items.some(jlHas),jgBtn=()=>{jgP.querySelector(".jga").textContent=jgHas()?"前往系列頁":"加入資料庫";/* 照片在封面讀進來之後才有，所以打開時才畫 */const w=jgP.querySelector(".jgw"),h=JLCORE.map(n=>`<span>${jlA(n,"m")}<b>${jlSh(n)}</b></span>`).join("");if(w._h!==h)w.innerHTML=w._h=h};
+const jgHas=()=>D.items.some(jlHas),jgBtn=()=>{jgP.querySelector(".jga").textContent=jgHas()?"前往系列頁":"加入資料庫";jgP.querySelector(".jgu").hidden=jgHas();jgP.querySelector(".jgk").hidden=jgHas()||!!tmKey();/* 照片在封面讀進來之後才有，所以打開時才畫 */const w=jgP.querySelector(".jgw"),h=JLCORE.map(n=>`<span>${jlA(n,"m")}<b>${jlSh(n)}</b></span>`).join("");if(w._h!==h)w.innerHTML=w._h=h};
 jgP.querySelector(".jga").onclick=()=>{$("#help").classList.remove("open");if(jgHas()){if(peekId)closePeek();if(IPV!==JL)jumpIP(JL)}else moOpen(JL)};
+/* 還沒有這個系列時：找到之後直接打開預覽，加入後前往系列頁。找不到時可以再試一次 */
+moPut=(base=>function(w,o){base(w,o);if(o.name!==JL||jgHas())return;const X=QA.ix,i=X.works.findIndex((w,i)=>w.g==="t"&&!X.have[i]&&cvNorm(w.x.f.orig)===cvNorm(JL));if(i>=0){X.sel=new Set([i]);ixAdd()}})(moPut);
+pvOpen=(base=>function(){const go=QA&&QA.ctx===JL&&!jgHas(),r=base.apply(this,arguments);if(go&&PV){const e=PV.end;PV.end=()=>{e&&e();if(jgHas()){qaClose();jumpIP(JL)}}}return r})(pvOpen);
+ixRes=(base=>function(){base();if(!QA||QA.ctx!==JL||jgHas())return;const X=QA.ix,m=qam.querySelector(".ixr .qam");if(X.busy||!X.works||X.works.length||!m)return;m.innerHTML=`${tx("無法取得這個系列的資料。請檢查網路連線，然後再試一次。")}<br><button class="qabt jgr">再試一次</button>`;m.querySelector(".jgr").onclick=()=>moOpen(JL)})(ixRes);
+/* 金鑰視窗疊在手冊上面，關掉後回到這一頁 */
+$("#help").after(tmm);jgP.querySelector(".jgk button").onclick=()=>tmOpen();new MutationObserver(()=>{if(!tmm.classList.contains("open")&&!jgP.hidden)jgBtn()}).observe(tmm,{attributes:true,attributeFilter:["class"]});
 let jgY=0,jgA=[];
 const jgStop=()=>{jgA.forEach(a=>a.cancel());jgA=[];jgw.querySelectorAll(".jgf").forEach(x=>x.remove());jgP.classList.remove("fly");jgP.style.top=jgP.style.height=""};
 const jgSet=on=>{jgStop();jgBtn();jgw.classList.toggle("jgon",on);jgP.hidden=!on;jgB.hidden=!on;jgT.textContent=on?"It's time to... go go go!":jgT0;jgw.scrollTop=on?0:jgY};
@@ -5760,7 +5765,7 @@ function jgOpen(){if(!$("#help").classList.contains("open"))$("#bhelp").click();
 function jgBack(){if(jgP.hidden)return;jgE.classList.remove("gone");jgSet(false);if(!noMotion())for(const x of jgw.children)if(x!==jgTop&&x!==jgP&&x.animate)x.animate([{opacity:0},{opacity:1}],{duration:180,easing:"ease-out"});jgE.focus({preventScroll:true})}
 jgE.onclick=jgOpen;jgB.onclick=jgBack;
 /* Esc、返回鍵和邊緣滑回：先回到手冊。關掉手冊後，下次打開是原本的手冊 */
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!jgP.hidden&&$("#help").classList.contains("open")){e.preventDefault();e.stopImmediatePropagation();jgBack()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!jgP.hidden&&!tmm.classList.contains("open")&&$("#help").classList.contains("open")){e.preventDefault();e.stopImmediatePropagation();jgBack()}},true);
 new MutationObserver(()=>{if(!$("#help").classList.contains("open")&&!jgP.hidden)setTimeout(()=>{if(!$("#help").classList.contains("open")){jgE.classList.remove("gone");jgY=0;jgSet(false)}},350)}).observe($("#help"),{attributes:true,attributeFilter:["class"]});
 /* 打開手冊、第一次看到飛機時，它從左邊飛進來再轉成朝上，讓人注意到。每次打開只飛一次 */
 let jgSeen=false;const jgIn=()=>{if(jgSeen||noMotion()||!jgP.hidden||!jgE.animate)return;jgSeen=true;const x=-jgw.clientWidth/2-40,o={duration:1100,delay:250,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"};

@@ -1355,8 +1355,9 @@ body .toast{z-index:72}
 .jlb{display:block;height:6px;border-radius:3px;background:var(--ctl);overflow:hidden}
 .jlb i{display:block;height:100%;border-radius:3px;background:var(--ink)}
 .jl2{display:grid;gap:14px;margin-top:14px;align-items:stretch}
-.jld>div{display:flex;justify-content:space-between;gap:12px;font-size:.875rem;line-height:1.3}
-.jld em{flex:none;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.jld{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(140px,30%),1fr));gap:14px 16px;margin-top:8px}
+.jld>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;font-size:.875rem;line-height:1.3}
+.jld em{grid-column:2;align-self:start;font-size:.8125rem;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
 @media(max-width:833.9px){.jl2{grid-template-columns:1fr}.jlx{width:min(100%,340px);margin:26px auto 0}}
 @media(max-width:600px){.jlt{gap:8px}.jlc{padding:14px 12px}.jlt b{font-size:1.625rem}.jlt b i{font-size:.9375rem}.jlo{max-width:calc(100% - 10px);font-size:.6875rem}}
 .jla{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;width:24px;height:24px;background:light-dark(#D9D9DE,#48484A);color:var(--ink)}
@@ -1365,8 +1366,8 @@ body .toast{z-index:72}
 .jla.l{width:64px;height:64px}
 .jla.l em{font-size:1.5rem}
 .jlp{display:flex;align-items:center}
-.jld>div{align-items:center;padding:5px 0}
-.jld>div>span:nth-child(2){flex:1;min-width:0}
+.jld .jl2a{grid-row:1/3}
+.jld>div>span:nth-child(2){align-self:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jl2a{display:flex;flex:none}
 .jl2a .jla+.jla{margin-left:-7px}
 .jl2a .jla{box-shadow:0 0 0 2px var(--paper)}
@@ -1478,7 +1479,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 .jlzs small{font-size:.8125rem;color:light-dark(#515156,#C7C7CC)}
 @media(max-width:600px){.jlz .jln{font-size:.8125rem}}
 .jlsq{display:flex;flex-direction:column}
-@media(min-width:834px) and (max-width:1000px){.jl2,.jlt{grid-template-columns:minmax(0,1fr)}.jla.m{width:64px;height:64px}.jlt .jlp>b{font-size:2.25rem}.jlt .jlg{grid-template-columns:5fr 8fr;gap:24px}.jld{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}}
+@media(min-width:834px) and (max-width:1000px){.jl2,.jlt{grid-template-columns:minmax(0,1fr)}.jla.m{width:64px;height:64px}.jlt .jlp>b{font-size:2.25rem}.jlt .jlg{grid-template-columns:5fr 8fr;gap:24px}}
 .jltg{position:absolute;z-index:2;top:-4px;right:calc(var(--gx) + var(--sr));width:44px;height:44px;border:0;padding:0;display:grid;place-items:center;background:none;cursor:pointer;border-radius:50%}
 .jltg svg{height:36px;width:auto;filter:grayscale(1);opacity:.5;transition:filter .18s,opacity .18s,transform .16s}
 .jltg.on svg{filter:none;opacity:1}
@@ -1497,8 +1498,9 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 .jlec{display:block;width:36px;height:54px;border-radius:6px;overflow:hidden;background:var(--ctl)}
 .jlec img{display:block;width:100%;height:100%;object-fit:cover}
 .jlet{justify-self:stretch;min-width:0;padding:0 8px 0 12px}
-.jlet b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jlet b,.jlet small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jlet b{font-size:.9375rem;font-weight:600;line-height:1.35}
+.jlet small{font-size:.8125rem;line-height:1.35;color:var(--mute)}
 .jler i{width:6px;height:6px;border-radius:50%;background:var(--ctl)}
 .jler i.on{width:18px;height:18px;background:var(--gold)}
 .jlem{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1),opacity .16s}
@@ -1706,6 +1708,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
  <h4>Jet Lag: The Game</h4>
  <ul>
   <li>系列頁會顯示頒獎台、每季勝者和組合。只計入看完的季，還沒看完的會用標語擋住勝者，新的季依季名自動配上標語。</li>
+  <li>季數和封面依原名辨識，例如「Jet Lag: The Game 3: Tag: Eur-It」，標題可以自由命名。</li>
   <li>看完一季後，在作品頁選擇勝者。選擇圖示來切換個人賽或團隊賽。</li>
   <li>在參賽者的頁面，選擇 ＋ 下方的飛機來顯示或隱藏戰績。</li>
  </ul>
@@ -4321,6 +4324,10 @@ async function cvAuto(it){let b=null,bad=0,er;if(tmKey())b=await tmBest(it);if(b
  if(b&&b.whole){try{if(it.kind==="動畫"){const u=await cvAni(it);if(u)return u}const sn=cvSeason(it.orig)||cvSeason(it.title),x=await tvSeasons(it),z=x&&x.ss.find(z=>z.number===sn);if(z&&z.image)return z.image.original||z.image.medium}catch(e){}return b.u}
  for(const f of src){try{const u=await f(it);if(u)return u}catch(e){bad++;er=e}}
  if(b)return b.u;const h=tmKey()&&await tmIdOf(it),w=h&&h.weak&&(await tmPosters(`/${h.type}/${h.id}/images`,h))[0];if(w)return w;if(bad===src.length)throw er;return null}
+/* 找封面時用的名稱。原名是「系列名稱 3: 副標」時換成第 3 季，才對得到那一季；改過名稱就重新比對 */
+let cvView=it=>{const o=String(it.orig||"");if(cvIsFilm(it)||it.kind==="動畫")return it;for(const n of it.series||[]){const m=o.startsWith(n)&&rtype(n)!=="person"&&o.slice(n.length).match(/^\s+(\d{1,2})\s*(?:[:：\-–—]|$)/);if(m&&+m[1])return{...it,orig:`${n} Season ${+m[1]}`}}return it};
+const CVSG=new Map(),cvUse=it=>{const v=cvView(it),k=[v.orig,v.title,v.kind,v.release].join("|");if(CVSG.has(it.id)&&CVSG.get(it.id)!==k){TMID.delete(it.id);IMDB.delete(it.id)}CVSG.set(it.id,k);return v};
+cvAuto=(base=>it=>base(cvUse(it)))(cvAuto);cvCands=(base=>it=>base(cvUse(it)))(cvCands);
 /* ---------- 輸入 Netflix 觀看記錄：取消在左上、輸入在右上，清單在中間捲動 ---------- */
 nfDraw=(base=>function(){const box=nfm.querySelector(".nfbox"),ph=NF?NF.phase:"pick",sc=box.querySelector(".nfsc"),y=sc?sc.scrollTop:0,op=!!box.querySelector("details.nfsec[open]"),a=document.activeElement,fk=a&&box.contains(a)&&a.closest(".nfr")&&[a.closest(".nfr").dataset.g,["data-nfck","data-nfsel","data-nfkind"].find(k=>a.hasAttribute(k))];
  base.apply(this,arguments);const go=ph==="ready",n=go?NF.gs.filter(g=>g.on&&g.to).length:0,hd=box.querySelector(".ptop"),act=box.querySelector("[data-nfgo]");if(act)act.parentElement.remove();
@@ -5270,16 +5277,20 @@ const JLPH={"Adam Chase":"https://static.tvmaze.com/uploads/images/medium_portra
 IC.p1='<circle cx="12" cy="7.8" r="3.9"/><path d="M4.6 20.2c0-4 3.3-6.4 7.4-6.4s7.4 2.4 7.4 6.4z"/>';IC.p2='<circle cx="8.6" cy="8.2" r="3.5"/><path d="M2 19.8c0-3.7 2.9-5.9 6.6-5.9s6.6 2.2 6.6 5.9z"/><path d="M14.6 4.9a3.5 3.5 0 1 1 1 6.7M17 14.1c2.9.5 5 2.5 5 5.7h-3.4"/>';
 const JLSVG=`<svg viewBox="2 0 60 72" aria-hidden="true"><clipPath id="jlhc"><path d="M29.2 4.7a6 6 0 0 1 5.6 0L55.4 16a6 6 0 0 1 3.1 5.3v29.4a6 6 0 0 1-3.1 5.3L34.8 67.3a6 6 0 0 1-5.6 0L8.6 56a6 6 0 0 1-3.1-5.3V21.3A6 6 0 0 1 8.6 16z"/></clipPath><path d="M29.2 4.7a6 6 0 0 1 5.6 0L55.4 16a6 6 0 0 1 3.1 5.3v29.4a6 6 0 0 1-3.1 5.3L34.8 67.3a6 6 0 0 1-5.6 0L8.6 56a6 6 0 0 1-3.1-5.3V21.3A6 6 0 0 1 8.6 16z" fill="#F6F4F1"/><g clip-path="url(#jlhc)"><g fill="none"><path d="M0 43.8H10Q25 43.8 25 31v-3M64 43.8H54Q39 43.8 39 31v-3" stroke="#E5482F" stroke-width="7"/><path d="M0 40.2H9.5Q20 40.2 20 30.5V28.5M64 40.2H54.5Q44 40.2 44 30.5V28.5" stroke="#F58A3C" stroke-width="4.6"/><path d="M0 36.2H8.5Q15.9 36.2 15.9 30V29M64 36.2H55.5Q48.1 36.2 48.1 30V29" stroke="#FBC36B" stroke-width="4.2"/></g><path d="M32 7.5c2 0 3.2 2.3 3.2 5v7.3L48 27.2v4L36 28.6v5C36 42 44 47 64 47v25H0V47c20 0 28-5 28-13.4v-5l-12 2.6v-4l12.8-7.4v-7.3c0-2.7 1.2-5 3.2-5z" fill="#1E2D3D"/></g><path d="M29.2 4.7a6 6 0 0 1 5.6 0L55.4 16a6 6 0 0 1 3.1 5.3v29.4a6 6 0 0 1-3.1 5.3L34.8 67.3a6 6 0 0 1-5.6 0L8.6 56a6 6 0 0 1-3.1-5.3V21.3A6 6 0 0 1 8.6 16z" fill="none" stroke="#F6F4F1" stroke-width="4"/></svg>`;
 const jlHas=i=>(i.series||[]).includes(JL),jlSh=n=>n.split(" ")[0],jlNm=a=>a.map(jlSh).join(" & "),jlP=(w,p)=>p?Math.round(w/p*100):0;
-/* 第幾季：片名、原名、備註裡的 S20、Season 20、第 20 季都認得，放在哪裡都可以；系列名稱後面直接接 20 也可以；沒寫季數時用季名找 */
+/* 第幾季：原名、片名、備註裡的 S20、Season 20、第 20 季都認得，放在哪裡都可以；系列名稱後面直接接 20 也可以；沒寫季數時用季名找 */
 const JLNO=/(?<![a-z0-9])(?:season\s*|s)0*(\d+(?:\.\d+)?)(?!\d)|第\s*(\d+(?:\.\d+)?|[一二三四五六七八九十]+)\s*季/i,JLN1=/^[\s:：\-–—]*0*(\d{1,2}(?:\.\d+)?)(?=\s*(?:[:：\-–—]|$))/,JLRN=/jet\s*lag\s*[:：]?\s*(?:the\s*game)?/ig;
 const jlCn=c=>{if(/\d/.test(c))return+c;const[a,b]=c.includes("十")?c.split("十"):["",c],d=x=>"一二三四五六七八九".indexOf(x)+1;return c.includes("十")?(a?d(a):1)*10+(b?d(b):0):d(b)};
 const jlKey=t=>String(t).replace(JLRN," ").toLowerCase().replace(/united kingdom/g,"uk").replace(/new york( city)?/g,"nyc").replace(/\b(across|in|the|and|tag)\b/g," ").replace(/[^a-z0-9$]/g,"");
 const JLKS=new Map([...Object.entries(JLN).map(([s,n])=>[jlKey(n),+s]),["hideseekswitzerland",9],["australia",10],["hideseeknyc",13.5],["snake",14],["railrush",17],["hideseekitaly",20]]);
 /* 片名裡其他位置的數字。Eur-It 2、Battle 4、Connect 4 的數字是季名的一部分，年份和集數也不算；有好幾個時，後面接冒號的先，再來是最前面的 */
 const jlAny=x=>{const l=[...String(x||"").replace(JLRN," ").replace(/\b(?:eur[\s-]*it|battle|connect|part|episode|ep?)[\s.]*\d+/ig," ").replace(/第\s*\d+\s*[集部話]|\d+\s*[集月日天]/g," ").matchAll(/(?<![\d.a-z$])0*(\d{1,2}(?:\.\d)?)(?![\d.]*\d|[a-z])\s*([:：])?/ig)].filter(m=>+m[1]>0),m=l.find(m=>m[2])||l[0];return m?+m[1]:0};
-const jlS=i=>{for(const x of[i.title,i.orig,i.note]){const m=String(x||"").match(JLNO);if(m)return m[1]?+m[1]:jlCn(m[2]);const n=x!==i.note&&String(x||"").replace(JLRN," ").match(JLN1);if(n)return+n[1]}for(const x of[i.title,i.orig,i.note]){const k=JLKS.get(jlKey(x||""));if(k)return k}return jlAny(i.title)||jlAny(i.orig)};
-/* 季名：片名去掉系列名稱和季數，沒有就用備註 */
-const jlSub=i=>{const f=x=>String(x||"").replace(JLRN," ").replace(JLNO," ").replace(JLN1," ").replace(/[(（]\s*[)）]/g," ").replace(/^[\s:：\-–—·|,，]+|[\s:：\-–—·|,，]+$/g,"").trim();return f(i.title)||f(i.note)};
+/* 原名優先：原名裡有季數或季名就只看原名，標題可以隨意改；原名沒有時才看標題，最後看備註 */
+const jlNo=(x,note)=>{if(!x)return 0;const m=String(x).match(JLNO);if(m)return m[1]?+m[1]:jlCn(m[2]);const n=!note&&String(x).replace(JLRN," ").match(JLN1);return n?+n[1]:JLKS.get(jlKey(x))||(note?0:jlAny(x))};
+const jlS=i=>jlNo(i.orig)||jlNo(i.title)||jlNo(i.note,true);
+/* 季名：去掉系列名稱和季數。同樣是原名優先，再來是標題和備註 */
+const jlSub=i=>{const f=x=>String(x||"").replace(JLRN," ").replace(JLNO," ").replace(/[(（]\s*[)）]/g," ").replace(JLN1," ").replace(/^[\s:：\-–—·|,，]+|[\s:：\-–—·|,，]+$/g,"").trim();return f(i.orig)||f(i.title)||f(i.note)};
+/* 找封面：一樣用原名認出的季數，不受標題影響 */
+cvView=(base=>it=>{if(!jlHas(it))return base(it);const n=jlS(it);return{...it,title:JL,orig:n>0&&n%1===0?`${JL} Season ${n}`:JL}})(cvView);
 /* 一季的結果 {t:分隊,k:贏的隊}；沒看完、清除過或不知道時是 null */
 const jlRes=i=>{if(!jlHas(i)||i.status!=="已完成"||i.jw===null)return null;if(Array.isArray(i.jt)&&i.jt[i.jw])return{t:i.jt,k:i.jw};const d=JLD[jlS(i)];return d?{t:d[0].map(t=>t.map(x=>JLP[x])),k:d[1]}:null},jlWin=i=>{const r=jlRes(i);return r&&r.t[r.k]};
 /* 系列裡的季。同一季重複加入時只算一部：選過勝者的優先，再來是看完的、正在看的 */
@@ -5306,7 +5317,7 @@ const jlHush=(s,i)=>i&&i.status==="已完成"?"尚未選擇勝者":JLQS[s]||i&&j
 /* 每季勝者：人物橫排，季由新到舊往下排。預設最近五季，點一下往下展開；資料庫裡沒有的季也列出來 */
 let JLX=false;const jlLab=n=>tx(n>5&&!JLX?"最近 5 季":`全部 ${n} 季`);
 function jlTile(me){const its=jlIts(),have=new Set(its.map(jlS)),l=[...its.map(i=>[jlS(i),i]),...Object.keys(JLN).map(Number).filter(s=>!have.has(s)).map(s=>[s,null])].sort((a,b)=>b[0]-a[0]),more=l.length>5;
- const row=([s,i])=>{const u=i&&cvOf(i),w=i&&jlWin(i),h=jlHush(s,i),t=i&&jlSub(i)||JLN[s]||(i?i.note||nm(i):"");return`<button class="jler" ${i?`data-jc="${esc(i.id)}"`:"data-jcm"} title="${esc(t)}" aria-label="${esc(`${s?"S"+s+" ":""}${t}，${w?`勝者：${jlNm(w)}`:h}`)}"><span class="jlec">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:JLSVG}</span><span class="jlet"><b>${s?"S"+s:tx(nm(i))}</b></span>${w?me.map(x=>`<i class="${w.includes(x.n)?"on":""}"></i>`).join(""):`<span class="jleh">${tx(h)}</span>`}</button>`};
+ const row=([s,i])=>{const u=i&&cvOf(i),w=i&&jlWin(i),h=jlHush(s,i),t=i&&jlSub(i)||JLN[s]||(i?i.note||nm(i):"");return`<button class="jler" ${i?`data-jc="${esc(i.id)}"`:"data-jcm"} title="${esc(t)}" aria-label="${esc(`${s?"S"+s+" ":""}${t}，${w?`勝者：${jlNm(w)}`:h}`)}"><span class="jlec">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:JLSVG}</span><span class="jlet"><b>${s?"S"+s:tx(nm(i))}</b>${s&&(i&&jlSub(i)||JLN[s])?`<small>${tx(t)}</small>`:""}</span>${w?me.map(x=>`<i class="${w.includes(x.n)?"on":""}"></i>`).join(""):`<span class="jleh">${tx(h)}</span>`}</button>`};
  return`<div class="jlc jlsq${more?" can":""}${JLX?" open":""}"><button class="jlsh"${more?` aria-expanded="${JLX}"`:" disabled"}><h3>每季勝者</h3><span>${jlLab(l.length)}</span>${more?ico("down"):""}</button>
  <div class="jlek"><span></span>${me.map(x=>`<span>${jlA(x.n,"e")}${jlSh(x.n)}</span>`).join("")}</div><div>${l.slice(0,5).map(row).join("")}</div>${more?`<div class="jlem"${JLX?"":" inert"}><div>${l.slice(5).map(row).join("")}</div></div>`:""}</div>`}
 function jlToggle(){JLX=!JLX;const a=$(".jlsq"),h=a.querySelector(".jlsh");a.classList.toggle("open",JLX);h.setAttribute("aria-expanded",JLX);h.querySelector("span").innerHTML=jlLab(a.querySelectorAll(".jler").length);a.querySelector(".jlem").inert=!JLX}

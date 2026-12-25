@@ -1241,7 +1241,7 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 .ipc:not(.pe) .ipa>.sst.lg{--iw:92cqw}
 .shr .sst.lg{--w:260px;height:auto}.shr .sst.lg .ssc{grid-template:none;position:relative;height:auto;min-height:44px}.shr .sst.lg .ssc img{max-height:300px}
 @media(max-width:833.9px) and (min-height:500px){.shr .sst.lg{--w:min(260px,70vw)}}@media(max-height:499.9px){.shr .sst.lg{--w:180px}.shr .sst.lg .ssc img{max-height:195px}}
-.cvpi.lg img{object-fit:contain;padding:8px}
+.cvpi.lg img{object-fit:contain;padding:8px}.cvpi img.cvlo{object-fit:contain;padding:8px;background:#fff;filter:none!important}.cvpi:has(.cvlo).lt img.cvlo{background:#2C2C2E}
 :root[data-theme=dark] .dk img,:root[data-theme=light] .lt img{filter:invert(1) hue-rotate(180deg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dk img{filter:invert(1) hue-rotate(180deg)}}@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .lt img{filter:invert(1) hue-rotate(180deg)}}
 /* 關聯圖：整頁不捲動、不回彈 */
@@ -1839,7 +1839,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
  </ul>
  <h4>關聯</h4>
  <p>關聯會將有共同點的作品放在一起。一部作品可以有多個關聯，依照系列、製作單位、創作者、演員分行。創作者以導演、作者、編劇的順序排列，其餘按名稱排序。</p>
-  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家，原創動畫沒有原作，改列導演。</li><li><b>製作單位</b>：製作動畫的公司，以及出資製作影集的電視公司和串流平台，例如 BBC 和 Netflix。只買播映權的不列。關聯頁會分成動畫和影集。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，預覽的「關聯」會列出找到的人物和製作單位：動畫是作者和製作單位，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇來排除，按 ＋ 來加入其他關聯。</li><li>「補上關聯」會為資料庫中的作品搜尋這些人物和製作單位，確認後才加入。預設選取已儲存的，和出現在兩部以上作品的。</li><li>「標示人物」會搜尋已儲存人物的作品，並標示到資料庫中的作品。</li><li>「整理主創」會列出舊資料中的主創，確認後加入關聯。</li><li>「檢查頭像」會重新搜尋製作單位和創作者的頭像，和目前不同的新舊並排，選取後才更換。</li><li>這四項在「關聯」右上方的「整理」中。在手機上，選擇右上角的 ⋯。</li></ul>
+  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家，原創動畫沒有原作，改列導演。關聯頁會分成導演、作者和編劇，每個人只出現一次。</li><li><b>製作單位</b>：製作動畫的公司，以及出資製作影集的電視公司和串流平台，例如 BBC 和 Netflix。只買播映權的不列。關聯頁會分成動畫和影集。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，預覽的「關聯」會列出找到的人物和製作單位：動畫是作者和製作單位，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇來排除，按 ＋ 來加入其他關聯。</li><li>「補上關聯」會為資料庫中的作品搜尋這些人物和製作單位，確認後才加入。預設選取已儲存的，和出現在兩部以上作品的。</li><li>「標示人物」會搜尋已儲存人物的作品，並標示到資料庫中的作品。</li><li>「整理主創」會列出舊資料中的主創，確認後加入關聯。</li><li>「檢查頭像」會重新搜尋製作單位和創作者的頭像，和目前不同的新舊並排，選取後才更換。</li><li>這四項在「關聯」右上方的「整理」中。在手機上，選擇右上角的 ⋯。</li></ul>
  <ul>
   <li>檢視同一系列或人物的作品，依劇情定位和形式分區。播放按鈕會標示下一集為已看。</li>
   <li>系列頁會列出製作單位、導演、作者、編劇和演員，資料來自作品的關聯。演過其中兩部以上的列為主演。影集的製作單位只列出資的電視公司和平台。點選頭像來檢視那個人或製作單位的所有作品。</li>
@@ -1937,7 +1937,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
  </ul>
 
 </div></details><details class="hp"><summary><span>封面</span></summary><div> <ul>
-  <li>在作品頁點選封面，可以選擇圖片、尋找封面或移除封面。也可以直接貼上圖片，或將圖片拖到封面上。</li>
+  <li>在作品頁點選封面，可以選擇圖片、尋找封面或移除封面。也可以直接貼上圖片，或將圖片拖到封面上。支援 SVG。</li>
   <li>在「設定」中選擇「尋找封面」，為所有沒有圖片的作品、系列、人物和製作單位尋找。</li>
   <li>選取多部作品後選擇「封面」，可以一起尋找或移除封面。尋找時每部會列出幾張，選好才會更換。</li>
   <li>系列的圖片會優先使用去背的標誌，找不到時才使用海報。已有的圖片不會自動更換。在系列頁點選圖片並選擇「尋找封面」，標誌會列在最前面。</li>
@@ -2693,7 +2693,7 @@ function pfOpen(){pfm.querySelector(".pfbox").innerHTML=`<div class="ptop"><span
  <div class="pfb"><button class="qabt" data-pfdir>${tx(t("pfDir"))}</button><button class="qabt" data-pffile>${tx(t("pfFile"))}</button><span class="meta">${tx(t("pfDrag"))}</span></div></div>`;
  pfm.classList.add("open")}
 function pfClose(){pfm.classList.remove("open")}
-function pfPick(dir){const i=document.createElement("input");i.type="file";i.multiple=true;if(dir){i.webkitdirectory=true;i.setAttribute("webkitdirectory","");i.setAttribute("directory","")}else i.accept="image/*";
+function pfPick(dir){const i=document.createElement("input");i.type="file";i.multiple=true;if(dir){i.webkitdirectory=true;i.setAttribute("webkitdirectory","");i.setAttribute("directory","")}else i.accept="image/*,.svg";
  i.style.display="none";document.body.appendChild(i);
  i.addEventListener("change",()=>{const fs=[...(i.files||[])];i.remove();if(fs.length){pfClose();pfLoad(fs,dir)}});i.click()}
 /* 拖進來的：有資料夾就整個讀進來（含子資料夾），當成選了整個資料夾；只有圖片就只加這幾張 */
@@ -2707,7 +2707,7 @@ pfm.addEventListener("dragleave",e=>{if(e.target===pfm||!pfm.contains(e.relatedT
 pfm.addEventListener("drop",async e=>{e.preventDefault();const{fs,dir}=await pfDropFiles(e.dataTransfer);if(fs.length){pfClose();pfLoad(fs,dir)}});
 /* full：選的是整個資料夾，上次從資料夾放、這次沒有的封面拿掉；只選幾張圖時只加這幾張，別的不動 */
 async function pfLoad(fs,full){const old=D.posters||{},byNo=new Map(D.items.map(i=>[+i.no,i])),seen=full?{}:{...old},bad=[];let put=0,same=0,gone=0;
- const img=fs.filter(f=>/\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name)&&!f.name.startsWith("."));
+ const img=fs.filter(f=>/\.(jpe?g|png|webp|gif|avif|heic|heif|svg)$/i.test(f.name)&&!f.name.startsWith("."));
  toast(t("pfWait",img.length));
  for(const f of img){const base=f.name.replace(/\.[^.]+$/,""),m=base.match(/^\s*0*(\d+)(?!\s*-?\s*\d)/),it=m&&byNo.get(+m[1]);
   if(!it){bad.push(f.name);continue}const key=it.id;
@@ -4382,12 +4382,14 @@ vTable=(base=>function(v,arr){return compact()?lrows(arr):base(v,arr)})(vTable);
 let IPV=null;const ipOf=(n,arr=D.items)=>sortItems(arr.filter(i=>(i.series||[]).includes(n)),[["release",1],["end",1],["title",1]]);
 const ipStat=m=>{const r=m.filter(i=>i.rating!=null);return{av:r.length?(r.reduce((s,i)=>s+ +i.rating,0)/r.length).toFixed(1):"",d:m.filter(i=>i.status==="已完成").length}};
 /* 製作單位分成動畫和影集（Ming，2026-12-25）。每家只出現一次：電視公司放影集，其他看哪一類的作品最多，一樣多時放動畫；兩類都沒有的放電影和其他 */
+/* 創作者：每個人只出現一次，有導演就放導演，再來是作者、編劇 */
+const mkGrp=l=>{const g=[["導演",[]],["作者",[]],["編劇",[]]];for(const n of l){const r=roOf(n);g[r.includes("dir")?0:r.includes("org")?1:2][1].push(n)}return g};
 function stuGrp(l){const g=[["動畫",[]],["影集",[]],["電影和其他",[]]];for(const n of l){const m=ipOf(n),c=k=>m.filter(i=>i.kind===k).length,a=c("動畫"),s=c("影集"),o=m.length-a-s;g[tvIs(n)&&s?1:o>a&&o>s?2:a>=s?0:1][1].push(n)}return g}
 function vSeries(v,arr){
  if(IPV&&!Q){const m=ipOf(IPV),s=ipStat(m),note=ipNote(IPV);return`<div class="ipd">${note?`<p class="ipno">${tx(note)}</p>`:""}<div class="wds">${[["star","平均評分",s.av||"—"],["check","已看完",`${s.d}<small> / ${m.length}</small>`]].map(([i,l,n])=>`<div class="wd"><span>${ico(i)}${tx(l)}</span><b>${n}</b></div>`).join("")}</div>${m.length?lrows(m):`<div class="empty">${tx("沒有作品")}</div>`}</div>`}
  const cell=(n,ty)=>{const m=ipOf(n,arr);if(!m.length)return"";const s=ipStat(m),pe=rtype(n)==="person",cv=[SERONE&&CV.get("ip:"+n),...ty==="stu"?[]:m.map(cvOf)].filter(Boolean),f=cv.slice(0,pe?1:3);
   return`<button class="ipc${pe?" pe":""}${stuC(n)}" data-ipv="${esc(n)}"><span class="ipa n${pe?f.length:0}">${!pe?SERONE?serOne(n,m):serStack(m,serNext(m)||m[0],3):f.length?f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).reverse().join(""):`<span class="k-${colorOf("kind",m[0].kind)}"><em><span>${ty==="stu"?RI.stu:tx(pe?[...n][0]:n)}</span></em></span>`}</span><b>${tx(n)}</b><small>${tx((ty==="mk"?roOf(n).filter(r=>ROC[r]==="mk").map(r=>RON[r]).join("、")+" · ":"")+`${m.length} 部`+(s.av?` · ${s.av}`:""))}</small></button>`};
- const h=CATS.filter(([ty])=>!v.iptype||v.iptype===ty).map(([ty,lab])=>{const l=P("series").o.filter(o=>roCats(o[0]).includes(ty)).map(o=>o[0]).sort(nameCmp),g=(ty==="stu"?stuGrp(l):[["",l]]).map(([k,a])=>[k,a.map(n=>cell(n,ty)).join("")]).filter(x=>x[1]);return g.length?`<h2 class="sh2">${tx(lab)}</h2>${g.map(([k,c])=>`${k&&g.length>1?`<h3 class="sh3">${tx(k)}</h3>`:""}<div class="ipg">${c}</div>`).join("")}`:""}).join("");
+ const h=CATS.filter(([ty])=>!v.iptype||v.iptype===ty).map(([ty,lab])=>{const l=P("series").o.filter(o=>roCats(o[0]).includes(ty)).map(o=>o[0]).sort(nameCmp),g=(ty==="stu"?stuGrp(l):ty==="mk"?mkGrp(l):[["",l]]).map(([k,a])=>[k,a.map(n=>cell(n,ty)).join("")]).filter(x=>x[1]);return g.length?`<h2 class="sh2">${tx(lab)}</h2>${g.map(([k,c])=>`${k&&g.length>1?`<h3 class="sh3">${tx(k)}</h3>`:""}<div class="ipg">${c}</div>`).join("")}`:""}).join("");
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`};
 /* 搜尋時點結果：先收起搜尋再換頁，返回時回到剛才的搜尋結果 */
 let ipY=0,ipSr="";function ipGo(n){ipY=scrollY;ipSr=Q;if(Q||qi.value){qi.blur();Q=qi.value="";qOpen(false)}IPV=n;render();scrollTo(0,0);push(1)}
@@ -4456,7 +4458,7 @@ const frow=(it,k)=>{const p=P(k),miss=missing(it).includes(k)&&unfinished(it);
  if(OPTT.includes(p.t)){const mv=Array.isArray(it[k])&&it[k].length>1,v=Array.isArray(it[k])?it[k].join("、"):it[k];return`<button class="fr pr${mv?" mv":""}${miss?" wrow":""}" data-k="${k}" data-hk="${k}"><span>${tx(pn(k))}</span><span class="fv${miss?" wn":""}">${mv?it[k].map(x=>`<span class="fvt">${tx(x)}</span>`).join(""):tx(v||(miss?t("required"):"無"))}</span>${ico("updn")}</button>`+nxRow(it,k)}
  if(p.t==="date")return`<div class="pr fr dt" data-k="${k}"><span>${tx(pn(k))}</span><div class="pv" role="button" tabindex="0" data-px="${k}" aria-expanded="false">${pvInner(it,k)}</div>${ico("updn")}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`;
  return`<label class="pr fr" data-k="${k}"><span>${tx(pn(k))}</span><input class="pin fi" ${p.t==="number"?'type="number" min="0" inputmode="numeric"':""} data-k="${k}" value="${esc(it[k]??"")}" placeholder="${p.t==="number"?"—":"無"}"></label>`};
-const cover=(cv,it)=>`<button class="hcv k-${colorOf("kind",it.kind)}" data-cvm aria-label="封面">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv">${txo(it.orig||it.title||"")}</span><span class="hcva">${ico("photo")}</span>`}</button><input type="file" accept="image/*" data-cvfile hidden>`;
+const cover=(cv,it)=>`<button class="hcv k-${colorOf("kind",it.kind)}" data-cvm aria-label="封面">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv">${txo(it.orig||it.title||"")}</span><span class="hcva">${ico("photo")}</span>`}</button><input type="file" accept="image/*,.svg" data-cvfile hidden>`;
 const pbtn=(l,ic,attr)=>`<button class="tb icb" ${attr} title="${esc(l)}" aria-label="${esc(l)}">${ico(ic)}</button>`;
 /* 共用的版面：開頭、提醒、關聯、集數、短評、資訊、編號，順序和元件兩邊都一樣。
    o：cv 封面 · hero 開頭顯示的資料 · ask 提醒下面的列 · rel 關聯 · eps 集數 · skip 資訊裡不放的欄位 · no 編號 */
@@ -4602,17 +4604,17 @@ async function ipLogos(name,m,tv,film){const out=[],add=(src,lab,sure)=>{if(src&
   for(const q of al){if(tv){const h=fit((await tm("/search/tv",{query:q})||{}).results);if(h){await pick(`/tv/${h.id}`,h);break}}
    if(film){const h=((await tm("/search/collection",{query:q})||{}).results||[]).find(y=>is(String(y.name||"").replace(IPCOL,""),String(y.original_name||"").replace(IPCOL,"")));if(h){const x=((await tm(`/collection/${h.id}`)||{}).parts||[]).find(y=>is(y.title,y.original_title));if(x)await pick(`/movie/${x.id}`,x);break}}}});
  const ids=[],pi=[];for(const n of al)for(const h of /[^\x00-\x7f]/.test(n)?["ja.wikipedia.org","zh.wikipedia.org"]:["en.wikipedia.org"])await go(async()=>{const r=await wikiQ(h,{action:"query",titles:n,prop:"pageprops|pageimages",piprop:"original|thumbnail",pithumbsize:"960",pilicense:"any",redirects:"1",...(h[0]==="z"?{converttitles:"1"}:{})});
-  for(const p of(r&&r.query&&r.query.pages)||[]){const x=p.pageprops;if(!x||!x.wikibase_item||"disambiguation"in x)continue;if(!ids.includes(x.wikibase_item))ids.push(x.wikibase_item);const o=p.original&&p.original.source;if(o)pi.push([x.wikibase_item,/\.svg$/i.test(o)?p.thumbnail&&p.thumbnail.source:/\.png$/i.test(o)?o:null,/\.svg$/i.test(o)])}});
+  for(const p of(r&&r.query&&r.query.pages)||[]){const x=p.pageprops;if(!x||!x.wikibase_item||"disambiguation"in x)continue;if(!ids.includes(x.wikibase_item))ids.push(x.wikibase_item);const o=p.original&&p.original.source;if(o&&/\.svg$/i.test(o)&&p.thumbnail)SVGP.set(o,p.thumbnail.source);if(o)pi.push([x.wikibase_item,/\.svg$/i.test(o)?o:/\.png$/i.test(o)?o:null,/\.svg$/i.test(o)])}});
  /* 同名的公司、地方不算：要有導演、作者、播出頻道這類作品才有的資料 */
- await go(async()=>{const es=await wdGet(ids),ok=new Set();for(const e of es){if(!IPW.some(p=>wdC(e,p).length))continue;ok.add(e.id);for(const f of wdC(e,"P154").slice(0,3))await go(async()=>add(await wdFile(f),t("cvWiki"),true))}for(const[id,u,svg]of pi)if(ok.has(id))add(u,t("cvWiki"),svg)});
+ await go(async()=>{const es=await wdGet(ids),ok=new Set();for(const e of es){if(!IPW.some(p=>wdC(e,p).length))continue;ok.add(e.id);for(const f of wdC(e,"P154").slice(0,3))await go(async()=>add(await wdFile(f,true),t("cvWiki"),true))}for(const[id,u,svg]of pi)if(ok.has(id))add(u,t("cvWiki"),svg)});
  return out}
 const IPCOL=/\s*(collection|[（(]?系列[）)]?|シリーズ)\s*$/i;
 /* 可以代表整個系列的圖：去背標誌、TMDB、TVmaze 的整部海報、維基百科的系列條目；簡體海報排最後 */
-async function ipCands(name,m){const out=[],bad=new Set(),add=(src,lab)=>{if(src&&!/\.svg$/i.test(src)&&!out.some(o=>o.src===src))out.push({src,lab})};let err=0;const go=async f=>{try{await f()}catch(e){err++}};
+async function ipCands(name,m){let lgs=[];const out=[],bad=new Set(),add=(src,lab)=>{if(src&&(!/\.svg$/i.test(src)||lgs.some(o=>o.src===src))&&!out.some(o=>o.src===src))out.push({src,lab})};let err=0;const go=async f=>{try{await f()}catch(e){err++}};
  const main=m.filter(i=>(i.pos||"本番")==="本番"),tv=main.find(i=>!cvIsFilm(i)&&i.fmt!=="劇場版"),r=tv||main[0]||m[0],bs=x=>cvBase(String(x||"").split(" / ")[0]).replace(/\s+S\d+$/i,"").trim(),names=[...new Set([bs(r.orig),bs(name),bs(r.title)].filter(Boolean))];
  const like=(...a)=>a.filter(Boolean).some(x=>names.some(n=>cvDice(x,n)>=.6)),it={id:ipK(name),title:names[names.length-1],orig:names[0],kind:r.kind,fmt:r.fmt,release:r.release};
  /* 確定是標誌的排在最前面；不確定的給 ipAuto 看過再說 */
- const lgs=await ipLogos(name,m,!!tv,m.some(i=>cvIsFilm(i)||i.fmt==="劇場版"));for(const o of lgs)if(o.sure)add(o.src,o.lab);
+ lgs=await ipLogos(name,m,!!tv,m.some(i=>cvIsFilm(i)||i.fmt==="劇場版"));for(const o of lgs)if(o.sure)add(o.src,o.lab);
  if(tmKey())await go(async()=>{for(const q of names){if(tv){const x=await tm("/search/tv",{query:q}),h=((x&&x.results)||[]).find(y=>like(y.name,y.original_name));if(h){for(const u of await tmPosters(`/tv/${h.id}/images`,h))add(u,"TMDB");break}}
    else{const x=await tm("/search/collection",{query:q}),h=((x&&x.results)||[]).find(y=>like(String(y.name||"").replace(/\s*(collection|（?系列）?|シリーズ)\s*$/i,""),y.original_name));if(h){for(const u of await tmPosters(`/collection/${h.id}/images`,h))add(u,"TMDB");if(!out.some(o=>o.lab==="TMDB"))add(tmImg(h.poster_path),"TMDB");break}}}});
  if(tv)await go(async()=>{const x=await tvSeasons(it);if(!x)return;for(const s of x.ss)if(s.image){bad.add(s.image.original);bad.add(s.image.medium)}const u=x.sh.image&&(x.sh.image.original||x.sh.image.medium);add(u,"TVmaze");
@@ -4622,10 +4624,10 @@ async function ipCands(name,m){const out=[],bad=new Set(),add=(src,lab)=>{if(src
    for(const pg of ((x&&x.query&&x.query.pages)||[]).sort((a,b)=>(a.index||0)-(b.index||0)))if(pg.original&&cvDice(cvParen(pg.title),q)>=.8&&!/season|\(\d{4} film\)|\(film\)/i.test(pg.title))add(pg.original.source,t("cvWiki"))}});
  for(const o of lgs)add(o.src,o.lab);
  return{lgs,c:out.sort((a,b)=>TMCN.has(a.src)-TMCN.has(b.src)||bad.has(a.src)-bad.has(b.src)),bad,err}}
-async function ipBlob(u){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000),r=await fetch(u,{signal:ac.signal});clearTimeout(tm);return r.ok?await shrink(await r.blob()):null}catch(e){return null}}
+async function ipBlob(u){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000),r=await fetch(u,{signal:ac.signal});clearTimeout(tm);if(r.ok)return await shrink(await r.blob())}catch(e){}return SVGP.has(u)?ipBlob(SVGP.get(u)):null}
 /* 先找去背的標誌；沒有才一張一張比，挑和各季都不像的；只剩很像的就不放，畫面會用正在看的那一季 */
 async function ipAuto(name){const m=ipOf(name);if(!m.length||CV.get(ipK(name)))return false;const prints=[];for(const i of m){const u=cvOf(i),p=u&&await cvPrint(u);if(p)prints.push(p)}
- const{c,bad,err,lgs}=await ipCands(name,m);for(const o of lgs.slice(0,8)){const b=await ipBlob(o.src);if(CV.get(ipK(name))||!ipOf(name).length)return false;/* shrink 只有真的去背才會存成 PNG */if(b&&b.type==="image/png"){await ipPut(name,b);return true}}
+ const{c,bad,err,lgs}=await ipCands(name,m);for(const o of lgs.slice(0,8)){const b=await ipBlob(o.src);if(CV.get(ipK(name))||!ipOf(name).length)return false;/* shrink 只有真的去背才會存成 PNG */if(b&&(b.type==="image/png"||/svg/.test(b.type)&&await svgSee(b))){await ipPut(name,b);return true}}
  const old=await ipOld(prints);if(old&&old.ok){await cvCopy(old.k,ipK(name));if(CV.get(ipK(name)))return true}
  const own=new Set(m.map(cvOf)),lgo=new Set(lgs.map(o=>o.src));let best=null,far=0,blind=null;
  for(const o of c.slice(0,14)){if(own.has(o.src)||bad.has(o.src)||lgo.has(o.src))continue;const b=await ipBlob(o.src);if(!b){blind=blind||o.src;continue}
@@ -4637,13 +4639,13 @@ function ipWant(names,first){const tr=ipTry.get();for(const n of names){if(CV.ge
   const i=ipQ.indexOf(n);if(first&&i>0)ipQ.unshift(...ipQ.splice(i,1));if(ipSeen.has(n))continue;ipSeen.add(n);first||pe?ipQ.unshift(n):ipQ.push(n)}if(ipQ.length)ipRun()}
 if(SERONE)render=(base=>function(){base.apply(this,arguments);if(V().id==="ip"&&STATS==null&&!Q&&idb&&CV.size)IPV?ipWant([IPV],true):ipWant([...out.querySelectorAll("[data-ipv]")].map(b=>b.dataset.ipv))})(render);
 /* 點代表封面：自己選、從網路找、移除；也可以把圖片拖上去 */
-const ipFile=async(n,f)=>{const b=await shrink(f);if(!b)return toast(t("coverFail"));await ipPut(n,b);render();toast(t("coverSaved"))};
+const ipFile=async(n,f)=>{const b=await(stuC(n)?stuBlob:shrink)(f);if(!b)return toast(t("coverFail"));await ipPut(n,b);render();toast(t("coverSaved"))};
 async function ipPick(an,n){const el=mkPop(`<div class="cvp"><p class="meta cvpm">${tx(t("cvLooking"))}</p></div>`,520);place(el,an.getBoundingClientRect(),false,an);let c=[];const pe=rtype(n)==="person";try{c=(await(pe?ipFaces(n):ipCands(n,ipOf(n)))).c}catch(e){}if(!el.isConnected)return;
- el.querySelector(".cvp").innerHTML=c.length?`<p class="meta cvpm">${tx(t("cvPickHint"))}</p><div class="cvpg">${c.map((o,i)=>`<button class="cvpi" data-cvp="${i}" title="${esc(o.lab)}"><img src="${esc(o.src)}" alt="" loading="lazy"${o.logo?' style="object-fit:contain;background:#fff;padding:8px"':""}><span class="meta">${tx(o.lab)}</span></button>`).join("")}</div>`:`<p class="meta cvpm">${tx(pe?"找不到照片。可將圖片拖到照片上，或選擇圖片。":t("cvNoCand"))}</p>`;
+ el.querySelector(".cvp").innerHTML=c.length?`<p class="meta cvpm">${tx(t("cvPickHint"))}</p><div class="cvpg">${c.map((o,i)=>`<button class="cvpi" data-cvp="${i}" title="${esc(o.lab)}"><img src="${esc(o.src)}" alt="" loading="lazy"${o.logo?' class="cvlo"':""}><span class="meta">${tx(o.lab)}</span></button>`).join("")}</div>`:`<p class="meta cvpm">${tx(pe?"找不到照片。可將圖片拖到照片上，或選擇圖片。":t("cvNoCand"))}</p>`;
  for(const i of el.querySelectorAll(".cvpi img"))i.onerror=()=>i.closest(".cvpi").remove();
  el.addEventListener("click",async e=>{const b=e.target.closest("[data-cvp]");if(!b)return;closePops();const o=c[+b.dataset.cvp],lb=o.logo&&await faceBlob(o);if(lb)await ipPut(n,lb);else await cvSave(ipK(n),o.src);render();toast(t("coverSaved"))})}
 out.addEventListener("click",async e=>{const x=e.target.closest("[data-ipcv]");if(!x||SELM)return;const n=IPV,w=rtype(n)==="person"?"照片":"封面",a=await menu(x,[["file","選擇圖片⋯","","cvin"],["find",`尋找${w}…`,"","cvs"],...(CV.get(ipK(n))?[["rm",`移除${w}`,"danger","cvdel"]]:[])],230);if(!a||IPV!==n)return;
- if(a==="file"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>{if(i.files[0])ipFile(n,i.files[0])};i.click()}
+ if(a==="file"){const i=document.createElement("input");i.type="file";i.accept="image/*,.svg";i.onchange=()=>{if(i.files[0])ipFile(n,i.files[0])};i.click()}
  if(a==="find")ipPick(out.querySelector("[data-ipcv]"),n);if(a==="rm"){snap([ipK(n)]);toast(`已移除${w}`,true);ipTry.set(n,ipOf(n).length);ipSeen.add(n);render()}});
 out.addEventListener("dragover",e=>{if(e.target.closest("[data-ipcv]")&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
 out.addEventListener("drop",e=>{const f=e.target.closest("[data-ipcv]")&&imgOf(e.dataTransfer);if(f){e.preventDefault();e.stopPropagation();ipFile(IPV,f)}});
@@ -4651,7 +4653,8 @@ ipRename=(base=>function(nn){const o=IPN,r=base(nn);if(r&&IPN!==o&&CV.get(ipK(o)
 /* ---------- 人物的樣子：真人用照片，公司用標誌，角色用飾演者的照片（和系列代表封面存在一起） ---------- */
 const WD="https://www.wikidata.org/w/api.php?",wdC=(e,p)=>((e.claims||{})[p]||[]).filter(c=>c.rank!=="deprecated").sort((a,b)=>(b.rank==="preferred")-(a.rank==="preferred")).map(c=>c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value).filter(Boolean),wdI=(e,p)=>wdC(e,p).map(v=>v.id).filter(Boolean);
 async function wdGet(ids){const r=ids.length?await cvJSON(WD+new URLSearchParams({action:"wbgetentities",ids:ids.slice(0,10).join("|"),props:"claims|labels|aliases|descriptions",languages:"en|ja|zh|zh-hant|zh-tw",format:"json",origin:"*"})):null;return ids.map(i=>r&&r.entities&&r.entities[i]).filter(e=>e&&e.claims)}
-async function wdFile(f){const r=await wikiQ("commons.wikimedia.org",{action:"query",titles:"File:"+f,prop:"imageinfo",iiprop:"url",iiurlwidth:"960"}),i=r&&r.query&&r.query.pages&&r.query.pages[0]&&(r.query.pages[0].imageinfo||[])[0];return i?i.thumburl||i.url:null}
+/* logo：是 SVG 就拿原檔 */
+async function wdFile(f,logo){const r=await wikiQ("commons.wikimedia.org",{action:"query",titles:"File:"+f,prop:"imageinfo",iiprop:"url|mime|size",iiurlwidth:"960"}),i=r&&r.query&&r.query.pages&&r.query.pages[0]&&(r.query.pages[0].imageinfo||[])[0];if(i&&logo&&/svg/.test(i.mime||"")&&i.size<=SVG_MAX){if(i.thumburl)SVGP.set(i.url,i.thumburl);return i.url}return i?i.thumburl||i.url:null}
 /* 點 logo 收合側欄：剩一排圖示，內容跟著變寬。窄畫面沒有側欄，點 logo 還是回資料庫 */
 const RAIL=document.documentElement,railOn=()=>RAIL.classList.contains("rail"),railLab=()=>{const h=$("#home"),l=railOn()?"展開側欄":"收合側欄";h.setAttribute("aria-label",l);h.setAttribute("aria-expanded",String(!railOn()));delete h.dataset.tip;h.title=l};
 {if(UI.rail)RAIL.classList.add("rail");railLab();let tm=0;
@@ -4671,9 +4674,9 @@ async function tmPosters(path,h){const o=h.lang||h.original_language||"";let tw=
  if((o==="zh"||o==="cn")&&!tw&&/^\/movie/.test(path)){const d=await tm(`/movie/${h.id}`);tw=h.ct=(d&&(d.origin_country||[]).concat((d.production_countries||[]).map(c=>c.iso_3166_1)))||[],tw=tmTW(tw)}
  const r=await tm(path,{include_image_language:[...new Set([o,"ja","en","ko","zh","null"].filter(Boolean))].join(",")});
  return((r&&r.posters)||[]).map((p,i)=>[p,tmRank(p,o,tw),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).slice(0,8).map(x=>{const u=tmImg(x[0].file_path);if(x[1]===9)TMCN.add(u);return u})}
-/* TMDB 的標誌：都是去背的，語言順序和海報一樣，不用簡體中文。SVG 改拿同名的 PNG */
+/* TMDB 的標誌：都是去背的，語言順序和海報一樣，不用簡體中文 */
 async function tmLogos(path,h){const o=(h&&h.original_language)||"en",tw=tmTW(h&&h.origin_country),r=await tm(path,{include_image_language:[...new Set([o,"en","zh","null"])].join(",")});
- return((r&&r.logos)||[]).map((p,i)=>[p,tmRank(p,o,tw),i]).filter(x=>x[1]!==9).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).slice(0,4).map(x=>tmImg(String(x[0].file_path||"").replace(/\.svg$/i,".png"),"w500")).filter(Boolean)}
+ return((r&&r.logos)||[]).map((p,i)=>[p,tmRank(p,o,tw),i]).filter(x=>x[1]!==9).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).slice(0,4).map(x=>{const f=String(x[0].file_path||""),g=tmImg(f.replace(/\.svg$/i,".png"),"w500");if(!/\.svg$/i.test(f))return g;const u=tmImg(f,"original");SVGP.set(u,g);return u}).filter(Boolean)}
 /* 一部作品自動找封面。TMDB 沒有那一季的海報時，先看動畫的 AniList 或 TVmaze 那一季，再用整部的 */
 async function cvAuto(it){let b=null,bad=0,er;if(tmKey())b=await tmBest(it);if(b&&!b.whole&&!b.cn)return b.u;
  const film=cvIsFilm(it)||it.fmt==="劇場版",src=it.kind==="動畫"?[cvAni,film?cvFilm:cvTV]:[cvIsFilm(it)?cvFilm:cvTV];
@@ -4728,7 +4731,7 @@ async function ipFaces(name){const out=[],R=roOf(name),stu=R.includes("stu"),mk=
   if(!k)for(const l of fcAl(e,stu))if(l&&!names.includes(l))names.push(l);
   if(!hum&&pf.length){for(const f of wdC(e,"P18").slice(0,2))add(await wdFile(f),t("cvWiki"),o);for(const a of await wdGet(pf.slice(0,2)))for(const f of wdC(a,"P18").slice(0,2))add(await wdFile(f),((a.labels||{}).en||{}).value||t("cvWiki"),o)}
   else if(hum)for(const f of wdC(e,"P18").slice(0,3))add(await wdFile(f),t("cvWiki"),o);
-  else for(const f of wdC(e,"P154").slice(0,2))add(await wdFile(f),t("cvWiki"),{...o,logo:true})});
+  else for(const f of wdC(e,"P154").slice(0,2).concat(wdC(e,"P8972").slice(0,2)))add(await wdFile(f,true),t("cvWiki"),{...o,logo:true})});
  if(!stu)await go(async()=>{for(const n of names.slice(0,3)){const d=await alQ("query($q:String){Page(perPage:6){staff(search:$q){name{full native alternative}image{large}primaryOccupations}}}",{q:n}),oc=s=>(s.primaryOccupations||[]).join(" "),w=s=>!mk||!oc(s)?1:(au?FCD.org:FCD.mk).test(oc(s))?0:2,ex=s=>same(s.name.full)||same(s.name.native)?0:1;
    const h=((d&&d.Page&&d.Page.staff)||[]).filter(s=>[s.name.full,s.name.native,...(s.name.alternative||[])].some(is)&&w(s)<2).sort((a,b)=>ex(a)-ex(b)||w(a)-w(b)||(b.image&&!/default\./.test(b.image.large))-(a.image&&!/default\./.test(a.image.large)));
    h.slice(0,3).forEach((s,k)=>add(s.image&&s.image.large,"AniList",k?{alt:true}:{}));if(h.length)break;await sleep(700)}});
@@ -4738,10 +4741,9 @@ async function ipFaces(name){const out=[],R=roOf(name),stu=R.includes("stu"),mk=
    if(stu){const h=((r&&r.results)||[]).filter(p=>p.logo_path&&is(p.name));for(const p of h.slice(0,1))add(tmImg(p.logo_path,"w500"),"TMDB",{logo:true});if(h.length)break;continue}
    const h=((r&&r.results)||[]).filter(p=>p.profile_path&&(same(p.name)||same(p.original_name))&&!(mk&&!R.includes("cast")&&dp(p))).sort((a,b)=>dp(a)-dp(b));for(const p of h.slice(0,2))add(tmImg(p.profile_path,"h632"),"TMDB");if(h.length)break}});
  return{c:out,err}}
-/* 標誌放在中間，圓形和直式都不會切到。四個角同色的圖用那個顏色當底，其他用白底 */
-async function faceBlob(o){/* 圖片先在畫面上出現過的話，瀏覽器留的那份不能直接讀，要重抓 */try{const r=await fetch(o.src).catch(()=>fetch(o.src,{cache:"reload"}));if(r.status===429)o.lim=true;if(!r.ok)return null;const b=await r.blob();if(!o.logo)return await shrink(b);
- const u=URL.createObjectURL(b),im=new Image();im.src=u;await im.decode();const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=im.width;c.height=im.height;x.drawImage(im,0,0);const px=[[1,1],[im.width-2,1],[1,im.height-2],[im.width-2,im.height-2]].map(([a,b])=>[...x.getImageData(Math.max(0,a),Math.max(0,b),1,1).data]),flat=px.every(p=>p[3]>250&&p.every((v,i)=>Math.abs(v-px[0][i])<14));
- c.width=600;c.height=900;x.fillStyle=flat?`rgb(${px[0].slice(0,3)})`:"#fff";x.fillRect(0,0,600,900);const k=Math.min(400/im.width,400/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(600-w)/2,(900-h)/2,w,h);URL.revokeObjectURL(u);return await new Promise(r=>c.toBlob(r,"image/jpeg",.9))}catch(e){return null}}
+/* 把圖讀進來。SVG 太大或讀不到時改讀同一張的 PNG。圖片先在畫面上出現過的話，瀏覽器留的那份不能直接讀，要重抓 */
+async function faceGet(o){for(const u of [o.src,SVGP.get(o.src)].filter(Boolean))try{const r=await fetch(u).catch(()=>fetch(u,{cache:"reload"}));if(r.status===429)o.lim=true;if(r.ok)return await r.blob()}catch(e){}return null}
+async function faceBlob(o){const b=await faceGet(o);return b?o.logo?stuBlob(b):shrink(b):null}
 async function faceAuto(name){if(CV.get(ipK(name)))return false;const{c,err}=await ipFaces(name),l=c.filter(o=>!o.alt);let far=null,lim=false;for(const o of l.slice(0,6)){const b=await faceBlob(o);if(CV.get(ipK(name))||!ipOf(name).length)return false;if(b){await ipPut(name,b);return true}lim=lim||o.lim;if(!o.logo)far=far||o.src}
  if(far){await ipPut(name,far);return true}if(!err&&!lim)ipTry.set(name,ipOf(name).length);return false}
 
@@ -5125,7 +5127,7 @@ function roOf(n){if(rtype(n)!=="person")return[];const a=roSet(n);if(a.length)re
 const roCats=n=>{if(rtype(n)!=="person")return["work"];const c=[...new Set(roOf(n).map(r=>ROC[r]))];return c.length?c:["un"]};
 const roName=n=>rtype(n)!=="person"?"系列":roOf(n).map(r=>RON[r]).join("、")||"人物";
 /* 製作單位用圓角正方形，人物用圓形。標誌類的圖完整放在底色上：lo 白底，ld 深色底 */
-const stuLo=r=>r?" lo"+(/\blt\b/.test(r)?" ld":""):"",stuC=(n,is=rtype(n)==="person"&&roOf(n).includes("stu"))=>is?" stu"+stuLo(LGC.get(CV.get("ip:"+n))):"";
+const stuLo=r=>r?" "+r:"",stuC=(n,is=rtype(n)==="person"&&roOf(n).includes("stu"))=>is?" stu"+stuLo(STL.get(CV.get("ip:"+n))):"";
 const roIcon=n=>RI[rtype(n)!=="person"?"work":roOf(n).includes("stu")?"stu":"person"];
 /* 指定身分：r 是 work 或 RON 的代號；製作單位和系列只能單選 */
 function roPut(n,r){const o=P("series").o.find(o=>o[0]===n);if(!o)return;const me=ipMeta(),m={...(me[n]||{})};if(r==="work"){o[1]="work";delete m.ro}else{const was=o[1]==="person"?roOf(n):[];o[1]="person";let a=was.includes(r)?was.filter(x=>x!==r):[...was,r];if(r==="stu")a=["stu"];else a=a.filter(x=>x!=="stu");if(!a.length)a=[r];m.ro=Object.keys(RON).filter(x=>a.includes(x))}
@@ -5676,10 +5678,64 @@ serOne=(base=>function(name,m,act){const h=base(name,m,act),r=!stuC(name)&&LGC.g
 /* 首頁背景：標誌糊掉只剩一片黑，改用作品的封面 */
 const lgBg=(s,n)=>{const m=ipOf(n),u=[serNext(m)||m[0],...m].map(i=>i&&cvOf(i)).find(Boolean);u?s.style.setProperty("--cvbg",`url("${u}")`):s.style.removeProperty("--cvbg")};
 document.addEventListener("load",async e=>{const i=e.target;if(!i.matches||!i.matches(".ssc img,.cvpi img"))return;const u=i.getAttribute("src"),b=i.closest(".sst,.cvpi"),r=await lgOf(i,u);if(!r||!i.isConnected||b.matches(".face"))return;lgPut(b,r);const s=b.closest(".shr");if(s&&IPV&&u===CV.get("ip:"+IPV))lgBg(s,IPV)},true);
-document.addEventListener("load",async e=>{const i=e.target,b=i.matches&&i.matches("img")&&i.closest(".stu");if(!b)return;const c=stuLo(await lgOf(i,i.getAttribute("src")));b.classList.toggle("lo",!!c);b.classList.toggle("ld",/ld/.test(c))},true);
+document.addEventListener("load",async e=>{const i=e.target,b=i.matches&&i.matches("img")&&i.closest(".stu");if(!b)return;const u=i.getAttribute("src"),c=await stlOf(i,u);if(i.getAttribute("src")!==u)return;b.classList.toggle("lo",!!c);b.classList.toggle("ld",/ld/.test(c));const k=[...CV].find(([k,v])=>v===u&&k.startsWith("ip:"));if(k)stuFix(k[0].slice(3),i)},true);
 /* 去背的圖存成 PNG，不然透明的地方會變黑 */
 shrink=(base=>async function(f){try{const bm=await createImageBitmap(f),S=48,c=document.createElement("canvas"),x=c.getContext("2d");c.width=c.height=S;x.drawImage(bm,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i]<250;
   if(a>S*S*.12){const k=Math.min(1,960/Math.max(bm.width,bm.height));c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/png"));if(b)return b}}catch(_){}return base(f)})(shrink);
+/* ---------- SVG：保留向量，放多大都清楚。只當圖片用（<img>），不放進頁面；程式碼、外部連結和內嵌網頁先拿掉 ---------- */
+/* SVGP：SVG 網址 → 同一張圖的 PNG，SVG 太大或讀不到時改用 */
+const SVGP=new Map(),SVG_MAX=1.5e6;
+async function svgTxt(f){if(!f||f.size>12e6)return null;if(!/svg/i.test(f.type||"")&&!/^$|xml|text|octet/i.test(f.type||""))return null;const s=await f.text();return/<svg[\s>]/i.test(s.slice(0,8000))?s:null}
+const imgBlob=async b=>{const u=URL.createObjectURL(b);try{const i=new Image();i.src=u;await i.decode();return i}finally{setTimeout(()=>URL.revokeObjectURL(u),3e4)}};
+/* 畫成最長邊 n 的點陣圖 */
+function imgCv(im,n,up){const w=im.naturalWidth||im.width||300,h=im.naturalHeight||im.height||150,k=up?n/Math.max(w,h):Math.min(1,n/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);return c}
+const cvPx=c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+/* 有內容的範圍；is(i) 說明這一點算不算內容 */
+function pxBox(c,is){const w=c.width,h=c.height;let l=w,t=h,r=-1,b=-1;for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4)if(is(i)){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}return r<0?null:[l,t,r-l+1,b-t+1]}
+async function svgClean(s){const d=new DOMParser().parseFromString(s,"image/svg+xml"),R=d.documentElement;if(!R||R.localName!=="svg"||d.querySelector("parsererror"))return null;
+ for(const e of [...d.querySelectorAll("*")]){if(/^(script|foreignObject|iframe|object|embed|audio|video|handler|listener|metadata|namedview)$/i.test(e.localName)){e.remove();continue}
+  for(const a of [...e.attributes]){const v=a.value.trim();if(/^on/i.test(a.localName)||a.localName==="href"&&!/^(#|data:image\/(png|jpe?g|gif|webp))/i.test(v)||/url\(\s*["']?\s*(?!["'#]|data:)/i.test(v))e.removeAttributeNode(a)}
+  if(e.localName==="style")e.textContent=e.textContent.replace(/@import[^;]*;?/gi,"").replace(/url\(\s*["']?\s*(?!["'#]|data:)[^)]*\)/gi,"none")}
+ for(const n of [...d.childNodes])if(n!==R)n.remove();
+ /* 大小一定要寫明，不然有的瀏覽器畫不出來；四周的空白裁掉 */
+ const U={px:1,"":1,pt:4/3,pc:16,mm:96/25.4,cm:96/2.54,in:96},sz=k=>{const m=String(R.getAttribute(k)||"").trim().match(/^([\d.]+(?:e[-+]?\d+)?)([a-z]*)$/i);return m&&U[m[2].toLowerCase()]?m[1]*U[m[2].toLowerCase()]:0};
+ let v=String(R.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);if(v.length!==4||v.some(x=>!isFinite(x))||!(v[2]>0&&v[3]>0))v=[0,0,sz("width")||300,sz("height")||150];
+ const put=()=>{const k=512/Math.max(v[2],v[3]);R.setAttribute("viewBox",v.map(x=>+x.toFixed(4)).join(" "));R.setAttribute("width",+(v[2]*k).toFixed(2));R.setAttribute("height",+(v[3]*k).toFixed(2));R.removeAttribute("x");R.removeAttribute("y");return new Blob([new XMLSerializer().serializeToString(d)],{type:"image/svg+xml"})};
+ let b=put();const c=imgCv(await imgBlob(b),512),p=cvPx(c),B=pxBox(c,i=>p[i+3]>8);if(!B)return null;
+ if(B[2]<c.width-3||B[3]<c.height-3){const k=v[2]/c.width,j=v[3]/c.height;v=[v[0]+B[0]*k,v[1]+B[1]*j,B[2]*k,B[3]*j];b=put()}
+ return b}
+/* 去背的 SVG 才是標誌 */
+const svgSee=async b=>{try{return pxClear(cvPx(imgCv(await imgBlob(b),160)))>.12}catch(e){return false}};
+/* 讀進來的檔案是 SVG 就整理好再存；太大的改存 PNG。不是 SVG 回傳 undefined */
+async function svgOf(f){const s=await svgTxt(f);if(!s)return;try{const b=await svgClean(s);if(!b)return null;if(b.size<=SVG_MAX)return b;return await new Promise(r=>b&&imgBlob(b).then(i=>imgCv(i,960,true).toBlob(r,"image/png"),()=>r(null)))}catch(e){return null}}
+shrink=(base=>async function(f){const s=await svgOf(f);return s===undefined?base(f):s})(shrink);
+
+/* ---------- 製作單位的標誌：完整顯示，寬的窄的都一樣 ---------- */
+const pxNear=(p,i,c,n)=>Math.abs(p[i]-c[0])<n&&Math.abs(p[i+1]-c[1])<n&&Math.abs(p[i+2]-c[2])<n;
+/* 四邊（不是只看四個角）幾乎同一個顏色時，回傳那個顏色 */
+function pxEdge(c,p){const w=c.width,h=c.height,I=[];for(let x=0;x<w;x++)I.push(x*4,((h-1)*w+x)*4);for(let y=0;y<h;y++)I.push(y*w*4,(y*w+w-1)*4);const md=k=>I.map(i=>p[i+k]).sort((a,b)=>a-b)[I.length>>1],m=[md(0),md(1),md(2)];return I.filter(i=>!pxNear(p,i,m,20)).length/I.length<.03?m:null}
+const pxClear=p=>{let a=0;for(let i=3;i<p.length;i+=4)a+=p[i]<128;return a/(p.length/4)};
+/* 存檔前整理：去背的裁掉四周空白；不去背、四邊同色的，標誌放在同色正方形的中間；其他照原樣 */
+async function stuBlob(f){const s=await svgOf(f);if(s)return s;if(s===null)return null;try{const im=await imgBlob(f),c=imgCv(im,960),p=cvPx(c),out=(x,ty)=>new Promise(r=>x.toBlob(r,ty,.92)),cut=(B,S,bg)=>{const n=document.createElement("canvas"),x=n.getContext("2d");if(S){n.width=n.height=S;x.fillStyle=`rgb(${bg})`;x.fillRect(0,0,S,S);const k=S*.76/Math.max(B[2],B[3]);x.imageSmoothingQuality="high";x.drawImage(c,B[0],B[1],B[2],B[3],(S-B[2]*k)/2,(S-B[3]*k)/2,B[2]*k,B[3]*k)}else{n.width=B[2];n.height=B[3];x.drawImage(c,-B[0],-B[1])}return n};
+  if(pxClear(p)>.015){const B=pxBox(c,i=>p[i+3]>8);return B?await out(cut(B),"image/png"):null}
+  const e=pxEdge(c,p),r=c.width/c.height;if(e){const B=pxBox(c,i=>!pxNear(p,i,e,28));if(!B)return null;if(r<.9||r>1.12||Math.max(B[2]/c.width,B[3]/c.height)<.5)return await out(cut(B,640,e),"image/png")}
+  return await out(c,pxClear(p)?"image/png":"image/jpeg")}catch(e){return null}}
+/* 畫面上怎麼放：空字串是填滿；lo 完整放進白底；ld 淺色標誌改用深色底 */
+const STL=new Map();
+function stuLook(im){const w=im.naturalWidth||im.width||1,h=im.naturalHeight||im.height||1,c=imgCv(im,160,true),p=cvPx(c);let n=0,wt=0,bk=0;for(let i=0;i<p.length;i+=4)if(p[i+3]>127){n++;const l=p[i]*.299+p[i+1]*.587+p[i+2]*.114;wt+=l>205;bk+=l<70}
+ if(!n)return"";if(pxClear(p)>.015)return wt/n>.3&&wt>bk?"lo ld":"lo";
+ /* 不去背：裁成正方形時只會少掉同色的邊就填滿，不然完整顯示 */
+ const W=c.width,H=c.height,s=Math.min(W,H),x0=(W-s)/2,y0=(H-s)/2;if(Math.max(w,h)/Math.min(w,h)<1.12)return"";const e=[p[0],p[1],p[2]];let bad=0,all=0;for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4)if(x<x0-1||x>=W-x0+1||y<y0-1||y>=H-y0+1){all++;bad+=!pxNear(p,i,e,24)}
+ return all&&bad/all<.01?"":"lo"}
+async function stlOf(im,u){if(STL.has(u))return STL.get(u);let r="";try{r=stuLook(im)}catch(_){try{const i=new Image;i.crossOrigin="anonymous";i.src=u;await i.decode();r=stuLook(i)}catch(_){r="lo"}}STL.set(u,r);return r}
+/* 以前只看四個角決定底色，標誌剛好貼邊時會糊成一片（整片紅、整片黑）。確定是同一張標誌的，重新放一次；其他圖片不動 */
+const SFK="kanei-stufix",sfGet=()=>{try{return JSON.parse(localStorage.getItem(SFK))||{}}catch(e){return{}}},SFQ=[];let sfBusy=false;
+function stuOld(im){const w=im.naturalWidth,h=im.naturalHeight;if(w!==600||h!==900)return null;const c=imgCv(im,300),p=cvPx(c),I=[];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(y<45||y>=c.height-45||x<6||x>=c.width-6)I.push((y*c.width+x)*4);const e=[p[0],p[1],p[2]];return Math.min(...e)<235&&I.every(i=>pxNear(p,i,e,14))?e:null}
+async function stuFix(n,im){const u=CV.get(ipK(n)),bg=stuOld(im);if(!bg||sfGet()[n]||SFQ.some(q=>q.n===n))return;SFQ.push({n,u,bg});if(sfBusy)return;sfBusy=true;
+ while(SFQ.length){const q=SFQ[0];try{const{c,err}=await ipFaces(q.n),old=await cvPrint(q.u);let done=!err;for(const o of c.filter(o=>o.logo&&!o.alt)){const g=await faceGet(o);if(!g){done=false;continue}const s=await svgOf(g)||g,i=await imgBlob(s),x=document.createElement("canvas"),y=x.getContext("2d");x.width=600;x.height=900;y.fillStyle=`rgb(${q.bg})`;y.fillRect(0,0,600,900);const k=Math.min(400/i.naturalWidth,400/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;y.drawImage(i,(600-w)/2,(900-h)/2,w,h);
+    if(!old||cvFar(await cvPrint(x.toDataURL()),old)>=2.5)continue;const b=await stuBlob(g);if(b&&CV.get(ipK(q.n))===q.u){await ipPut(q.n,b);render();done=true;break}}
+   if(done){const m=sfGet();m[q.n]=1;try{localStorage.setItem(SFK,JSON.stringify(m))}catch(e){}}}catch(e){}SFQ.shift();await sleep(600)}sfBusy=false}
+
 /* ---------- 通知中心：認出同一系列的作品，確認後才建立關聯 ---------- */
 /* 從名稱認出同一系列：去掉季數、期數、劇場版和副標題，剩下的主名稱相同就是一組。片名和原文名稱都比 */
 const ncN=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[\s・·‧\-‐–—_'’"“”.,。、!！?？☆★♪]/g,"");
@@ -5757,7 +5813,7 @@ const gk=n=>n.g||n.t,O={work:true,person:true,stu:true,platform:false,lone:true,
 let N=[],L=[],A=[],E=[],W=0,H=0,R=1,cam={x:0,y:0,k:1},to=null,alpha=0,hov=null,sel=null,adj=new Map(),tm=null,raf=0,last=0,dead=false,q="";
 const O0={...O},old=new Map();
 /* ---- 系列的封面、人物的頭像：先裁好幾種大小，畫的時候直接貼上 ---- */
-const PX=new Map(),pic=n=>{if(n.t!=="work"&&n.t!=="person"||!opt.hub)return null;const u=opt.hub(n.name,n.t),s=n.t==="person"&&!!opt.tag&&opt.tag(n.name)==="製作單位";if(!u)return null;let p=PX.get(n.id);if(p&&p.u===u&&p.s===s)return p.bad?null:p;p={u,t:p&&p.t||null,a:p&&p.t?p.a:0,w:n.t==="work",s};PX.set(n.id,p);const im=new Image;im.onload=async()=>{p.lg=(p.w||p.s)&&opt.logo&&await opt.logo(im,u)||"";if(PX.get(n.id)!==p)return;p.t=cutPic(im,p.w,p.lg,p.s);if(calm)p.a=1;kick()};im.onerror=()=>{if(PX.get(n.id)!==p)return;p.bad=1;p.t=null;for(const x of N)if(x.id===n.id)x.pic=null;view(.1)};im.src=u;return p};
+const PX=new Map(),pic=n=>{if(n.t!=="work"&&n.t!=="person"||!opt.hub)return null;const u=opt.hub(n.name,n.t),s=n.t==="person"&&!!opt.tag&&opt.tag(n.name)==="製作單位";if(!u)return null;let p=PX.get(n.id);if(p&&p.u===u&&p.s===s)return p.bad?null:p;p={u,t:p&&p.t||null,a:p&&p.t?p.a:0,w:n.t==="work",s};PX.set(n.id,p);const im=new Image;im.onload=async()=>{p.lg=(p.w||p.s)&&opt.logo&&await opt.logo(im,u,p.s)||"";if(PX.get(n.id)!==p)return;p.t=cutPic(im,p.w,p.lg,p.s);if(calm)p.a=1;kick()};im.onerror=()=>{if(PX.get(n.id)!==p)return;p.bad=1;p.t=null;for(const x of N)if(x.id===n.id)x.pic=null;view(.1)};im.src=u;return p};
 function cutPic(im,w,lg,sq){/* 標誌：放在底色卡片中間，不裁切 */if(lg){const c=document.createElement("canvas"),x=c.getContext("2d"),iw=im.width||300,ih=im.height||150,ch=sq?512:768,k=Math.min((sq?420:448)/iw,(sq?420:640)/ih);c.width=512;c.height=ch;x.fillStyle=/\blt\b/.test(lg)?"#2C2C2E":"#fff";x.fillRect(0,0,512,ch);x.drawImage(im,(512-iw*k)/2,(ch-ih*k)/2,iw*k,ih*k);im=c}const out=[],as=w?2/3:1;let sw=im.width,sh=im.height;if(sw/sh>as)sw=sh*as;else sh=sw/as;let src=im,x0=(im.width-sw)/2,y0=(im.height-sh)*(w||sq?.5:.22);
  for(const h of[384,192,96,48]){const c=document.createElement("canvas"),x=c.getContext("2d");c.height=h;c.width=Math.round(h*as);x.imageSmoothingQuality="high";x.beginPath();if(w)x.roundRect(0,0,c.width,h,h*.075);else if(sq)x.roundRect(0,0,h,h,h*.22);else x.arc(h/2,h/2,h/2,0,7);x.clip();x.drawImage(src,x0,y0,sw,sh,0,0,c.width,h);out.push(c);src=c;x0=y0=0;sw=c.width;sh=h}return out}
 /* 製作單位：圓角正方形，邊長的 22%，大小看起來和圓形一樣 */
@@ -5952,7 +6008,7 @@ const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
 .sm .smd .hd .bdg.im{width:84px;height:84px;box-shadow:0 4px 14px rgba(0,0,0,.18)}.sm .smd .hd .bdg.po{width:84px;height:126px;border-radius:12px;margin:0}
 .bdg.sq{border-radius:22%}.bdg.sq img{object-position:50% 50%}.bdg.lo{background:#fff}.bdg.lo.ld{background:#2C2C2E}.bdg.lo img{object-fit:contain;padding:6%}
 .smd,.smp,.smr,.sms{overscroll-behavior:contain}</style><div></div>`;
-  G=relGraph(r.lastElementChild,D1(),{input:qi,dark:()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,hub,tag:roName,logo:lgOf,cover:i=>cvOf(find(i.id)||i),open:id=>openPeek(id),go:n=>jumpIP(n),
+  G=relGraph(r.lastElementChild,D1(),{input:qi,dark:()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,hub,tag:roName,logo:async(im,u,s)=>{if(!s)return lgOf(im,u);const r=await stlOf(im,u);return r&&(/ld/.test(r)?"lg lt":"lg")},cover:i=>cvOf(find(i.id)||i),open:id=>openPeek(id),go:n=>jumpIP(n),
    pad:()=>{const c=getComputedStyle(document.documentElement);return[50+(parseFloat(c.getPropertyValue("--st"))||0),parseFloat(c.getPropertyValue("--dock"))||0]}});
   r.addEventListener("mouseover",e=>{const a=e.target.closest("[title],[data-tip]");if(a===htA)return;hideTip();if(!a)return;if(a.title){a.dataset.tip=a.title;a.removeAttribute("title")}htA=a;htT=setTimeout(()=>showTip(a),300)});r.addEventListener("mouseleave",hideTip);segWatch(r);
   new MutationObserver(()=>G.theme()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});

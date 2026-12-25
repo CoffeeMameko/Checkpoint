@@ -1876,7 +1876,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
   <li>已在資料庫但資料不完整的作品，會顯示「帶入資料」。確認要填入的項目後按 ✓。評分、日期、短評和已看集數不會改變。</li>
   <li>使用「系列或人物」加入製作單位、導演、演員或電影系列的作品，或使用「貼上清單」一次加入多個片名。</li>
   <li>在「關聯」中按 ＋ 來新增系列、人物或製作單位，可以一次勾選多部作品。</li>
-  <li>在作品頁選擇一個關聯，即可前往該頁。按 ＋ 來加入關聯，或按選單上方的 ✕ 來移除。</li>
+  <li>在作品頁選擇一個關聯，即可前往該頁。返回時會一層一層回到原本的作品和位置。按 ＋ 來加入關聯，或按選單上方的 ✕ 來移除。</li>
   <li>平台包含 Netflix 時，可以打開「Netflix 獨佔」。作品頁、資料庫、「繼續觀看」和「所有作品」會顯示圈起來的「獨」。</li>
   <li>點選星號來評分，或左右拖移來調整 0.1 分。也可以直接輸入分數。</li>
   <li>在作品頁選擇 ⋯，可以從網路帶入資料或刪除。帶入資料也會加入缺少的封面和關聯，例如動畫的製作單位和作者、影集的製作單位和演員。</li>
@@ -2958,7 +2958,7 @@ $("#statsp").addEventListener("click",async e=>{const x=e.target;
  const pd=x.closest("[data-pld]");if(pd){PL.day=pd.dataset.pld;document.querySelectorAll(".plc.on").forEach(c=>c.classList.remove("on"));pd.classList.add("on");const P=plData();$("#plday").innerHTML=plDay(P,PL.day);return}
  if(x.closest("[data-plmore]")){PL.all=!PL.all;const P=plData();x.closest(".pltl").innerHTML=plTL(P);return}
  const pw=x.closest("[data-plw]");if(pw){PL.w=pw.dataset.plw;const P=plData();pw.closest(".pltl").innerHTML=plTL(P);const wk=$("#plwk");wk.innerHTML=plWork(P.W.get(PL.w),false);wk.scrollIntoView({behavior:"smooth",block:"start"});return}
- const ip=x.closest("[data-sip]");if(ip){closeStats();return jumpIP(ip.dataset.sip)}
+ const ip=x.closest("[data-sip]");if(ip)return jumpIP(ip.dataset.sip);
  const ln=x.closest("[data-lane]");if(ln){const v=D.views.find(v=>v.id==="rb");v.collapsed=v.collapsed||{};v.collapsed[ln.dataset.lane]=!v.collapsed[ln.dataset.lane];save();return drawStats()}
  const r=x.closest("[data-id]");if(r)openPeek(r.dataset.id)});
 
@@ -2977,7 +2977,7 @@ function drawIP(){if(!P("series").o.some(x=>x[0]===IPN)){$("#ipm").classList.rem
  ${nw?"":`<div class="ipft"><button class="tb icb danger" data-ipdel title="${esc(t("ipDel"))}" aria-label="${esc(t("ipDel"))}">${ico("trash")}</button></div>`}`;ipDrawL()}
 function ipChanged(){save();render();if(peekId)renderPeek()}
 function ipRename(nn){nn=nn.trim();const old=IPN,p=P("series");if(!nn||nn===old)return true;if(p.o.some(x=>x[0]===nn)){toast(t("ipDup"));return false}
- const g=roTry.get()[old];snap();if(IPV===old)IPV=nn;p.o.find(x=>x[0]===old)[0]=nn;D.items.forEach(i=>{if(Array.isArray(i.series))i.series=i.series.map(x=>x===old?nn:x)});
+ const g=roTry.get()[old];snap();if(IPV===old)IPV=nn;navRen(old,nn);p.o.find(x=>x[0]===old)[0]=nn;D.items.forEach(i=>{if(Array.isArray(i.series))i.series=i.series.map(x=>x===old?nn:x)});
  const me=ipMeta();if(me[old]){me[nn]=me[old];delete me[old]}if(IPNEW===old)IPNEW=null;IPN=nn;ipChanged();if(ipNewOn()){const i=HIST.lastIndexOf(IPTOP);if(i>=0)HIST.length=i+1}IPSNAP=ipNewOn()?IPTOP:null;if(g){roTry.set(nn,g[1]);ROG=null}ipAfterNew(nn);return true}
 $("#ipm").addEventListener("click",async e=>{const x=e.target;
  if(x.id==="ipm"||x.closest("[data-ipclose]")){const ni=$("#ipbox [data-ipname]");if(ni&&!ipRename(ni.value))return;$("#ipm").classList.remove("open");ipLeave();return}
@@ -3730,7 +3730,7 @@ const qaOpt=(k,v)=>v&&P(k)&&P(k).o.some(o=>o[0]===v)?v:"";
 const qaHan=s=>/[一-鿿]/.test(s)&&!KANA.test(s);
 const qaSame=(a,b)=>a&&b&&cvNorm(cvBase(a))===cvNorm(cvBase(b));
 const qaHave=names=>D.items.find(i=>[i.orig,i.title].some(x=>names.some(n=>qaSame(x,n))));
-function qaOpen(){if(peekId)closePeek();QA={q:"",st:"未開始",rt:null,dt:"",res:null,busy:false,seq:0,added:{},ap:{},sel:new Set(),mode:"one",ip:"",ipty:"work",pf:[],
+function qaOpen(){PKB=null;if(peekId)closePeek();QA={q:"",st:"未開始",rt:null,dt:"",res:null,busy:false,seq:0,added:{},ap:{},sel:new Set(),mode:"one",ip:"",ipty:"work",pf:[],
   ls:{text:"",rows:[],busy:false,done:0},ix:{q:"",ents:null,busy:false,works:null,ent:null,sel:new Set(),done:new Map(),have:[]}};
  qam.querySelector(".qabox").innerHTML=`<div class="ptop"><span class="w5" id="qat">${tx(t("qaT"))}</span><button class="qaxb" data-qax title="${esc(t("closeW"))}" aria-label="${esc(t("closeW"))}">${ico("close",t("closeW"))}</button></div>
  <div class="qatabs" role="tablist"></div><div class="qabody"></div>`;
@@ -3827,7 +3827,9 @@ qam.addEventListener("click",e=>{const x=e.target;if(!QA)return;
  const db=x.closest("[data-qadt]");if(db){QA.dt=db.dataset.qadt;return qaRes()}
  if(x.closest("[data-qago]")){QA.q=qam.querySelector(".qaq").value;return qaRun()}
  const a=x.closest("[data-qaadd]");if(a){a.disabled=true;return qaAdd(a.dataset.qaadd)}
- const o=x.closest("[data-qaopen]");if(o){const id=o.dataset.qaopen;qaClose();return openPeek(id)}
+ const o=x.closest("[data-qaopen]");if(o){const id=o.dataset.qaopen,q=QA,bx=qam.querySelector(".qabox"),y=bx.scrollTop;qaClose();
+  /* 關掉作品頁後，回到剛才的搜尋結果 */
+  return pkFrom(id,()=>{if(QA)return;QA=q;qaRes();qam.classList.add("open");bx.scrollTop=y})}
  });
 qam.addEventListener("input",e=>{if(e.target.matches(".qaq")&&QA){QA.q=e.target.value;qaRes()}});
 qam.addEventListener("keydown",e=>{if(e.target.matches(".qaq")){if(e.key==="Enter"){e.preventDefault();QA.q=e.target.value;qaRun()}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();qaClose()}}});
@@ -4140,7 +4142,7 @@ document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
  if(peekId&&(e.key==="ArrowUp"||e.key==="ArrowDown")){e.preventDefault();const i=ORD.indexOf(peekId)+(e.key==="ArrowUp"?-1:1);if(ORD[i])openPeek(ORD[i])}});
 
 /* 重新排序時（改了觀看狀態、評分或排序方式），作品從舊位置平滑滑到新位置。換分頁、搜尋時不動 */
-render=(base=>function(){const v=V(),key=v.id+"|"+Q+"|"+STATS+"|"+(v.type==="gallery"?"":JSON.stringify(v.filters)),o=$("#out"),old=new Map();
+render=(base=>function(){const v=V(),key=v.id+"|"+IPV+"|"+Q+"|"+STATS+"|"+(v.type==="gallery"?"":JSON.stringify(v.filters)),o=$("#out"),old=new Map();
  const ok=!noMotion()&&o&&o._fk===key;if(ok)for(const el of o.querySelectorAll("[data-id]")){const id=el.dataset.id;if(old.has(id))continue;const r=el.getBoundingClientRect();if(r.height&&r.bottom>-200&&r.top<innerHeight+200)old.set(id,r)}
  base.apply(this,arguments);o&&(o._fk=key);if(!old.size)return;let n=0;const seen=new Set();
  for(const el of o.querySelectorAll("[data-id]")){const id=el.dataset.id;if(seen.has(id))continue;seen.add(id);const a=old.get(id);if(!a)continue;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
@@ -4391,13 +4393,11 @@ function vSeries(v,arr){
   return`<button class="ipc${pe?" pe":""}${stuC(n)}" data-ipv="${esc(n)}"><span class="ipa n${pe?f.length:0}">${!pe?SERONE?serOne(n,m):serStack(m,serNext(m)||m[0],3):f.length?f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).reverse().join(""):`<span class="k-${colorOf("kind",m[0].kind)}"><em><span>${ty==="stu"?RI.stu:tx(pe?[...n][0]:n)}</span></em></span>`}</span><b>${tx(n)}</b><small>${tx((ty==="mk"?roOf(n).filter(r=>ROC[r]==="mk").map(r=>RON[r]).join("、")+" · ":"")+`${m.length} 部`+(s.av?` · ${s.av}`:""))}</small></button>`};
  const h=CATS.filter(([ty])=>!v.iptype||v.iptype===ty).map(([ty,lab])=>{const l=P("series").o.filter(o=>roCats(o[0]).includes(ty)).map(o=>o[0]).sort(nameCmp),g=(ty==="stu"?stuGrp(l):ty==="mk"?mkGrp(l):[["",l]]).map(([k,a])=>[k,a.map(n=>cell(n,ty)).join("")]).filter(x=>x[1]);return g.length?`<h2 class="sh2">${tx(lab)}</h2>${g.map(([k,c])=>`${k&&g.length>1?`<h3 class="sh3">${tx(k)}</h3>`:""}<div class="ipg">${c}</div>`).join("")}`:""}).join("");
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`};
-/* 搜尋時點結果：先收起搜尋再換頁，返回時回到剛才的搜尋結果 */
-let ipY=0,ipSr="";function ipGo(n){ipY=scrollY;ipSr=Q;if(Q||qi.value){qi.blur();Q=qi.value="";qOpen(false)}IPV=n;render();scrollTo(0,0);push(1)}
-function ipBack(){IPV=null;if(ipSr){Q=qi.value=ipSr;ipSr="";qbox.classList.add("open");$("#qx").tabIndex=0}if(SELM)selEnd(true);render();scrollTo(0,ipY);push(-1)}
-const push=d=>{if(!noMotion())for(const e of[$("#lead"),out])e.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:"none"}],{duration:460,easing:SPR()})};
+/* 前往和返回關聯頁：每一層離開前的樣子由 99-返回和焦點.js 記住 */
+function ipGo(n){navGo(n)}function jumpIP(n){navGo(n)}function ipBack(){navBack()}
+const push=d=>{if(!noMotion())for(const e of STATS==null?[$("#lead"),out]:[$("#statsp")])e.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:"none"}],{duration:460,easing:SPR()})};
 out.addEventListener("click",e=>{const b=e.target.closest("[data-ipv]");if(b)ipGo(b.dataset.ipv)});
-$("#bback").firstElementChild.innerHTML=ico("back");$("#bback").firstElementChild.setAttribute("aria-label","返回關聯");$("#bback").onclick=()=>ipBack();
-function jumpIP(n){if(STATS!=null){STATS=null;document.body.classList.remove("stm")}D.active="ip";const v=V();v.filters=[];Q="";qi.value="";ipSr="";IPV=n;SEL.clear();SELM=false;ipY=0;save();render();scrollTo(0,0);push(1)};
+$("#bback").firstElementChild.innerHTML=ico("back");$("#bback").firstElementChild.setAttribute("aria-label","返回");$("#bback").onclick=()=>ipBack();
 goView=(base=>function(id){SELM=false;IPV=null;base(id)})(goView);
 
 /* ---------- 標題、篩選列、側邊欄 ---------- */
@@ -5302,7 +5302,7 @@ pvm.addEventListener("click",ev=>{const b=ev.target.closest("[data-ppn]"),e=PV&&
 /* 作品頁的「關聯」：在封面和集數之間。點一下前往那個系列、人物或製作單位；要拿掉就按 ＋，用選單上方的 ✕ */
 function rlHtml(it){const l=(it.series||[]).map(n=>({n,r:roName(n),ic:roIcon(n),k:ppRank(n)}));
  return`${gh("關聯")}${ppRows(l,"rln",`<button class="ppa" data-hk="series" title="編輯關聯" aria-label="編輯關聯">${ico("plus")}</button>${LKR.has(it.id)?`<span class="ppw">${tx("正在搜尋關聯⋯")}</span>`:""}`)}`}
-peek.addEventListener("click",e=>{const b=e.target.closest("[data-rln]");if(b){closePeek();rlGo(b.dataset.rln)}});
+peek.addEventListener("click",e=>{const b=e.target.closest("[data-rln]");if(b){const s=navSnap();PKB=null;closePeek();rlGo(b.dataset.rln,s)}});
 /* 從網路補齊資料：選了結果之後，也補上缺少的關聯。已經有同一種身分的不動 */
 const LKR=new Set();
 async function lkRel(id,m){const it=find(id);if(!it)return null;const an=it.kind==="動畫",film=it.kind==="電影",need=(an?["stu","org",...(ppFilm(it)?["dir"]:[])]:film?["dir","cast"]:it.kind==="影集"?["stu","cast"]:[]).filter(r=>!stHas(it,r)),out={got:[],miss:[],off:false};if(!need.length)return out;
@@ -5492,7 +5492,7 @@ cgm.addEventListener("click",e=>{const x=e.target,J=CG;if(!J)return;const d=k=>{
  v=d("cgp");if(v){const[q,k]=v.split(",").map(Number);J.list[q].sel=k;J.list[q].hand=true;return cgDraw()}
  if(x.closest("[data-cggo]")){J.list=CGK.filter(([k])=>J.on.has(k)).flatMap(([k])=>J.by[k].map(id=>({k,id})));return void cgRun()}
  if(x.closest("[data-cgstop]")){J.stop=true;return}if(x.closest("[data-cgre]"))return void(J.mode==="pick"?cgPickRun():cgRun());
- v=d("cgo");if(v){const i=v.indexOf(","),id=v.slice(i+1);cgShut();v[0]==="w"?openPeek(id):jumpIP(id)}});
+ v=d("cgo");if(v){const i=v.indexOf(","),id=v.slice(i+1);const y=cgm.querySelector(".nfsc")?.scrollTop||0,back=()=>{if(CG&&CG!==J)return;CG=J;cgDraw();cgm.classList.add("open");const s=cgm.querySelector(".nfsc");if(s)s.scrollTop=y},s=v[0]==="w"?null:navSnap(back);cgShut();s?navGo(id,s):pkFrom(id,back)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CG&&cgm.classList.contains("open")&&!ALR&&!POPS.length){cgShut();e.preventDefault();e.stopImmediatePropagation()}},true);
 /* 選取列和右鍵選單的「封面」 */
 async function cvBulk(an,ids){const a=await menu(an,[["find","尋找封面⋯","","cvs"],...(ids.some(id=>CV.get(id))?[["rm","移除封面","danger","cvdel"]]:[])],230);if(a==="find")cgPick(ids);if(a==="rm")cvDrop(ids)}
@@ -6069,7 +6069,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&gdm.classList.conta
 const gdr=document.createElement("div"),gdb=document.createElement("div");gdr.id="gdr";gdr.setAttribute("aria-hidden","true");gdb.id="gdb";gdb.setAttribute("role","region");gdb.setAttribute("aria-label","新手教學");
 gdb.innerHTML=`<i class="gda" aria-hidden="true"></i><div class="gdh"><span class="gdn"></span><button class="gdx" data-gdx title="結束教學" aria-label="結束教學">${ico("close")}</button></div><p aria-live="polite"></p><div class="gdf"></div>`;document.body.append(gdr,gdb);
 /* 回到起點：關掉開著的視窗，清掉搜尋，回資料庫 */
-function gdHome(){closePops();if(PV)pvShut();if(QA)qaClose();if(FP)fpClose();if(FX)fxShut();if(BF)bfShut();if(ACV.length)acShut();if(NF){NF=null}for(const m of document.querySelectorAll(".modal.open:not(.alert)"))m.classList.remove("open");if(peekId)closePeek();
+function gdHome(){PKB=null;closePops();if(PV)pvShut();if(QA)qaClose();if(FP)fpClose();if(FX)fxShut();if(BF)bfShut();if(ACV.length)acShut();if(NF){NF=null}for(const m of document.querySelectorAll(".modal.open:not(.alert)"))m.classList.remove("open");if(peekId)closePeek();
  if(Q){qi.value="";Q="";qOpen(false)}IPV=null;if(D.active!=="gal"||STATS!=null)goView("gal");else render();scrollTo(0,0)}
 function gdGo(k){const l=GDL.find(x=>x.k===k);if(!l)return;gdHome();$("#toast").classList.remove("on");GD={l,st:l.st(),m:l.m(),i:-1,el:null,t0:0};if(l.k==="tm"&&l.m())return gdDone("已設定金鑰");gdb.className="on";gdTick()}
 function gdEnd(){if(!GD)return;cancelAnimationFrame(GD.raf);GD=null;gdr.className=gdb.className=""}
@@ -6198,9 +6198,10 @@ const acTimes=n=>({W})=>({h:W.filter(w=>w.l.length>=n).map(w=>w.l[n-1]),c:Math.m
  acFirst=(E,key,need)=>{const s=new Set();for(const e of E){const k=key(e);if(k)s.add(k);if(s.size>=need)return[e]}return[]};
 /* ---------- 聖誕題材電影 ----------
  名稱有「聖誕」或 Christmas 的都算，其餘照這份片單比對原文名稱；小鬼當家整個系列都算。
- 只有場景剛好在聖誕節的不算（終極警探、鋼鐵人 3） */
+ 只有場景剛好在聖誕節的不算（終極警探、鋼鐵人 3）。
+ 例外：La La Land（樂來越愛你）是指定要算的，不要拿掉 */
 const acNm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,""),
- AC_XM=new Set(`Home Sweet Home Alone|Elf|Klaus|Krampus|Violent Night|Red One|Holidate|Spirited|Scrooged|Love Actually|The Holiday|The Family Stone|Jingle All the Way|Fred Claus|Noelle|Deck the Halls|Happiest Season|Let It Snow|Love Hard|Single All the Way|Candy Cane Lane|Dear Santa|Bad Santa|Bad Santa 2|Get Santa|The Santa Clause|The Santa Clause 2|The Santa Clause 3: The Escape Clause|Fatman|The Night Before|The Best Man Holiday|Jingle Jangle|Trapped in Paradise|While You Were Sleeping|Serendipity|The Family Man|The Preacher's Wife|The Bishop's Wife|It's a Wonderful Life|Miracle on 34th Street|The Shop Around the Corner|Holiday Inn|Holiday Affair|Meet Me in St. Louis|The Holly and the Ivy|Remember the Night|It Happened on 5th Avenue|The Polar Express|The Snowman|Frosty the Snowman|Rudolph the Red-Nosed Reindeer|Rise of the Guardians|東京ゴッドファーザーズ|Tokyo Godfathers|The Grinch|How the Grinch Stole Christmas|The Nutcracker and the Four Realms|The Holdovers|Gremlins|Joyeux Noël|Un conte de Noël|Jack Frost|Prancer|Anna and the Apocalypse|The Little Drummer Boy|Better Watch Out|精靈總動員|北極特快車|愛是您，愛是我|戀愛沒有假期|美國情緣`.split("|").map(acNm)),
+ AC_XM=new Set(`Home Sweet Home Alone|Elf|Klaus|Krampus|Violent Night|Red One|Holidate|Spirited|Scrooged|Love Actually|The Holiday|The Family Stone|Jingle All the Way|Fred Claus|Noelle|Deck the Halls|Happiest Season|Let It Snow|Love Hard|Single All the Way|Candy Cane Lane|Dear Santa|Bad Santa|Bad Santa 2|Get Santa|The Santa Clause|The Santa Clause 2|The Santa Clause 3: The Escape Clause|Fatman|The Night Before|The Best Man Holiday|Jingle Jangle|Trapped in Paradise|While You Were Sleeping|Serendipity|The Family Man|The Preacher's Wife|The Bishop's Wife|It's a Wonderful Life|Miracle on 34th Street|The Shop Around the Corner|Holiday Inn|Holiday Affair|Meet Me in St. Louis|The Holly and the Ivy|Remember the Night|It Happened on 5th Avenue|The Polar Express|The Snowman|Frosty the Snowman|Rudolph the Red-Nosed Reindeer|Rise of the Guardians|東京ゴッドファーザーズ|Tokyo Godfathers|The Grinch|How the Grinch Stole Christmas|The Nutcracker and the Four Realms|The Holdovers|Gremlins|Joyeux Noël|Un conte de Noël|Jack Frost|Prancer|Anna and the Apocalypse|The Little Drummer Boy|Better Watch Out|精靈總動員|北極特快車|愛是您，愛是我|戀愛沒有假期|美國情緣|La La Land|樂來越愛你|星聲夢裡人`.split("|").map(acNm)),
  acXmas=it=>{if(it.kind!=="電影"&&it.fmt!=="劇場版")return false;const N=[it.orig,it.title].map(acNm);if(N.some(n=>/mrlawrence|戰場上的快樂聖誕|戦場のメリークリスマス/.test(n)))return false;
   return N.some(n=>AC_XM.has(n)||/聖誕|圣诞|christmas|santaclaus|クリスマス|^homealone|^小鬼當家/.test(n))};
 
@@ -6351,10 +6352,12 @@ function acDraw(){const v=ACV[ACV.length-1],L=acAll();if(v.v==="all")acSaw(L.fil
   acbox.innerHTML=acTop("重複觀看成就",G.length)+`<div class="acd"><p class="acsum">已獲得 ${G.length} 個，共 ${L.length} 個</p>${ACG.map(([g])=>{const l=L.filter(a=>a.g===g),s=l.filter(a=>a.got||!a.hid);return`<section aria-label="${g}"><h3 class="gh">${g}<small>${l.filter(a=>a.got).length} / ${s.length}</small></h3><div class="acg">${s.map(a=>acTile(a)).join("")}</div></section>`}).join("")}${H?`<section><h3 class="gh">隱藏<small>${H}</small></h3><div class="acg"><div class="actl no"><span class="acb">${acSvg({id:"hid",tier:1},false)}</span><b>隱藏成就</b><small>獲得後<wbr>才會顯示</small></div></div></section>`:""}</div>`;return}
  if(v.v==="one"){const a=L.find(a=>a.id===v.id);acbox.innerHTML=acTop("成就",a.got)+`<div class="acnv">${acPn(-1,a.id)}${acPn(1,a.id)}</div><div class="aco"><span class="acb">${acSvg(a,a.got)}</span><h2>${tx(a.name)}</h2><p>${tx(a.say)}</p>${a.got?"":(a.on?acOn(a):"")+(a.goal>1?acBar(a):"")}</div>${(a.got||a.on||a.all)&&a.l.length?`<h3 class="gh">達成${a.l[0].rel?rtype(a.l[0].rel)==="person"?"人物":"系列":"作品"}${a.l.length>1?`<small>${a.l.length}</small>`:""}</h3><div class="acgd">${a.l.map(p=>p.rel?acRow(p):acWork(p)).join("")}</div>`:""}`;return}
  const s=v.s;acbox.innerHTML=acTop("分享")+`<div class="acpv"><div class="aci"><img alt=""></div>${s.k==="all"?"":`<div class="card"><button class="fr nxr" role="switch" aria-checked="${s.show}" data-acshow><span>顯示作品</span><i class="nxs" aria-hidden="true"></i></button></div>`}<div class="acf">${acCan()?`<button class="fb pri" data-acdo="share">${ico("exp")}分享</button>`:`<button class="fb" data-acdo="copy">拷貝圖片</button><button class="fb pri" data-acdo="save">儲存圖片</button>`}</div></div>`;acMake(s)}
+/* 從成就前往作品或關聯，返回時回到原本的成就 */
+const acKeep=()=>{const l=ACV.map(v=>({...v})),y=acbox.scrollTop;return()=>{ACV=l;acDraw();acm.classList.add("open");acbox.scrollTop=y;acFoc()}};
 const acOpen=v=>{ACV=[];acGo(v)},acShare=s=>acGo({v:"share",s:{show:true,...s}});
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-acall],[data-ac],[data-rwsh]");if(!x)return;e.stopPropagation();e.preventDefault();if(x.dataset.rwsh)return acOpen({v:"share",s:{k:"work",id:x.dataset.rwsh,show:true}});const v=x.dataset.ac?{v:"one",id:x.dataset.ac}:{v:"all"};x.closest("#acm")?acGo(v):acOpen(v)},true);
 acm.addEventListener("click",async e=>{const x=e.target;if(x===acm)return acShut();if(x.closest("[data-acback]"))return acBack();const v=ACV[ACV.length-1],pn=x.closest("[data-acpn]");if(pn)return void acStep(+pn.dataset.acpn);
- if(x.closest("[data-acsh]"))return acShare(v.v==="all"?{k:"all"}:{k:"one",id:v.id});const ip=x.closest("[data-acip]");if(ip){const n=ip.dataset.acip;acShut();if(STATS!=null)closeStats();return jumpIP(n)}const w=x.closest("[data-acit]");if(w){const id=w.dataset.acit;acShut();return openPeek(id)}
+ if(x.closest("[data-acsh]"))return acShare(v.v==="all"?{k:"all"}:{k:"one",id:v.id});const ip=x.closest("[data-acip]");if(ip){const n=ip.dataset.acip,s=navSnap(acKeep());acShut();return navGo(n,s)}const w=x.closest("[data-acit]");if(w){const id=w.dataset.acit,k=acKeep();acShut();return pkFrom(id,k)}
  const c=x.closest("[data-acshow]");if(c){v.s.show=!v.s.show;c.setAttribute("aria-checked",v.s.show);return acMake(v.s)}
  const b=x.closest("[data-acdo]");if(b&&ACS&&ACS.blob)acSend(b.dataset.acdo)});
 document.addEventListener("keydown",e=>{if(!acm.classList.contains("open"))return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();acBack()}else if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.metaKey&&!e.altKey&&!e.ctrlKey){/* 後面的作品頁不要跟著換 */e.preventDefault();e.stopImmediatePropagation();acStep(e.key==="ArrowLeft"?-1:1)}},true);
@@ -6416,25 +6419,66 @@ ncUp=(base=>function(){ACNW=acFind();base();const n=NCL.length+(rwOn()?RWL.lengt
 ncDraw=(base=>function(){base();if(!ACNW.length)return;const sc=ncm.querySelector(".nfsc"),y=sc.scrollTop,em=sc.querySelector(".nce");if(em)em.remove();
  sc.insertAdjacentHTML("afterbegin",`<h3 class="nch3"><span>新成就</span>${ACNW.length>1?'<button class="ncal" data-acnall aria-label="清除全部新成就通知">全部清除</button>':""}</h3><div class="card">${ACNW.map(a=>{const all=a.id==="*",m=all?acOf("r2"):a,nm=all?`已獲得 ${a.n} 個成就`:a.name;return`<div class="ncr" data-acn="${a.id}"><div class="nch"><button class="ncx" data-acno><span class="acb">${acSvg(m)}</span><span class="ncn"><b>${tx(nm)}</b><small>${tx(all?"來自之前的重看記錄":a.say)}</small></span></button><button class="nca" data-acnx title="清除" aria-label="清除「${esc(nm)}」">${ico("close")}</button></div></div>`}).join("")}</div>`);sc.scrollTop=y})(ncDraw);
 ncm.addEventListener("click",e=>{const T=e.target;if(T.closest("[data-acnall]")){acSaw(ACNW.map(a=>a.id));return ncUp()}const r=T.closest("[data-acn]");if(!r)return;const id=r.dataset.acn;if(T.closest("[data-acno]")){ncShut();return acOpen(id==="*"?{v:"all"}:{v:"one",id})}if(T.closest("[data-acnx]"))ncOut(r,()=>{acSaw([id]);ncUp()})});
+/* ---------- 位置：記住捲到哪裡、畫面上緣是哪一項、每一排左右滑到哪裡 ----------
+   封面和頭像比較晚讀進來時，頁面會變高，只記捲動的數字會偏掉，所以回來後對齊原本那一項，直到使用者開始操作 */
+const PSEL="[data-id],[data-ipv],[data-scn],h2,h3",PSX=".sxr,.sbc,.sbl,.tw,.stsec,.plheat,.ipty,#now";
+const posRoot=()=>STATS==null?out:$("#statsp"),posKey=e=>{const d=e.dataset;return d.id?"i"+d.id:d.ipv?"v"+d.ipv:d.scn?"s"+d.scn:"h"+e.textContent},posDoc=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
+/* 用版面位置，不受換頁和重新排列的動畫影響 */
+function posNow(){const r=posRoot(),y=scrollY,p={y,x:[...document.querySelectorAll(PSX)].filter(e=>e.scrollLeft>0).map(e=>[e.className||e.id,[...document.querySelectorAll(PSX)].filter(o=>(o.className||o.id)===(e.className||e.id)).indexOf(e),e.scrollLeft])};
+ if(y>0&&STATS!=="graph"){const L=[...r.querySelectorAll(PSEL)],h0=$("#tbar").offsetHeight;let a=null;for(const e of L){const b=e.getBoundingClientRect();if(b.height&&b.bottom>h0&&b.top<innerHeight){if(b.top>=h0){a=e;break}a=a||e}}
+  if(a){const k=posKey(a);p.a={k,n:L.filter(e=>posKey(e)===k).indexOf(a),d:posDoc(a)-y}}}return p}
+let posN=0,posOn=0;function posPut(p){const n=++posN;for(const[c,i,x]of p&&p.x||[]){const e=[...document.querySelectorAll(PSX)].filter(o=>(o.className||o.id)===c)[i];if(e)e.scrollLeft=x}
+ if(!p||!(p.y>0))return scrollTo(0,0);const r=posRoot();let el=null;
+ const go=()=>{if(p.a&&!(el&&el.isConnected))el=[...r.querySelectorAll(PSEL)].filter(e=>posKey(e)===p.a.k)[p.a.n]||null;const y=Math.max(0,el?posDoc(el)-p.a.d:p.y);if(Math.abs(y-scrollY)>=1)scrollTo(0,y)};
+ /* 瀏覽器自己的捲動校正先關掉，免得兩邊都調、調過頭 */const de=document.documentElement;posOn=n;de.style.overflowAnchor="none";go();const t0=performance.now(),ev=["wheel","touchstart","pointerdown","keydown"],ro=new ResizeObserver(()=>{if(n!==posN)stop();else go()}),stop=e=>{/* 觸控板滑回上一頁時，手指還會送出一點捲動 */if(e&&e.type==="wheel"&&performance.now()-t0<400)return;ro.disconnect();clearTimeout(tm);if(n===posN)posN++;if(posOn===n)de.style.overflowAnchor="";for(const x of ev)removeEventListener(x,stop,true)},tm=setTimeout(stop,10000);
+ for(const x of ev)addEventListener(x,stop,{capture:true,passive:true});ro.observe(r);ro.observe($("#lead"));const f=()=>{if(n!==posN)return stop();go();if(performance.now()-t0<1500)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
-/* ---------- 換分頁時記得每一頁捲到哪裡；再按一次目前的分頁就回到最上面 ---------- */
-{const Y={},home=()=>STATS==null&&!IPV,keep=()=>{if(home())Y[D.active]=scrollY};
-goView=(base=>function(id){if(id===D.active&&home()&&!SELM){if(scrollY>0)scrollTo({top:0,behavior:noMotion()?"auto":"smooth"});return}keep();base(id);scrollTo(0,Y[id]||0)})(goView);
-openStats=(base=>function(){keep();if(SELM||SEL.size)selEnd();base.apply(this,arguments)})(openStats);
-closeStats=(base=>function(){base();scrollTo(0,Y[D.active]||0)})(closeStats)}
+/* ---------- 一層一層前往和返回 ----------
+   往下走時把這一層留在 NAV：哪一頁、搜尋、篩選、排序、位置，還有打開的作品頁、觀看記錄或視窗。返回時照原樣放回去 */
+let NAV=[],/* 打開觀看記錄之前的樣子 */SBK=null,/* 從視窗打開作品頁時，關掉後回到那個視窗 */PKB=null;
+const NVK=["filters","iptype","qsort"],Y={};let QP=null,q0="",/* 視窗關掉後焦點要回去的地方 */fcLast=null;
+const homeV=()=>STATS==null&&!IPV,posKeep=()=>{if(homeV()&&!Q)Y[D.active]=posNow()},qSet=q=>{if(!q&&document.activeElement===qi)qi.blur();Q=qi.value=q;qbox.classList.toggle("open",!!q);$("#qx").tabIndex=q?0:-1};
+/* 現在在第幾層，跟瀏覽器的返回紀錄一一對應 */
+const layN=()=>(peekId?1:0)+(PKB?1:0)+(STATS!=null?1:0)+(IPV&&Q&&STATS==null?1:0);
+function navSnap(win){const v=V(),f=document.activeElement;return{a:D.active,ip:IPV,st:STATS,q:Q,qp:QP,v:JSON.stringify(NVK.map(k=>v[k]??null)),pos:posNow(),sb:SBK,jm:JLM.st(),win,d:layN()+(win?1:0),f:f&&posRoot().contains(f)&&f.matches(PSEL)?posKey(f):"",pk:peekId?{id:peekId,y:peek.scrollTop,b:PKB,rwo:peek._rwo,p1:peek._p1,pl:!!peek.querySelector("details.plk[open]")}:null}}
+function navGo(n,s){if(n===IPV&&STATS==null&&!Q)return;s=s||navSnap();if(s.st==null&&!s.ip&&!s.q)Y[s.a]=s.pos;NAV.push(s);fcLast=null;if(NAV.length>60)NAV.shift();
+ if(STATS!=null){STATS=null;document.body.classList.remove("stm")}SBK=null;QP=null;if(D.active!=="ip"){D.active="ip";V().filters=[]}qSet("");q0="";SEL.clear();SELM=false;IPV=n;save();render();posPut(null);push(1);layS()}
+function navBack(){const ok=n=>P("series").o.some(o=>o[0]===n);let s=NAV.pop();while(s&&s.ip&&s.st==null&&!ok(s.ip))s=NAV.pop();SELM=false;SEL.clear();
+ if(!s||!D.views.some(v=>v.id===s.a)){IPV=null;qSet("");q0="";render();posPut(Y[D.active]);push(-1);return layS()}
+ D.active=s.a;IPV=s.ip;STATS=s.st;SBK=s.sb;QP=s.qp;const v=V();JSON.parse(s.v).forEach((x,i)=>{if(x==null)delete v[NVK[i]];else v[NVK[i]]=x});if(!v.filters)v.filters=[];
+ document.body.classList.toggle("stm",STATS!=null);qSet(s.q);q0=Q;save();render();if(s.jm)JLM.re(s.jm);posPut(s.pos);
+ /* 上面有作品頁或視窗時，後面那一頁不動，兩層一起淡入會疊在一起看不清楚 */if(s.pk&&find(s.pk.id))pkPut(s.pk);else if(!s.win)push(-1);if(s.win)s.win();
+ if(s.f&&!s.pk&&!s.win){const f=[...posRoot().querySelectorAll(PSEL)].find(e=>posKey(e)===s.f);if(f)f.focus({preventScroll:true})}layS()}
+/* 作品頁直接回到原本的樣子，不重新從下面升上來 */
+function pkPut(p){const sc=$("#scrim");peek.style.transition=sc.style.transition="none";openPeek(p.id);PKB=p.b;peek._rwo=p.rwo;peek._p1=p.p1;peek._pl=p.pl;renderPeek();peek.scrollTop=p.y;void peek.offsetWidth;
+ if(!noMotion()){peek.animate([{opacity:0},{opacity:1}],{duration:140,easing:"ease-out"});peek.animate([{translate:"-48px 0"},{translate:"0 0"}],{duration:460,easing:SPR()})};requestAnimationFrame(()=>{peek.style.transition=sc.style.transition=""})}
+const pkFrom=(id,back)=>{openPeek(id);PKB=back;layS()};
+closePeek=(base=>function(){const b=PKB;PKB=null;base.apply(this,arguments);if(b)b()})(closePeek);
+const navRen=(a,b)=>{for(const s of NAV)if(s.ip===a)s.ip=b};
+/* 換分頁時記得每一頁的位置；再按一次目前的分頁就回到最上面 */
+goView=(base=>function(id){if(id===D.active&&homeV()&&!SELM){if(scrollY>0){posN++;scrollTo({top:0,behavior:noMotion()?"auto":"smooth"})}return}posKeep();NAV=[];SBK=null;base(id);posPut(Y[id]);layS()})(goView);
+openStats=(base=>function(){if(STATS==null){posKeep();SBK={a:D.active,ip:IPV,q:Q,pos:posNow()}}posN++;if(SELM||SEL.size)selEnd();base.apply(this,arguments);layS()})(openStats);
+closeStats=(base=>function(){const s=SBK;SBK=null;if(s&&s.a===D.active&&s.q&&!Q){qSet(s.q);q0=Q}base();posPut(s&&s.a===D.active&&s.ip===IPV?s.pos:Y[D.active]);layS()})(closeStats);
+/* 開始搜尋時從第一個結果看起，清除搜尋後回到原本的位置 */
+render=(base=>function(){const on=Q&&!q0&&STATS==null,off=!Q&&q0&&QP,k=D.active+"|"+IPV,p=on?{k,pos:posNow()}:null;const r=base.apply(this,arguments);if(on){QP=p;posN++;scrollTo(0,0)}else if(off){if(QP.k===k&&STATS==null)posPut(QP.pos);QP=null}q0=Q;
+ /* 目前的關聯頁被刪除時，已經回到關聯，之前的層級不再有意義 */
+ if(NAV.length&&!IPV&&STATS==null)NAV=[];if(!peekId)PKB=null;layS();return r})(render);
 
-/* ---------- 返回鍵和從邊緣滑回：先關掉最上層的視窗或頁面，不會離開網站 ---------- */
-{const layer=()=>!!document.querySelector(".modal.open,#pvm.open,#peek.open,#cf.full")||!!IPV||STATS!=null||SELM;
-let guard=!!(history.state&&history.state.cp),back=0,tm=0;
-const mode=m=>{try{history.scrollRestoration=m}catch(e){}},sync=()=>{if(back)return;const o=layer();try{if(o&&!guard){mode("manual");history.pushState({cp:1},"");guard=true}else if(!o&&guard){guard=false;back=1;history.back()}}catch(e){}};
-const later=()=>{clearTimeout(tm);tm=setTimeout(sync,80)};
-addEventListener("popstate",e=>{if(back){back=0;mode("auto");return later()}guard=!!(e.state&&e.state.cp);
- if(!guard&&layer()){if(IPV&&!document.querySelector(".modal.open,#pvm.open,#peek.open")&&!SELM&&STATS==null)ipBack();else document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))}later()});
+/* ---------- 返回鍵和從邊緣滑回：一次回一層，不會離開網站 ----------
+   每一層都有自己的返回紀錄，連續返回時瀏覽器才不會跳過 */
+var layT;function layS(){clearTimeout(layT);layT=setTimeout(()=>LAY.sync(),80)}
+const LAY=(()=>{const want=()=>NAV.reduce((a,s)=>a+1+s.d,0)+layN()+document.querySelectorAll(".modal.open,#pvm.open,#cf.full").length+(SELM?1:0),at=()=>history.state&&+history.state.cp||0;let cur=at(),skip=false;
+const mode=m=>{try{history.scrollRestoration=m}catch(e){}};
+const up=()=>{if(IPV&&Q&&STATS==null&&!SELM&&!peekId&&!document.querySelector(".modal.open,#pvm.open")){qSet("");return render()}
+ if(NAV.length&&IPV&&STATS==null&&!SELM&&!peekId&&!document.querySelector(".modal.open,#pvm.open"))return ipBack();document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))};
+addEventListener("popstate",()=>{const n=at();if(skip){skip=false;cur=n;return layS()}let k=cur-n;cur=n;if(k<0){skip=true;return history.go(k)}for(;k>0;k--)up();layS()});
+return{sync(){if(skip)return;const w=want();try{if(w>cur){mode("manual");while(cur<w)history.pushState({cp:++cur},"")}else if(w<cur){skip=true;history.go(w-cur)}else if(!w)mode("auto")}catch(e){skip=false}}}})();
+{const later=layS;
 /* 焦點：打開時移進視窗，Tab 只在視窗裡循環，全部關掉後回到原本的位置 */
-let last=null,had=false;const top=()=>document.querySelector(".alert.open")||[...document.querySelectorAll(".modal.open")].pop()||document.querySelector("#pvm.open")||document.querySelector("#peek.open"),box=w=>w.id==="peek"?w:w.querySelector(".mbox")||w;
-document.addEventListener("focusin",e=>{if(!e.target.closest(".modal,.pop,#peek,#pvm"))last=e.target});
-const focus=()=>{const w=top(),a=document.activeElement;if(w){if(!had&&(!a||a===document.body))last=last&&last.isConnected?last:null;had=true;if(!w.contains(a)&&!(a&&a.closest(".pop"))){const b=box(w);b.tabIndex=-1;b.focus({preventScroll:true})}}
- else if(had){had=false;if(!a||a===document.body||a.closest(".modal,#peek,#pvm")){const id=last&&last.dataset&&last.dataset.id,t=last&&last.isConnected?last:id&&document.querySelector(`#out [data-id="${CSS.escape(id)}"]`);if(t)t.focus({preventScroll:true});else if(a)a.blur()}}};
+let had=false;const top=()=>document.querySelector(".alert.open")||[...document.querySelectorAll(".modal.open")].pop()||document.querySelector("#pvm.open")||document.querySelector("#peek.open"),box=w=>w.id==="peek"?w:w.querySelector(".mbox")||w;
+document.addEventListener("focusin",e=>{if(!e.target.closest(".modal,.pop,#peek,#pvm"))fcLast=e.target});
+const focus=()=>{const w=top(),a=document.activeElement;if(w){if(!had&&(!a||a===document.body))fcLast=fcLast&&fcLast.isConnected?fcLast:null;had=true;if(!w.contains(a)&&!(a&&a.closest(".pop"))){const b=box(w);b.tabIndex=-1;b.focus({preventScroll:true})}}
+ else if(had){had=false;if(!a||a===document.body||a.closest(".modal,#peek,#pvm")){const id=fcLast&&fcLast.dataset&&fcLast.dataset.id,t=fcLast&&fcLast.isConnected?fcLast:id&&document.querySelector(`#out [data-id="${CSS.escape(id)}"]`);if(t)t.focus({preventScroll:true});else if(a)a.blur()}}};
 document.addEventListener("keydown",e=>{if(e.key!=="Tab"||e.altKey||e.ctrlKey||e.metaKey)return;const w=POPS.length?POPS[POPS.length-1]:top();if(!w||!w.querySelectorAll)return;
  const L=[...w.querySelectorAll("button,a[href],input,select,textarea,summary,[tabindex]")].filter(x=>x.tabIndex>=0&&!x.disabled&&x.checkVisibility({checkVisibilityCSS:true}));if(!L.length)return;
  const a=document.activeElement,i=L.indexOf(a);if(e.shiftKey?i<=0:i===L.length-1||!w.contains(a)){e.preventDefault();L[e.shiftKey?L.length-1:0].focus()}});
@@ -6525,11 +6569,7 @@ function jlStats(){const{l,me,duo}=jlData();if(!l.length)return"";const top=duo.
  <div class="jl2">${jlTile(me)}${duo.length?`<div class="jlc jlduo"><h3>組合</h3>${jlDuo3(top)}<div class="jld">${duo.slice(top.length).map(o=>`<div><span class="jl2a">${o.a.map(n=>jlA(n,"s")).join("")}</span><span>${tx(jlNm(o.a))}</span><em>${tx(`${o.w} 勝 / ${o.p} 季`)}</em></div>`).join("")}</div></div>`:""}</div></section>`}
 /* 頭像：關聯裡有這個人就能點進他的頁面，返回時一步一步回到原本的位置 */
 const jlAB=(n,c,lab)=>{const h=jlA(n,c)+(lab?`<span class="jln">${tx(jlSh(n))}</span>`:"");return P("series").o.some(o=>o[0]===n)&&ipOf(n).length?`<button class="jlab" data-jlwho="${esc(n)}" aria-label="${esc(n)}">${h}</button>`:`<span class="jlab">${h}</span>`};
-let JLR=[];ipBack=(base=>function(){if(JLR.length&&IPV&&!SELM){const[n,y,o]=JLR.pop();IPV=n;if(o){D.active=o.a;if(o.q){Q=qi.value=o.q;qbox.classList.add("open");$("#qx").tabIndex=0}save()}SEL.clear();render();scrollTo(0,y);push(-1);return}JLR=[];base()})(ipBack);
-goView=(base=>function(id){JLR=[];base(id)})(goView);ipGo=(base=>function(){JLR=[];return base.apply(this,arguments)})(ipGo);jumpIP=(base=>function(){JLR=[];return base.apply(this,arguments)})(jumpIP);
-const jlGo=n=>{const st=[...JLR,[IPV,scrollY]];jumpIP(n);JLR=st};
-/* 從作品頁前往關聯：返回時回到原本的頁面、搜尋和位置 */
-const rlGo=n=>{if(n===IPV)return;if(IPV)return jlGo(n);if(STATS!=null)return jumpIP(n);const st=[[null,scrollY,{a:D.active,q:Q}]];jumpIP(n);JLR=st};
+const jlGo=n=>navGo(n),rlGo=(n,s)=>navGo(n,s);
 /* 頒獎台：勝率第一在中間，第二在左，第三在右；同勝率同名次、同高度 */
 const jlMini=()=>{const{l,me}=jlData();if(!l.length)return"";const v=x=>x.p?x.w/x.p:0;return`<div class="jlx">${[1,0,2].map(k=>{const x=me[k],r=1+me.filter(y=>v(y)>v(x)).length;return`<div class="jlq r${r}">${jlAB(x.n,"l",true)}<button class="jls1" data-jlgo aria-label="${esc(`第 ${r} 名 ${jlSh(x.n)}，勝率 ${jlP(x.w,x.p)}%，查看戰績`)}"><b>${jlP(x.w,x.p)}<i>%</i></b><small>${x.w} ${x.w===1?"win":"wins"}</small></button></div>`}).join("")}</div>`};
 /* 個人頁：整體勝率和每個搭檔的勝率。右上角的飛機開關它，固定班底預設開，嘉賓預設關，存在 series.meta[名稱].jl */
@@ -6812,7 +6852,7 @@ let wkOn=false;const wkGo=async()=>{if(wkOn)return;wkOn=true;let c=null;try{c=JS
  try{const w=await wkRead(BUILTIN);try{localStorage.setItem(WK.key,JSON.stringify(w))}catch(e){}wkUse(w)}catch(e){}};
 /* 放進頁面：每次畫面重畫後放回原位，縮放和選取都留著；封面或狀態變了才重畫縮圖 */
 let sig="";let old=false;const hide=force=>{if((sel||op)&&(force||!host.isConnected)){old=true;sel=null;op=false;$("sheet").classList.remove("open");$("sheet").inert=true}};
-return{host,hide,close:()=>{if(op&&host.isConnected){menu(false);return true}if(sel&&mob()&&host.isConnected){drop();return true}return false},
+return{host,hide,/* 返回時回到原本選的地區 */st:()=>sel&&host.isConnected?{...sel}:null,re(s){if(s&&host.isConnected){sel=s;show()}},close:()=>{if(op&&host.isConnected){menu(false);return true}if(sel&&mob()&&host.isConnected){drop();return true}return false},
  put(p){p.replaceWith(host);if(!low.isConnected)document.body.append(low);IT=new Map(jlIts().map(i=>[jlS(i),i]));const g=SS.map(n=>{const i=IT.get(n);return i?i.id+i.status+(cvOf(i)||"").length+sub(n):""}).join("|");if(g!==sig){sig=g;$("pins").innerHTML="";PINS.clear();$("ld").innerHTML="";LD.clear();if(map.clientWidth&&ww)show()}else if(old&&ww)show();old=false;wkGo()}}})();
 /* 封面和地圖的切換 */
 serWall=(base=>function(n,m){if(n!==JL)return base(n,m);const on=!!UI.jlm&&!SELM,sg=SELM?"":`<div class="jlsg"><div class="seg" role="group" aria-label="顯示方式">${[[0,"封面"],[1,"地圖"]].map(([k,l])=>`<button class="pill${+on===k?" on":""}" data-jlmv="${k}" aria-pressed="${+on===k}">${l}</button>`).join("")}</div></div>`;
@@ -6870,7 +6910,7 @@ const jgP=document.createElement("div");jgP.className="jgp";jgP.hidden=true;jgP.
 <div class="jgz"><p>這一頁純屬粉絲的私心推薦，與節目官方沒有合作關係。</p><p>Jet Lag: The Game 的節目資料和拍攝地點整理自<a href="https://en.wikipedia.org/wiki/Jet_Lag:_The_Game" target="_blank" rel="noopener noreferrer">維基百科</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>），地圖輪廓改自 <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener noreferrer">Natural Earth</a>。</p></div>`;jgw.append(jgP);
 /* 資料庫裡已經有這個系列就前往系列頁，沒有就打開 ＋ 找各季 */
 const jgHas=()=>D.items.some(jlHas),jgBtn=()=>{jgP.querySelector(".jga").textContent=jgHas()?"前往系列頁":"加入資料庫";jgP.querySelector(".jgu").hidden=jgHas();jgP.querySelector(".jgk").hidden=jgHas()||!!tmKey();/* 照片在封面讀進來之後才有，所以打開時才畫 */const w=jgP.querySelector(".jgw"),h=JLCORE.map(n=>`<span>${jlA(n,"m")}<b>${jlSh(n)}</b></span>`).join("");if(w._h!==h)w.innerHTML=w._h=h};
-jgP.querySelector(".jga").onclick=()=>{$("#help").classList.remove("open");if(jgHas()){if(peekId)closePeek();if(IPV!==JL)jumpIP(JL)}else moOpen(JL)};
+jgP.querySelector(".jga").onclick=()=>{const y=jgw.scrollTop,s=navSnap(()=>{$("#help").classList.add("open");jgSet(true);jgw.scrollTop=y});$("#help").classList.remove("open");if(jgHas()){PKB=null;if(peekId)closePeek();navGo(JL,s)}else moOpen(JL)};
 /* 還沒有這個系列時：找到之後直接打開預覽，加入後前往系列頁。找不到時可以再試一次 */
 moPut=(base=>function(w,o){base(w,o);if(o.name!==JL||jgHas())return;const X=QA.ix,i=X.works.findIndex((w,i)=>w.g==="t"&&!X.have[i]&&cvNorm(w.x.f.orig)===cvNorm(JL));if(i>=0){X.sel=new Set([i]);ixAdd()}})(moPut);
 pvOpen=(base=>function(){const go=QA&&QA.ctx===JL&&!jgHas(),r=base.apply(this,arguments);if(go&&PV){const e=PV.end;PV.end=()=>{e&&e();if(jgHas()){qaClose();jumpIP(JL)}}}return r})(pvOpen);

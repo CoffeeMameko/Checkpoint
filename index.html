@@ -1232,10 +1232,10 @@ body.pvo{overflow:hidden}body.pvo .pop{z-index:70!important}body.pvo .pop .oe{di
 .ipc:not(.pe) .ipa{aspect-ratio:1;background:none;border-radius:0}.ipc:not(.pe) .ipa>.sst{--iw:66.667cqw;width:var(--iw);height:100cqw}.ipc:not(.pe) .ipa .ssc{width:100%;height:100%;border-radius:12px}
 @media(max-width:833.9px),(max-height:499.9px){#tbar .gl:not(#bback):not(.go){padding:0 2px}}
 /* 標誌類的系列封面：完整顯示，不裁切，去背的不加底 */
-.sst.lg .ssc{display:grid;place-items:center;overflow:visible;background:none;box-shadow:none;border-radius:0}.sst.lg .ssc::after{display:none}
+.sst.lg .ssc{display:grid;grid-template:100%/100%;place-items:center;overflow:visible;background:none;box-shadow:none;border-radius:0}.sst.lg .ssc::after{display:none}
 .sst.lg .ssc img,.ipa .sst.lg .ssc img{width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 0 0 .5px var(--edge),0 6px 18px rgba(0,0,0,.24)}.sst.lgt .ssc img,.ipa .sst.lgt .ssc img{border-radius:0;box-shadow:none}
 .ipc:not(.pe) .ipa>.sst.lg{--iw:92cqw}
-.shr .sst.lg{--w:260px;height:auto}.shr .sst.lg .ssc{position:relative;height:auto;min-height:44px}.shr .sst.lg .ssc img{max-height:300px}
+.shr .sst.lg{--w:260px;height:auto}.shr .sst.lg .ssc{grid-template:none;position:relative;height:auto;min-height:44px}.shr .sst.lg .ssc img{max-height:300px}
 @media(max-width:833.9px) and (min-height:500px){.shr .sst.lg{--w:min(260px,70vw)}}@media(max-height:499.9px){.shr .sst.lg{--w:180px}.shr .sst.lg .ssc img{max-height:195px}}
 .cvpi.lg img{object-fit:contain;padding:8px}
 :root[data-theme=dark] .dk img,:root[data-theme=light] .lt img{filter:invert(1) hue-rotate(180deg)}

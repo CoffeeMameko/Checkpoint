@@ -1839,7 +1839,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
  </ul>
  <h4>關聯</h4>
  <p>關聯會將有共同點的作品放在一起。一部作品可以有多個關聯，依照系列、製作單位、創作者、演員分行。創作者以導演、作者、編劇的順序排列，其餘按名稱排序。</p>
-  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家，原創動畫沒有原作，改列導演。關聯頁會分成導演、作者和編劇，每個人只出現一次。</li><li><b>製作單位</b>：製作動畫的公司，以及出資製作影集的電視公司和串流平台，例如 BBC 和 Netflix。只買播映權的不列。關聯頁會分成動畫和影集。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，預覽的「關聯」會列出找到的人物和製作單位：動畫是作者和製作單位，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇來排除，按 ＋ 來加入其他關聯。</li><li>「補上關聯」會為資料庫中的作品搜尋這些人物和製作單位，確認後才加入。預設選取已儲存的，和出現在兩部以上作品的。</li><li>「標示人物」會搜尋已儲存人物的作品，並標示到資料庫中的作品。</li><li>「整理主創」會列出舊資料中的主創，確認後加入關聯。</li><li>「檢查頭像」會重新搜尋製作單位和創作者的頭像，和目前不同的新舊並排，選取後才更換。</li><li>這四項在「關聯」右上方的「整理」中。在手機上，選擇右上角的 ⋯。</li></ul>
+  <ul><li><b>系列</b>：同一個故事或世界觀的作品，例如各季、續集和外傳。</li><li><b>演員</b>：在作品中演出的人。</li><li><b>創作者</b>：導演、編劇和作者。作者是原作的漫畫家或小說家，原創動畫沒有原作，改列導演。動畫電影的作者和導演都會列出。關聯頁會分成導演、作者和編劇，每個人只出現一次。</li><li><b>製作單位</b>：製作動畫的公司，以及出資製作影集的電視公司和串流平台，例如 BBC 和 Netflix。只買播映權的不列。關聯頁會分成動畫和影集。</li><li><b>未分類</b>：還沒有設定類型的人物。選擇「編輯」來設定。</li><li>同一個人可以有多個類型，例如同時是導演和編劇。</li><li>加入作品時，預覽的「關聯」會列出找到的人物和製作單位：動畫是作者和製作單位，電影是導演和主要演員（需要 TMDB 金鑰），影集是主要演員。選擇來排除，按 ＋ 來加入其他關聯。</li><li>「補上關聯」會為資料庫中的作品搜尋這些人物和製作單位，確認後才加入。預設選取已儲存的，和出現在兩部以上作品的。</li><li>「標示人物」會搜尋已儲存人物的作品，並標示到資料庫中的作品。</li><li>「整理主創」會列出舊資料中的主創，確認後加入關聯。</li><li>「檢查頭像」會重新搜尋製作單位和創作者的頭像，和目前不同的新舊並排，選取後才更換。</li><li>這四項在「關聯」右上方的「整理」中。在手機上，選擇右上角的 ⋯。</li></ul>
  <ul>
   <li>檢視同一系列或人物的作品，依劇情定位和形式分區。播放按鈕會標示下一集為已看。</li>
   <li>系列頁會列出製作單位、導演、作者、編劇和演員，資料來自作品的關聯。演過其中兩部以上的列為主演。影集的製作單位只列出資的電視公司和平台。點選頭像來檢視那個人或製作單位的所有作品。</li>
@@ -5191,13 +5191,15 @@ const ppName=(nat,oth)=>ppTrim(nat&&(ppCJ(nat)||/^[\p{Script=Latin}\p{P}\p{Zs}\p
 /* 動畫的作者是原作漫畫或小說的作者（Ming，2026-12-25）。原創動畫、遊戲和企劃的「原作」常是導演或公司，不算作者。
    沒有寫原作類型時，職業有寫的要是漫畫家或作家 */
 const ppBook=/^(MANGA|LIGHT_NOVEL|NOVEL|WEB_NOVEL|WEB_MANGA|DOUJINSHI|COMIC|PICTURE_BOOK|BOOK)$/,ppPen=/manga|comic|cartoonist|writer|author|novel/i;
-const PP_ST="source(version:3) staff(sort:RELEVANCE,perPage:12){edges{role node{name{full native alternative}primaryOccupations}}}";
+const PP_ST="format source(version:3) staff(sort:RELEVANCE,perPage:12){edges{role node{name{full native alternative}primaryOccupations}}}";
 const ppOrig=/^(ORIGINAL|MULTIMEDIA_PROJECT)$/,ppCo=/ブシロード|bushiroad|KADOKAWA|角川|サンライズ|SUNRISE|バンダイ|BANDAI|アニプレックス|ANIPLEX|Cygames|サイゲームス|サイバーエージェント|^セガ$|\bSEGA\b|スクウェア|SQUARE|コナミ|KONAMI|任天堂|ポニーキャニオン|講談社|集英社|小学館|株式会社|\b(Inc|Ltd|Co)\b\.?/i,ppOf=(x,r)=>({n:ppName(x.node.name.native,x.node.name.full),alt:[x.node.name.full,...(x.node.name.alternative||[])],r});
 /* 原創動畫沒有原作，改列導演：原創的人自己執導就列那個人，不然列總導演或導演。主導企劃的公司放製作單位，例如 BanG Dream 的 ブシロード（Ming，2026-12-25） */
-const ppStaff=m=>{const l=((m&&m.staff&&m.staff.edges)||[]).filter(x=>x&&x.node&&x.node.name),ro=x=>String(x.role||"").trim(),ori=l.filter(x=>/^Original (Creator|Story|Work)(?! Assist)\b/i.test(ro(x)));
- if(!m||!ppOrig.test(m.source||""))return ori.filter(x=>m.source?ppBook.test(m.source):(l=>!l.length||l.some(o=>ppPen.test(o)))(x.node.primaryOccupations||[])).map(x=>ppOf(x,"org"));
- const nm=x=>x.node.name.native||x.node.name.full,co=ori.filter(x=>ppCo.test(nm(x))),ch=l.filter(x=>/^Chief Director\b/i.test(ro(x))),di=l.filter(x=>/^Director\b(?! of)/i.test(ro(x))),own=[...ch,...di].filter(x=>ori.some(o=>nm(o)===nm(x))),ds=own.length?own:ch.length?ch:di;
- return[...co.map(x=>ppOf(x,"stu")),...ds.filter((x,i)=>ds.findIndex(z=>nm(z)===nm(x))===i).slice(0,2).map(x=>ppOf(x,"dir"))]};
+/* 動畫電影有原作者時，導演也一起列出（Ming，2026-12-25：吉卜力帶入原作者後，導演沒有帶入）。film 是這裡的作品是劇場版；查到的是電視動畫時不列導演 */
+const ppFilm=it=>it.kind==="動畫"&&it.fmt==="劇場版",ppStaff=(m,film)=>{const l=((m&&m.staff&&m.staff.edges)||[]).filter(x=>x&&x.node&&x.node.name),ro=x=>String(x.role||"").trim(),ori=l.filter(x=>/^Original (Creator|Story|Work)(?! Assist)\b/i.test(ro(x))),nm=x=>x.node.name.native||x.node.name.full,ch=l.filter(x=>/^Chief Director\b/i.test(ro(x))),di=l.filter(x=>/^Director\b(?! of)/i.test(ro(x)));
+ const dir=()=>{const own=[...ch,...di].filter(x=>ori.some(o=>nm(o)===nm(x))),ds=own.length?own:ch.length?ch:di;return ds.filter((x,i)=>ds.findIndex(z=>nm(z)===nm(x))===i).slice(0,2).map(x=>ppOf(x,"dir"))};
+ if(!m||!ppOrig.test(m.source||""))return[...ori.filter(x=>m.source?ppBook.test(m.source):(l=>!l.length||l.some(o=>ppPen.test(o)))(x.node.primaryOccupations||[])).map(x=>ppOf(x,"org")),...(film&&m&&!/^TV/.test(m.format||"")?dir():[])];
+ const co=ori.filter(x=>ppCo.test(nm(x)));
+ return[...co.map(x=>ppOf(x,"stu")),...dir()]};
 /* ---------- 動畫的製作單位：從 AniList 找同一部、同一季的主要製作單位 ----------
    各季的製作單位可能不同，所以年份要對得上；對到好幾筆而製作單位不一樣時就不帶入 */
 const stAll=m=>((m&&m.studios&&m.studios.nodes)||[]).map(x=>x&&x.name).filter(Boolean).slice(0,3),stF="id format episodes startDate{year} title{native romaji english} synonyms studios(isMain:true){nodes{name}}",stO=l=>l.map(n=>({n,r:"stu"}));
@@ -5214,7 +5216,7 @@ async function stAsk(its,more=""){const qs=[];its.forEach((it,i)=>{const o=Strin
  const d=await alQ(`query(${qs.map((_,k)=>`$s${k}:String`).join(",")}){${qs.map((_,k)=>`s${k}:Page(perPage:8){media(search:$s${k},type:ANIME,sort:SEARCH_MATCH){${stF} ${more}}}`).join(" ")}}`,Object.fromEntries(qs.map((o,k)=>["s"+k,o.q])));
  return its.map((it,i)=>{const m=new Map();qs.forEach((o,k)=>{if(o.i===i)for(const x of(d["s"+k]&&d["s"+k].media)||[])m.set(x.id,x)});return[...m.values()]})}
 /* 不是從 AniList 選的動畫：一次找原作者和製作單位。many 是一次加入好幾季，各季可能不同，不帶製作單位 */
-async function ppAnime(it,many){const ms=(await stAsk([it],PP_ST))[0],near=ms.filter(m=>stLike(it,m)).sort((a,b)=>stLike(it,b)-stLike(it,a)),w=near.find(m=>ppStaff(m).length);return[...ppStaff(w),...(many?[]:stO(stPick(it,ms)))]}
+async function ppAnime(it,many){const ms=(await stAsk([it],PP_ST))[0],near=ms.filter(m=>stLike(it,m)).sort((a,b)=>stLike(it,b)-stLike(it,a)),film=ppFilm(it),y=+yOf(it.release)||0,ok=m=>{const z=m.startDate&&m.startDate.year;return!/^TV/.test(m.format||"")&&(!y||!z||Math.abs(y-z)<=1)},w=(film?near.filter(ok).find(m=>ppStaff(m,film).length):null)||near.find(m=>ppStaff(m).length);return[...ppStaff(w,film&&!!w&&ok(w)),...(many?[]:stO(stPick(it,ms)))]}
 /* 同一次加入的動畫一起問 AniList；整批失敗就一部一部問 */
 const ppAlQ={q:[],t:0};
 function ppAl(id){return new Promise((ok,no)=>{ppAlQ.q.push({id,ok,no});clearTimeout(ppAlQ.t);ppAlQ.t=setTimeout(ppAlRun,30)})}
@@ -5270,7 +5272,7 @@ const ppNames=it=>[...new Set([...String(it.orig||"").split(" / "),it.title].fla
 async function ppSame(h,it){const f=await tm(`/${h.type}/${h.id}`);if(!f)return false;const y=+yOf(it.release)||0,z=+yOf(f.release_date||f.first_air_date||"")||0,ts=[f.title,f.name,f.original_title,f.original_name].filter(Boolean),ns=ppNames(it),same=ts.some(t=>ns.some(n=>cvNorm(n)===cvNorm(t))),like=same||ts.some(t=>ns.some(n=>cvDice(n,t)>=.8)),later=h.type==="tv"&&/\sS([2-9]|\d\d)$/i.test(it.title||"");
  return y&&z?like&&(later?z<=y:Math.abs(y-z)<=1):same}
 async function ppFind(e,k){const it=e.d,x=e.x||{};
- if(k==="動畫")return e.g==="a"?ppStaff(await ppAl(x.m?x.m.id:x.f&&x.f.id)):it.orig||it.title?ppAnime(it,!!pvS(e)):[];
+ if(k==="動畫")return e.g==="a"?ppStaff(await ppAl(x.m?x.m.id:x.f&&x.f.id),ppFilm(it)):it.orig||it.title?ppAnime(it,!!pvS(e)):[];
  if(k!=="電影"&&k!=="影集")return[];
  if(e.g==="t"&&k==="影集"){const co=tvCo(it,null,x.sh),l=(await cvJSON(`https://api.tvmaze.com/shows/${x.sh.id}/cast`,{},1).catch(()=>null)||[]).filter(c=>c&&c.person&&!c.self&&!c.voice);return[...await co,...await ppNat(l.map(c=>({n:ppTrim(c.person.name),c:c.person.country&&c.person.country.code,r:"cast"})).filter((o,i,a)=>a.findIndex(z=>z.n===o.n)===i).slice(0,PPN))]}
  if(!tmKey())return[];const h=e.g==="m"?{type:x.mv?"movie":"tv",id:x.x.id,lang:x.x.original_language}:await tmIdOf(it);if(!h)return[];
@@ -5303,16 +5305,16 @@ function rlHtml(it){const l=(it.series||[]).map(n=>({n,r:roName(n),ic:roIcon(n),
 peek.addEventListener("click",e=>{const b=e.target.closest("[data-rln]");if(b){closePeek();rlGo(b.dataset.rln)}});
 /* 從網路補齊資料：選了結果之後，也補上缺少的關聯。已經有同一種身分的不動 */
 const LKR=new Set();
-async function lkRel(id,m){const it=find(id);if(!it)return null;const an=it.kind==="動畫",film=it.kind==="電影",need=(an?["stu","org"]:film?["dir","cast"]:it.kind==="影集"?["stu","cast"]:[]).filter(r=>!stHas(it,r)),out={got:[],miss:[],off:false};if(!need.length)return out;
+async function lkRel(id,m){const it=find(id);if(!it)return null;const an=it.kind==="動畫",film=it.kind==="電影",need=(an?["stu","org",...(ppFilm(it)?["dir"]:[])]:film?["dir","cast"]:it.kind==="影集"?["stu","cast"]:[]).filter(r=>!stHas(it,r)),out={got:[],miss:[],off:false};if(!need.length)return out;
  LKR.add(id);if(peekId===id)renderPeek();let l=[];
- try{if(an&&!m.x)l=[...stO(stAll(m)),...(need.includes("org")?ppStaff(await ppAl(m.id)):[])];
+ try{if(an&&!m.x)l=[...stO(stAll(m)),...(need.includes("org")||need.includes("dir")?ppStaff(await ppAl(m.id),ppFilm(it)):[])];
   else if(an){l=await ppAnime(m.x&&m.f&&m.f.orig?{...it,orig:[it.orig,m.f.orig].filter((s,i,a)=>s&&a.indexOf(s)===i).join(" / ")}:it).catch(()=>{out.off=true;return[]});
    /* AniList 沒有時，用 TMDB 的製作公司；裡面也有出資的公司，所以只認已經存過的製作單位 */
    if(need.includes("stu")&&!l.some(o=>o.r==="stu")){const d=await tm(`/${m.mv?"movie":"tv"}/${m.x.id}`).catch(()=>null);l.push(...stO(((d&&d.production_companies)||[]).map(c=>crHave(c.name,"stu")).filter(n=>n&&roOf(n).includes("stu"))))}}
   else if(m.x)l=await ppFind({g:"m",x:m,d:it},it.kind)}catch(e){out.off=true}
  LKR.delete(id);const cur=find(id);if(!cur)return null;
  for(const p of ppMerge(l))for(const r of p.rs)if(!p.ask&&need.includes(r)||r==="dir"&&need.includes("org")){crTag(cur,p.n,r);if(!out.got.includes(RON[r]))out.got.push(RON[r])}
- out.miss=need.filter(r=>!out.got.includes(RON[r])&&!(r==="org"&&out.got.includes(RON.dir))).map(r=>RON[r]);if(out.got.length){save();render()}if(peekId===id)renderPeek();return out}
+ out.miss=need.filter(r=>!out.got.includes(RON[r])&&!(r==="org"&&(out.got.includes(RON.dir)||ppFilm(cur)&&stHas(cur,"dir")))).map(r=>RON[r]);if(out.got.length){save();render()}if(peekId===id)renderPeek();return out}
 const lkSay=(got,r)=>[got.length?t("lkDone",got.join("、")):"",r&&r.off?"無法連接 AniList。":r&&r.miss.length?`沒有找到${r.miss.join("、")}。`:""].filter(Boolean).join("。").replace(/。。/g,"。")||t("lkNothing");
 /* 打勾之後才寫進關聯 */
 function ppPut(e){if(e.pl&&e.pk===e.d.kind)for(const p of ppList(e))if(p.on)for(const r of p.rs)crTag(e.d,p.n,r)}
@@ -5326,7 +5328,7 @@ function fpJobs(its){const m=new Map();for(const i of its){const k=i.kind+"|"+(i
 const fpAlF="title{native romaji english} synonyms startDate{year} "+PP_ST;
 function fpAlPick(it,ms){const ns=ppNames(it),y=+yOf(it.release)||0,ts=m=>[...Object.values(m.title||{}),...(m.synonyms||[])].filter(Boolean),near=m=>{const z=m.startDate&&m.startDate.year;return!y||!z||Math.abs(y-z)<=1},eq=ms.filter(m=>ts(m).some(t=>ns.some(n=>cvNorm(n)===cvNorm(t))));return eq.find(near)||eq[0]||ms.find(m=>near(m)&&ts(m).some(t=>ns.some(n=>cvDice(n,t)>=.8)))||null}
 async function fpAl(l){const q=j=>moBase(String(j.it.orig||j.it.title).split(" / ")[0])||j.it.title,d=await alQ(`query(${l.map((_,i)=>`$q${i}:String`).join(",")}){${l.map((_,i)=>`a${i}:Page(perPage:4){media(search:$q${i},type:ANIME,sort:SEARCH_MATCH){${fpAlF}}}`).join(" ")}}`,Object.fromEntries(l.map((j,i)=>["q"+i,q(j)])));
- l.forEach((j,i)=>{const m=fpAlPick(j.it,(d["a"+i]&&d["a"+i].media)||[]);j.hit=!!m;j.r=ppMerge(ppStaff(m))})}
+ l.forEach((j,i)=>{const m=fpAlPick(j.it,(d["a"+i]&&d["a"+i].media)||[]);j.hit=!!m;j.r=ppMerge(ppStaff(m,ppFilm(j.it)))})}
 async function fpTv(j){let l=[];const it=j.it;if(tmKey())l=await ppFind({g:"",x:{},d:it},j.kind);
  if(!l.some(o=>o.r==="cast")&&j.kind==="影集"){const s=await tvShow(it);if(s){const c=await ppFind({g:"t",x:{sh:s},d:it},"影集");l=[...l,...c.filter(o=>o.r==="cast"||!l.some(z=>z.r==="stu"))]}}
  j.hit=!!l.length;j.r=ppMerge(l)}
@@ -5403,10 +5405,10 @@ function dxHave(g,x){const ns=dxNm(g,x),film=dxFm(x),y=+yOf(x.f&&x.f.release)||0
  if(!l.length)return null;const it=l.find(i=>dxMiss(i,g,x)),r=it||l[0];return{it:r,fix:!!it,same:g==="a"||film}}
 /* 那一季的封面。沒有 TMDB 金鑰時，TVmaze 有各季自己的圖 */
 async function dxCover(g,x,it,s,b){if(s&&s.n>1&&!tmKey()&&s.img)return s.img;if(b)try{const u=await cvAuto(it);if(u)return u}catch(e){}return cvFor(g,x,it)}
-/* 還沒有的關聯：動畫找製作單位和作者，電影找導演和演員，影集找電視公司和演員 */
-const dxNeed=it=>(it.kind==="動畫"?["stu","org"]:it.kind==="電影"?["dir","cast"]:it.kind==="影集"?["stu","cast"]:[]).filter(r=>!stHas(it,r));
+/* 還沒有的關聯：動畫找製作單位和作者，動畫電影再加上導演，電影找導演和演員，影集找電視公司和演員 */
+const dxNeed=it=>(it.kind==="動畫"?["stu","org",...(ppFilm(it)?["dir"]:[])]:it.kind==="電影"?["dir","cast"]:it.kind==="影集"?["stu","cast"]:[]).filter(r=>!stHas(it,r));
 async function dxRel(it,g,x,gate,b){const an=it.kind==="動畫",need=dxNeed(it);if(!need.length)return[];const go=gate||(f=>f());let l=[];
- if(an)l=g==="a"?[...(b?[]:stO(stAll(x.m))),...(need.includes("org")?ppStaff(await go(()=>ppAl(x.m.id)).catch(()=>null)):[])]:await go(()=>ppAnime(it));/* 同一部影集的各季只查一次 */else{const c=x.ppc||(x.ppc={});l=await(c[it.kind]||(c[it.kind]=ppFind({g,x,d:it},it.kind)))}
+ if(an)l=g==="a"?[...(b?[]:stO(stAll(x.m))),...(need.includes("org")||need.includes("dir")?ppStaff(await go(()=>ppAl(x.m.id)).catch(()=>null),ppFilm(it)):[])]:await go(()=>ppAnime(it));/* 同一部影集的各季只查一次 */else{const c=x.ppc||(x.ppc={});l=await(c[it.kind]||(c[it.kind]=ppFind({g,x,d:it},it.kind)))}
  return ppMerge(l).map(p=>({n:p.n,ask:p.ask,rs:p.rs.filter(r=>need.includes(r)||an&&r==="dir"&&need.includes("org")&&!(it.series||[]).some(s=>tgN(s)===tgN(p.n)))})).filter(p=>p.rs.length)}
 const dxHd=(h,s,ok)=>`<div class="ptop nfh"><button class="nfb" data-dxx title="關閉" aria-label="關閉">${ico("close")}</button><div class="nfht"><span class="w5">${tx(h)}</span>${s?`<span class="nfhs" aria-live="polite">${tx(s)}</span>`:""}</div>${ok?`<button class="nfb pri" data-dxok title="${ok}" aria-label="${ok}">${ico("check")}</button>`:""}</div>`;
 const dxModal=(id,l)=>{const m=document.createElement("div");m.className="modal";m.id=id;m.setAttribute("role","dialog");m.setAttribute("aria-label",l);m.innerHTML='<div class="mbox nfbox"></div>';document.body.appendChild(m);return m};

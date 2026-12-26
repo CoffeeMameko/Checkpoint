@@ -1474,7 +1474,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 .jltg svg{height:36px;width:auto;filter:grayscale(1);opacity:.5;transition:filter .18s,opacity .18s,transform .16s}
 .jltg.on svg{filter:none;opacity:1}
 .jltg:active svg{transform:scale(.92)}
-@media(hover:hover){.jltg:hover svg{opacity:.85}.jltg.on:hover svg{opacity:1;transform:scale(1.06)}}
+@media(hover:hover){.jltg:hover svg{opacity:.85}.jltg.on:hover svg{opacity:1}.jltg:hover svg{transform:scale(1.06)}.jltg.f1tg:hover svg{transform:scale(1.12)}.jltg.f1tg:not(.on):hover svg{opacity:.9}.jltg:is(:hover,.f1tg:hover):active svg{transform:scale(.92)}}
 .jl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .jlduo{align-self:start}
 .jlek,.jler{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,68px);align-items:center;justify-items:center}
@@ -1951,11 +1951,11 @@ img.lgi{width:100%!important;height:100%!important;object-fit:contain!important;
 .f1nx{display:flex;align-items:center;gap:14px;align-self:start}.f1nx>span{display:grid;text-align:right}.f1nx small{font-size:.8125rem;line-height:1.4;color:light-dark(#515156,#C7C7CC)}.f1nx b{font-size:1.0625rem;line-height:1.35}.f1nx button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--ctl);color:var(--ink);cursor:pointer;transition:transform .2s}.f1nx button:active{transform:scale(.94)}.f1nx button .ic{width:20px;height:20px}
 .f1rw{grid-column:2/-1;align-self:end;display:grid;grid-template-columns:repeat(auto-fill,minmax(4.5rem,1fr));gap:14px 4px}.f1rw>button{display:grid;justify-items:center;align-content:start;min-width:0;text-align:center}.f1rw b{margin-top:6px;font-size:.75rem;font-weight:500;line-height:1.3;color:light-dark(#515156,#C7C7CC)}.f1rw .on b,.f1rw .nx b{color:var(--ink);font-weight:600}
 .f1rw>button:not(.on) .jla{background:none;box-shadow:inset 0 0 0 1.5px light-dark(#C7C7CC,#54545A)}.f1rw>button:not(.on) em{color:light-dark(#515156,#C7C7CC);font-variant-numeric:tabular-nums;font-size:.875rem}.f1rw .nx .jla{box-shadow:inset 0 0 0 2px var(--ink)!important}.f1rw .nx em{color:var(--ink)!important}
-.nw1{animation:f1in .32s ease-out}@keyframes f1in{from{opacity:0}}
+/* 第二行先留好位置，標示時下面不會跳 */.f1rw>button:not(.on)::after{content:"";height:calc(.75rem*1.3)}.f1rw>button,.f1sb,.f1nx{position:relative}.f1gs{position:absolute!important;margin:0!important;max-width:none!important;white-space:nowrap!important;pointer-events:none}
 .f1hq{display:grid;justify-items:center;gap:9px}.f1hq .jla{box-shadow:none;color:var(--mute)}.f1hq .jla svg,.f1hd .jla svg{width:46%;height:46%}.f1hq small{font-size:.8125rem;color:light-dark(#515156,#C7C7CC)}.f1hd .jla{color:var(--mute)}
 @media(min-width:834px) and (max-width:1000px){.f1rw{grid-column:1/-1}}
 @media(max-width:833.9px){.jlc.f1ub.f1rc{grid-template-columns:96px minmax(0,1fr)}.f1rc .f1nx{grid-column:1/-1;justify-content:space-between;padding-top:14px;border-top:.5px solid var(--sep)}.f1rc .f1nx>span{text-align:left}.f1rw{grid-column:1/-1;display:flex;gap:0;margin:0 -14px;padding:0 6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.f1rw::-webkit-scrollbar{display:none}.f1rw>button{flex:0 0 78px}}
-@media(prefers-reduced-motion:reduce){.nw1{animation-duration:.01s}.f1nx button:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.f1nx button:active{transform:none}}
 .f1rw small{font-size:.75rem;line-height:1.3;color:light-dark(#515156,#C7C7CC)}.f1gh{display:flex;align-items:center;justify-content:space-between;margin-top:28px}.f1gh .gh{margin:0}.f1gh .eph{gap:8px;padding:0;border:0}
 @media(max-width:833.9px){.hero .hact.f1ha .big{flex:1 0 auto;padding:0 14px}.f1hr:has(.f1hq){display:none}}
 .f1rw b,.f1rw small{white-space:nowrap}
@@ -7904,13 +7904,39 @@ heroInner=(base=>function(it){const h=base(it);return f1Ry(it)?h.replace(/集(?=
 /* 沒有自己選封面時，畫一張有年份的 */
 const f1Cv=y=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#2C2C32"/><stop offset="1" stop-color="#101013"/></linearGradient></defs><path fill="url(#a)" d="M0 0h400v600H0z"/><g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-weight="800" fill="#fff" font-size="236" letter-spacing="-12" text-anchor="middle"><text x="194" y="232">${String(y).slice(0,2)}</text><text x="194" y="424">${String(y).slice(2)}</text></g><path d="M0 548.500h400" stroke="#fff" stroke-opacity=".28" stroke-width="3"/><g fill="#DE1101" transform="translate(48 463) scale(2.150)">${F1CAR.replace(/ class="w"/g,"")}</g></svg>`);
 cvOf=(base=>function(it){const u=base(it);if(u)return u;const y=f1Ry(it);return y?f1Cv(y):u})(cvOf);
-let F1J=null;/* 剛剛標示的那一站，只在下一次畫的時候淡入 */
+/* 切換觀看狀態的動畫：標示後站名往下讓位，冠軍從上面進來；取消時反過來。「接著看」換站和進度條也一起移動。
+   每次重畫都是新的元素，所以重畫前先記下舊的位置，畫完再從那裡接著移。連續點選時，還沒播完的會接著播 */
+const F1mvT=360,F1mvR=new Map();let f1mvS=null;
+const f1mvG=[[".f1rw",e=>"c"+e.closest("[data-f1rc]").dataset.f1rc],[".f1sc",e=>"p"+e.dataset.f1sc]];
+const f1mvP=c=>{const on=c.classList.contains("on"),b=c.querySelector(":scope>b:not(.f1gs)"),m=c.querySelector(":scope>small:not(.f1ci):not(.f1gs)");return{pic:c.querySelector(":scope>.jla:not(.f1gs)"),race:on?m:b,win:on?b:null,date:on?null:m}};
+function f1mvM(e,c){if(!e)return null;const r=e.getBoundingClientRect(),q=c.getBoundingClientRect(),s=getComputedStyle(e),m=e.querySelector("em");return{e:e.cloneNode(true),x:r.left-q.left,z:q.right-r.right,y:r.top-q.top,w:r.width,h:r.height,fs:parseFloat(s.fontSize)*(e.offsetWidth?r.width/e.offsetWidth:1),fw:s.fontWeight,st:{font:s.font,"text-align":s.textAlign,color:s.color,background:s.background,"box-shadow":s.boxShadow},em:m&&getComputedStyle(m).color}}
+/* 重畫前叫一次。同一輪不管畫幾次，只記最早的樣子 */
+function f1mvA(){if(f1mvS||noMotion()||!document.body.animate)return;const m=f1mvS=new Map();
+ for(const[q,key]of f1mvG)for(const g of document.querySelectorAll(q)){if(!g.offsetWidth)continue;const k=key(g),n=g.querySelectorAll(":scope>.on").length;
+  g.querySelectorAll(":scope>button").forEach((c,i)=>{const o=f1mvP(c),v={on:c.classList.contains("on")};for(const j in o)v[j]=f1mvM(o[j],c);m.set(k+"/"+i,v)});
+  const d=q===".f1rw"&&g.closest(".f1rc"),x=d&&d.querySelector(".f1nx"),u=d&&d.querySelector(".f1up u");if(u)m.set(k+"/u",{on:n,w:u.getBoundingClientRect().width/u.parentElement.getBoundingClientRect().width*100});
+  if(x){const l=x.querySelectorAll(":scope>span>:not(:first-child)");m.set(k+"/n",{on:l[0].textContent,n,l:[...l].map(e=>f1mvM(e,x))})}}
+ queueMicrotask(()=>{f1mvS=null;f1mvZ(m)})}
+function f1mvO(o,c,y,at){if(!o)return;const e=o.e.cloneNode(true);for(const k in o.st)e.style.setProperty(k,o.st[k],"important");const m=e.querySelector("em");if(m)m.style.setProperty("color",o.em,"important");e.classList.add("f1gs");e.setAttribute("aria-hidden","true");for(const[k,v]of[["right",o.z],["top",o.y],["width",o.w],["height",o.h]])e.style.setProperty(k,v+"px","important");c.append(e);
+ const a=e.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateY(${y}px)`}],{duration:F1mvT*(y?.4:.6),easing:"ease-out",fill:"forwards"});a.currentTime=at;a.onfinish=()=>e.remove()}
+/* w 是晚一點才進來，讓原本的字先移開 */const f1mvI=(e,f,at,w=0)=>{if(e)e.animate([f,{}],{duration:F1mvT-w,delay:w,fill:"backwards",easing:FOLDE.easing}).currentTime=at};
+function f1mvZ(m){const now=performance.now();for(const[k,v]of F1mvR)if(now-v.t>=F1mvT)F1mvR.delete(k);
+ const rec=(k,on)=>{const v=m.get(k);if(!v)return null;if(v.on!==on)F1mvR.set(k,{t:now,v});const r=F1mvR.get(k);return r&&{v:r.v,at:now-r.t}};
+ for(const[q,key]of f1mvG)for(const g of document.querySelectorAll(q)){if(!g.offsetWidth)continue;const k=key(g),n=g.querySelectorAll(":scope>.on").length;
+  g.querySelectorAll(":scope>button").forEach((c,i)=>{const on=c.classList.contains("on"),r=rec(k+"/"+i,on);if(!r)return;const o=f1mvP(c),v=r.v,at=r.at,a=v.race,b=f1mvM(o.race,c);if(!a||!b)return;
+   f1mvI(o.race,{transform:`translate(${a.x+a.w/2-b.x-b.w/2}px,${a.y+a.h/2-b.y-b.h/2}px) scale(${a.fs/b.fs})`,color:a.st.color,fontWeight:a.fw},at);
+   f1mvI(o.win,{opacity:0,transform:"translateY(-10px)"},at,70);f1mvI(o.date,{opacity:0,transform:"translateY(10px)"},at,70);f1mvI(o.pic,{opacity:0},at);
+   f1mvO(v.pic,c,0,at);f1mvO(v.win,c,-10,at);f1mvO(v.date,c,10,at)});
+  const d=q===".f1rw"&&g.closest(".f1rc"),x=d&&d.querySelector(".f1nx"),u=d&&d.querySelector(".f1up u"),ru=u&&rec(k+"/u",n),l=x&&[...x.querySelectorAll(":scope>span>:not(:first-child)")],rx=x&&rec(k+"/n",l[0].textContent);
+  if(ru)f1mvI(u,{width:ru.v.w+"%"},ru.at);
+  if(rx){const y=n>=rx.v.n?12:-12;l.forEach(e=>f1mvI(e,{opacity:0,transform:`translateY(${y}px)`},rx.at,70));rx.v.l.forEach(o=>f1mvO(o,x,-y,rx.at))}
+  const w=d&&d.querySelector(".f1cw");if(w&&m.has(k+"/n"))f1mvI(w,{opacity:0,transform:"translateY(12px)"},0)}}
 /* 最近看的一站：取看過的最後一站。取消標示後，下一站要跟著回來 */
 s1Last=(base=>it=>f1Ry(it)?Math.max(0,...s1W(it)):base(it))(s1Last);
 /* 作品頁：排法和系列頁的大卡片一樣，只是更大更寬。沒看的是號碼和日期，看過的換成冠軍，站名在下面。完整站名在提示裡 */
-epPeek=(base=>function(it,p1,rw){const y=f1Ry(it);if(!y)return base(it,p1,rw);const w=s1W(it),nk=f1Nx(it)?.k,td=f1Td(),R=f1Rs(y).slice(0,s1E(it));
- return`<div class="f1gh">${gh("賽程")}${eph("",w.size,R.length).replace('<span class="c">集</span>','<span class="c">站</span>')}</div>${p1?`<p class="gf in">選擇目前看到的那一站</p>`:""}<div class="f1sc${p1?" pick":""}">${R.map(r=>{const on=w.has(r.k),no=r.iso>td,j=F1J&&F1J.id===it.id&&F1J.k===r.k,h=`${r.m}月${r.d}日`;
-  return`<button class="f1sb${on?" on":nk===r.k?" nx":""}${j?" nw1":""}" data-g1="${r.k}" aria-pressed="${on}" title="${esc(`${r.n} · ${h} · ${r.c}`)}" aria-label="${esc(`第 ${r.k} 站，${r.n}，${h}，${r.c}${on?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${on?f1A(r.w,"rc"):`<span class="jla rc"><em>${r.k}</em></span>`}<b>${tx(on?r.wl:r.s)}</b><small>${tx(on?r.s:h)}</small><small class="f1ci">${tx(r.c)}</small></button>`}).join("")}</div><p class="gf">只記錄正賽，日期是當地時間。標示為已看後才會顯示冠軍。</p>`})(epPeek);
+epPeek=(base=>function(it,p1,rw){const y=f1Ry(it);if(!y)return base(it,p1,rw);f1mvA();const w=s1W(it),nk=f1Nx(it)?.k,td=f1Td(),R=f1Rs(y).slice(0,s1E(it));
+ return`<div class="f1gh">${gh("賽程")}${eph("",w.size,R.length).replace('<span class="c">集</span>','<span class="c">站</span>')}</div>${p1?`<p class="gf in">選擇目前看到的那一站</p>`:""}<div class="f1sc${p1?" pick":""}" data-f1sc="${esc(it.id||"")}">${R.map(r=>{const on=w.has(r.k),no=r.iso>td,h=`${r.m}月${r.d}日`;
+  return`<button class="f1sb${on?" on":nk===r.k?" nx":""}" data-g1="${r.k}" aria-pressed="${on}" title="${esc(`${r.n} · ${h} · ${r.c}`)}" aria-label="${esc(`第 ${r.k} 站，${r.n}，${h}，${r.c}${on?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${on?f1A(r.w,"rc"):`<span class="jla rc"><em>${r.k}</em></span>`}<b>${tx(on?r.wl:r.s)}</b><small>${tx(on?r.s:h)}</small><small class="f1ci">${tx(r.c)}</small></button>`}).join("")}</div><p class="gf">只記錄正賽，日期是當地時間。標示為已看後才會顯示冠軍。</p>`})(epPeek);
 /* 作品頁開頭：整季看完才顯示年度冠軍 */
 const f1Wc=y=>F1W1.find(o=>o.y===y);
 function f1Hr(W=WP){const r=W.root(),h=r&&r.querySelector(".hero .hbd"),it=h&&W.it(),y=it&&f1Ry(it),w=y&&f1Wc(y);if(!h||!w)return;const on=f1Dn(it),e=document.createElement("div");e.className="jlhw f1hw f1hr";
@@ -7924,10 +7950,10 @@ const f1New=y=>{const R=f1Rs(y);return{title:`F1 ${y}`,orig:`${y} F1 World Champ
 function f1Cy(){if(F1K[UI.f1y])return+UI.f1y;const l=[...f1Seas()].sort((a,b)=>b[0]-a[0]);return(l.find(x=>x[1].status==="進行中")||l[0]||[F1Z[F1Z.length-1]])[0]}
 /* 看完最後一站後，「接著看」的位置放當年的車手冠軍和車隊冠軍 */
 const f1Ch=y=>{const w=f1Wc(y);if(!w)return"";const g=f1Go(w.n),u=g?"button":"span";return`<div class="f1cw"><${u} class="f1cu"${g} aria-label="${esc(`${y} 年車手冠軍 ${w.n}`)}" title="${esc(w.n)}">${f1A(w.n,"d")}<span><small>WDC</small><b>${tx(f1Sn(w.n))}</b></span></${u}>${w.c?`<span class="f1cu">${f1Lg(w.c)}<span><small>WCC</small><b>${tx(w.c)}</b></span></span>`:""}</div>`};
-function f1Card(){const y=f1Cy(),old=f1Seas().get(y),it=old||f1New(y),R=f1Rs(y).slice(0,s1E(it)),w=s1W(it),nx=f1Nx(it),can=nx&&nx.iso<=f1Td(),u=cvOf(it),lb=nx&&epAct(` ${nx.g} `);if(old)ORD.push(it.id);
+function f1Card(){f1mvA();const y=f1Cy(),old=f1Seas().get(y),it=old||f1New(y),R=f1Rs(y).slice(0,s1E(it)),w=s1W(it),nx=f1Nx(it),can=nx&&nx.iso<=f1Td(),u=cvOf(it),lb=nx&&epAct(` ${nx.g} `);if(old)ORD.push(it.id);
  return`<div class="f1u"><div class="jlc f1ub f1rc" data-f1rc="${y}"><button class="f1uc" data-f1op aria-label="打開 ${esc(nm(it))}"><img src="${esc(u)}" alt=""></button><div class="f1ut"><button class="f1uh" data-f1yp aria-haspopup="dialog" aria-label="${esc(nm(it))}，選擇年份"><b>${tx(nm(it))}</b>${ico("updn")}</button><small>${tx(`${y}年${R[0].m}月至${R[R.length-1].m}月`)}</small><span class="f1up"><i><u style="width:${w.size/R.length*100}%"></u></i><small>${tx(`已看 ${w.size} / ${R.length} 站`)}</small></span></div>
  ${nx?`<div class="f1nx"><span><small>${can?"接著看":"下一站"}</small><b>${tx(nx.n)}</b><small>${nx.m}月${nx.d}日</small></span>${can?`<button ${old?`data-plus="${esc(it.id)}"`:`data-f1p1="${y}"`} title="${esc(lb)}" aria-label="${esc(lb)}">${ico("plus")}</button>`:""}</div>`:f1Dn(it)?f1Ch(y):""}
- <div class="f1rw" role="group" aria-label="賽程">${R.map(r=>{const on=w.has(r.k),j=F1J&&F1J.id===it.id&&F1J.k===r.k;return`<button data-f1jp="${r.k}" title="${esc(on?`${r.n} · ${r.wn}`:r.n)}" class="${on?"on":nx&&nx.k===r.k?"nx":""}${j?" nw1":""}"${on?` aria-label="${esc(`${r.n}，冠軍 ${r.wn}`)}"`:` aria-label="${esc(`${r.n}，未看`)}"`}>${on?f1A(r.w,"d"):`<span class="jla d"><em>${r.k}</em></span>`}<b>${tx(on?r.wl:r.s)}</b>${on?`<small>${tx(r.s)}</small>`:""}</button>`}).join("")}</div></div></div>`}
+ <div class="f1rw" role="group" aria-label="賽程">${R.map(r=>{const on=w.has(r.k);return`<button data-f1jp="${r.k}" title="${esc(on?`${r.n} · ${r.wn}`:r.n)}" class="${on?"on":nx&&nx.k===r.k?"nx":""}"${on?` aria-label="${esc(`${r.n}，冠軍 ${r.wn}`)}"`:` aria-label="${esc(`${r.n}，未看`)}"`}>${on?f1A(r.w,"d"):`<span class="jla d"><em>${r.k}</em></span>`}<b>${tx(on?r.wl:r.s)}</b>${on?`<small>${tx(r.s)}</small>`:""}</button>`}).join("")}</div></div></div>`}
 serWall=(base=>function(n,m){if(n!==F1U||SELM||!f1On())return base(n,m);const s=new Set(f1Seas().values()),h=f1Card();return h+base(n,m.filter(i=>!s.has(i)))})(serWall);
 /* 選年份：一排十年，最近的在最上面。看完的填滿，看到一半的有進度線 */
 function f1Yp(a){const S=f1Seas(),cy=f1Cy();let n=0,f=0;for(const[y,i]of S){n+=s1W(i).size;f+=f1Dn(i)}const ds=[...new Set(F1Z.map(y=>Math.floor(y/10)))].reverse();
@@ -7938,7 +7964,7 @@ function f1Yp(a){const S=f1Seas(),cy=f1Cy();let n=0,f=0;for(const[y,i]of S){n+=s
 const f1Fd=()=>{const c=out.querySelector(".f1rc");if(c&&c.animate&&!noMotion())c.animate([{opacity:.3},{opacity:1}],{duration:200,easing:"ease-out"})};
 /* 加入賽季。k 是要順便標示的站。製作單位是 FOM，負責製作大獎賽的轉播，只標在 F1FM 年以後的賽季 */
 function f1Add(y,k){const p=P("series"),it={id:imId(),no:Math.max(0,...D.items.map(i=>i.no||0))+1,...f1New(y)};snap();if(it.series.includes(FOM)&&!p.o.some(o=>o[0]===FOM)){p.o.push([FOM,"person"]);ipMeta()[FOM]={...(ipMeta()[FOM]||{}),ro:["stu"]}}
- if(k){s1Mark(it,k,true);F1J={id:it.id,k}}D.items.push(it);save();try{render()}finally{F1J=null}toast(k?`已標示「${f1Rs(y)[k-1].g}」`:`已加入「${it.title}」`,true);return it}
+ if(k)s1Mark(it,k,true);D.items.push(it);save();render();toast(k?`已標示「${f1Rs(y)[k-1].g}」`:`已加入「${it.title}」`,true);return it}
 /* 製作單位通常要出現在三分之一以上的作品，賽季的 FOM 不受這個限制 */
 scOf=(base=>function(n,m){const l=base(n,m);if(n===F1U&&!l.some(o=>o.n===FOM)){const w=m.filter(i=>f1Ry(i)&&(i.series||[]).includes(FOM)).length;if(w)l.unshift({n:FOM,k:0,w,at:-1,lead:false})}return l})(scOf);
 /* 避免爆雷：最新的賽季還沒看完，歷年紀錄先不列那一年的冠軍。以前的年份照常顯示 */
@@ -7967,7 +7993,7 @@ rate=(base=>(it,ro)=>f1Ry(it)?"":base(it,ro))(rate);
 wkBody=(base=>(it,o)=>base(it,f1Ry(it)?{...o,skip:[...(o.skip||[]),"start","end"]}:o))(wkBody);
 vRGal=(base=>function(v,arr){return base(v,arr.filter(i=>!f1Ry(i)))})(vRGal);
 /* 操作 */
-plusEp=(base=>function(id,W=WP){const it=W.draft?W.it():find(id),r=it&&f1Ry(it)&&f1Nx(it);if(!r)return base(id,W);if(r.iso>f1Td())return;const fc=document.activeElement?.closest(".f1nx");F1J={id:it.id,k:r.k};try{base(id,W)}finally{F1J=null}if(fc)out.querySelector(".f1nx button,.f1rc:not(:has(.f1nx button)) .f1uh")?.focus({preventScroll:true});toast(it.status==="已完成"?t("autoDone"):`已標示「${r.g}」`,true)})(plusEp);
+plusEp=(base=>function(id,W=WP){const it=W.draft?W.it():find(id),r=it&&f1Ry(it)&&f1Nx(it);if(!r)return base(id,W);if(r.iso>f1Td())return;const fc=document.activeElement?.closest(".f1nx");base(id,W);if(fc)out.querySelector(".f1nx button,.f1rc:not(:has(.f1nx button)) .f1uh")?.focus({preventScroll:true});toast(it.status==="已完成"?t("autoDone"):`已標示「${r.g}」`,true)})(plusEp);
 /* 從第 1 站照順序看完一季，完成日期跟其他作品一樣自動處理 */
 out.addEventListener("click",e=>{const q=x=>e.target.closest(x);if(q("[data-f1tg]"))return f1Tg();const c=q("[data-f1rc]");if(!c)return;const y=+c.dataset.f1rc,b=q("[data-f1yp]"),g=q("[data-f1jp]"),p=q("[data-f1p1]");if(b)return f1Yp(b);
  if(p){f1Add(y,f1Nx(f1New(y)).k);return out.querySelector(".f1nx button,.f1rc:not(:has(.f1nx button)) .f1uh")?.focus({preventScroll:true})}

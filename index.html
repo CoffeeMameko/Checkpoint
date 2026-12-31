@@ -18,7 +18,7 @@
  <div class="sdg"></div><button id="bset" class="sdb"></button><button id="bhelp" class="sdb"></button>
 </aside>
 <span class="sside" aria-hidden="true"><i></i><i></i></span>
-<div class="tbar" id="tbar"><span class="sedge" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="tbar" id="tbar"><span class="sedge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
  <div class="gl" id="bback" hidden><button></button></div><span id="btitle" aria-hidden="true"></span>
  <div class="gl sch2"><div class="qbox" id="qbox"><button class="tbtn" id="bq"></button><input id="q" type="search" aria-label="搜尋"><button class="qx" id="qx" tabindex="-1" aria-label="清除搜尋" title="清除搜尋"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" fill-rule="evenodd" d="M12 3a9 9 0 0 1 0 18a9 9 0 0 1 0-18zM10.3 12L8.15 9.85A1.2 1.2 0 0 1 9.85 8.15L12 10.3L14.15 8.15A1.2 1.2 0 0 1 15.85 9.85L13.7 12L15.85 14.15A1.2 1.2 0 0 1 14.15 15.85L12 13.7L9.85 15.85A1.2 1.2 0 0 1 8.15 14.15z"/></svg></button></div></div>
  <div class="gl"><button class="cmp" id="bmore" title="更多" aria-label="更多"></button><button id="bsel"></button></div>
@@ -69,7 +69,7 @@
   <li>打開網站時，Cover Flow 會停在最近看過的「進行中」作品</li>
   <li>在 Cover Flow 中滑動來瀏覽封面。點選中間的封面可以翻面，並將集數標示為已看或未看。也可以使用滑桿、方向鍵或觸控式軌跡板，或將 iPhone 轉為橫向</li>
   <li>在「繼續觀看」中按 ＋，將下一集標示為已看。只有一集的作品會顯示 ✓</li>
-  <li>在排序選單中切換格狀、列表或時間軸。時間軸依上映年份排列，選擇年份來展開各個月份</li>
+  <li>在排序選單中切換格狀、列表或上映年份。「上映年份」一年一列，選擇年份來展開各個月份</li>
   <li>選擇骰子圖示來「挑一部」，從未開始的作品中隨機選出一部。可以限制類別和長度，選擇「開始看」後會移到「進行中」。前面的季度還沒看完的作品不會出現</li>
  </ul>
  <h4>側欄</h4>
@@ -177,7 +177,7 @@
  <ul>
   <li>作品分成多個部分上映，或中間停了一段時間再看時，選擇「分段記錄」為每個部分設定日期</li>
   <li>輸入的日期早於原本的日期時，可以選擇更改日期，或加入為前一部分</li>
-  <li>排序、篩選和「每月看完」會使用第一個部分的日期。「觀看期間」會分開顯示每個部分，天數不含中間停下來的時間</li>
+  <li>排序、篩選和「時間軸」會使用第一個部分的日期。「觀看期間」會分開顯示每個部分，天數不含中間停下來的時間</li>
  </ul>
 
 </div></details><details class="hp"><summary><span>重複觀看</span></summary><div> <p>分別記錄每次重看的日期、集數和評分。在「設定」中打開「重複觀看」即可使用。關閉後記錄會保留，再打開就會出現</p>
@@ -185,7 +185,7 @@
   <li>在已完成的作品頁中，按「重複觀看」旁邊的 ＋ 來開始重看，再按 ＋ 將下一集標示為已看。看完所有集數，或按 ✓，就會記下完成日期</li>
   <li>選擇「看完&nbsp;1&nbsp;次」或「看完&nbsp;2&nbsp;次」來展開，可以跳著標示看過的集數，也可以更改日期。「看完&nbsp;1&nbsp;次」使用作品原本的日期、集數和評分</li>
   <li>匯入觀看記錄後，通知（鈴鐺）會列出可能重看過的作品，按 ✓ 才會加入。電影要相隔 7 天以上，影集和動畫要重看超過一半的集數。選擇「判斷依據」來檢視每一次的日期和集數</li>
-  <li>在「觀看記錄」中，每次看完會算在看完的那個月，並在封面標示數字，2 代表看完&nbsp;2&nbsp;次。同一部作品在部數和類別中只計算一次，評分以最近一次為準</li>
+  <li>在「觀看記錄」的「時間軸」和每月部數中，每次看完會算在看完的那個月，並在封面標示數字，2 代表看完&nbsp;2&nbsp;次。同一部作品在部數和類別中只計算一次，評分以最近一次為準</li>
   <li>重看也會獲得成就，顯示在「觀看記錄」的「成就」</li>
   <li>在作品頁的「重複觀看」中按「分享」，會產生一張圖片。圖片在裝置上產生，可以選擇不顯示作品</li>
  </ul>
@@ -198,6 +198,7 @@
 
 </div></details><details class="hp"><summary><span>觀看記錄和評分</span></summary><div> <ul>
   <li>在側邊欄選擇「觀看記錄」、「評分」或「關聯圖」。在手機上，選擇右上角的 ⋯</li>
+  <li>「時間軸」依看完日期排列作品。選擇單一年份會直接列出各個月份，選擇「全部」時一年一列，選擇年份來展開</li>
   <li>「關聯圖」以連線顯示作品和關聯。較大的圓點是關聯，圓角正方形是製作單位，其餘是作品，顏色代表類別。選擇圓點來檢視詳細資料，拖移背景來移動，捲動或開合手指來縮放</li>
   <li>選擇標題的年份來切換年份</li>
   <li>觀看時間依片長和集數計算。沒有片長的作品，電影以 120 分鐘、影集每集 45 分鐘、動畫每集 24 分鐘估計</li>

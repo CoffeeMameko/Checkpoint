@@ -352,7 +352,6 @@ footer{padding:28px 0 120px}.ft{line-height:1.7;color:var(--mute)}.ftn{margin:0 
 .stb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 32px;gap:12px;align-items:center;height:34px;border-bottom:1px solid var(--r1);font-size:14px}
 .stbt{position:relative}.stbt i{position:absolute;left:0;top:0;bottom:0;background:var(--s)}.stb .m{text-align:right}
 .str2{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:12px;align-items:center;width:100%;height:40px;border-bottom:1px solid var(--r1);font-size:15px;text-align:left}.str2 .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.str2:hover .sn{color:var(--wal)}.str2 .m{text-align:right}.str2 .stk{font-size:13px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stlist{padding-top:24px;padding-bottom:48px;max-width:1000px}.stm2{display:flex;justify-content:space-between;padding:18px 0 6px;border-bottom:1px solid var(--r3)}
 @media(max-width:760px){.stgrid{grid-template-columns:minmax(0,1fr);row-gap:28px}.stc{height:160px}}
 .mbox{max-width:720px;padding:0 24px 24px}
 .hbox{max-height:calc(100vh - 80px);overflow-y:auto;max-width:640px}.hbox h3{font-size:15px;font-weight:500;margin:22px 0 6px}.hbox p{margin:0 0 10px;line-height:1.7;color:var(--ink)}
@@ -612,7 +611,6 @@ body.stm #tbar{display:flex}
 #statsp .stgrid{display:grid;gap:16px;padding-top:16px;padding-bottom:0}
 #statsp .stsec{background:var(--paper);padding:18px;overflow-x:auto}
 #statsp .tlin{padding-top:16px;padding-bottom:0}.tlin .stsec+.stsec{margin-top:16px}
-#statsp .stlist{padding-top:16px;max-width:none}
 .stsec h3,h3.rth{font-size:1.0625rem;font-weight:600;color:var(--ink)}
 .stcc i,.tlb{background:var(--fill)}.stcc i{border-radius:5px 5px 0 0}.stbt{height:10px;border-radius:5px;background:var(--surf)}.stbt i{border-radius:5px}
 /* 沒有看完作品的月份只留月份字，不畫方框 */
@@ -1631,7 +1629,7 @@ button.jls1{border:0;color:inherit;font:inherit;cursor:pointer;justify-content:f
 .acv{position:relative}.lrt,.stwi,.nwc{position:relative}.rwb{position:absolute;z-index:1;right:8px;top:8px;display:grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:rgba(0,0,0,.72);color:#fff;font:600 .875rem/1 var(--sans);font-variant-numeric:tabular-nums;pointer-events:none}.yrc .rwb,.lrt .rwb,.nwc .rwb{right:2px;top:2px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;font-size:.6875rem}.selm .ac .rwb{display:none}
 .rw0{margin-top:14px!important}#ncm div.ncx{cursor:default}.ncn small{word-break:keep-all;overflow-wrap:anywhere}
 /* 觀看記錄：封面上和觀看期間裡寫第幾次 */
-.tlbn{position:absolute;top:50%;margin-top:-15px;font:400 .6875rem/1 var(--sans);color:var(--mute);white-space:nowrap}.rwl{margin-left:8px;font-size:.8125rem;color:var(--mute)}
+.tlbn{position:absolute;top:50%;margin-top:-15px;font:400 .6875rem/1 var(--sans);color:var(--mute);white-space:nowrap}
 /* 通知標題旁的「全部建立」：右邊對齊下面的 ✓；確認畫面列出會建立哪些 */
 .ncal{position:relative;flex:none;height:30px;padding:0 13px;border:0;border-radius:15px;background:var(--ctl);color:var(--ink);font:500 .8125rem/1 var(--sans);cursor:pointer;transition:transform .3s var(--sp)}.ncal::after{content:"";position:absolute;inset:-7px}.ncal:active{transform:scale(.95)}.nch3{margin-right:12px}
 #alm{z-index:80}.alul{list-style:none;margin:14px 0 0;padding:0 14px;border-radius:14px;background:var(--ctl);min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;position:relative;text-align:left}.alul::-webkit-scrollbar{display:none}.alert .mbox:has(.alul){display:flex;flex-direction:column;width:min(480px,100%);max-height:calc(100dvh - 40px)}.alert .mbox:has(.alul)>:not(.alul){flex:none}@media(max-height:499.9px){.alert:has(.alul){padding:10px 20px}.alert .mbox:has(.alul){max-height:calc(100dvh - 20px);padding:14px 16px 12px}.alul{margin-top:10px}.alul+.alb{margin-top:12px}}.alul li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:.9375rem}.alul li+li{border-top:.5px solid var(--sep)}.alul span{min-width:0;overflow-wrap:anywhere}.alul small{flex:none;font-size:.8125rem;color:var(--mute)}
@@ -1991,7 +1989,7 @@ img.lgi{width:100%!important;height:100%!important;object-fit:contain!important;
 .f1rc,.f1dv{--ln:.5px solid var(--sep)}
 /* 賽季卡片 */
 .f1u{container-type:inline-size}.jlc.f1rc{padding:20px 24px 18px}
-.f1up{display:flex;align-items:center;gap:12px}.f1up i{flex:1;max-width:200px;height:6px;border-radius:3px;background:var(--ctl);overflow:hidden}.f1up u{display:block;height:100%;border-radius:3px;background:var(--ink)}.f1up small{white-space:nowrap;font-size:.875rem;color:light-dark(#515156,#C7C7CC);font-variant-numeric:tabular-nums}
+.f1up{display:flex;align-items:center;gap:12px}.f1up>i{flex:1;max-width:200px;height:6px;border-radius:3px;background:var(--ctl);overflow:hidden}.f1up u{display:block;height:100%;border-radius:3px;background:var(--ink)}.f1up small{white-space:nowrap;font-size:.875rem;color:light-dark(#515156,#C7C7CC);font-variant-numeric:tabular-nums}
 .f1rc>header{display:flex;align-items:center;gap:8px}.f1rc .f1up{flex:1;min-width:0}
 .f1uh{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 0 -10px;padding:0 10px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}.f1uh b{font-size:1.75rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.f1uh .ic{width:14px;height:14px;color:var(--mute)}
 @media(hover:hover){.f1uh:hover{background:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.07))}}
@@ -2001,8 +1999,7 @@ img.lgi{width:100%!important;height:100%!important;object-fit:contain!important;
 .f1nx b{font-size:1.375rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}.f1nx small{font-size:.875rem;line-height:1.4;color:light-dark(#515156,#C7C7CC)}.f1nx em{font-style:normal;font-weight:600;color:var(--ink)}.f1nx b i{font-style:normal;white-space:pre}.gps{display:none}
 .f1nx button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--fill);color:#fff;cursor:pointer;transition:transform .2s}.f1nx button:active{transform:scale(.94)}.f1nx button .ic{width:20px;height:20px}
 img.f1fb{grid-area:2/1/span 2;display:block;width:64px;height:48px;border-radius:7px;object-fit:fill;box-shadow:0 0 0 .5px light-dark(rgba(0,0,0,.2),rgba(255,255,255,.2))}
-/* 看完的賽季：WDC 和 WCC 併成一組，左右置中 */
-.f1cw{display:flex;justify-content:center;align-items:center;gap:72px;margin-top:16px;padding:16px 0;border-top:var(--ln)}
+/* 冠軍 */
 .f1cu{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}.f1cu>span:last-child{display:grid;min-width:0}.f1cu small{font-size:.8125rem;line-height:1.4;color:light-dark(#515156,#C7C7CC)}.f1cu b{font-size:1.0625rem;line-height:1.35;font-weight:700;white-space:nowrap}button.f1cu{cursor:pointer}
 .f1cu .jla.d{width:44px;height:44px;box-shadow:0 0 0 2px var(--gold)}.f1cu .f1lg{flex:none;width:44px;height:44px;margin:0;padding:4px;box-shadow:0 0 0 2px var(--tc)}.f1cu .f1lg.nv{padding:3px}.f1cu .f1lg u{font-size:1.0625rem}
 button.f1cu :is(.jla,.f1lg),.f1hb .f1lg{transition:transform .2s}button.f1cu:active :is(.jla,.f1lg),.f1hb:active .f1lg{transform:scale(.94)}
@@ -2022,9 +2019,9 @@ button.f1cu :is(.jla,.f1lg),.f1hb .f1lg{transition:transform .2s}button.f1cu:act
 .f1xc>:is(.f1rb,.f1sb):not(:disabled)>.jla:active{transform:scale(.94)}.f1s1:not(:disabled):active .jla{transform:scale(.92)}@media(hover:hover){.f1xc>:is(.f1rb,.f1sb):not(:disabled)>.jla:hover:not(:active){transform:scale(1.04)}.f1s1:not(:disabled):hover:not(:active) .jla{transform:scale(1.06)}}
 .f1rc>footer{padding:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:.8125rem;color:light-dark(#515156,#C7C7CC)}.f1rc>footer .lk{display:inline-flex;flex-direction:row;align-items:center;padding:0;font-size:.8125rem;font-weight:500;min-height:44px;color:var(--wal);white-space:nowrap}.f1rc .lk[aria-busy=true]{opacity:.4}
 @container (max-width:899.9px){.f1rw{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@container (max-width:599.9px){.f1rw{grid-template-columns:repeat(6,minmax(0,1fr))}.f1cw{gap:36px}.f1rc>header{flex-wrap:wrap}.f1rc>header .f1uh{margin-right:auto}.f1rc>header .f1up{order:9;flex:0 0 100%}.f1rc .f1up i{max-width:none}}
+@container (max-width:599.9px){.f1rw{grid-template-columns:repeat(6,minmax(0,1fr))}.f1rc>header{flex-wrap:wrap}.f1rc>header .f1uh{margin-right:auto}.f1rc>header .f1up{order:9;flex:0 0 100%}.f1rc .f1up>i{max-width:none}}
 @container (max-width:459.9px){.f1rw{grid-template-columns:repeat(4,minmax(0,1fr))}.f1rb small{letter-spacing:-.015em}.f1nx>span{column-gap:12px}img.f1fb{width:56px;height:42px;border-radius:6px}.gpl{display:none}.gps{display:inline}.f1nx b{font-size:1.25rem}.f1nx>span>small:nth-child(3){font-size:.75rem}.f1rc footer{flex-direction:column;align-items:flex-start;gap:0}}
-@container (max-width:299.9px){.f1rc>header{gap:4px}.f1uh{margin-left:-6px;padding:0 6px;gap:6px}.f1uh b{font-size:1.5rem}.f1nx>span{column-gap:10px}img.f1fb{width:44px;height:33px;border-radius:5px;align-self:start;margin-top:3px}.f1nx b{font-size:1.125rem}.f1cw{gap:18px}.f1cu{gap:8px}.f1cu b{font-size:.9375rem}.f1cu :is(.jla.d,.f1lg){width:40px;height:40px}.f1rb b{font-size:.6875rem;letter-spacing:-.02em}.f1rb img.f1fg{display:block;width:14px;height:10.5px;margin:3px auto 2px}}
+@container (max-width:299.9px){.f1rc>header{gap:4px}.f1uh{margin-left:-6px;padding:0 6px;gap:6px}.f1uh b{font-size:1.5rem}.f1nx>span{column-gap:10px}img.f1fb{width:44px;height:33px;border-radius:5px;align-self:start;margin-top:3px}.f1nx b{font-size:1.125rem}.f1cu{gap:8px}.f1cu b{font-size:.9375rem}.f1cu :is(.jla.d,.f1lg){width:40px;height:40px}.f1rb b{font-size:.6875rem;letter-spacing:-.02em}.f1rb img.f1fg{display:block;width:14px;height:10.5px;margin:3px auto 2px}}
 .f1src a{color:inherit;text-decoration:underline}
 /* 比賽地點的國旗 */
 img.f1fg{display:inline-block;width:12px;height:9px;margin-right:3px;border-radius:2px;vertical-align:-.5px;object-fit:fill;box-shadow:0 0 0 .5px light-dark(rgba(0,0,0,.22),rgba(255,255,255,.22))}.f1sb img.f1fg{width:16px;height:12px;margin-right:5px;vertical-align:-1px}.f1fw{white-space:nowrap}.f1sq>span{display:inline-block}
@@ -2037,7 +2034,7 @@ img.f1fg{display:inline-block;width:12px;height:9px;margin-right:3px;border-radi
 @media(hover:hover){.f1dg button:hover{background:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.07))}.f1dt:hover b{text-decoration:underline;text-underline-offset:3px}}
 @container (max-width:759.9px){.f1dg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 0}}
 @media(max-width:600px){.jlc.f1dv{padding:16px}}
-@media(max-width:360px){.f1dt .f1up{flex-wrap:wrap;gap:4px}.f1dt .f1up i{flex:0 0 100%}.f1dg button>em{font-size:.6875rem;letter-spacing:-.02em}}
+@media(max-width:360px){.f1dt .f1up{flex-wrap:wrap;gap:4px}.f1dt .f1up>i{flex:0 0 100%}.f1dg button>em{font-size:.6875rem;letter-spacing:-.02em}}
 /* 作品頁開頭：車隊顏色包住標誌，和車手的金色外圈同樣做法 */
 .f1hw:not(.f1hr:has(.f1hq)){align-items:stretch;gap:18px}.f1hc{grid-template-rows:auto minmax(0,1fr)}.f1hb{display:grid;justify-items:center;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.f1hc .f1hb b{align-self:center;margin:0;display:block}.f1hc .f1hb b::after{display:none}.f1hc .f1lg{width:68px;height:68px;margin:0;box-shadow:0 0 0 3px var(--tc)}
 /* 冠軍列：年份、車手、車隊各一個按鈕 */
@@ -2285,6 +2282,8 @@ body.edge #home2 .logo,body.edge #btitle{filter:drop-shadow(0 0 1px color-mix(in
 /* 觀看記錄的時間軸 */
 .yrc .rwb{min-width:min(1.125rem,24px);height:min(1.125rem,24px);border-radius:12px;font-size:min(.6875rem,14px)}
 .stsec .yrl{padding:0}.stsec .yrs:first-child{padding-top:0}.yrn{margin:0;font-size:.875rem;line-height:1.5rem;color:var(--mute)}.yrm.no{padding-bottom:6px}.yrm.no+.yrm:not(.no){padding-top:6px}.yrs.no{align-items:baseline}.yrs.no .yrh{min-height:0}.stsec .yrl+.tlnote{margin:14px 0 0;font-size:.8125rem;line-height:1.5}
+.tlnd{position:relative;display:flex;align-items:center;gap:6px;align-self:flex-start;margin-top:14px;padding:0;border:0;background:none;color:var(--ink);font:500 .9375rem/1.5 var(--sans);text-align:left;cursor:pointer}.tlnd::before{content:"";position:absolute;inset:-11px -8px}.tlnd .ic{flex:none;width:13px;height:13px;color:var(--mute)}.tlnote+.tlnd{margin-top:12px}@media(hover:hover){.tlnd:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+#ndm .bfs{align-items:center}#ndm .bfs>.ic{margin-top:0}
 /* 挑一部 */
 .pwf0{display:grid;gap:10px;justify-items:center}.pwf0 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .pwh{--w:min(200px,48vw);position:relative;height:calc(var(--w)*1.5 + 14px);margin:16px -24px 0;overflow:hidden;overflow:clip}
@@ -2294,7 +2293,7 @@ body.edge #home2 .logo,body.edge #btitle{filter:drop-shadow(0 0 1px color-mix(in
 @media(max-height:499.9px){.pwf0{grid-auto-flow:column;justify-content:center}.pwh{--w:92px}.pwi{min-height:0}}
 @media(prefers-reduced-motion:reduce){.pwi,.pwb .big{transition:none}}
 /* 數字滾動 */
-.nrl{white-space:inherit}.nrd{position:relative;display:inline-block;height:1lh;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums}.nrd i{display:block;font-style:normal}.nrd i+i{position:absolute;inset:0}
+.nrl{white-space:inherit}.nrd{position:relative;display:inline-block;height:1lh;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums}.nrd{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}/* 上下緣淡出，不會被切平 */.nrd i{display:block;font-style:normal}.nrd i+i{position:absolute;inset:0}
 .flat .pno{margin-inline:0}
 .flat #ncm .nfsc .nch{padding-right:16px}.flat #ncm .nfsc .nch3{margin-right:0;margin-left:4px}
 /* 加入作品的平台：選項變多，和作品頁一樣用可以換行的膠囊 */
@@ -2366,14 +2365,9 @@ body.edge #btitle{filter:drop-shadow(0 0 1px var(--page)) drop-shadow(0 0 3px va
 @media(max-width:360px){.dfc>span,.dpv .dfc>span{transform:translateX(calc(var(--i)*27px)) translateY(calc(var(--i)*var(--i)*4px)) rotate(calc(var(--i)*7deg))}}
 @media(max-height:499.9px){.dyp img{height:320px}.dyp[data-r=q] img{height:280px}}
 
-/* ---------- 賽季卡片的 WDC 和 WCC：兩欄寬度固定，換年份時頭像不會移動 ---------- */
-.f1cw{display:grid;grid-template-columns:var(--cd,10rem) var(--cc,8.875rem);justify-content:center;gap:40px}.f1cw:not(:has(.f1cw2)){grid-template-columns:auto}.f1cu .jla.d{flex:none}
-@container (max-width:599.9px){.f1cw{gap:28px}}
-@container (max-width:22.5rem){.f1cw{--cd:9.875rem;--cc:8.5rem;gap:12px}.f1cu{gap:8px}}
-/* 文字放大、一排放不下時改成上下排 */
-@container (max-width:19.5rem){.f1cw,.f1cw:not(:has(.f1cw2)){grid-template-columns:max-content;justify-content:start;gap:8px}}
+.f1cu .jla.d{flex:none}
+@container (max-width:22.5rem){.f1cu{gap:8px}}
 @container (max-width:299.9px){.f1cu b{font-size:.875rem}.f1cu small{font-size:.75rem}.f1cu :is(.jla.d,.f1lg){width:36px;height:36px}}
-@container (max-width:299.9px) and (min-width:16.5rem){.f1cw{grid-template-columns:8.25rem 7.25rem;justify-content:center;gap:12px}.f1cw:not(:has(.f1cw2)){grid-template-columns:auto;justify-content:center}}
 /* 文字放大時，賽程的欄數跟著減少。文字大小沒有改時和上面的分界相同 */
 @container (max-width:56.24rem){.f1rw{grid-template-columns:repeat(8,minmax(0,1fr))}}@container (max-width:37.49rem){.f1rw{grid-template-columns:repeat(6,minmax(0,1fr))}}@container (max-width:28.74rem){.f1rw{grid-template-columns:repeat(4,minmax(0,1fr))}}@container (max-width:13rem){.f1rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:299.9px){.f1rb b{letter-spacing:-.045em}.f1rw{margin-inline:-7px}}
@@ -2399,3 +2393,93 @@ body.edge #btitle{filter:drop-shadow(0 0 1px var(--page)) drop-shadow(0 0 3px va
 @media(max-width:359px){.mbox>.nfh:has(>.nfok)>.nfht>.w5{font-size:.9375rem;max-width:none}.mbox>.nfh>.nfok{font-size:.8125rem;margin-right:50px}.dys b{font-size:1.25rem}.dys small{font-size:.75rem}.dct tr>:first-child{width:32%}#qam .nfh:has(>.nfok) .nfht>.w5{max-width:4.25rem}}
 #bkm .tgs>.gf{margin:10px 4px 0;padding:0}
 .dctw{overflow-x:auto;scrollbar-width:none}.dctw::-webkit-scrollbar{display:none}.dct{min-width:18rem}.bas .fb{max-width:100%;white-space:normal}
+
+/* ---------- 賽季卡片：左右兩區 ---------- */
+.f1v2 .f1bd{margin-top:16px;padding-top:18px;border-top:var(--ln)}
+.f1v2 :is(.f1nx,.f1rw){margin-top:0;padding:0;border:0}
+.f1v2 .f1lt{position:relative;margin-bottom:12px}
+.f1v2 .f1nx{align-items:flex-start;gap:12px}
+.f1v2 .f1nx>button{margin-top:26px}
+.f1v2 .gpl{display:inline}.f1v2 .gps,.f1v2 .f1nx b.sh .gpl{display:none}.f1v2 .f1nx b.sh .gps{display:inline}
+@container (min-width:300px){.f1v2 img.f1fb{align-self:start}}
+@container (max-width:459.9px){.f1v2 .f1nx{min-height:5.75rem}}@container (max-width:299.9px){.f1v2 .f1nx{min-height:6.875rem}}
+/* 冠軍：WDC 在左、WCC 在右。空位和揭曉後的位置、大小完全相同 */
+.f1cs{position:relative;z-index:1;display:grid;grid-template-columns:10rem 9.25rem;gap:12px}
+.f1v2 .f1nx+.f1cs{margin-top:22px}
+@container (max-width:459.9px){.f1v2 .f1nx+.f1cs{margin-top:14px}}
+.f1cq{position:relative;min-height:44px;--q:44px}
+.f1v2 .f1cu :is(.jla.d,.f1lg),.f1ce{width:var(--q);height:var(--q)}
+.f1ce{display:grid;place-items:center;border-radius:50%;background:var(--ctl);color:light-dark(#515156,#C7C7CC)}[data-f1q=c]>.f1ce{border-radius:22%}
+.f1ce em{font-style:normal;font-size:.75rem;font-weight:600;line-height:1}
+.f1gb{position:absolute!important;inset:0;min-height:0!important;pointer-events:none}.f1gs.f1nx{pointer-events:none}
+.f1ct{will-change:transform}
+@container (min-width:59.5rem) and (max-width:66rem){.f1v2 .f1bd{gap:24px!important}.f1v2 .f1rb b{letter-spacing:-.02em}}
+/* 很窄的手機和放大文字 */
+@container (max-width:299.9px){.f1cs{grid-template-columns:8.25rem 7rem;gap:4px}.f1cq{--q:36px;display:grid;align-items:center;justify-items:start}.f1v2 .f1cu{gap:8px}.f1ce em{font-size:.6875rem}}
+@container (max-width:17rem){.f1cs{grid-template-columns:minmax(0,1fr)}}
+/* 上下排：WCC 和 WDC 以中線對稱，頭像靠中間、名字往外，還沒揭曉時也在正中間。
+   看完整季後這一區高度不變，兩個冠軍放大並移到這一區的正中間，名字改到頭像下面 */
+@container (min-width:17rem) and (max-width:59.49rem){
+ .f1v2 .f1lt{display:grid;align-content:space-between;min-height:var(--lh)}.f1v2 .f1lt.dn{align-content:center}
+ .f1v2 .f1u,.f1v2 .f1bd{--lh:9.5rem}.f1v2 .f1lt:has(.f1c1){min-height:calc(var(--lh) + 3.125rem)}
+ .f1cs:not(.f1c1){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .f1cs:not(.f1c1) .f1cq{display:grid;align-items:center;justify-items:start}.f1cs:not(.f1c1) [data-f1q=d]{justify-items:end}
+ .f1lt:not(.dn) .f1cs:not(.f1c1) [data-f1q=d] .f1cu:not(.f1gb){flex-direction:row-reverse;text-align:right}
+ .f1lt.dn .f1cs:not(.f1c1){grid-template-columns:repeat(2,minmax(0,9.5rem));justify-content:center;gap:8px}
+ .f1lt.dn .f1cq{--q:72px!important;min-height:0;justify-items:center!important}
+ .f1lt.dn .f1cu:not(.f1gb){flex-direction:column;gap:6px!important;text-align:center}.f1lt.dn .f1ct{justify-items:center}
+ .f1lt.dn .f1cu b{font-size:1.1875rem}.f1lt.dn .f1cu :is(em,u){font-size:1.5rem}
+}
+@container (min-width:17rem) and (max-width:299.9px){.f1v2 .f1bd{--lh:10.75rem}.f1v2 .f1lt.dn .f1cu b{font-size:1.0625rem}.f1lt:not(.dn) .f1cu b{font-size:.75rem;letter-spacing:-.02em}}
+@container (min-width:300px) and (max-width:59.49rem){.f1v2 .f1rw{column-gap:0}.f1v2 .f1rb small{letter-spacing:-.02em}}
+@container (min-width:599.9px) and (max-width:680px){.f1v2 .f1rb small{letter-spacing:-.03em}.f1v2 .f1rb img.f1fg{margin-right:2px}}
+@container (min-width:300px) and (max-width:459.9px){.f1v2 .f1bd{--lh:9.75rem}}
+/* 1950–1957 只有 WDC：頭像放在正中間，名字在下面，名字長短不會推動頭像 */
+.f1cs.f1c1{grid-template-columns:auto;justify-content:center}.f1c1 .f1cq{display:grid;justify-items:center;align-content:start;min-width:10rem;min-height:calc(var(--q) + 3.125rem)!important}
+.f1c1 .f1cu{flex-direction:column;gap:6px!important;text-align:center;justify-content:flex-start}.f1c1 .f1ct{justify-items:center}
+/* 兩區並排。冠軍的位置用固定的距離，不跟著賽程的行數，換年份時頭像才不會移動 */
+@container (min-width:59.5rem){
+ .f1v2 .f1bd{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:32px;min-height:19.3125rem}
+ .f1v2 .f1lt{margin:0}
+ .f1v2 .f1rw{grid-template-columns:repeat(var(--n),minmax(0,1fr));align-self:start;column-gap:0}
+ .f1v2 .f1xc{grid-row:var(--gr);grid-column:var(--gc)}.f1v2 .f1rb small{letter-spacing:-.02em}
+ .f1v2 .f1nx b{font-size:1.25rem}.f1v2 .f1nx>button{margin-top:1.1875rem}
+ .f1v2 .f1lt .f1cs{position:absolute;inset:13.25rem 0 auto;margin:0}
+ .f1v2 .f1lt.dn .f1cs{top:4.1875rem;grid-template-columns:minmax(0,1fr);gap:24px}
+ .f1v2 .f1lt:not(.dn) .f1cs.f1c1{top:12.25rem}.f1v2 .f1lt.dn .f1cs.f1c1{top:5.25rem;grid-template-columns:auto}
+ .f1lt.dn .f1cq{--q:64px;min-height:64px}
+ .f1lt.dn .f1cu{gap:16px}.f1lt.dn .f1cu b{font-size:1.375rem}.f1lt.dn .f1cu small{font-size:.875rem}.f1lt.dn .f1cu :is(em,u){font-size:1.375rem}
+}
+.f1v2 .f1nx>.f1gs{white-space:normal!important}
+/* ---------- 存檔 157：F1 賽季區塊和 Drive to Survive 卡片 ---------- */
+/* 區塊直接放在頁面上，底色只留給選取中的那一季 */
+.f1s .jlc{padding:0;border-radius:0;background:none}
+.f1s .f12{gap:40px 48px}.f1s .f1lc{gap:40px}
+/* 三欄排行較窄時，名字和數字之間留出距離 */
+@media(min-width:1001px) and (max-width:1399.9px){.f1s .f1al{gap:40px 28px;grid-template-columns:minmax(0,5fr) minmax(0,6.6fr)}.f1s .f1r3{gap:0 14px}.f1r3 .f1x{gap:6px}}
+@media(min-width:1001px) and (max-width:1080px){.f1s .f1al{grid-template-columns:minmax(0,1fr)}}
+/* 冠軍列：季的按鈕鋪滿整列當底，車手和車隊疊在上面，只佔自己的範圍 */
+.f1r.f1r{position:relative;isolation:isolate}
+.f1r>button.f1qy::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:12px}
+.f1r>:is(.f1qd,.f1qt){position:relative}
+.f1r>.f1qd{justify-self:start;max-width:100%;padding-right:10px}
+.f1r>button.f1qy:focus-visible{outline:none}.f1r>button.f1qy:focus-visible::after{outline:2px solid var(--ink);outline-offset:-2px}
+@media(hover:hover){.f1r:not(.on)>button.f1qy:hover::after{background:light-dark(rgba(0,0,0,.045),rgba(255,255,255,.07))}.f1r>button.f1qy:not(:disabled):hover b{text-decoration:none}}
+.f1r>button.f1qy:not(:disabled):active{opacity:1}.f1r:not(.on)>button.f1qy:active::after{background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12))}
+/* 沒有照片時，選取列上的首字母圓形要和底色分得開 */
+.f1r.on .f1qd .jla{background-color:light-dark(#C9C9CF,#5A5A5E)}
+/* 窄手機：車隊色條和 Constructor 右緣對齊 */
+@media(max-width:380px){.f1r>.f1qt{padding-right:8px}}
+/* Drive to Survive 卡片的圖：完整顯示，高度固定，寬度跟著圖走 */
+.f1uc{width:auto;border-radius:0;background:none;overflow:visible}
+.f1uc:not(:has(>img)){width:64px;border-radius:10px;background:var(--ctl)}
+.f1uc>img,.f1uc>img.lgi{width:auto!important;height:100%!important;max-width:40cqw;padding:0;object-fit:contain!important;object-position:0 50%;border-radius:10px}
+.f1uc>img.lgi{border-radius:0}
+@container (max-width:599.9px){.f1uc{height:64px}.f1uc:not(:has(>img)){width:44px}.f1dt{gap:14px}}
+/* 手機：去背標誌在上，片名和進度移到下面，標誌才不用縮小 */
+@container (max-width:459.9px){
+ .f1dt:has(.f1uc>img.lgi){flex-wrap:wrap;gap:12px 14px}
+ .f1dt>.f1uc:has(>img.lgi)>img.lgi{max-width:68cqw}
+ .f1dt:has(.f1uc>img.lgi)>span:nth-child(2){order:2;flex:1 0 100%}
+ .f1dt:has(.f1uc>img.lgi)>.ic{margin-left:auto}
+}

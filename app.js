@@ -852,10 +852,10 @@ pfm.addEventListener("dragover",e=>{e.preventDefault();const d=pfm.querySelector
 pfm.addEventListener("dragleave",e=>{if(e.target===pfm||!pfm.contains(e.relatedTarget)){const d=pfm.querySelector("[data-pfdrop]");if(d)d.classList.remove("on")}});
 pfm.addEventListener("drop",async e=>{e.preventDefault();const{fs,dir}=await pfDropFiles(e.dataTransfer);if(fs.length){pfClose();pfLoad(fs,dir)}});
 /* full：選的是整個資料夾，上次從資料夾放、這次沒有的封面拿掉；只選幾張圖時只加這幾張，別的不動。先列出來確認（96e） */
-async function pfLoad(fs,full){const old=D.posters||{},byNo=new Map(D.items.map(i=>[+i.no,i])),seen=new Set(),bad=[],same=[],l=[];
+async function pfLoad(fs,full){const old=D.posters||{},byNo=new Map(D.items.filter(i=>!f1Ry(i)).map(i=>[+i.no,i])),seen=new Set(),bad=[],same=[],l=[];
  for(const f of fs){if(!/\.(jpe?g|png|webp|gif|avif|heic|heif|svg)$/i.test(f.name)||f.name.startsWith("."))continue;const base=f.name.replace(/\.[^.]+$/,""),m=base.match(/^\s*0*(\d+)(?!\s*-?\s*\d)/),it=m&&byNo.get(+m[1]);
   if(!it||seen.has(it.id)){bad.push(f.name);continue}seen.add(it.id);const sig=f.name+"|"+f.size+"|"+f.lastModified;if(old[it.id]===sig&&CV.has(it.id)){same.push(f.name);continue}l.push({k:CV.has(it.id)?"c":"n",it,f,sig,on:true})}
- if(full)for(const k of Object.keys(old))if(!seen.has(k)&&CV.has(k)&&find(k))l.push({k:"r",it:find(k),on:false});
+ if(full)for(const k of Object.keys(old))if(!seen.has(k)&&CV.has(k)&&find(k)&&!f1Lk(k))l.push({k:"r",it:find(k),on:false});
  const go=await pcAsk(l,same,bad);if(!go||!go.length)return;const err=[],P1={...old};let put=0,gone=0;if(go.some(w=>w.f))toast(t("pfWait",go.filter(w=>w.f).length));
  for(const w of go){const key=w.it.id;if(!w.f){delCover(key);delete P1[key];gone++;continue}const b=await shrink(w.f);if(!b){err.push(w.f.name);continue}P1[key]=w.sig;
   try{if(idb)idb.transaction("c","readwrite").objectStore("c").put(b,key)}catch(e){}
@@ -2476,7 +2476,7 @@ const epAct=n=>n===""?"標示為已看":`看完${n}`;
 async function stMenu(an,its,W=WP){const cur=its.every(i=>i.status===its[0].status)?its[0].status:"",a=await menu(an,P("status").o.map(([s])=>[s,s,s===cur?"on":"",mk(s),s===cur?ico("check"):""]),220);if(!a||a===cur)return;
  W.snap();its.forEach(i=>{i.status=a;autoEp(i,"status")});W.done();if(!W.draft)toast(its.length>1?`${its.length} 部已移到「${a}」`:t("moved",nm(its[0]),a),true)}
 async function ctx(id,x,y,el){const it=find(id);if(!it)return;const n=nextEp(it),multi=SEL.has(id)&&SEL.size>1,ids=multi?[...SEL]:[id],an=at(x,y);if(el)el.classList.add("lift");
- const p=menu(an,multi?[["st","狀態","","status",ico("next")],["se","加入關聯","","v_ip",ico("next")],["lk","帶入資料⋯","","lk"],["fc","尋找封面⋯","","cvs"],["-",""],...(ids.some(i=>CV.get(i))?[["rc","移除封面","danger","cvdel"]]:[]),["del",`刪除 ${ids.length} 部`,"danger","trash"]]
+ const p=menu(an,multi?[["st","狀態","","status",ico("next")],["se","加入關聯","","v_ip",ico("next")],["lk","帶入資料⋯","","lk"],...(ids.every(f1Lk)?[]:[["fc","尋找封面⋯","","cvs"]]),["-",""],...(ids.some(i=>CV.get(i)&&!f1Lk(i))?[["rc","移除封面","danger","cvdel"]]:[]),["del",`刪除 ${ids.length} 部`,"danger","trash"]]
   :[["open","打開","","out"],...(n!=null?[["ep",epAct(n),"",epIco(find(ids[0]))==="check"?"sel":"plus"]]:[]),["st","狀態","","status",ico("next")],["-",""],["se","加入關聯","","v_ip",ico("next")],["sel","選取","","list"],["-",""],["del","刪除作品","danger","trash"]],250);
  const pop=POPS[POPS.length-1],w=new MutationObserver(()=>{if(!pop.isConnected||pop.classList.contains("out")){el&&el.classList.remove("lift");w.disconnect()}});w.observe(document.body,{childList:true});w.observe(pop,{attributes:true});
  const a=await p;if(a==="open")openPeek(id);if(a==="ep")plusEp(id);if(a==="st")stMenu(an,ids.map(find));if(a==="se")openPicker(an,ids.map(find),"series");if(a==="sel"){SELM=true;SEL.clear();selTog(id);render()}if(a==="lk")bfOpen(ids);if(a==="fc")cgPick(ids);if(a==="rc")cvDrop(ids);if(a==="del")delItems(ids)}
@@ -2597,7 +2597,7 @@ const frow=(it,k)=>{const p=P(k),miss=missing(it).includes(k)&&unfinished(it);
  if(k==="mins")return mnHtml(it);
  if(p.t==="date")return`<div class="pr fr dt" data-k="${k}"><span>${tx(pn(k))}</span><div class="pv" role="button" tabindex="0" data-px="${k}" aria-expanded="false">${pvInner(it,k)}</div>${ico("updn")}</div><div class="pxp" data-for="${k}"><div class="pxi"></div></div>`;
  return`<label class="pr fr" data-k="${k}"><span>${tx(pn(k))}</span><input class="pin fi" ${p.t==="number"?'type="number" min="0" inputmode="numeric"':""} data-k="${k}" value="${esc(it[k]??"")}" placeholder="${p.t==="number"?"—":"無"}"></label>`};
-const cover=(cv,it)=>`<button class="hcv k-${colorOf("kind",it.kind)}" data-cvm aria-label="封面">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv">${txo(it.orig||it.title||"")}</span><span class="hcva">${ico("photo")}</span>`}</button><input type="file" accept="image/*,.svg" data-cvfile hidden>`;
+const cover=(cv,it)=>f1Ry(it)?`<div class="hcv f1hv"><img src="${esc(f1Cv(f1Ry(it)))}" alt=""></div>`:`<button class="hcv k-${colorOf("kind",it.kind)}" data-cvm aria-label="封面">${cv?`<img src="${esc(cv)}" alt="">`:`<span class="hcvv">${txo(it.orig||it.title||"")}</span><span class="hcva">${ico("photo")}</span>`}</button><input type="file" accept="image/*,.svg" data-cvfile hidden>`;
 const pbtn=(l,ic,attr)=>`<button class="tb icb" ${attr} title="${esc(l)}" aria-label="${esc(l)}">${ico(ic)}</button>`;
 /* 共用的版面：開頭、提醒、關聯、集數、短評、資訊、編號，順序和元件兩邊都一樣。
    o：cv 封面 · hero 開頭顯示的資料 · ask 提醒下面的列 · rel 關聯 · eps 集數 · skip 資訊裡不放的欄位 · no 編號 */
@@ -3698,7 +3698,7 @@ const cgNow=j=>j.k==="w"?CV.get(j.id):j.k==="d"?j.now:CV.get(ipK(j.id)),cgFace=j
 async function cgFind(j){if(j.k!=="s")return cvCands(j.k==="d"?j.it:find(j.id));const r=await(rtype(j.id)==="person"?ipFaces(j.id):ipCands(j.id,ipOf(j.id)));if(!r.c.length&&r.err)throw new Error("net");return r.c}
 function cgOne1(j){if(CG)CG.stop=true;CG={mode:"pick",phase:"run",i:0,list:[{c:null,sel:-1,...j}]};cgDraw();cgm.classList.add("open");cgPickRun()}
 const CGK=[["w","作品"],["s","系列"],["p","人物"],["c","製作單位"]];
-const cgMiss=()=>{const r={w:D.items.filter(i=>(i.orig||i.title)&&!CV.get(i.id)).map(i=>i.id),s:[],p:[],c:[]};const IX=ipIx(D.items);for(const[n]of P("series").o)if(!CV.get(ipK(n))&&IX.has(n))r[rtype(n)!=="person"?"s":roOf(n).includes("stu")?"c":"p"].push(n);return r},
+const cgMiss=()=>{const r={w:D.items.filter(i=>(i.orig||i.title)&&!CV.get(i.id)&&!f1Ry(i)).map(i=>i.id),s:[],p:[],c:[]};const IX=ipIx(D.items);for(const[n]of P("series").o)if(!CV.get(ipK(n))&&IX.has(n))r[rtype(n)!=="person"?"s":roOf(n).includes("stu")?"c":"p"].push(n);return r},
  cgAll=()=>Object.values(cgMiss()).reduce((n,l)=>n+l.length,0);
 const cgName=j=>j.k==="w"?nm(find(j.id)||{title:""}):j.id,cgHas=j=>j.k==="w"?!find(j.id)||CV.get(j.id):CV.get(ipK(j.id))||!ipOf(j.id).length;
 /* 設定裡的尋找要花一段時間，關掉視窗後繼續在背景找，再打開會看到進度 */
@@ -5714,11 +5714,11 @@ const F1CAR='<path d="M128.5 6.2L131.5 6.1L134.5 6.1L139 6.4L139 4.2L134.5 3.8L1
 const F1G=[["從頭開始","Mercedes 和 Ferrari 這一季沒有參與拍攝，鏡頭都留給中段車隊",[1]],["爭到最後一站","年度冠軍到最後一場比賽才分出勝負",[8,4]],["車手大風吹","轉隊、換人、搶席次，場外和場內一樣激烈",[7,6,5,2]],["不一樣的一年","疫情打亂賽程，全年只跑了 17 站",[3]]];
 const F1W=[["WDC","車手年度總冠軍"],["WCC","車隊年度總冠軍"],["Constructor","車隊"],["Pole","桿位，正賽從第一個位置起跑"],["P1","第一名，P2 是第二名，依此類推"],["Pts","積分"]];
 const F1H=[
-["系列頁",["<b>頒獎台</b>：依車手總冠軍的次數排列。選擇照片來前往該車手的頁面","<b>Championship</b>：左邊是車手冠軍，右邊是車隊冠軍。選擇年份或列中間的空白，會顯示那一年的車隊、車手、名次和積分。選擇車手或車隊來前往各自的頁面","選擇車隊名稱來檢視車隊每一年的車手、名次和積分，以及歷年冠軍。改名過的車隊各有一頁，選擇箭頭來前往前身或後續的車隊","走了好幾層時，選擇返回旁邊的按鈕來回到系列頁或作品","<b>Wins</b> 和 <b>Poles</b>：列出累計最多的車手","封面左下角是那一年的車手總冠軍。將游標移到照片上來檢視名稱"]],
+["系列頁",["<b>頒獎台</b>：依車手總冠軍的次數排列。選擇照片來前往該車手的頁面","<b>Championship</b>：左邊是車手冠軍，右邊是車隊冠軍。選擇年份或列中間的空白，會顯示那一年的車隊、車手、名次和積分。選擇車手或車隊來前往各自的頁面","選擇車隊名稱來檢視車隊的簡介、每一年的車手、名次和積分，以及歷年冠軍。改名過的車隊各有一頁，選擇箭頭來前往前身或後續的車隊","走了好幾層時，選擇返回旁邊的按鈕來回到系列頁或作品","<b>Wins</b> 和 <b>Poles</b>：列出累計最多的車手","封面左下角是那一年的車手總冠軍。將游標移到照片上來檢視名稱"]],
 ["車手頁面",["檢視每一年的車隊、名次和積分。選擇年份來回到那一季","一年待過兩支車隊時，兩支車隊都會列出。選擇車隊名稱來前往車隊頁","選擇「編輯」可以更改名字，F1 的頁面會一起換成新的名字，成績不變"]],
 ["新的季度",["加入一季時，會自動帶入那一年所有出賽過的車手，包括代打的車手","不需要的車手可以在加入前取消選取"]],
 ["Formula 1 系列",["在 Drive to Survive 的頁面選擇「Interested in F1?」，即可將所有 F1 作品集中在同一頁。Drive to Survive 會收成一張卡片","<b>All-Time Records</b>：檢視 1950 年起每個年代的車手冠軍和車隊冠軍，以及生涯排行"]],
-["賽季觀看記錄",["在 Formula 1 系列頁選擇右上角的賽車，即可記錄看過的正賽和 Sprint。再選一次會收起來，記錄會保留","選擇圓形頭像來標示看過或沒看過，右下角的小圓是 Sprint，兩個分開記錄。選擇右上角的箭頭來打開作品頁","沒有自選封面的賽季，封面會顯示當年跑過的一條賽道","選擇年份來切換賽季，從 1950 年開始。標示一站後，那一季才會加入資料庫","進行中的賽季會從 F1DB 帶入各站冠軍，選擇「Check for Updates」來立即檢查","看過的站會顯示冠軍。看過確定 WDC 或 WCC 的那一站後，就會顯示當年的冠軍，整季看完後放大"]],
+["賽季觀看記錄",["在 Formula 1 系列頁選擇右上角的賽車，即可記錄看過的正賽和 Sprint。再選一次會收起來，記錄會保留","選擇圓形頭像來標示看過或沒看過，右下角的小圓是 Sprint，兩個分開記錄。選擇右上角的箭頭來打開作品頁","<b>Up Next</b>：照時間列出下一場，Sprint 排在同一站的正賽前面。賽季的進度只計入正賽","選擇年份來展開歷年進度，從 1950 年開始。再選擇一個年份來切換賽季，打勾的是整季看完。標示一站後，那一季才會加入資料庫","<b>Watched Seasons</b>：列出看過的賽季和進度。選擇標題來展開全部，選擇封面來打開作品頁。作品頁的左右箭頭只切換賽季","賽季的封面是當年跑過的一條賽道，無法更換","進行中的賽季會從 F1DB 帶入各站冠軍，選擇「Check for Updates」來立即檢查","看過的站會顯示冠軍。看過確定 WDC 或 WCC 的那一站後，就會顯示當年的冠軍，整季看完後放大"]],
 ["車手不計入的地方",["<b>最常觀看</b>：「觀看記錄」的演員排行不計入車手，只看這部作品不會讓車手佔滿排行。系列本身照常計入","<b>系列頁</b>：車手不會列在「主演」和「演員」中","<b>關聯</b>：加入 F1 作品後會出現「車手」分類，不和演員混在一起"]],
 ["成績的範圍",["只計入資料庫裡各季對應的年份，不是生涯成績","Drive to Survive 沒看完的季度也會顯示冠軍"]]];
 const f1gE=document.createElement("button");f1gE.className="jge f1e";f1gE.setAttribute("aria-label","賽車");f1gE.innerHTML=`<svg viewBox="${F1VB}" aria-hidden="true">${F1CAR}</svg><i></i>`;
@@ -5899,10 +5899,10 @@ const f1Td=()=>{const d=new Date();return`${d.getFullYear()}-${p2(d.getMonth()+1
 /* 下一站：沿用原本的順序。還沒舉行的站不能先標示 */
 const f1Nx=it=>{const y=f1Ry(it),g=y&&f1Nx0(it),r=g&&f1Rs(y)[+(g.match(/\d+/)||[0])[0]-1];return r||null};
 var f1Nx0=nextEp;
-nextEp=function(it){if(!f1Ry(it))return f1Nx0(it);const r=f1Nx(it);return r&&r.iso<=f1Td()?` ${r.g} `:null};
+nextEp=function(it){if(!f1Ry(it))return f1Nx0(it);const r=f1Nv(it);return r&&r.iso<=f1Td()?` ${r.g} `:null};
 serShort=(base=>function(it,n){const y=n===F1U&&f1Ry(it);return y?String(y):base(it,n)})(serShort);
 heroInner=(base=>function(it){const h=base(it);return f1Ry(it)?h.replace(/集(?=<)/g,"站").replace('class="hact"','class="hact f1ha"'):h})(heroInner);
-/* 沒有自己選封面時，畫一張當年跑過的賽道和年份。每年只畫一次；還沒有賽道的年份只有底色和年份
+/* 賽季的封面：畫一張當年跑過的賽道和年份，不能更換（f1Lk）。每年只畫一次；還沒有賽道的年份只有底色和年份
    F1TK：年份 → 賽道路徑，線太密的在前面加線寬。座標是兩倍大，畫的時候縮成一半。圖形來自 F1DB（CC BY 4.0），簡化過，新增賽季時補一條
    F1TP：每個年代三組 [底色, 賽道和年份的顏色]，用年份的個位數輪流 */
 const F1TK={1950:"M225 560l-5-3-5-5-4-8-4-11-5-30-3-46-11-37-27-46-31-10-29-28-12-15-9-12 2-12 8-14 10-13 27-31 1-1 31 2 54 4 77 16 21-1 23-4 61-14 10-4 10-3 10-1 11 1 10 2 13 4 44 21 33 25 16 11 16 12 12 12 48 61 12 31 32 37 19 37 10 27 18 29 1 4-1 4-5 7-12 7-32 13-35 25-74 22-87 5-24-2-60-1-47-34-54-33z",
@@ -5996,7 +5996,7 @@ const F1CC=new Map();
 const f1Cv=y=>{let u=F1CC.get(y);if(u)return u;const[b,m]=f1Pal(y),t=F1TK[y]||"",w=+(t.match(/^\d+/)||[20])[0],d=t.replace(/^\d+/,"");
  u="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600"><path fill="${b}" d="M0 0h400v600H0z"/>${d?`<g transform="scale(.5)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="${m}" stroke-width="${w*2}"/><path d="${d}" stroke="${b}" stroke-width="${w<15?4:w<20?5:6}"/></g>`:""}<text x="200" y="556" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-weight="800" font-size="150" textLength="336" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="${m}">${y}</text></svg>`);
  F1CC.set(y,u);return u};
-cvOf=(base=>function(it){const u=base(it);if(u)return u;const y=f1Ry(it);return y?f1Cv(y):u})(cvOf);
+cvOf=(base=>function(it){const y=f1Ry(it);return y?f1Cv(y):base(it)})(cvOf);
 /* 切換觀看狀態的動畫：標示後站名往下讓位，冠軍從上面進來；取消時反過來。「接著看」換站和進度條也一起移動。
    每次重畫都是新的元素，所以重畫前先記下舊的位置，畫完再從那裡接著移。連續點選時，還沒播完的會接著播 */
 const F1mvT=360,F1mvR=new Map();let f1mvS=null;
@@ -6021,7 +6021,7 @@ function f1mvZ(m){f1Fit();const now=performance.now();if(!noMotion())f1mvY(m,now
 function f1mvY(m,now){for(const[k,v]of F1mvR)if(now-v.t>=F1mvT)F1mvR.delete(k);
  const rec=(k,on)=>{const v=m.get(k);if(!v)return null;if(v.on!==on)F1mvR.set(k,{t:now,v});const r=F1mvR.get(k);return r&&{v:r.v,at:now-r.t}};
  for(const[q,key]of f1mvG)for(const g of document.querySelectorAll(q)){if(!g.offsetWidth)continue;const k=key(g),n=f1mvN(g);
-  f1mvC(g).forEach((c,i)=>{const s=f1mvQ(c),q=s&&rec(k+"/s"+i,s.on);if(q){const a=q.v,at=q.at,n=f1mvM(s.lb,s.w);f1mvI(s.pic,{opacity:0},at);f1mvO(a.pic,s.b,0,at);f1mvI(s.win,{opacity:0,transform:"translateY(-10px)"},at,70);f1mvO(a.win,s.w,-10,at);if(n&&a.lb)f1mvI(s.lb,{transform:`translateX(${a.lb.x-n.x}px)`},at)}
+  f1mvC(g).forEach((c,i)=>{const s=f1mvQ(c),q=s&&rec(k+"/s"+i,s.on);if(q){const a=q.v,at=q.at,n=f1mvM(s.lb,s.w);f1mvS1(s,a,at);f1mvI(s.win,{opacity:0,transform:"translateY(-10px)"},at,70);f1mvO(a.win,s.w,-10,at);if(n&&a.lb)f1mvI(s.lb,{transform:`translateX(${a.lb.x-n.x}px)`},at)}
    const on=c.classList.contains("on"),r=rec(k+"/"+i,on);if(!r)return;const o=f1mvP(c),v=r.v,at=r.at,a=v.race,b=f1mvM(o.race,c);if(!a||!b)return;
    f1mvI(o.race,{transform:`translate(${a.x+a.w/2+a.fx-b.x-b.w/2-b.fx*a.fs/b.fs}px,${a.y+a.h/2-b.y-b.h/2}px) scale(${a.fs/b.fs})`,color:a.st.color,fontWeight:a.fw},at);
    f1mvI(o.race.querySelector("img.f1fg"),{opacity:0},at,200);f1mvI(o.win,{opacity:0,transform:"translateY(-10px)"},at,70);f1mvI(o.date,{opacity:0,transform:"translateY(10px)"},at,70);f1mvI(o.pic,{opacity:0},at);
@@ -6068,10 +6068,10 @@ function f1zZ(m,g,k,now){const c=g.closest(".f1v2"),v=c&&m.get(k+"/z");if(!v)ret
 /* 最近看的一站：取看過的最後一站。取消標示後，下一站要跟著回來 */
 s1Last=(base=>it=>f1Ry(it)?Math.max(0,...s1W(it)):base(it))(s1Last);
 /* 作品頁：排法和系列頁的大卡片一樣，只是更大更寬。沒看的是號碼和日期，看過的換成冠軍，站名在下面。完整站名在提示裡 */
-epPeek=(base=>function(it,p1,rw,ex){const y=f1Ry(it);if(!y)return base(it,p1,rw,ex);f1mvA();const w=s1W(it),nk=f1Nx(it)?.k,td=f1Td(),R=f1Rs(y).slice(0,s1E(it));
+epPeek=(base=>function(it,p1,rw,ex){const y=f1Ry(it);if(!y)return base(it,p1,rw,ex);f1mvA();const w=s1W(it),nv=f1Nv(it),nk=nv&&!nv.sp?nv.k:0,td=f1Td(),R=f1Rs(y).slice(0,s1E(it));
  const sp=p1?[]:f1Sp(y),sw=f1Sw(it);
  return`<div class="f1gh">${gh("Schedule")}${eph("",w.size,R.length).replace(/(<div class="eph"><span>)[^]*?(<\/span><button)/,(_,a,z)=>a+`${w.size} / ${R.length} Races${sp.length?` · Sprint ${sp.filter(r=>sw.has(r.k)).length} / ${sp.length}`:""}`+z)}</div>${p1?`<p class="gf in">Select the last race watched</p>`:""}<div class="f1sc${p1?" pick":""}" data-f1sc="${esc(it.id||"")}">${R.map(r=>{const on=w.has(r.k),no=r.iso>td,h=dFm("",r.m,r.d,f1Fm()),s=sp.find(x=>x.k===r.k),so=s&&sw.has(r.k),v=on&&r.w;
-  return`<div class="f1xc${s?" hs":""}"><button class="f1sb${on?" on"+(v?"":" f1nr"):nk===r.k?" nx":""}" data-g1="${r.k}" aria-pressed="${on}" title="${esc(`${r.n} · ${h} · ${r.c}`)}" aria-label="${esc(`第 ${r.k} 站，${r.n}，${h}，${r.c}${v?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${v?f1A(r.w,"rc"):`<span class="jla rc"><em>${r.k}</em></span>`}<b>${tx(v?r.wl:r.s)}</b><small>${f1Fw(r,v?r.s:h)}</small><small class="f1ci">${tx(r.c)}</small>${s?`<small class="f1ci f1sq"><span>Sprint</span>${so&&s.w?`<span><i>\u00a0· </i>${tx(f1Sn(s.w))}</span>`:""}</small>`:""}</button>${s?f1Sb(s,so,"data-g1s"):""}</div>`}).join("")}</div><p class="gf">Local dates.${sp.length?" Only Grands Prix count toward progress.":""} Winners appear once a race is marked as watched</p>`})(epPeek);
+  return`<div class="f1xc${s?" hs":""}"><button class="f1sb${on?" on"+(v?"":" f1nr"):nk===r.k?" nx":""}" data-g1="${r.k}" aria-pressed="${on}" title="${esc(`${r.n} · ${h} · ${r.c}`)}" aria-label="${esc(`第 ${r.k} 站，${r.n}，${h}，${r.c}${v?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${v?f1A(r.w,"rc"):`<span class="jla rc"><em>${r.k}</em></span>`}<b>${tx(v?r.wl:r.s)}</b><small>${f1Fw(r,v?r.s:h)}</small><small class="f1ci">${tx(r.c)}</small>${s?`<small class="f1ci f1sq"><span>Sprint</span>${so&&s.w?`<span><i>\u00a0· </i>${tx(f1Sn(s.w))}</span>`:""}</small>`:""}</button>${s?f1Sb(s,so,"data-g1s",nv&&nv.sp&&nv.k===r.k):""}</div>`}).join("")}</div><p class="gf">Local dates.${sp.length?" Only Grands Prix count toward progress.":""} Winners appear once a race is marked as watched</p>`})(epPeek);
 wkOn("click",(e,W)=>{const b=e.target.closest("[data-g1s]"),it=b&&W.it();if(!it||b.disabled)return;const k=+b.dataset.g1s,s=f1Sw(it);W.snap();s.has(k)?s.delete(k):s.add(k);f1Ss(it,s);W.done();const n=W.root().querySelector(`[data-g1s="${k}"]`);if(n)n.focus({preventScroll:true,focusVisible:!e.detail})});
 /* 一次標示多站：列出已經舉行的正賽和 Sprint，按 ✓ 才寫入。按住 Shift 可以選取一段 */
 let F1M2=null;const f1mm=dxModal("f1mm","標示多站"),f1mD=()=>{const J=F1M2;return["g","s"].reduce((a,g)=>a+J[g].filter(r=>J.on.has(g+r.k)!==J.was.has(g+r.k)).length,0)};
@@ -6121,15 +6121,15 @@ const f1Fl=(r,c="f1fg")=>{const k=F1CF[0][r.c];return k?`<img class="${c}" src="
 const f1Fw=(r,s)=>{const i=s.indexOf(" ");return`<span class="f1fw">${f1Fl(r)}${tx(i<0?s:s.slice(0,i))}</span>${i<0?"":tx(s.slice(i))}`};
 const f1Sr=(y,k)=>f1Sp(y).find(r=>r.k===k),f1Sg=(s,on)=>on&&s.w?f1A(s.w,"sp"):`<span class="jla sp"><em>S</em></span>`,f1Dl=iso=>Math.round((new Date(iso+"T12:00:00")-new Date(f1Td()+"T12:00:00"))/864e5);
 /* 正賽的大圓右下角疊一個 Sprint 小圓，同一站合成一格。a 是資料屬性，系列頁和作品頁各用各的 */
-const f1Sb=(s,on,a)=>{const no=s.iso>f1Td(),w=on&&s.w;return`<button class="f1s1${on?" on":""}" ${a}="${s.k}" aria-pressed="${on}" title="${esc(w?`Sprint · ${s.w}`:"Sprint")}" aria-label="${esc(`${s.n}${w?`，冠軍 ${s.w}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${f1Sg(s,on)}</button>`};
-function f1Card(){f1mvA();const y=f1Cy(),td=f1Td(),old=f1Seas().get(y),it=old||f1New(y),R=f1Rs(y).slice(0,s1E(it)),w=s1W(it),sw=f1Sw(it),nx=f1Nx(it),can=nx&&nx.iso<=td,lb=nx&&epAct(` ${nx.g}`),dd=nx?f1Dl(nx.iso):0,rv=f1Rv(y,it,w,sw),ro=f1Ro(R.length);if(old)ORD.push(it.id);queueMicrotask(f1Fit);
+const f1Sb=(s,on,a,nx)=>{const no=s.iso>f1Td(),w=on&&s.w;return`<button class="f1s1${on?" on":nx?" nx":""}" ${a}="${s.k}" aria-pressed="${on}" title="${esc(w?`Sprint · ${s.w}`:"Sprint")}" aria-label="${esc(`${s.n}${w?`，冠軍 ${s.w}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${f1Sg(s,on)}</button>`};
+function f1Card(){f1mvA();const y=f1Cy(),td=f1Td(),old=f1Seas().get(y),it=old||f1New(y),R=f1Rs(y).slice(0,s1E(it)),w=s1W(it),sw=f1Sw(it),nx=f1Nv(it),can=nx&&nx.iso<=td,lb=nx&&epAct(` ${nx.g}`),dd=nx?f1Dl(nx.iso):0,rv=f1Rv(y,it,w,sw),ro=f1Ro(R.length);if(old)ORD.push(it.id);queueMicrotask(f1Fit);
  const nav=(d,ic,l)=>`<button class="f1n" data-f1nv="${d}"${F1K[y+d]?"":" disabled"} title="${l}" aria-label="${l}">${ico(ic)}</button>`;
- return`<div class="f1u"><div class="jlc f1rc f1v2" data-f1rc="${y}"><header><button class="f1uh" data-f1yp aria-haspopup="dialog" aria-label="${y} 年賽季，選擇年份"><b>${y}</b>${ico("updn")}</button><span class="f1up"><i><u style="width:${w.size/R.length*100}%"></u></i><small>${w.size} / ${R.length} Races</small></span>${nav(-1,"prev","Previous Season")}${nav(1,"next","Next Season")}<button class="f1n" data-f1op title="Open" aria-label="打開 ${esc(nm(it))}">${ico("out")}</button></header>
+ return`<div class="f1u"><div class="jlc f1rc f1v2" data-f1rc="${y}"><header><button class="f1uh" data-f1yp aria-expanded="${F1YO}" aria-controls="f1yo" aria-label="${y} 年賽季，歷年進度"><b>${y}</b>${ico("down")}</button><span class="f1up"><i><u style="width:${w.size/R.length*100}%"></u></i><small>${w.size} / ${R.length} Races</small></span>${nav(-1,"prev","Previous Season")}${nav(1,"next","Next Season")}<button class="f1n" data-f1op title="Open" aria-label="打開 ${esc(nm(it))}">${ico("out")}</button></header>${f1Yo()}
  <div class="f1bd"><div class="f1lt${nx?"":" dn"}">
- ${nx?`<div class="f1nx"><span><small>${can?"Up Next":dd>0?`Next Race · in ${dd} ${dd===1?"day":"days"}`:"Next Race"}</small><b>${tx(nx.n).replace(" Grand Prix",`<i class="gpl"> Grand Prix</i><i class="gps"> GP</i>`)}</b><small>${dFm("",nx.m,nx.d,f1Fm())} · ${tx(nx.c)}${f1Sr(y,nx.k)?` · <em>Sprint</em>`:""}</small>${f1Fl(nx,"f1fb")}</span>${can?`<button ${old?`data-plus="${esc(it.id)}"`:`data-f1p1="${y}"`} title="${esc(lb)}" aria-label="${esc(lb)}">${ico("check")}</button>`:""}</div>`:""}
+ ${nx?`<div class="f1nx"><span><small>${can?"Up Next":dd>0?`Next Race · in ${dd} ${dd===1?"day":"days"}`:"Next Race"}</small><b>${tx(nx.n).replace(" Grand Prix",`<i class="gpl"> Grand Prix</i><i class="gps"> GP</i>`)}</b><small>${dFm("",nx.m,nx.d,f1Fm())} · ${tx(nx.c)}</small>${f1Fl(nx,"f1fb")}</span>${can?`<button ${old?`data-plus="${esc(it.id)}"`:`data-f1p1="${y}"`} title="${esc(lb)}" aria-label="${esc(lb)}">${ico("check")}</button>`:""}</div>`:""}
  <div class="f1cs${y<1958?" f1c1":""}">${f1Cq(y,"d",rv.d)}${y<1958?"":f1Cq(y,"c",rv.c)}</div></div>
- <div class="f1rw" role="group" aria-label="賽程" style="--n:${Math.max(...ro.map(x=>x[1]))}">${R.map((r,i)=>{const on=w.has(r.k),s=f1Sr(y,r.k),no=r.iso>td,nw=on&&!r.w,dt=dFm("",r.m,r.d,f1Fm());return`<div class="f1xc${s?" hs":""}" style="--gr:${ro[i][0]};--gc:${ro[i][1]}"><button class="f1rb${on?" on"+(nw?" f1nr":""):nx&&nx.k===r.k?" nx":""}" data-f1rt="${r.k}" aria-pressed="${on}" title="${esc(on&&r.w?`${r.n} · ${r.wn}`:r.n)}" aria-label="${esc(`${r.n}，${dt}${on&&r.w?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${on&&r.w?f1A(r.w,"d"):`<span class="jla d"><em>${r.k}</em></span>`}<b>${tx(on&&r.w?r.wl:r.s)}</b><small>${f1Fw(r,on&&r.w?r.s:dt)}</small></button>${s?f1Sb(s,sw.has(r.k),"data-f1rs"):""}</div>`}).join("")}</div></div>
- ${F1RL[y]?`<footer><span>Winners load from F1DB after each race</span><button class="lk" data-f1ck>Check for Updates</button></footer>`:""}</div></div>`}
+ <div class="f1rw" role="group" aria-label="賽程" style="--n:${Math.max(...ro.map(x=>x[1]))}">${R.map((r,i)=>{const on=w.has(r.k),s=f1Sr(y,r.k),no=r.iso>td,nw=on&&!r.w,dt=dFm("",r.m,r.d,f1Fm());return`<div class="f1xc${s?" hs":""}" style="--gr:${ro[i][0]};--gc:${ro[i][1]}"><button class="f1rb${on?" on"+(nw?" f1nr":""):nx&&!nx.sp&&nx.k===r.k?" nx":""}" data-f1rt="${r.k}" aria-pressed="${on}" title="${esc(on&&r.w?`${r.n} · ${r.wn}`:r.n)}" aria-label="${esc(`${r.n}，${dt}${on&&r.w?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${on&&r.w?f1A(r.w,"d"):`<span class="jla d"><em>${r.k}</em></span>`}<b>${tx(on&&r.w?r.wl:r.s)}</b><small>${f1Fw(r,on&&r.w?r.s:dt)}</small></button>${s?f1Sb(s,sw.has(r.k),"data-f1rs",nx&&nx.sp&&nx.k===r.k):""}</div>`}).join("")}</div></div>
+ ${F1RL[y]?`<footer><span>Winners load from F1DB after each race</span><button class="lk" data-f1ck>Check for Updates</button></footer>`:""}</div></div>${f1Gl()}`}
 /* 賽名一行放不下才把 Grand Prix 縮寫成 GP */
 function f1Fit(){for(const b of document.querySelectorAll(".f1v2 .f1nx>span>b:not(.f1gs)")){b.classList.remove("sh");if(!b.offsetWidth)continue;const s=b.style;s.whiteSpace="nowrap";const o=b.scrollWidth>b.clientWidth;s.whiteSpace="";b.classList.toggle("sh",o)}}
 {let w=0;new ResizeObserver(()=>{if(out.clientWidth!==w){w=out.clientWidth;f1Fit()}}).observe(out)}
@@ -6166,12 +6166,6 @@ async function f1Lu(y,by){if(!F1RL[y]||f1Lz)return;const L=f1Ld(y),nr=f1Rs(y).fi
  if(by)toast(n?`已更新 ${n} 站的賽果`:bad?"讀不到 F1DB，請檢查網路後再試一次":np?"已更新積分":"F1DB 還沒有新的賽果")}
 render=(base=>function(){const r=base.apply(this,arguments),c=out.querySelector("[data-f1ck]");if(c&&navigator.onLine)f1Lu(f1Cy());return r})(render);
 serWall=(base=>function(n,m){if(n!==F1U||SELM||!f1On())return base(n,m);const s=new Set(f1Seas().values()),h=f1Card();return h+base(n,m.filter(i=>!s.has(i)))})(serWall);
-/* 選年份：一排十年，最近的在最上面。看完的填滿，看到一半的有進度線 */
-function f1Yp(a){const S=f1Seas(),cy=f1Cy();let n=0,f=0;for(const[y,i]of S){n+=s1W(i).size;f+=f1Dn(i)}const ds=[...new Set(F1Z.map(y=>Math.floor(y/10)))].reverse();
- const el=mkPop(`<div class="f1yh"><b>Select Year</b><span>${tx(n?`${n} ${n===1?"race":"races"} watched`+(f?` · ${f} ${f===1?"season":"seasons"} finished`:""):`${F1Z[0]}–${F1Z[F1Z.length-1]}`)}</span></div><div class="f1yg" role="group" aria-label="年份">${ds.map(d=>`<div>${F1Z.filter(y=>Math.floor(y/10)===d).map(y=>{const i=S.get(y),c=i?s1W(i).size:0,e=f1Rs(y).length,dn=i&&f1Dn(i);return`<button data-f1yr="${y}" class="${dn?"on":""}${y===cy?" cur":""}"${y===cy?' aria-current="true"':""} aria-label="${esc(`${y}年${dn?"，已看完":c?`，已看 ${c} / ${e} 站`:""}`)}"><span>${y}</span>${c&&!dn?`<i><u style="width:${c/e*100}%"></u></i>`:""}</button>`}).join("")}</div>`).join("")}</div>`,innerWidth<600?340:560);
- el.classList.add("f1yp");place(el,a.getBoundingClientRect(),false,a);const c=el.querySelector(".cur");if(c){const g=el.querySelector(".f1yg");g.scrollTop=c.offsetTop-g.offsetTop-g.clientHeight/2+c.offsetHeight/2;c.focus({preventScroll:true})}
- el.addEventListener("keydown",e=>{const b=e.target.closest("[data-f1yr]"),k={ArrowLeft:-1,ArrowRight:1,ArrowUp:10,ArrowDown:-10}[e.key];if(!b||!k)return;const t=el.querySelector(`[data-f1yr="${+b.dataset.f1yr+k}"]`);e.preventDefault();e.stopPropagation();if(t)t.focus()});
- el.addEventListener("click",e=>{const b=e.target.closest("[data-f1yr]");if(!b)return;closePops("enter");UI.f1y=+b.dataset.f1yr;uiSave();const y=scrollY;render();scrollTo(0,y);f1Fd();out.querySelector(".f1uh[data-f1yp]")?.focus({preventScroll:true})})}
 const f1Fd=()=>{const c=out.querySelector(".f1rc");if(c&&c.animate&&!noMotion())c.animate([{opacity:.3},{opacity:1}],{duration:200,easing:"ease-out"})};
 /* 加入賽季。k 是要順便標示的站。製作單位是 FOM，負責製作大獎賽的轉播，只標在 F1FM 年以後的賽季 */
 function f1Add(y,k){const p=P("series"),it={id:imId(),no:Math.max(0,...D.items.map(i=>i.no||0))+1,...f1New(y)};snap();if(it.series.includes(FOM)&&!p.o.some(o=>o[0]===FOM)){p.o.push([FOM,"person"]);ipMeta()[FOM]={...(ipMeta()[FOM]||{}),ro:["stu"]}}
@@ -6210,7 +6204,7 @@ vRGal=(base=>function(v,arr){return base(v,arr.filter(i=>!f1Ry(i)))})(vRGal);
 plusEp=(base=>function(id,W=WP){const it=W.draft?W.it():find(id),r=it&&f1Ry(it)&&f1Nx(it);if(!r)return base(id,W);if(r.iso>f1Td())return;const fc=document.activeElement?.closest(".f1nx");base(id,W);if(fc)out.querySelector(".f1nx button,.f1rc:not(:has(.f1nx button)) .f1uh")?.focus({preventScroll:true});toast(it.status==="已完成"?t("autoDone"):`已看完「${r.g}」`,true)})(plusEp);
 /* 從第 1 站照順序看完一季，完成日期跟其他作品一樣自動處理 */
 out.addEventListener("click",e=>{const q=x=>e.target.closest(x);if(q("[data-f1tg]"))return f1Tg();const c=q("[data-f1rc]");if(!c)return;const y=+c.dataset.f1rc,b=q("[data-f1yp]"),p=q("[data-f1p1]");if(b)return f1Yp(b);
- if(p){f1Add(y,f1Nx(f1New(y)).k);return out.querySelector(".f1nx button,.f1rc:not(:has(.f1nx button)) .f1uh")?.focus({preventScroll:true})}
+ if(p){f1Ad1(y);return out.querySelector(".f1nx button,.f1rc:not(:has(.f1nx button)) .f1uh")?.focus({preventScroll:true})}
  if(q("[data-f1op]"))openPeek((f1Seas().get(y)||f1Add(y)).id)});
 /* 從 Drive to Survive 頁加入時，賽季觀看記錄一起打開 */
 f1Jn=(base=>function(){const m=ipMeta();m[F1U]={...m[F1U],fr:true};save();base()})(f1Jn);
@@ -6246,13 +6240,130 @@ function f1kPage(k){const n=f1kNm(k),S=f1kSea(k),{c,d}=f1kCh(k),ch=[...new Set([
  const has=y=>f1Its().some(i=>f1Yr(i)===y);
  const rows=S.slice().reverse().map(o=>`<div class="f1mr f1kr"><button class="f1qy"${has(o.y)?` data-f1at="${o.y}"`:" disabled"} aria-label="${esc(`${o.y} 年，第 ${o.r} 名，${f1Pt(o.p)}，前往那一季`)}"><b>${o.y}</b></button><span class="f1ml">${o.d.map(n=>{const g=f1Go(n),s=tx(n.startsWith("Zhou ")?"Zhou":f1Sn(n));return g?`<button${g} title="${esc(n)}" aria-label="${esc(`${n}，前往車手頁`)}">${s}</button>`:`<span title="${esc(n)}">${s}</span>`}).join("")}</span><em>P${o.r}</em><small>${o.p}</small></div>`).join("");
  return`<div class="ipd f1tp" style="--tc:${f1Tc(n)==="transparent"?"var(--ctl)":f1Tc(n)}"><section class="shr jlhx"><span class="sst f1tl">${f1Lg(n)}</span>
- <div class="shb"><h1>${tx(n)}</h1><p class="hmeta">${["Team",rg].filter(Boolean).map(tx).join(" · ")}</p>${i>=0?`<div class="hact">${lk(T[i-1],-1)}${lk(T[i+1],1)}</div>`:""}</div>
- <div class="jlv f1v"><div class="f1k">${num}</div>${S.length?`<p class="f1nt">${f1kRg(f1kYs())} results only</p>`:""}${rows?`<div class="f1m">${rows}</div>`:""}</div></section>
+ <div class="shb"><h1>${tx(n)}</h1><p class="hmeta">${f1kMe(k,["Team",rg].filter(Boolean).map(tx).join(" · "))}</p>${i>=0?`<div class="hact">${lk(T[i-1],-1)}${lk(T[i+1],1)}</div>`:""}${f1kAb(k)}<div class="f1k">${num}</div>${S.length?`<p class="f1nt">${f1kRg(f1kYs())} results only</p>`:""}</div>
+ ${rows?`<div class="jlv f1v"><h2 class="f1rh">Season Results</h2><div class="f1m">${rows}</div></div>`:""}</section>
  ${f1kCup(k)}${W.length?`<h2 class="sh2">Drive to Survive</h2><div class="agd">${W.map(x=>{ORD.push(x.id);return acard(x)}).join("")}</div>`:""}</div>`}
 vSeries=(base=>function(v,arr){return IPV&&!Q&&f1kIs(IPV)?f1kPage(f1kK(IPV)):base(v,arr)})(vSeries);
 render=(base=>function(){const r=base.apply(this,arguments);if(IPV&&f1kIs(IPV)&&V().id==="ip"&&STATS==null&&!Q){const n=tx(f1kNm(f1kK(IPV)));$("#ltitle").innerHTML=n;$("#btitle").innerHTML=n;$("#lsub").innerHTML=""}return r})(render);
 /* 從作品頁、系列頁、車手頁都走同一條路，返回時照原樣回去 */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-f1tm]");if(!b||SELM)return;e.preventDefault();e.stopPropagation();const s=navSnap();if(peekId){PKB=null;closePeek()}hideTip();navGo("@f1:"+b.dataset.f1tm,s)},true);
+
+/* ---------- 年份總覽：在賽季卡片裡往下展開，看進度，也用來換賽季 ----------
+   年代由近到遠，每一列由左到右是 0 到 9。F1YO 是展開中，選好年份就收起來 */
+let F1YO=false;
+/* 看完的記號：實心圓，打勾鏤空，放在滿格進度條後面。每條進度條一樣長，才比得出多少 */
+const F1YK='<svg class="ok" viewBox="0 0 12 12" aria-hidden="true"><mask id="f1yk"><path fill="#fff" d="M0 0h12v12H0z"/><path fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.3l1.8 1.8 3.3-4"/></mask><circle cx="6" cy="6" r="6" mask="url(#f1yk)"/></svg>';
+/* 進度條：沒看完的用滿整個寬度；看完後縮短，讓出位置給打勾。總覽和賽季封面共用 */
+const f1Bar=(y,c,n,dn)=>`<i class="f1b${dn?" dn":""}" data-f1b="${y}"><s><u style="width:${c/n*100}%"></u></s>${dn?F1YK:""}</i>`;
+/* 進度改變時：先填滿，再縮短，最後打勾。取消時反過來伸長 */
+const F1BV=new Map();
+function f1BarGo(){const now=new Map();for(const[y,i]of f1Seas())now.set(y,{p:s1W(i).size/(i.eps||1)*100,dn:f1Dn(i)});
+ if(F1BV.size&&!noMotion()&&document.body.animate)for(const e of out.querySelectorAll("[data-f1b]")){const y=+e.dataset.f1b,a=F1BV.get(y)||{p:0,dn:false},b=now.get(y);if(!b||a.p===b.p||!e.offsetWidth)continue;const s=e.querySelector("s"),u=e.querySelector("u"),k=e.querySelector(".ok"),W=e.offsetWidth+"px",S=e.offsetWidth-15+"px",E=FOLDE.easing;
+  if(b.dn){u.animate([{width:a.p+"%"},{width:"100%"}],{duration:240,easing:"ease-out"});s.animate([{width:W},{width:S}],{duration:280,delay:240,easing:E,fill:"backwards"});k.animate([{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"none"}],{duration:260,delay:360,easing:E,fill:"backwards"})}
+  else{if(a.dn)s.animate([{width:S},{width:W}],{duration:280,easing:E});u.animate([{width:a.p+"%"},{width:b.p+"%"}],{duration:280,easing:E})}}
+ F1BV.clear();for(const[y,v]of now)F1BV.set(y,v);F1BV.set(0,{})}
+function f1Yo(){const S=f1Seas(),cy=f1Cy(),td=f1Td();let n=0,f=0,all=0;for(const[,i]of S){n+=s1W(i).size;f+=f1Dn(i)}for(const y of F1Z)all+=f1Rs(y).filter(r=>r.iso<=td).length;
+ const cell=y=>{const i=S.get(y),w=i?s1W(i):new Set(),R=f1Rs(y),c=w.size,dn=!!i&&f1Dn(i);
+  return`<button data-f1yr="${y}" class="${dn?"dn":c?"pt":""}${y===cy?" cur":""}" tabindex="${y===cy?0:-1}"${y===cy?' aria-current="true"':""} aria-label="${y} 年，${dn?`已看完 ${R.length} 站`:c?`已看 ${c} / ${R.length} 站`:`${R.length} 站，沒看過`}"><b>${y}</b>${c?f1Bar(y,c,R.length,dn):"<i></i>"}</button>`};
+ const ds=[...new Set(F1Z.map(y=>Math.floor(y/10)))].reverse();
+ return`<div class="f1yo${F1YO?" open":""}" id="f1yo"${F1YO?"":" inert"}><div><h3 class="f1yt">All Seasons <span>${F1Z[0]}–${Math.max(...F1Z.filter(y=>f1Rs(y)[0].iso<=td))}</span></h3><div class="f1ys"><p><b>${n.toLocaleString("en")}</b> / ${all.toLocaleString("en")} Races</p><p><b>${f}</b> ${f===1?"Season":"Seasons"} Finished</p></div><div class="f1yd" role="group" aria-label="歷年賽季">${ds.map(d=>`<div>${F1Z.filter(y=>Math.floor(y/10)===d).map(cell).join("")}</div>`).join("")}</div></div></div>`}
+/* ---------- 看過的賽季：封面一排，往下展開看全部。點封面打開那一季的作品頁 ---------- */
+let F1GO=false,F1GX=0;
+function f1Gl(){const l=[...f1Seas()].filter(([,i])=>s1W(i).size||f1Sw(i).size).sort((a,b)=>b[0]-a[0]);if(!l.length)return"";
+ return`<section class="f1gl${F1GO?" open":""}"><h2><button data-f1gl aria-expanded="${F1GO}"><span>Watched Seasons</span><small>${l.length}</small>${ico("down")}</button></h2><div class="f1gw">${l.map(([y,i])=>{const c=s1W(i).size,dn=f1Dn(i);return`<button class="f1gc" data-id="${esc(i.id)}" aria-label="${y} 年賽季，${dn?`已看完 ${i.eps} 站`:`已看 ${c} / ${i.eps} 站`}"><img src="${esc(cvOf(i))}" alt=""><span>${f1Bar(y,c,i.eps,dn)}<small>${c} / ${i.eps}</small></span></button>`}).join("")}</div></section>`}
+out.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("f1gw"))F1GX=e.target.scrollLeft},true);
+/* 封面從原本的位置移到新的位置 */
+out.addEventListener("click",e=>{const b=e.target.closest("[data-f1gl]");if(!b)return;const g=b.closest(".f1gl"),w=g.querySelector(".f1gw"),C=[...w.children],o=C.map(c=>c.getBoundingClientRect()),h0=w.getBoundingClientRect().height;for(const x of g.getAnimations({subtree:true}))if(x.id==="gl")x.cancel();
+ F1GO=!F1GO;g.classList.toggle("open",F1GO);b.setAttribute("aria-expanded",F1GO);if(!F1GO)w.scrollLeft=F1GX=0;if(noMotion())return;const h1=w.getBoundingClientRect().height,T={...FOLDE,id:"gl"};g.classList.add("mv");
+ C.forEach((c,i)=>{const q=c.getBoundingClientRect(),p=o[i],far=p.left>innerWidth;if(p.top>innerHeight+200&&q.top>innerHeight+200)return;c.animate([{transform:`translate(${(far?Math.min(p.left,innerWidth+80):p.left)-q.left}px,${p.top-q.top}px)`,opacity:far?0:1},{transform:"none",opacity:1}],T)});
+ w.animate([{height:h0+"px"},{height:h1+"px"}],T).onfinish=()=>g.classList.remove("mv")});
+render=(base=>function(){const r=base.apply(this,arguments),w=out.querySelector(".f1gl:not(.open) .f1gw");if(w&&F1GX)w.scrollLeft=F1GX;if(IPV===F1U&&out.querySelector(".f1rc"))f1BarGo();return r})(render);
+
+/* ---------- 賽季作品頁的上一部、下一部只在賽季之間切換，照年份排。其他作品切換時也不會走進賽季 ---------- */
+function f1Ord(){const i=peekId&&find(peekId);if(!i)return;if(f1Ry(i)){ORD=[...f1Seas()].sort((a,b)=>a[0]-b[0]).map(x=>x[1].id);if(!ORD.includes(i.id))ORD.push(i.id)}else ORD=ORD.filter(d=>{const j=find(d);return!j||!f1Ry(j)})}
+render=(base=>function(){const r=base.apply(this,arguments);f1Ord();return r})(render);
+renderPeek=(base=>function(){f1Ord();const r=base.apply(this,arguments),i=peekId&&find(peekId);if(i&&f1Ry(i))for(const[k,l]of[["-1","上一季"],["1","下一季"]]){const b=peek.querySelector(`[data-pnav="${k}"]`);if(b){b.title=l;b.setAttribute("aria-label",l)}}return r})(renderPeek);
+
+/* ---------- Up Next 把 Sprint 當成一場比賽 ----------
+   照時間順序：同一站的 Sprint 排在正賽前面。已經跳過的 Sprint 不會再回頭提醒。整季的進度仍然只算正賽 */
+function f1Nv(it){const g=f1Nx(it);if(!g)return null;const y=f1Ry(it),s=f1Sr(y,g.k);if(!s||f1Sw(it).has(g.k)||g.k<Math.max(0,...s1W(it)))return g;const n=`${g.s} Sprint`;return{k:g.k,c:g.c,m:s.m,d:s.d,iso:s.iso,n,g:n,sp:1}}
+function f1SpOn(it,k){const s=f1Sw(it);s.add(k);f1Ss(it,s);if(it.status==="未開始")it.status="進行中"}
+plusEp=(base=>function(id,W=WP){const it=W.draft?null:find(id),r=it&&f1Ry(it)&&f1Nv(it);if(!r||!r.sp)return base.apply(this,arguments);if(r.iso>f1Td())return;const fc=document.activeElement?.closest(".f1nx");snap();f1SpOn(find(id),r.k);save();render();if(peekId)renderPeek();if(fc)out.querySelector(".f1nx button")?.focus({preventScroll:true});toast(`已看完「${r.g}」`,true)})(plusEp);
+function f1Ad1(y){const r=f1Nv(f1New(y));if(!r.sp)return f1Add(y,r.k);const it=f1Add(y);f1SpOn(it,r.k);save();render();toast(`已看完「${r.g}」`,true)}
+/* Sprint 的動畫和正賽冠軍一樣：頭像從上面落下，S 往下讓開；取消時頭像往上離開 */
+function f1mvS1(s,a,at){const up=s.on,E=FOLDE.easing;f1mvI(s.pic,{opacity:0},at);f1mvO(a.pic,s.b,0,at);const g=s.b.querySelector(":scope>.f1gs:last-child"),mv=(e,f,z,d,w)=>{if(e)for(const c of e.children)c.animate([f,z],{duration:F1mvT-w,delay:w,fill:"both",easing:E}).currentTime=at};
+ mv(s.pic,{transform:`translateY(${up?-14:14}px)`,opacity:0},{transform:"none",opacity:1},0,up?70:0);mv(g,{transform:"none"},{transform:`translateY(${up?14:-14}px)`},0,0);}
+
+/* ---------- 車隊頁的簡介 ----------
+   代號:[所在地, 國旗, 參賽年份, 簡介]。年份、勝場和冠軍對過 F1DB，所在地和收購經過對過維基百科和 F1 官網。改名、搬家或有新車隊時更新 */
+const F1AB={
+fer:["Maranello, Italy","it","Since 1950","The only team to have raced in every World Championship season. Founded by Enzo Ferrari, it still builds its own chassis and engine in Maranello."],
+mer:["Brackley, UK","gb","1954–1955, since 2010","Won the drivers' title in 1954 and 1955, then withdrew. It returned in 2010 by taking over Brawn and won eight constructors' titles in a row from 2014 to 2021."],
+rbr:["Milton Keynes, UK","gb","Since 2005","Red Bull bought Jaguar Racing at the end of 2004. Sebastian Vettel won four straight titles from 2010, and Max Verstappen four more from 2021."],
+mcl:["Woking, UK","gb","Since 1966","Founded in 1963 by driver Bruce McLaren. Alain Prost and Ayrton Senna won seven drivers' titles between them, six of those with McLaren."],
+ren:["Enstone, UK","gb","2016–2020","Renault bought the Enstone team back from Lotus at the end of 2015. It raced under this name until becoming Alpine in 2021."],
+fi:["Silverstone, UK","gb","2008–2018","Formed after Vijay Mallya and Michiel Mol bought Spyker in 2007. It went into administration in July 2018 and became Racing Point."],
+haa:["Kannapolis, USA","us","Since 2016","Founded by Gene Haas, and the first American team to race since 1986. It works closely with Ferrari, which supplies its engines."],
+sau:["Hinwil, Switzerland","ch","2010–2018","Peter Sauber bought his team back from BMW for 2010. It took the Alfa Romeo name in 2019."],
+kic:["Hinwil, Switzerland","ch","2024–2025","The Hinwil team's name for two seasons after its Alfa Romeo partnership ended. Audi took over the entry for 2026."],
+tr:["Faenza, Italy","it","2006–2019","Red Bull's second team, created by buying Minardi. Sebastian Vettel took its first win at Monza in 2008."],
+wil:["Grove, UK","gb","Since 1978","Founded by Frank Williams and Patrick Head. It won nine constructors' titles between 1980 and 1997."],
+rp:["Silverstone, UK","gb","2019–2020","Lawrence Stroll's group took over the Force India team in 2018 and raced under this name for two seasons. Sergio Pérez took its only win, at Sakhir in 2020."],
+alf:["Hinwil, Switzerland","ch","1950–1951, 1979–1985, 2019–2023","Alfa Romeo cars won the first two drivers' titles, in 1950 and 1951. The name returned in 2019 on the Sauber team."],
+at:["Faenza, Italy","it","2020–2023","Toro Rosso, renamed after Red Bull's fashion brand. Pierre Gasly won at Monza in its first season."],
+alp:["Enstone, UK","gb","Since 2021","The Renault team, renamed after its sports car brand. Esteban Ocon won in Hungary in its first season."],
+am:["Silverstone, UK","gb","1959–1960, since 2021","Racing Point, renamed under owner Lawrence Stroll. Fernando Alonso took eight podiums in 2023."],
+rb:["Faenza, Italy","it","Since 2024","AlphaTauri under a new name, and still Red Bull's second team."],
+aud:["Hinwil, Switzerland","ch","Since 2026","Audi took over the Sauber team and races with its own engine, developed in Neuburg, Germany."],
+cad:["Fishers, USA","us","Since 2026","The eleventh team on the grid, backed by General Motors. It starts out with Ferrari engines while its own is in development."],
+lotus:["Hethel, UK","gb","1958–1994","Colin Chapman's team, known for ideas that others copied, from the monocoque chassis to ground effect. Seven constructors' titles from 1963 to 1978."],
+brabham:["Chessington, UK","gb","1962–1992","In 1966 Jack Brabham became the only driver to win the title in a car bearing his own name. Bernie Ecclestone later owned the team."],
+tyrrell:["Ockham, UK","gb","1970–1998","Ken Tyrrell's team won both titles with Jackie Stewart in 1971. Its six-wheeled P34 won in Sweden in 1976."],
+cooper:["Surbiton, UK","gb","1950–1969","Moved the engine behind the driver and changed the sport. Jack Brabham won the title with it in 1959 and 1960."],
+vanwall:["London, UK","gb","1954–1960","Tony Vandervell's team won the very first constructors' title, in 1958."],
+brm:["Bourne, UK","gb","1951–1977","British Racing Motors built its own cars and engines. Graham Hill won the title with it in 1962."],
+matra:["Vélizy, France","fr","1966–1972","A French aerospace and defence company. Jackie Stewart won the 1969 title in a Matra run by Ken Tyrrell."],
+benetton:["Enstone, UK","gb","1986–2001","The clothing company took over Toleman for 1986. Michael Schumacher won the title here in 1994 and 1995."],
+brawn:["Brackley, UK","gb","2009","Ross Brawn bought Honda's team for £1 in March 2009. It won both titles in its only season."],
+maserati:["Modena, Italy","it","1950–1960","Juan Manuel Fangio won the 1957 title in the Maserati 250F. The factory team withdrew at the end of that season."],
+jordan:["Silverstone, UK","gb","1991–2005","Eddie Jordan's team gave Michael Schumacher his debut in 1991. Damon Hill took its first win, at Spa in 1998."],
+midland:["Silverstone, UK","gb","2006","Jordan under new owner Alex Shnaider. It was sold to Spyker before the season ended."],
+spyker:["Silverstone, UK","gb","2007","The Dutch sports car maker ran the team for a single full season. Markus Winkelhock led at the Nürburgring on his debut."],
+bar:["Brackley, UK","gb","1999–2005","Created with money from British American Tobacco, which backed the purchase of Tyrrell. It finished second in the 2004 constructors' championship."],
+honda:["Brackley, UK","gb","2006–2008","Honda took full ownership of BAR for 2006, its first team of its own since 1968. Jenson Button won in Hungary that year."],
+sau0:["Hinwil, Switzerland","ch","1993–2005","Peter Sauber's sports car team moved into Formula 1 in 1993. It gave Kimi Räikkönen his debut in 2001."],
+bmw:["Hinwil, Switzerland","ch","2006–2009","BMW bought Sauber for 2006. Robert Kubica took its only win, in Canada in 2008."],
+toleman:["Witney, UK","gb","1981–1985","Ayrton Senna made his debut here in 1984 and finished second in Monaco."],
+ren0:["Enstone, UK","gb","2002–2011","Renault bought Benetton and raced under its own name from 2002. Fernando Alonso won the title here in 2005 and 2006."],
+lotusf1:["Enstone, UK","gb","2012–2015","The Enstone team under the Lotus name. Kimi Räikkönen won twice, in Abu Dhabi in 2012 and Australia in 2013."],
+minardi:["Faenza, Italy","it","1985–2005","A small Italian team with a loyal following. Fernando Alonso made his debut here in 2001."],
+stewart:["Milton Keynes, UK","gb","1997–1999","Founded by Jackie Stewart and his son Paul. Johnny Herbert took its only win, at the Nürburgring in 1999."],
+jaguar:["Milton Keynes, UK","gb","2000–2004","Ford bought Stewart and renamed it. It took two podiums in five seasons, both with Eddie Irvine."]};
+const f1kMe=(k,d)=>{const a=F1AB[k];return a?`<span class="f1wh"><img class="f1fg" src="data:image/svg+xml,${F1CF[1][a[1]]}" alt="" width="16" height="12">${tx(a[0])}</span> · <span class="f1yn">${tx(a[2])}</span>`:d},f1kAb=k=>F1AB[k]?`<p class="f1ab">${tx(F1AB[k][3])}</p>`:"";
+
+const f1YoE=()=>out.querySelector(".f1yo");
+function f1YoSet(on,foc){const p=f1YoE(),h=out.querySelector(".f1uh");F1YO=on;if(!p)return;p.classList.toggle("open",on);p.inert=!on;h.setAttribute("aria-expanded",on);if(on)f1YoE().querySelector(".cur")?.focus({preventScroll:true,focusVisible:!!foc});else h.focus({preventScroll:true,focusVisible:!!foc})}
+function f1Yp(a,key){f1YoSet(!F1YO,key)};
+/* 收起時如果標題列已經捲到上面，一起捲回來，才看得到換了哪一季 */
+function f1YoUp(){const c=out.querySelector(".f1rc");if(!c)return;const pad=($("#tbar").offsetHeight)+12,t=c.getBoundingClientRect().top;if(t>=pad)return;const a=scrollY,b=Math.max(0,a+t-pad);if(noMotion())return scrollTo(0,b);const t0=performance.now();let stop=false;const end=()=>{stop=true};addEventListener("wheel",end,{once:true,passive:true});addEventListener("touchstart",end,{once:true,passive:true});
+ (function go(n){if(stop)return;const p=Math.min(1,Math.max(0,(n-t0)/380)),e=1-Math.pow(1-p,4);scrollTo(0,a+(b-a)*e);if(p<1)requestAnimationFrame(go)})(t0)}
+out.addEventListener("click",e=>{const b=e.target.closest(".f1yo [data-f1yr]");if(!b)return;const y=+b.dataset.f1yr,kb=!e.detail;if(y!==f1Cy()){UI.f1y=y;uiSave();const Y=scrollY;render();scrollTo(0,Y);const bd=out.querySelector(".f1rc .f1bd");if(bd&&!noMotion())bd.animate([{opacity:0},{opacity:1}],{duration:260,easing:"ease-out"});void f1YoE().offsetHeight}
+ f1YoSet(false,kb);f1YoUp()});
+out.addEventListener("keydown",e=>{if(e.key==="Escape"&&F1YO&&e.target.closest(".f1rc")){e.preventDefault();e.stopPropagation();f1YoSet(false,true);return f1YoUp()}
+ const b=e.target.closest(".f1yo [data-f1yr]");if(!b||!/^(Arrow|Home|End)/.test(e.key))return;e.preventDefault();e.stopPropagation();const L=[...f1YoE().querySelectorAll("[data-f1yr]")],i=L.indexOf(b),r=b.getBoundingClientRect();let t;
+ if(e.key==="ArrowLeft")t=L[i-1];else if(e.key==="ArrowRight")t=L[i+1];else if(e.key==="Home")t=L[0];else if(e.key==="End")t=L[L.length-1];
+ else{const up=e.key==="ArrowUp",q=(up?L.slice(0,i).reverse():L.slice(i+1)).filter(x=>{const z=x.getBoundingClientRect();return up?z.bottom<=r.top+1:z.top>=r.bottom-1});if(q.length){const ty=q[0].getBoundingClientRect().top;t=q.filter(x=>Math.abs(x.getBoundingClientRect().top-ty)<2).sort((m,n)=>Math.abs(m.getBoundingClientRect().left-r.left)-Math.abs(n.getBoundingClientRect().left-r.left))[0]}}
+ if(t){b.tabIndex=-1;t.tabIndex=0;t.focus({preventScroll:true});t.scrollIntoView({block:"nearest"})}});
+/* 離開這一頁就收起 */
+render=(base=>function(){if(IPV!==F1U)F1YO=false;return base.apply(this,arguments)})(render);
+
+/* ---------- 賽季的封面固定是賽道，不能更換 ----------
+   以前存過的封面留在瀏覽器裡，只是不顯示，備份也照舊 */
+function f1Lk(id){const i=find(id);return!!i&&!!f1Ry(i)}
+setCover=(base=>async function(id){if(f1Lk(id))return toast("賽季的封面無法更換");return base.apply(this,arguments)})(setCover);
+cgPick=(base=>function(ids){return base.call(this,ids.filter(i=>!f1Lk(i)))})(cgPick);
+cvDrop=(base=>function(ids){return base.call(this,ids.filter(i=>!f1Lk(i)))})(cvDrop);
+cvBulk=(base=>function(an,ids){const l=ids.filter(i=>!f1Lk(i));return l.length?base.call(this,an,l):toast("賽季的封面無法更換")})(cvBulk);
 
 /* ---------- 走了好幾層時，一次回到系列頁或作品 ----------
    返回鍵旁邊多一個按鈕，回到最近的系列頁（沒有就回到一開始的地方）。長按或在返回鍵按右鍵，可以選要回到哪一層。

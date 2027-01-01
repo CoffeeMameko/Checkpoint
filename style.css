@@ -1924,11 +1924,6 @@ img.lgi{width:100%!important;height:100%!important;object-fit:contain!important;
 @media(max-width:600px){.f1sc{grid-template-columns:repeat(auto-fill,minmax(max(4.75rem,28%),1fr));gap:20px 4px}.f1sb{padding:10px 0 8px}.f1sb .jla{width:56px;height:56px}.f1sb b{font-size:.9375rem}}
 .f1sb .f1ci{margin-top:4px;font-size:.75rem;line-height:1.35;color:var(--mute);text-wrap:balance}
 /* 選年份 */
-.pop.f1yp{overflow:hidden;padding:16px 14px 14px;max-height:min(560px,82vh)}.f1yh{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 6px 10px}.f1yh b{font-size:1.0625rem}.f1yh span{font-size:.8125rem;color:light-dark(#515156,#C7C7CC)}
-.f1yg{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:grid;gap:6px;overscroll-behavior:contain}.f1yg::-webkit-scrollbar{display:none}.f1yg>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
-.f1yg button{position:relative;display:grid;place-items:center;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:.9375rem;font-variant-numeric:tabular-nums;cursor:pointer}.f1yg button.on{background:var(--fill);color:#fff}.f1yg button.cur{font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}.f1yg i{position:absolute;left:11px;right:11px;bottom:7px;height:3px;border-radius:2px;background:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.2));overflow:hidden}.f1yg u{display:block;height:100%;background:var(--ink)}
-@media(hover:hover){.f1yg button:not(.on):hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1))}}
-@media(max-width:599.9px){.f1yg>div{grid-template-columns:repeat(5,minmax(0,1fr))}.f1yg{gap:14px}}
 /* Drive to Survive 頁的 F1 入口 */.big.f1in{gap:10px;padding:0 18px 0 15px}.big.f1in svg{width:36px;height:auto;flex:none}.shb .hact{flex-wrap:wrap}@media(max-width:833.9px) and (min-height:500px){.shb .hact .big.f1in{flex:1 0 100%}}.f1as .qatabs,.f1as .qaf,.f1as .qaset{display:none!important}.f1an{margin:4px 16px 14px;color:var(--mute);font-size:.9375rem;line-height:1.5;text-align:center;text-wrap:balance}
 /* ---------- 存檔 141 ---------- */
 /* 標題列：✓ 會做的事寫在 ✓ 旁邊 */
@@ -2503,3 +2498,38 @@ cp-c::before{content:attr(data-g)}
 cp-g{opacity:0}
 cp-over{position:absolute;z-index:1;pointer-events:none;white-space:pre}
 .hrate.nrv{color:transparent!important}
+/* F1 年份總覽。展開用 grid 的列高，和觀看記錄選年份相同的時間和曲線 */
+.f1uh .i-down{width:16px;height:16px;stroke-width:2.6;transition:transform .38s cubic-bezier(.22,1,.36,1)}.f1uh[aria-expanded=true] .i-down{transform:rotate(180deg)}
+.f1yo{display:grid;grid-template-rows:0fr;overflow-anchor:none;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1)}.f1yo.open{grid-template-rows:1fr}
+.f1yo>div{min-height:0;min-width:0;overflow:hidden;margin:0 -16px;padding:0 16px}
+.f1yo h3.f1yt{margin:16px 0 0;padding:18px 0 4px;border-top:var(--ln);font:600 .9375rem/1.3 var(--sans)}.f1yt span{font-weight:400;color:light-dark(#515156,#C7C7CC);font-variant-numeric:tabular-nums}
+.f1ys{display:flex;flex-wrap:wrap;gap:0 24px;padding-bottom:12px}.f1ys p{margin:0;font-size:.875rem;line-height:1.4;color:light-dark(#515156,#C7C7CC);font-variant-numeric:tabular-nums}.f1ys b{font-size:1.375rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+/* --b 是進度條加打勾的寬度，--p 是格子左右留白。格子往外推 --p，數字才會對齊卡片的邊 */
+.f1yd{--b:3.25rem;--p:10px;display:grid;gap:4px;margin:0 calc(-1*var(--p));padding-bottom:6px}.f1yd>div{display:grid;grid-template-columns:repeat(10,minmax(0,calc(var(--b) + 2*var(--p))));justify-content:space-between}
+.f1yd button{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:4px;min-width:0;min-height:52px;padding:8px 0 8px var(--p);border:0;border-radius:12px;background:none;color:light-dark(#515156,#C7C7CC);font:inherit;text-align:left;cursor:pointer}
+.f1yd b{position:relative;font-size:.9375rem;font-weight:400;line-height:1.25;font-variant-numeric:tabular-nums}.f1yd :is(.dn,.pt) b{font-weight:600;color:var(--ink)}
+.f1yd i{display:block;height:12px}.f1yd .f1b{display:flex}.f1b{display:flex;align-items:center;gap:3px;width:var(--b);height:12px}.f1b s{flex:none;width:100%;height:4px;border-radius:2px;background:light-dark(rgba(0,0,0,.24),rgba(255,255,255,.27));overflow:hidden}.f1b.dn s{width:calc(100% - 15px)}.f1b u{display:block;height:100%;min-width:4px;max-width:calc(100% - 3px);border-radius:2px;background:var(--ink)}.f1b.dn u{max-width:none}.f1b .ok{flex:none;width:12px;height:12px;fill:var(--ink)}
+.f1yd .cur{background:var(--fill)}.f1yd .cur b{color:#fff;font-weight:600}.f1yd .cur s{background:rgba(255,255,255,.34)}.f1yd .cur u{background:#fff}.f1yd .cur .ok{fill:#fff}
+/* 沒看過的年份下面是空的，選取的底色只包住數字 */.f1yd .cur:not(.dn,.pt){background:none}.f1yd .cur:not(.dn,.pt)::before{content:"";position:absolute;inset:0 auto auto 0;width:calc(2.5rem + 2*var(--p));max-width:100%;height:calc(1.1719rem + 16px);border-radius:12px;background:var(--fill)}
+@media(hover:hover){.f1yd button:not(.cur):hover{background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08))}}.f1yd button:active{opacity:.6}
+@container (max-width:54rem){.f1yd{--b:2.5rem;--p:8px}}
+@container (max-width:35rem){.f1yd{gap:24px}.f1yd>div{grid-template-columns:repeat(5,minmax(0,calc(var(--b) + 2*var(--p))))}.f1yd button{min-height:48px;padding-block:6px}.f1yd .cur:not(.dn,.pt)::before{height:calc(1.1719rem + 12px)}}
+@container (max-width:16rem){.f1yd>div{grid-template-columns:repeat(3,minmax(0,calc(var(--b) + 2*var(--p))))}}
+@media(prefers-reduced-motion:reduce){.f1yo,.f1uh .i-down{transition:none}}
+
+/* F1 看過的賽季 */
+.f1gl{--w:132px;padding:22px 0 0}.f1gl h2{margin:0;padding:0 calc(var(--gx) + var(--sr)) 0 calc(var(--gx) + var(--sl));font:inherit}.f1gl h2 button{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:-10px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:600 1.25rem/1.3 var(--sans);letter-spacing:-.01em;cursor:pointer}.f1gl h2 small{font-size:1rem;font-weight:400;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}.f1gl h2 .ic{width:14px;height:14px;stroke-width:2.6;color:var(--mute);transition:transform .38s cubic-bezier(.22,1,.36,1)}.f1gl [aria-expanded=true] .ic{transform:rotate(180deg)}
+.f1gw{display:flex;align-items:flex-start;gap:18px 16px;overflow-x:auto;scrollbar-width:none;padding:8px calc(var(--gx) + var(--sr)) 10px calc(var(--gx) + var(--sl));scroll-padding-left:calc(var(--gx) + var(--sl))}.f1gw::-webkit-scrollbar{display:none}.f1gl.open .f1gw{display:grid;grid-template-columns:repeat(auto-fill,var(--w));justify-content:space-between;overflow:visible}.f1gl.mv .f1gw{overflow:clip;overflow-clip-margin:0}
+.f1gc{--b:3.25rem;flex:none;display:block;width:var(--w);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.f1gc img{display:block;width:100%;aspect-ratio:2/3;border-radius:12px;box-shadow:0 0 0 .5px var(--edge);transition:transform .2s}.f1gc>span{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.f1gc .f1b{flex:1;min-width:0}.f1gc small{font-size:.8125rem;line-height:1.35;white-space:nowrap;color:light-dark(#515156,#C7C7CC);font-variant-numeric:tabular-nums}.f1gc:active img{transform:scale(.97)}
+@media(max-width:600px){.f1gl{--w:104px}.f1gw{gap:16px 12px}.f1gl.open .f1gw{grid-template-columns:repeat(3,minmax(0,1fr))}.f1gl.open .f1gc{width:auto}.f1gc small{font-size:.75rem}.f1gc>span{gap:6px}}
+@media(prefers-reduced-motion:reduce){.f1gl h2 .ic,.f1gc img{transition:none}.f1gc:active img{transform:none}}
+.f1s1.nx .jla{box-shadow:inset 0 0 0 2px var(--ink)!important}.f1s1.nx em{color:var(--ink)!important}
+/* 車隊頁：簡介和數字在中間，右邊只放各季成績 */
+.f1tp .shb{flex:1;min-width:0}.f1wh{white-space:nowrap}.f1wh .f1fg{display:inline-block;width:16px;height:12px;margin:0 6px 0 0;vertical-align:-1px}.f1ab{max-width:38rem;margin:16px 0 0;font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
+.f1tp .shb .f1k{justify-content:start;gap:12px 32px;margin:24px 0 0}.f1tp .shb .f1nt{margin:10px 0 0}.f1rh{margin:0 0 10px;font:600 .9375rem/1.3 var(--sans)}
+@media(min-width:834px){.f1tp .shr{align-items:flex-start;padding-top:28px}}
+@media(max-width:833.9px) and (min-height:500px){.f1ab{margin-inline:auto;font-size:1rem}.f1tp .shb .f1k{justify-content:space-between;gap:6px;max-width:400px;margin-inline:auto}.f1rh{text-align:left}}
+.f1tp .hmeta .f1yn,.f1tp .shb .f1k small{white-space:nowrap}@media(min-width:834px) and (max-width:1320px){.f1tp .shb .f1k{gap:12px 20px}}
+/* 賽季的封面不能更換，不是按鈕 */.f1hv{cursor:default}.f1hv:active{transform:none!important}
+/* 車隊頁的歷年冠軍：夠寬時，時間軸放在 WCC、WDC 數字的右邊 */
+@media(min-width:700px){.jlc.fcw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 40px;align-items:center}.fcw .fca{margin:0 0 6px}.fcw .fcg{grid-column:1/-1;margin-top:10px}}

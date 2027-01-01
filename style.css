@@ -1942,9 +1942,9 @@ img.lgi{width:100%!important;height:100%!important;object-fit:contain!important;
 /* 所有作品：上下撐開高度的空白列 */
 .tbl .tvg td{padding:0;border:0;background:none!important}.tbl .tvg{background:none!important}
 /* 系列頁：上一個和下一個 */
-.shr{position:relative}.srv{position:absolute;z-index:3;top:0;right:calc(var(--gx) + var(--sr));display:flex;gap:12px}
+.shr{position:relative}/* 間距和工具列一樣，‹ 對齊鈴鐺、› 對齊加入 */.srv{position:absolute;z-index:3;top:2px;right:calc(var(--gx) + var(--sr));display:flex;gap:10px}
 .srn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);color:var(--ink);box-shadow:var(--lift),var(--inner);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .3s var(--sp)}.srn .ic{width:19px;height:19px;stroke-width:2.2}.srn:active{transform:scale(.94)}.srn:disabled{opacity:.4;cursor:default}
-@media(min-width:834px),(max-height:499.9px){.shb h1{padding-right:112px}.shr .jltg{top:0;right:calc(var(--gx) + var(--sr) + 112px)}.shb:has(>.f1tg) h1{padding-right:168px}}
+@media(min-width:834px),(max-height:499.9px){.shb h1{padding-right:108px}.shr .jltg{top:2px;right:calc(var(--gx) + var(--sr) + 108px)}.shb:has(>.f1tg) h1{padding-right:162px}}
 @media(max-width:833.9px) and (min-height:500px){.srv{display:contents}.srn{position:absolute;z-index:3;top:109px}.srn.p{left:calc(var(--gx) + var(--sl))}.srn.n{right:calc(var(--gx) + var(--sr))}}
 /* 按鈕裡的長片名：最後才分成兩行 */
 .big .bgl{min-width:0}.shb .big.two{height:auto;min-height:46px;padding-block:7px;white-space:normal}.shb .big.two .bgl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;text-align:left;overflow-wrap:anywhere}
@@ -2049,7 +2049,7 @@ button:is(.f1qy,.f1qd,.f1qt,.f1tb,.fcc){cursor:pointer}button:is(.f1qy,.f1qd,.f1
 .f1mr.f1kr{grid-template-columns:46px minmax(0,1fr) auto 44px}.f1m .f1kr>.f1qy{display:grid;grid-template-columns:none;width:auto;margin-left:-6px;padding:0 6px;border:0}.f1kr>.f1qy:disabled{cursor:default}.f1kr b{font-variant-numeric:tabular-nums}
 @media(min-width:834px) and (max-width:1180px){.f1mr{grid-template-columns:auto 42px minmax(0,1fr) auto 42px}.f1mr.f1kr{grid-template-columns:42px minmax(0,1fr) auto 42px}}
 /* 上一個和下一個按鈕在右上角，數字往下讓開 */
-@media(min-width:1121px) and (min-height:500px){.shr.jlhx:has(>.srv){align-items:flex-start}.shr.jlhx:has(>.srv)>.f1v{padding-top:56px}/* 頒獎台放在上一個、下一個和賽車按鈕的下面，頭像才不會被擋住 */.shr.jlhx>:is(.jlx,.f1p){margin-top:48px}}
+@media(min-width:1121px) and (min-height:500px){.shr.jlhx:has(>.srv){align-items:flex-start}.shr.jlhx:has(>.srv)>.f1v{padding-top:56px}/* 頒獎台放在上一個、下一個和賽車按鈕的下面，頭像才不會被擋住 */.shr.jlhx>:is(.jlx,.f1p){margin-top:48px}/* 左邊的圖和整列上下置中 */.shr.jlhx:has(>.srv)>.sst{align-self:center}}
 /* 兩欄並排時名字的空間比較小，字縮小，不從單字中間斷開 */@media(min-width:834px) and (max-width:1120px) and (min-height:500px){.shr.jlhx .shb h1{font-size:1.875rem;overflow-wrap:break-word}}
 /* 車隊頁 */
 .f1tp .shb h1{padding-right:0}.f1tp .shr{align-items:flex-start}.f1tp .f1tl{display:grid;place-items:center;aspect-ratio:1;height:auto;align-self:flex-start}.f1tl .f1lg{width:100%;height:100%;margin:0;padding:12%;border-radius:22%;box-shadow:0 0 0 4px var(--tc)}.f1tl .f1lg.nv{padding:8%}.f1tl .f1lg u{font-size:4rem}

@@ -1132,7 +1132,7 @@ function drawIP(){if(!P("series").o.some(x=>x[0]===IPN)){IPTOP=null;$("#ipm").cl
 function ipChanged(){save();render();if(peekId)renderPeek()}
 function ipRename(nn){nn=nn.trim();const old=IPN,p=P("series");if(!nn||nn===old)return true;if(p.o.some(x=>x[0]===nn))return false;
  const g=roTry.get()[old];snap();ipFold();if(IPV===old)IPV=nn;navRen(old,nn);p.o.find(x=>x[0]===old)[0]=nn;D.items.forEach(i=>{if(Array.isArray(i.series))i.series=i.series.map(x=>x===old?nn:x)});optView("series",old,nn);if(CV.get(ipK(old)))cvCopy(ipK(old),ipK(nn)).then(render);
- const me=ipMeta();const fk=f1Key(old);if(me[old]){me[nn]=me[old];delete me[old]}if(fk)f1Tie(nn,fk);if(IPNEW===old)IPNEW=null;IPN=nn;ipChanged();if(g){roTry.set(nn,g[1]);ROG=null}ipAfterNew(nn);return true}
+ const me=ipMeta();const fk=f1Key(old);fmRen(old,nn);if(me[old]){me[nn]=me[old];delete me[old]}if(fk)f1Tie(nn,fk);if(IPNEW===old)IPNEW=null;IPN=nn;ipChanged();if(g){roTry.set(nn,g[1]);ROG=null}ipAfterNew(nn);return true}
 $("#ipm").addEventListener("click",async e=>{const x=e.target;
  if(x.closest("[data-dxok]"))return ipDone();
  if(x.closest("[data-ipdel]")){const gone=IPN;snap();const p=P("series");p.o=p.o.filter(o=>o[0]!==IPN);D.items.forEach(i=>{if(Array.isArray(i.series))i.series=i.series.filter(s=>s!==IPN)});delete ipMeta()[IPN];ipFold();IPTOP=null;ipChanged();$("#ipm").classList.remove("open");toast(t("deletedOpt",gone),true)}});
@@ -2100,7 +2100,7 @@ function ipJoin(from,to){const p=P("series"),me=ipMeta(),a=me[from]||{},b=me[to]
  if(rtype(to)!=="person"||!rb.length&&!ra.length)delete m.ro;else if(rtype(from)==="person"&&(!rb.length||!ra.includes("stu")&&!rb.includes("stu")))m.ro=Object.keys(RON).filter(r=>ra.includes(r)||rb.includes(r));else if(b.ro)m.ro=b.ro;else delete m.ro;
  if(rtype(to)!=="person"||!rb.includes("stu")&&!(m.ro||[]).includes("stu"))delete m.tv;
  if(na&&nb&&!nb.includes(na))m.note=nb+"\n"+na;else if(na||nb)m.note=nb||na;
- p.o=p.o.filter(o=>o[0]!==from);delete me[from];delete m.f1;if(Object.keys(m).length)me[to]=m;else delete me[to];if(fk)f1Tie(to,fk);
+ p.o=p.o.filter(o=>o[0]!==from);delete me[from];delete m.f1;fmRen(from,to);if(m.up===from||m.up===to||fmKids(to).length||rtype(to)==="person")delete m.up;if(Object.keys(m).length)me[to]=m;else delete me[to];if(fk)f1Tie(to,fk);
  for(const i of D.items)if((i.series||[]).includes(from))i.series=[...new Set(i.series.map(x=>x===from?to:x))];
  optView("series",from,to);if(IPV===from)IPV=to;navRen(from,to);
  if(CV.get(ipK(from))&&!CV.get(ipK(to)))cvCopy(ipK(from),ipK(to)).then(render)}
@@ -2545,7 +2545,7 @@ const mkGrp=l=>{const g=[["導演",[]],["作者",[]],["編劇",[]]];for(const n 
 function stuGrp(l){const g=[["動畫",[]],["影集",[]],["電影和其他",[]]],IX=ipIx(D.items);for(const n of l){const m=IX.get(n)||[],c=k=>m.filter(i=>i.kind===k).length,a=c("動畫")+c("動畫電影"),s=c("影集"),o=m.length-a-s;g[tvIs(n)&&s?1:o>a&&o>s?2:a>=s?0:1][1].push(n)}return g}
 function vSeries(v,arr){
  if(IPV&&!Q){const m=ipOf(IPV),s=ipStat(m),note=ipNote(IPV);return`<div class="ipd">${note?`<p class="ipno">${tx(note)}</p>`:""}<div class="wds">${[["star","平均評分",s.av||"—"],["check","已看完",`${s.d}<small> / ${m.length}</small>`]].map(([i,l,n])=>`<div class="wd"><span>${ico(i)}${tx(l)}</span><b>${n}</b></div>`).join("")}</div>${m.length?lrows(m):`<div class="empty">${tx("沒有作品")}</div>`}</div>`}
- const IX=ipIx(arr),cell=(n,ty)=>{const m=sortItems(IX.get(n)||[],ipSrt);if(!m.length)return"";const s=ipStat(m),pe=rtype(n)==="person",cv=[SERONE&&CV.get("ip:"+n),...ty==="stu"?[]:m.map(cvOf)].filter(Boolean),f=cv.slice(0,pe?1:3);
+ const IX=ipIx(arr),cell=(n,ty)=>{const m=sortItems(fmMine(n,IX.get(n)||[]),ipSrt);if(!m.length)return"";const s=ipStat(m),pe=rtype(n)==="person",cv=[SERONE&&CV.get("ip:"+n),...ty==="stu"?[]:m.map(cvOf)].filter(Boolean),f=cv.slice(0,pe?1:3);
   return`<button class="ipc${pe?" pe":""}${stuC(n)}" data-ipv="${esc(n)}"><span class="ipa n${pe?f.length:0}">${!pe?SERONE?serOne(n,m):serStack(m,serNext(m)||m[0],3):f.length?f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).reverse().join(""):`<span class="k-${colorOf("kind",m[0].kind)}"><em><span>${ty==="stu"?RI.stu:tx(pe?[...n][0]:n)}</span></em></span>`}</span><b>${tx(n)}</b><small>${tx((ty==="mk"?roOf(n).filter(r=>ROC[r]==="mk").map(r=>RON[r]).join("、")+" · ":"")+`${m.length} 部`+(s.av?` · ${s.av}`:""))}</small></button>`};
  const h=CATS.filter(([ty])=>!v.iptype||v.iptype===ty).map(([ty,lab])=>{const l=P("series").o.filter(o=>roCats(o[0]).includes(ty)).map(o=>o[0]).sort(nameCmp),g=(ty==="stu"?stuGrp(l):ty==="mk"?mkGrp(l):[["",l]]).map(([k,a])=>[k,a.map(n=>cell(n,ty)).join("")]).filter(x=>x[1]);return g.length?`<h2 class="sh2">${tx(lab)}</h2>${g.map(([k,c])=>`${k&&g.length>1?`<h3 class="sh3">${tx(k)}</h3>`:""}<div class="ipg">${c}</div>`).join("")}`:""}).join("");
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`};
@@ -2566,7 +2566,7 @@ $("#pills").addEventListener("click",async e=>{if(e.target.closest("[data-ipedit
  if(a[0]==="="){UI.lay=a.slice(1);uiSave()}else{v.qsort=a==="x"?null:[a,q&&q[0]===a?-q[1]:QF[a]];v.sorts=[["no",1]];save()}render();anim(out)});
 $("#bset").innerHTML=ico("gear")+"<span>設定</span>";$("#bset").onclick=()=>openMainMenu();
 render=(base=>function(){if(IPV&&(V().id!=="ip"||!f1kIs(IPV)&&!P("series").o.some(o=>o[0]===IPV)))IPV=null;base.apply(this,arguments);const v=V(),ip=v.id==="ip"&&IPV&&!Q&&STATS==null,pl=$("#pills");
- if(ip){const m=ipOf(IPV);$("#ltitle").innerHTML=tx(IPV);$("#lsub").innerHTML=tx(`${m.length} 部作品`);$("#btitle").innerHTML=tx(IPV)}
+ if(ip){const m=fmMine(IPV,ipOf(IPV));$("#ltitle").innerHTML=tx(IPV);$("#lsub").innerHTML=tx(`${m.length} 部作品`);$("#btitle").innerHTML=tx(IPV)}
  else{const n=rows(v).length;$("#lsub").innerHTML=D.items.length?tx(v.id==="ip"?`${new Set([...out.querySelectorAll("[data-ipv]")].map(b=>b.dataset.ipv)).size} 項`:`${n} 部作品`):""}
  $("#bback").hidden=!ip;
  /* 類別是一組分段控制，第一格是全部 */
@@ -2759,7 +2759,7 @@ function serWall(name,m){const card=a=>`<div class="agd">${a.map(i=>{ORD.push(i.
  for(const i of[...m].map((x,k)=>[x,k]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){const k=pos(i)+"|"+serForm(i);if(!g.has(k))g.set(k,[]);g.get(k).push(i)}
  const l=[...g],np=new Set(l.map(x=>x[0].split("|")[0])).size;if(l.length<2)return card(m);
  return l.map(([k,a])=>{const[p,f]=k.split("|");return`<h2 class="sh2">${tx(f)}${np>1?`<small>${tx(p==="本番"?{影集:"本篇",電影:"正片",動畫電影:"正片"}[f]||p:p)}</small>`:""}</h2>${card(a)}`}).join("")}
-vSeries=(base=>function(v,arr){if(!(IPV&&!Q))return base(v,arr);const m=ipOf(IPV);return m.length?`<div class="ipd">${serHero(IPV,m)}${serWall(IPV,m)}</div>`:base(v,arr)})(vSeries);
+vSeries=(base=>function(v,arr){if(!(IPV&&!Q))return base(v,arr);const m=fmMine(IPV,ipOf(IPV));return m.length?`<div class="ipd">${serHero(IPV,m)}${serWall(IPV,m)}</div>`:base(v,arr)})(vSeries);
 render=(base=>function(){base.apply(this,arguments);document.body.classList.toggle("serp",!!out.querySelector(".shr")&&STATS==null&&V().id==="ip");serFit()})(render);
 out.addEventListener("click",e=>{if(e.target.closest("[data-ipedit2]"))return openIP(IPV);const b=e.target.closest("[data-ipop]");if(b){e.stopPropagation();openPeek(b.dataset.ipop)}});
 /* 窄畫面沒有側邊欄，logo 放在工具列左邊 */
@@ -3268,7 +3268,7 @@ pzm.addEventListener("click",e=>{const x=e.target;if(!PV||PV.busy)return;const d
 /* ---------- 新增和編輯系列：在同一個清單裡勾選多部作品 ---------- */
 /* 打開時先記下原本的樣子（IPTOP）：✕ 還原，✓ 才算完成，整個視窗只算一次復原 */
 let IPQ="",IPFIX=null,IPSNAP=null,IPTOP=null,IPED="";
-const ipSig=()=>JSON.stringify([D.items.filter(i=>(i.series||[]).includes(IPN)).map(i=>i.id).sort(),IPN,(ipMeta()[IPN]||{}),(P("series").o.find(o=>o[0]===IPN)||[])[1],/* 製作單位和人物 */ipOf(IPN).map(i=>i.series)]);
+const ipSig=()=>JSON.stringify([D.items.filter(i=>(i.series||[]).includes(IPN)).map(i=>i.id).sort(),IPN,(ipMeta()[IPN]||{}),(P("series").o.find(o=>o[0]===IPN)||[])[1],/* 製作單位和人物 */ipOf(IPN).map(i=>i.series),fmKids(IPN)]);
 /* 視窗裡的每一步都併進打開時的那一次 */
 function ipFold(){const i=HIST.lastIndexOf(IPTOP);if(IPTOP!=null&&i>=0)HIST.length=i+1}
 const ipHas=i=>(i.series||[]).includes(IPN),ipNewOn=()=>IPNET;
@@ -4210,7 +4210,7 @@ async function lgOf(im,u){if(LGC.has(u))return LGC.get(u);let r="";try{r=lgLook(
 const lgPut=(b,r)=>{for(const k of["lg","lgt","dk","lt"])b.classList.toggle(k,r.split(" ").includes(k))};
 serOne=(base=>function(name,m,act){const h=base(name,m,act),r=rtype(name)!=="person"&&LGC.get(CV.get("ip:"+name));return r?h.replace('class="sst','class="'+r+' sst'):h})(serOne);
 /* 首頁背景：標誌糊掉只剩一片黑，改用作品的封面 */
-const lgBg=(s,n)=>{const m=ipOf(n),u=[serNext(m)||m[0],...m].map(i=>i&&cvOf(i)).find(Boolean);u?s.style.setProperty("--cvbg",`url("${u}")`):s.style.removeProperty("--cvbg")};
+const lgBg=(s,n)=>{const m=fmMine(n,ipOf(n)),u=[serNext(m)||m[0],...m].map(i=>i&&cvOf(i)).find(Boolean);u?s.style.setProperty("--cvbg",`url("${u}")`):s.style.removeProperty("--cvbg")};
 /* 封面格裡的標誌：任何地方的封面只要是去背的，都完整顯示，橫的符合寬度、直的符合高度；黑白標誌跟著深淺色換（Ming，2026-12-26）。
    系列頁的大封面（.ssc）、選擇圖片（.cgim）和製作單位有自己的樣子，不在這裡處理。看過的圖記在 LGC，重畫時在畫出來之前就套好，不會閃 */
 const LGX=".nwbg,.sst:not(.face),.cvpi,.cgim[data-lgs],.stu,.jla,.stf,.stbr",cvKey=u=>{for(const[k,v]of CV)if(v===u)return k;return null},
@@ -7193,5 +7193,57 @@ let bkO=null;undo=(base=>function(){const o=bkO&&HIST[HIST.length-1]===bkO.s?bkO
  BKR=null}
 /* 先等瀏覽器回覆要不要保留資料，再決定隔幾天提醒。Firefox 會問使用者，回答後再讀一次 */
 (async()=>{const rd=async()=>{let v=false;try{v=!!(await navigator.storage.persisted())}catch(e){}if(v!==BKP){BKP=v;ncUp()}},q=Promise.resolve(BKQ).catch(()=>{});await Promise.race([q,sleep(1500)]);await rd();await q;await rd()})();
+/* ---------- 主系列和衍生系列（Ming，2027-01-02 定案） ----------
+   各自是獨立的系列，只用按鈕連結。存在 series.meta[衍生系列].up，值是主系列的名稱；空字串是使用者取消過，不再建議。
+   作品的標籤不改。只有一層：衍生系列不能再有自己的衍生系列 */
+function fmUp(n){const u=(ipMeta()[n]||{}).up;if(!u||u===n||rtype(n)==="person"||rtype(u)==="person")return"";const o=P("series").o;return o.some(x=>x[0]===u)&&o.some(x=>x[0]===n)?u:""}
+function fmKids(n){const l=[];for(const[k,m]of Object.entries(ipMeta()))if(m&&m.up===n&&fmUp(k)===n&&!FMNO().includes(k))l.push(k);if(l.length<2)return l;
+ const y=k=>Math.min(...ipOf(k).map(i=>i.release?tkey(i.release):1e9),1e9),Y=new Map(l.map(k=>[k,y(k)]));return l.sort((a,b)=>Y.get(a)-Y.get(b)||nameCmp(a,b))}
+/* Formula 1 和 Drive to Survive 有自己的做法 */
+function FMNO(){return[F1S,F1U]}
+/* 主系列自己的作品：扣掉屬於衍生系列的。全部都屬於衍生系列時照原樣列出，不留空白頁 */
+function fmMine(n,m){let K=null;for(const[k,v]of Object.entries(ipMeta()))if(v&&v.up===n&&fmUp(k)===n)(K=K||new Set()).add(k);if(!K||FMNO().includes(n))return m;const l=m.filter(i=>!(i.series||[]).some(s=>K.has(s)));return l.length?l:m}
+function fmSet(k,u){const me=ipMeta();me[k]={...(me[k]||{}),up:u}}
+function fmRen(a,b){for(const m of Object.values(ipMeta()))if(m&&m.up===a)m.up=b}
+/* 主系列不在了，連結也拿掉 */
+tidySeries=(base=>function(){base.apply(this,arguments);if(tidyBusy())return;const S=new Set(P("series").o.map(o=>o[0])),me=ipMeta();let c=0;for(const[k,m]of Object.entries(me))if(m&&m.up&&!S.has(m.up)){delete m.up;if(!Object.keys(m).length)delete me[k];c=1}if(c){save();render()}})(tidySeries);
+/* 「CSI犯罪現場：紐約」去掉主系列的名稱，剩下「紐約」 */
+const fmCut=(a,b)=>{const x=b.slice(a.length);return b.startsWith(a)&&/^\s*[：:－–—-]\s*\S/.test(x)?x.replace(/^\s*[：:－–—-]\s*/,""):""},
+ fmPic=n=>`<span class="fmi">${serOne(n,fmMine(n,ipOf(n)))}</span>`,
+ fmBtn=(n,l)=>`<button class="big sec fmb" data-fml="${esc(n)}" aria-label="${esc("前往"+n)}">${fmPic(n)}<span>${tx(l)}</span></button>`;
+serHero=(base=>function(n,m){const h=base(n,m);if(rtype(n)==="person"||FMNO().includes(n))return h;const u=fmUp(n),k=u?[]:fmKids(n);if(!u&&!k.length)return h;
+ return h.replace(/(<div class="hact">[\s\S]*?)(<\/div>\s*<div class="hpr">)/,(_,a,z)=>u?a+fmBtn(u,u)+z:a+`</div><div class="hact fmh">${k.map(x=>fmBtn(x,fmCut(n,x)||x)).join("")}`+z)})(serHero);
+out.addEventListener("click",e=>{const b=e.target.closest("[data-fml]");if(!b||SELM)return;e.stopPropagation();hideTip();navGo(b.dataset.fml)},true);
+/* ---- 自動判斷：B 的作品全部都標了 A，而且 A 比較多。名稱也要是「A：」開頭。自己選的片單也會包含別的系列，名稱不符就不建議（Ming，2027-01-02） ---- */
+function fmFind(){const W=new Set(P("series").o.filter(o=>o[1]!=="person"&&!FMNO().includes(o[0])).map(o=>o[0])),IX=new Map(),par=new Map(),G=new Map();
+ for(const i of D.items)for(const s of new Set(i.series||[]))if(W.has(s))IX.has(s)?IX.get(s).push(i):IX.set(s,[i]);
+ for(const[b,B]of IX){let c="";for(const s of B[0].series)if(s!==b&&W.has(s)&&IX.get(s).length>B.length&&(!c||IX.get(s).length<IX.get(c).length)&&B.every(i=>i.series.includes(s)))c=s;if(c)par.set(b,c)}
+ for(const b of par.keys()){if((ipMeta()[b]||{}).up!=null||NCI.has("fm:"+b)||fmKids(b).length)continue;let c=par.get(b);/* 一直往上找到最大的 */while(par.has(c)&&fmUp(c)!==c)c=par.get(c);c=fmUp(c)||c;if(c===b||!fmCut(c,b))continue;G.has(c)?G.get(c).push(b):G.set(c,[b])}
+ const y=n=>Math.min(...IX.get(n).map(i=>i.release?tkey(i.release):1e9));
+ return[...G].map(([up,kids])=>({up,kids:kids.sort((a,b)=>y(a)-y(b)||nameCmp(a,b))})).sort((a,b)=>b.kids.length-a.kids.length)}
+/* ---- 通知：按 ✓ 才建立，沒勾的以後不再問 ---- */
+let FML=[],FMOP="";const FMOFF=new Set();
+ncUp=(base=>function(){FML=fmFind();base.apply(this,arguments);if(!FML.length)return;const b=ncBtn.querySelector(".ncb"),n=(b.hidden?0:parseInt(ncBtn.getAttribute("aria-label").replace(/\D/g,""))||0)+FML.length;b.hidden=false;b.textContent=n>99?"99+":n;ncBtn.setAttribute("aria-label",`通知，${n} 項`)})(ncUp);
+const fmRow=g=>{const op=FMOP===g.up,n=g.kids.filter(k=>!FMOFF.has(k)).length;return`<div class="ncr${op?" ncop":""}" data-fmg="${esc(g.up)}"><div class="nch"><button class="ncx" data-fmo aria-expanded="${op}">${fmPic(g.up)}<span class="ncn"><b>${tx(g.up)}</b><small>${tx(`${n} 個衍生系列`)}</small></span></button><button class="nca" data-fmn title="忽略" aria-label="忽略「${esc(g.up)}」的衍生系列">${ico("close")}</button><button class="nca pri" data-fmy title="建立" aria-label="建立「${esc(g.up)}」的衍生系列"${n?"":" disabled"}>${ico("check")}</button></div>${op?`<div class="ncd">${g.kids.map(k=>{const on=!FMOFF.has(k);return`<button class="ncw${on?"":" off"}" data-fmk="${esc(k)}" aria-pressed="${on}"><span class="pvck">${on?ico("check"):""}</span><span>${tx(k)}</span><small>${tx(`${ipOf(k).length} 部`)}</small></button>`}).join("")}</div>`:""}</div>`};
+ncDraw=(base=>function(){base.apply(this,arguments);if(!FML.length)return;const sc=ncm.querySelector(".nfsc"),y=sc.scrollTop,bk=[...sc.querySelectorAll(".bkw")].pop();for(const e of sc.querySelectorAll(".tge,.nce"))e.remove();
+ const h=`<h3 class="nch3"><span>衍生系列</span></h3><div class="card">${FML.map(fmRow).join("")}</div>`;bk?bk.insertAdjacentHTML("afterend",h):sc.insertAdjacentHTML("afterbegin",h);sc.scrollTop=y})(ncDraw);
+ncm.addEventListener("click",e=>{const r=e.target.closest("[data-fmg]"),g=r&&FML.find(x=>x.up===r.dataset.fmg);if(!g)return;
+ const foc=s=>{const q=[...ncm.querySelectorAll("[data-fmg]")].find(x=>x.dataset.fmg===g.up),b=q&&q.querySelector(s);if(b)b.focus({preventScroll:true,focusVisible:false});return q},k=e.target.closest("[data-fmk]");
+ if(e.target.closest("[data-fmo]")){FMOP=FMOP===g.up?"":g.up;ncDraw();const q=foc("[data-fmo]");if(q)q.scrollIntoView({block:"nearest"});return}
+ if(k){const n=k.dataset.fmk;FMOFF.has(n)?FMOFF.delete(n):FMOFF.add(n);ncDraw();foc(`[data-fmk="${CSS.escape(n)}"]`);return}
+ if(e.target.closest("[data-fmn]"))return ncOut(r,()=>{for(const n of g.kids)NCI.add("fm:"+n);ncKeep();ncUp()});
+ if(e.target.closest("[data-fmy]")&&g.kids.some(n=>!FMOFF.has(n)))ncOut(r,()=>{snap();for(const n of g.kids)fmSet(n,FMOFF.has(n)?"":g.up);g.kids.forEach(n=>FMOFF.delete(n));FMOP="";save();render();ncUp();toast(`已建立「${g.up}」的衍生系列`,true)})});
+/* ---- 編輯系列：手動指定。已經有主系列的只列主系列，已經有衍生系列的只列衍生系列 ---- */
+const fmEdOn=()=>rtype(IPN)!=="person"&&!ipNewOn()&&!FMNO().includes(IPN),
+ fmEd=()=>{const u=fmUp(IPN),k=u?[]:fmKids(IPN),chip=n=>`<span class="dch fmd">${fmPic(n)}<b>${tx(n)}</b><button data-fmx="${esc(n)}" title="移除" aria-label="移除${esc(n)}">${ico("close")}</button></span>`,add=(t,l)=>`<button class="dcp" data-fma="${t}" title="${t==="up"?"選擇":"加入"}${l}" aria-label="${t==="up"?"選擇":"加入"}${l}">${ico("plus")}</button>`;
+  return(k.length?"":`<div class="dcr"><span>${tx("主系列")}</span><div>${u?chip(u):add("up","主系列")}</div></div>`)+(u?"":`<div class="dcr"><span>${tx("衍生系列")}</span><div>${k.map(chip).join("")}${add("kid","衍生系列")}</div></div>`)},
+ fmEdDraw=()=>{const e=$("#ipbox .fme");if(e)e.innerHTML=fmEd()};
+drawIP=(base=>function(){base.apply(this,arguments);const b=$("#ipbox"),f=b&&b.querySelector(".ro6");if(!f||!$("#ipbox .ipft")||!fmEdOn())return;const d=b.querySelector(".dcb");(d||f).closest(".ipf").insertAdjacentHTML("afterend",`<div class="ipf"><span class="meta">${tx("相關系列")}</span><div class="fme">${fmEd()}</div></div>`)})(drawIP);
+$("#ipm").addEventListener("click",e=>{const x=e.target.closest("[data-fmx]"),a=e.target.closest("[data-fma]");if(!x&&!a)return;const me=IPN,foc=s=>{const b=$("#ipbox .fme").querySelector(s);if(b)b.focus({preventScroll:true,focusVisible:!e.detail})};
+ if(x){const n=x.dataset.fmx,up=fmUp(me)===n;fmSet(up?me:n,"");ipChanged();fmEdDraw();return foc(up?'[data-fma="up"]':'[data-fma="kid"]')}
+ const up=a.dataset.fma==="up",c=ipIx(D.items),nr=n=>up?!!fmCut(n,me):!!fmCut(me,n);
+ /* 只有一層：不能選已經是衍生系列的當主系列，也不能選有衍生系列的當衍生系列 */
+ dPop(a,"搜尋系列",k=>P("series").o.map(o=>o[0]).filter(n=>n!==me&&rtype(n)!=="person"&&!FMNO().includes(n)&&c.has(n)&&!fmUp(n)&&(up||!fmKids(n).length)&&(!k||zhIn([n],k))).sort((p,q)=>nr(q)-nr(p)||c.get(q).length-c.get(p).length||nameCmp(p,q)).map(n=>[n,`${c.get(n).length} 部`]),
+  n=>{if(IPN!==me||!$("#ipm").classList.contains("open"))return;up?fmSet(me,n):fmSet(n,me);ipChanged();fmEdDraw();foc(up?"[data-fmx]":'[data-fma="kid"]')})});
 clearTimeout(ncT);ncT=setTimeout(ncUp,30);
 }

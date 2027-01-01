@@ -2054,7 +2054,7 @@ button:is(.f1qy,.f1qd,.f1qt,.f1tb,.fcc){cursor:pointer}button:is(.f1qy,.f1qd,.f1
 .f1mr.f1kr{grid-template-columns:46px minmax(0,1fr) auto 44px}.f1m .f1kr>.f1qy{display:grid;grid-template-columns:none;width:auto;margin-left:-6px;padding:0 6px;border:0}.f1kr>.f1qy:disabled{cursor:default}.f1kr b{font-variant-numeric:tabular-nums}
 @media(min-width:834px) and (max-width:1180px){.f1mr{grid-template-columns:auto 42px minmax(0,1fr) auto 42px}.f1mr.f1kr{grid-template-columns:42px minmax(0,1fr) auto 42px}}
 /* 上一個和下一個按鈕在右上角，數字往下讓開 */
-@media(min-width:1121px) and (min-height:500px){.shr.jlhx:has(>.srv){align-items:flex-start}.shr.jlhx:has(>.srv)>.f1v{padding-top:56px}}
+@media(min-width:1121px) and (min-height:500px){.shr.jlhx:has(>.srv){align-items:flex-start}.shr.jlhx:has(>.srv)>.f1v{padding-top:56px}/* 頒獎台放在上一個、下一個和賽車按鈕的下面，頭像才不會被擋住 */.shr.jlhx>:is(.jlx,.f1p){margin-top:48px}}
 /* 兩欄並排時名字的空間比較小，字縮小，不從單字中間斷開 */@media(min-width:834px) and (max-width:1120px) and (min-height:500px){.shr.jlhx .shb h1{font-size:1.875rem;overflow-wrap:break-word}}
 /* 車隊頁 */
 .f1tp .shb h1{padding-right:0}.f1tp .shr{align-items:flex-start}.f1tp .f1tl{display:grid;place-items:center;aspect-ratio:1;height:auto;align-self:flex-start}.f1tl .f1lg{width:100%;height:100%;margin:0;padding:12%;border-radius:22%;box-shadow:0 0 0 4px var(--tc)}.f1tl .f1lg.nv{padding:8%}.f1tl .f1lg u{font-size:4rem}
@@ -2292,8 +2292,6 @@ body.edge #home2 .logo,body.edge #btitle{filter:drop-shadow(0 0 1px color-mix(in
 .pwb{position:sticky;bottom:-24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:-24px;padding:10px 0 24px;background:var(--sheet)}.pwb .big{height:48px;margin:0;border-radius:24px;transition:opacity .2s}.pwb .big .ic{width:19px;height:19px}.pwb .big:disabled{opacity:.4}
 @media(max-height:499.9px){.pwf0{grid-auto-flow:column;justify-content:center}.pwh{--w:92px}.pwi{min-height:0}}
 @media(prefers-reduced-motion:reduce){.pwi,.pwb .big{transition:none}}
-/* 數字滾動 */
-.nrl{white-space:inherit}.nrd{position:relative;display:inline-block;height:1lh;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums}.nrd{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}/* 上下緣淡出，不會被切平 */.nrd i{display:block;font-style:normal}.nrd i+i{position:absolute;inset:0}
 .flat .pno{margin-inline:0}
 .flat #ncm .nfsc .nch{padding-right:16px}.flat #ncm .nfsc .nch3{margin-right:0;margin-left:4px}
 /* 加入作品的平台：選項變多，和作品頁一樣用可以換行的膠囊 */
@@ -2444,9 +2442,11 @@ body.edge #btitle{filter:drop-shadow(0 0 1px var(--page)) drop-shadow(0 0 3px va
  .f1v2 .f1rw{grid-template-columns:repeat(var(--n),minmax(0,1fr));align-self:start;column-gap:0}
  .f1v2 .f1xc{grid-row:var(--gr);grid-column:var(--gc)}.f1v2 .f1rb small{letter-spacing:-.02em}
  .f1v2 .f1nx b{font-size:1.25rem}.f1v2 .f1nx>button{margin-top:1.1875rem}
- .f1v2 .f1lt .f1cs{position:absolute;inset:13.25rem 0 auto;margin:0}
+ /* Up Next 和冠軍靠近，整組上下置中。賽道名稱一行或兩行，頭像都不動 */
+ .f1v2 .f1nx{margin-top:3.875rem}.f1v2 .f1lt:has(.f1c1) .f1nx{margin-top:2.375rem}
+ .f1v2 .f1lt .f1cs{position:absolute;inset:11.25rem 0 auto;margin:0}
  .f1v2 .f1lt.dn .f1cs{top:4.1875rem;grid-template-columns:minmax(0,1fr);gap:24px}
- .f1v2 .f1lt:not(.dn) .f1cs.f1c1{top:12.25rem}.f1v2 .f1lt.dn .f1cs.f1c1{top:5.25rem;grid-template-columns:auto}
+ .f1v2 .f1lt:not(.dn) .f1cs.f1c1{top:9.75rem}.f1v2 .f1lt.dn .f1cs.f1c1{top:5.25rem;grid-template-columns:auto}
  .f1lt.dn .f1cq{--q:64px;min-height:64px}
  .f1lt.dn .f1cu{gap:16px}.f1lt.dn .f1cu b{font-size:1.375rem}.f1lt.dn .f1cu small{font-size:.875rem}.f1lt.dn .f1cu :is(em,u){font-size:1.375rem}
 }
@@ -2470,16 +2470,36 @@ body.edge #btitle{filter:drop-shadow(0 0 1px var(--page)) drop-shadow(0 0 3px va
 .f1r.on .f1qd .jla{background-color:light-dark(#C9C9CF,#5A5A5E)}
 /* 窄手機：車隊色條和 Constructor 右緣對齊 */
 @media(max-width:380px){.f1r>.f1qt{padding-right:8px}}
-/* Drive to Survive 卡片的圖：完整顯示，高度固定，寬度跟著圖走 */
+/* Drive to Survive 卡片的圖：完整顯示，高度固定，寬度跟著圖走。去背標誌比海報矮 */
 .f1uc{width:auto;border-radius:0;background:none;overflow:visible}
 .f1uc:not(:has(>img)){width:64px;border-radius:10px;background:var(--ctl)}
 .f1uc>img,.f1uc>img.lgi{width:auto!important;height:100%!important;max-width:40cqw;padding:0;object-fit:contain!important;object-position:0 50%;border-radius:10px}
 .f1uc>img.lgi{border-radius:0}
 @container (max-width:599.9px){.f1uc{height:64px}.f1uc:not(:has(>img)){width:44px}.f1dt{gap:14px}}
-/* 手機：去背標誌在上，片名和進度移到下面，標誌才不用縮小 */
+.f1uc:has(>img.lgi){height:60px}@container (max-width:599.9px){.f1uc:has(>img.lgi){height:48px}}
+/* 手機：去背標誌在上，片名和進度移到下面 */
 @container (max-width:459.9px){
  .f1dt:has(.f1uc>img.lgi){flex-wrap:wrap;gap:12px 14px}
  .f1dt>.f1uc:has(>img.lgi)>img.lgi{max-width:68cqw}
  .f1dt:has(.f1uc>img.lgi)>span:nth-child(2){order:2;flex:1 0 100%}
  .f1dt:has(.f1uc>img.lgi)>.ic{margin-left:auto}
 }
+
+/* ---------- 觀看記錄的年份 ---------- */
+[data-ysel] .ic{transition:transform .38s cubic-bezier(.22,1,.36,1)}[data-ysel][aria-expanded=true] .ic{transform:rotate(180deg)}
+.pxp.yrx.open{border-bottom:0}.yrx .pxi{min-height:0;overflow:hidden;margin:0 -4px;padding:0 4px}.yrx .dop{padding:14px 0 14px;gap:10px 12px}
+.yrx .dob{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){[data-ysel] .ic{transition:none}}
+
+/* ---------- 數字滾動 ---------- */
+#lsub,#btitle,[data-ysel],[data-ysel] .d,#nowband .pg,.hpr>span,.eph>span,.rwm>small,.fig>b,.wd b,.shs>b,#side button>b,.sch>.m,.f1up small,.pkh small,.ipc,.nfhs,.nfok,.pgw>b,.hrate,[data-numeric-counter],cp-roll{font-variant-numeric:tabular-nums!important}
+cp-roll{display:inline;white-space:inherit}
+cp-d{position:relative;display:inline-block;white-space:pre;clip-path:inset(-.36em -.3em)}
+cp-d::before{content:attr(data-s);visibility:hidden}
+cp-c,cp-g{position:absolute;right:0;top:0}
+cp-d.l>cp-c{right:auto;left:0}
+cp-c{will-change:transform,opacity}
+cp-c::before{content:attr(data-g)}
+cp-g{opacity:0}
+cp-over{position:absolute;z-index:1;pointer-events:none;white-space:pre}
+.hrate.nrv{color:transparent!important}

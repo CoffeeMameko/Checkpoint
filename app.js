@@ -1062,7 +1062,8 @@ function tlBars(Y){const today=new Date(),cy=today.getFullYear(),units=[];let yl
  return units.length?`<div class="tlbars"${nowP!=null?` style="--now:${(nowP*100).toFixed(2)}%"`:""}>${ax}${rows}</div>${ylo?`<p class="meta tlnote">${tx(t("tlYearOnly",ylo))}</p>`:""}`:""}
 /* 標題就是年份選單 */
 const stYears=()=>[...new Set([new Date().getFullYear(),...rwEach().filter(i=>i.status==="已完成").map(i=>Math.floor(tkey(i.end)/100))])].filter(Boolean).sort((a,b)=>b-a);
-const stH1=()=>`<h1 class="w6 sf"><button data-ysel>${STATS==="plays"?(D.plays||[]).some(r=>dPxK(r[1]))?"全部":"Netflix":tx(STATS==="all"?"全部":STATS+"年")}${ico("down")}</button></h1>`;
+let YRO=false;/* 年份和其他選項 */const yrL=()=>[...stYears().map(y=>[String(y),y+"年"]),["all","全部"],...((D.plays||[]).length?[["plays",(D.plays||[]).some(r=>dPxK(r[1]))?"開啟記錄":"Netflix 開啟記錄"]]:[])];
+const stH1=()=>`<h1 class="w6 sf"><button data-ysel aria-expanded="${YRO}">${STATS==="plays"?(D.plays||[]).some(r=>dPxK(r[1]))?"全部":"Netflix":tx(STATS==="all"?"全部":STATS+"年")}${ico("down")}</button></h1><div class="pxp yrx${YRO?" open":""}"><div class="pxi"><div class="dop" role="group" aria-label="年份">${yrL().map(([v,l])=>`<button class="dob${String(STATS)===v?" on":""}" data-yr="${v}" aria-pressed="${String(STATS)===v}"><span>${tx(l)}</span></button>`).join("")}</div></div></div>`;
 function drawStats0(){const el=stBox;if(!el)return;
  const done=rwEach().filter(i=>i.status==="已完成"),yr=i=>Math.floor(tkey(i.end)/100);
  const all=STATS==="all",S=all?done:done.filter(i=>yr(i)===STATS),U=rwUniq(S),n=U.length,re=S.filter(i=>i._n).length;
@@ -1104,7 +1105,7 @@ function drawStats0(){const el=stBox;if(!el)return;
 new ResizeObserver(()=>{if(STATS&&STATS!=="graph"&&rbFit())drawStats(1)}).observe($("#statsp"));
 $("#figs").addEventListener("click",e=>{const b=e.target.closest("[data-stats]");if(b)return openStats(+b.dataset.stats);if(e.target.closest("[data-rate]"))openStats("rate")});
 $("#statsp").addEventListener("click",async e=>{const x=e.target;
- const yb=x.closest("[data-ysel]");if(yb){const a=await menu(yb,[...stYears().map(y=>[String(y),y+"年",STATS===y?"sel":""]),["-",""],["all","全部",STATS==="all"?"sel":""],...((D.plays||[]).length?[["plays",(D.plays||[]).some(r=>dPxK(r[1]))?"開啟記錄":"Netflix 開啟記錄",STATS==="plays"?"sel":""]]:[])],220);if(a){STATS=+a||a;drawStats();anim($("#statsp"))}return}
+ if(x.closest("[data-ysel]"))return yrSet(!YRO);const yb=x.closest("[data-yr]");if(yb)return yrGo(yb.dataset.yr);
  const pd=x.closest("[data-pld]");if(pd){PL.day=pd.dataset.pld;document.querySelectorAll(".plc.on").forEach(c=>c.classList.remove("on"));pd.classList.add("on");const P=plData();$("#plday").innerHTML=plDay(P,PL.day);return}
  if(x.closest("[data-plmore]")){PL.all=!PL.all;const P=plData();x.closest(".pltl").innerHTML=plTL(P);return}
  const pw=x.closest("[data-plw]");if(pw){PL.w=pw.dataset.plw;const P=plData();pw.closest(".pltl").innerHTML=plTL(P);const wk=$("#plwk");wk.innerHTML=plWork(P.W.get(PL.w),false);wk.scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -1525,7 +1526,7 @@ function plTL(P){const span=plDiff(P.D0,P.D1)+1,pct=d=>((plDiff(P.D0,d)+.5)/span
  const hid=ws.length-list.length;
  return`<div class="plax meta"><span></span><span class="plms m">${ax}</span><span>${tx(t("plTimesH"))}</span></div>${rows}`+(PL.all?`<button class="plmore meta" data-plmore>${tx(t("plFew"))}</button>`:hid?`<button class="plmore meta" data-plmore>${tx(t("plRest",hid))}</button>`:"")}
 /* 一部作品的開啟紀錄：作品視窗和開啟紀錄頁共用 */
-function plWork(w,compact){if(compact)return plDay(w);const rs=w.rs,act=new Set(rs.map(r=>r.d)).size,tot=rs.reduce((a,r)=>a+(r.dur||0),0),has=rs.some(r=>r.dur!=null),again=rs.filter(r=>r.re).length;
+function plWork(w,compact){if(compact)return pwDay(w);const rs=w.rs,act=new Set(rs.map(r=>r.d)).size,tot=rs.reduce((a,r)=>a+(r.dur||0),0),has=rs.some(r=>r.dur!=null),again=rs.filter(r=>r.re).length;
  const sum=(w.film?(rs.length>1?t("plFilmN",rs.length,plShort(w.first)):t("plFilm1",plShort(w.first))):
   w.all?t("plAll",plShort(w.first),plShort(w.all),w.eps,new Set(rs.filter(r=>r.d<=w.all).map(r=>r.d)).size):t("plSome",plShort(w.first),w.uniq,w.eps,act))+(again?"。"+t("plAgainN",again):"")+(has?"。"+t("plTot",plDur(tot)):"");
  let li="",prev=null;
@@ -1533,7 +1534,7 @@ function plWork(w,compact){if(compact)return plDay(w);const rs=w.rs,act=new Set(
   li+=`<li><span class="meta m">${plShort(r.d)}</span><span class="m plno">${r.ep==null||r.plain?"":r.no}</span><span>${tx(r.label)}${r.dur!=null?`<span class="pldu m">${plDur(r.dur)}</span>`:""}</span>${r.re?`<span class="plmk">${tx(t("plAgain"))}</span>`:r.all?`<span class="plmk">${tx(t("plAllTag"))}</span>`:"<span></span>"}</li>`;prev=r.d}
  const n=plDiff(w.first,w.last)+1,cnt=new Map();for(const r of rs)cnt.set(r.d,(cnt.get(r.d)||0)+1);const mx=Math.max(...cnt.values());
  let bars="";if(!compact&&n>1&&n<=200)for(let i=0;i<n;i++){const k=plAdd(w.first,i),c=cnt.get(k)||0;bars+=`<i class="${c?"":"z"}" style="height:${(c/mx*100).toFixed(1)}%" title="${esc(plShort(k)+"・"+t("plTimes",c))}"></i>`}
-  `<div class="plpk"><div><h3 class="sf">${tx(w.name)}</h3><p class="plsum">${tx(sum)}</p>${bars?`<div class="plbars">${bars}</div><div class="plbl meta m"><span>${plShort(w.first)}</span><span>${plShort(w.last)}</span></div>`:""}${w.id?`<button class="lb plop" data-id="${esc(w.id)}">${tx(t("plOpen"))}</button>`:`<p class="meta">${tx(t("plNotIn"))}</p>`}</div><ol class="plep">${li}</ol></div>`}
+  return`<div class="plpk"><div><h3 class="sf">${tx(w.name)}</h3><p class="plsum">${tx(sum)}</p>${bars?`<div class="plbars">${bars}</div><div class="plbl meta m"><span>${plShort(w.first)}</span><span>${plShort(w.last)}</span></div>`:""}${w.id?`<button class="lb plop" data-id="${esc(w.id)}">${tx(t("plOpen"))}</button>`:`<p class="meta">${tx(t("plNotIn"))}</p>`}</div><ol class="plep">${li}</ol></div>`}
 /* 作品視窗裡的那一段 */
 function plPeek(it){if(!(D.plays||[]).length)return"";const P=plData();const w=P&&P.W.get(it.id);if(!w)return"";
  return`<details class="plk"${peek._pl?" open":""}><summary><span>${tx(t("plPeekH",w.rs.length))}</span><span class="m chv">${ico("down")}</span></summary><div>${plWork(w,true)}</div></details>`}
@@ -2580,7 +2581,7 @@ setm.addEventListener("click",e=>{const x=e.target;const th=x.closest("[data-th]
 const S5=ico("v_rb_f").repeat(5),stars=(v,ro)=>`<div class="stars${ro?" ro":""}" ${ro?"":'data-stars tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="5"'} aria-valuenow="${v??0}" aria-label="評分"><span>${S5}</span><span class="on" style="clip-path:inset(0 ${(100-(v||0)*20).toFixed(1)}% 0 0)">${S5}</span></div>`;
 let rate=(it,ro)=>`<div class="hrt">${stars(it.rating,ro)}<input class="hrate" type="number" min="0" max="5" step="0.1" inputmode="decimal" data-k="rating" aria-label="評分" value="${it.rating!=null?(+it.rating).toFixed(1):""}" placeholder="評分"${ro?` readonly title="${esc(t("bxAvgT"))}"`:""}></div>`;
 {let d=null;const val=(el,e,fine)=>{const r=el.getBoundingClientRect(),v=Math.max(0,Math.min(5,(e.clientX-r.left)/r.width*5));return fine?Math.round(v*10)/10:Math.max(.5,Math.ceil(v*2)/2)};
- const put=(el,v,go)=>{el.querySelector(".on").style.clipPath=`inset(0 ${(100-v*20).toFixed(1)}% 0 0)`;el.setAttribute("aria-valuenow",v);const x=el.parentElement.querySelector(".hrate");x.value=v.toFixed(1);if(go){snapped=false;x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}))}};
+ const put=(el,v,go)=>{el.querySelector(".on").style.clipPath=`inset(0 ${(100-v*20).toFixed(1)}% 0 0)`;el.setAttribute("aria-valuenow",v);const x=el.parentElement.querySelector(".hrate");x.value=v.toFixed(1);dgtScan();if(go){snapped=false;x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}))}};
  wkOn("pointerdown",e=>{const el=e.target.closest("[data-stars]");if(!el||e.button)return;d={el,x:e.clientX,id:e.pointerId,m:false};el.setPointerCapture(e.pointerId)});
  wkOn("pointermove",e=>{if(!d||e.pointerId!==d.id)return;if(!d.m&&Math.abs(e.clientX-d.x)<5)return;d.m=true;put(d.el,val(d.el,e,true))});
  wkOn("pointerup",e=>{if(!d||e.pointerId!==d.id)return;const c=d;d=null;put(c.el,val(c.el,e,c.m),true);if(!c.m&&!noMotion())c.el.animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"none"}],{duration:320})});
@@ -6356,7 +6357,7 @@ function acWkH(it){const l=acWk(it);return l.length?`${gh("成就")}<div class="
 
 /* ---------- 作品頁的開啟記錄：一天一列，集數是圓形 ---------- */
 let plNmOn=false;
-function plDay(w){const by=new Map();for(const r of w.rs)by.has(r.d)?by.get(r.d).push(r):by.set(r.d,[r]);const days=[...by],again=w.rs.filter(r=>r.re).length,tot=w.rs.reduce((a,r)=>a+(r.dur||0),0),nm=!w.film&&w.rs.some(r=>r.no==null||r.label!==`第 ${r.no} 集`);let prev=null;
+function pwDay(w){const by=new Map();for(const r of w.rs)by.has(r.d)?by.get(r.d).push(r):by.set(r.d,[r]);const days=[...by],again=w.rs.filter(r=>r.re).length,tot=w.rs.reduce((a,r)=>a+(r.dur||0),0),nm=!w.film&&w.rs.some(r=>r.no==null||r.label!==`第 ${r.no} 集`);let prev=null;
  const li=days.map(([d,l])=>{const g=prev?plDiff(prev,d):0;prev=d;const y=!days.every(x=>x[0].slice(0,4)===days[0][0].slice(0,4))&&(d===days[0][0]||days[days.findIndex(x=>x[0]===d)-1][0].slice(0,4)!==d.slice(0,4));return(y?`<li class="pwy">${d.slice(0,4)}年</li>`:"")+(g>=7?`<li class="pwg"><span>${tx(`隔 ${g} 天`)}</span></li>`:"")+`<li><time datetime="${d}">${tx(plShort(d))}<small>${tx("週"+DOWS[plDate(d).getDay()])}</small></time><div>${w.film?`<span class="pwf">${ico("play")}<i>${tx("開啟"+(l.length>1?` ${l.length} 次`:""))}</i></span>`:l.map(r=>`<span class="pwe${r.re?" re":""}${r.no==null?" pwn":""}" title="${esc(r.label)}${r.re?"，再次開啟":""}"><b>${r.no??ico("play")}</b><i>${tx(r.label)}${r.dur!=null?`<small>${plDur(r.dur)}</small>`:""}</i></span>`).join("")}</div></li>`}).join("");
  const fg=[[days.length,"天"],w.film?[w.rs.length,"次"]:[w.uniq+(w.eps?` / ${w.eps}`:""),"集"]];if(tot>=360)fg.push([Math.round(tot/360)/10,"小時"]);
  return`<div class="pws">${fg.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join("")}${nm?`<button class="pwl" data-pwn aria-pressed="${plNmOn}">${plNmOn?"隱藏集名":"顯示集名"}</button>`:""}</div><ol class="pw${plNmOn&&nm?" nm":""}">${li}</ol>${again&&!w.film?`<p class="gf pwk"><span class="pwe re"><b></b></span><span>${tx(`再次開啟 ${again} 次`)}</span></p>`:""}`}
@@ -6490,25 +6491,70 @@ $("#statsp").addEventListener("click",e=>{if(e.target.closest("[data-tlnd]"))ndO
 /* 選單加上「上映年份」 */
 menu=(base=>function(an,l,w){if(an&&an.matches&&an.matches("[data-sortm2]")&&V().id==="gal"){const k=l.findIndex(x=>x[0]==="=list");if(k>=0)l.splice(k+1,0,["=time","上映年份",UI.lay==="time"?"sel":""])}return base.call(this,an,l,w)})(menu);
 
+/* ---------- 觀看記錄：年份在原地往下展開，直接選 ----------
+   YRO 是展開中。選好就收起來，和作品頁的選項相同 */
+function yrGo(v){const b=$("#statsp"),pl=v==="plays"||STATS==="plays",same=String(STATS)===v;if(!same){STATS=+v||v;drawStats();
+  /* 只換年份時，標題和數字卡留在原地，其他的淡入 */if(pl)anim(b);else if(!noMotion())for(const e of b.querySelectorAll(":scope>:not(.hd)"))e.animate([{opacity:0},{opacity:1}],{duration:260,easing:"ease-out"})}
+ const p=b.querySelector(".yrx");if(p)void p.offsetHeight;yrSet(false)}
+function yrSet(on){YRO=on;const p=$("#statsp .yrx"),h=$("#statsp [data-ysel]");if(p)p.classList.toggle("open",on);if(h){h.setAttribute("aria-expanded",on);if(!on&&(document.activeElement===document.body||p&&p.contains(document.activeElement)))h.focus({preventScroll:true,focusVisible:false})}}
+$("#statsp").addEventListener("keydown",e=>{if(e.key==="Escape"&&YRO){e.preventDefault();e.stopPropagation();yrSet(false)}});
+openStats=(base=>function(){YRO=false;return base.apply(this,arguments)})(openStats);
+
 /* ---------- 數字改變時，只有變動的位數滾動 ----------
-   重畫前記下這些地方的數字，重畫後同一個地方、文字相同而數字不同時才動。換頁、換作品不動。
-   連續改變時，從畫面上當下的位置接著滾，不會跳。長度和進度條、賽程的動畫相同 */
-const RLS="#lsub,#nowband .pg,.hpr>span:last-child,.eph>span,.cfno,.fig>b,#side button>*,.scol .sch>*,.rwm>.hpr>span,.f1up small,.wd b",RLD=360,RLE="cubic-bezier(.3,0,.2,1)";
-/* 正在滾的一段算一個，data 是最後的文字，y 是每一位（從右邊數）目前離定位多遠，單位是一行 */
-const rlT=e=>{const l=[],go=n=>{if(n.nodeType===3)return l.push({n,data:n.data});if(n._rl)return l.push({n,data:n._rl.v,y:n._rl.d.map(x=>x&&x.isConnected?new DOMMatrix(getComputedStyle(x).transform).m42/(x.offsetHeight||1):0)});for(const c of n.childNodes)go(c)};go(e);return l};
-function rlRun(e,old){const a=rlT(e);if(a.length!==old.length)return;a.forEach((t,k)=>{const o=old[k].data,v=t.data,rx=/[\d,]*\d/g;if(o===v||!/\d/.test(o)||o.replace(rx,"#")!==v.replace(rx,"#"))return;
-  const cut=s=>s.split(/([\d,]*\d)/),os=cut(o),ns=cut(v),f=document.createElement("span"),D=[],A=[];f.className="nrl";let r=0;const Y=old[k].y||[];
-  /* 從右邊排起，位數才對得上目前的位置 */
-  for(let i=ns.length-1;i>=0;i--){const p=ns[i],q=os[i];if(!(i%2)){f.prepend(p);continue}const up=+p.replace(/,/g,"")>=+q.replace(/,/g,"")?1:-1,n=Math.max(p.length,q.length);
-   for(let j=0;j<n;j++){const c=p[p.length-1-j]||"",z=q[q.length-1-j]||"",y0=Y[r]||0,at=r++;if(c===z&&Math.abs(y0)<.01||c===","&&z===","){f.prepend(c);continue}
-    const s=document.createElement("span");s.className="nrd";s.innerHTML=`<i>${c}</i><i aria-hidden="true">${z}</i>`;f.prepend(s);const[x,y]=s.children;D[at]=x;A.push([s,x,y,c,z,up,y0])}}
-  f._rl={v,d:D};t.n.replaceWith(f);const T={duration:RLD,easing:RLE,fill:"both"};let last=null;
-  for(const[s,x,y,c,z,up,y0]of A){last=x.animate([{transform:`translateY(${(y0+(c===z?0:up))*100}%)`},{transform:"translateY(0%)"}],T);if(c===z)y.remove();else y.animate([{transform:`translateY(${y0*100}%)`},{transform:`translateY(${-up*100}%)`}],T);
-   /* 位數變多或變少時，寬度一起變 */if(!c||!z){const g=document.createRange();g.selectNodeContents(c?x:y);const w=g.getBoundingClientRect().width;s.animate([{width:(z?w:0)+"px"},{width:(c?w:0)+"px"}],T)}}
-  if(last)last.onfinish=()=>{if(f.isConnected)f.replaceWith(document.createTextNode(v))};else f.replaceWith(document.createTextNode(v))})}
-let rlOn=0;const rlK=()=>{const m=new Map(),c={};for(const e of document.querySelectorAll(RLS)){if(!/\d/.test(e.textContent)||e.children.length>6)continue;const w=e.closest("[data-id],[data-now],.peek,#side button,.scol"),k=(w?w.dataset.id||w.dataset.now||w.dataset.st||w.dataset.g||w.id||w.textContent.replace(/[\d.,]/g,""):"")+"|"+(e.id||e.className.replace?.(/\b(on|sel)\b/g,"")||e.tagName);c[k]=(c[k]||0)+1;m.set(k+c[k],e)}return m};
-const rlWrap=base=>function(){if(rlOn||noMotion())return base.apply(this,arguments);rlOn=1;const at=()=>[STATS,V().id,IPV,peekId,Q].join("|"),was=new Map([...rlK()].map(([k,e])=>[k,rlT(e).map(n=>({data:n.data,y:n.y}))])),pg=at();let r;try{r=base.apply(this,arguments)}finally{rlOn=0}if(at()===pg)for(const[k,e]of rlK())if(was.has(k))rlRun(e,was.get(k));return r};
-render=rlWrap(render);renderPeek=rlWrap(renderPeek);plusEp=rlWrap(plusEp);undo=rlWrap(undo);
+   舊數字往上淡出，新數字從下面淡入；數字變小時方向相反。差距大時會快速經過中間的數字。
+   用法：把元素加進 DGTS，內容更新時自動播放。要自己控制時用 animateNumber(元素, 新數字)。
+   只處理「同一個畫面、同一個地方、文字相同而數字不同」。剛打開的畫面、日期和正在輸入的欄位不動。
+   還沒播完又有新數字時，從當下的位置和速度接著滾 */
+const DGTT=400,DGTG=.64,DGTB=.1;/* 毫秒；移動距離和最大模糊，單位是字的大小 */
+const DGTS="#lsub,#btitle.seln,#nowband .pg,.hpr>span:last-child,.eph>span,.rwm>small,.cfno,[data-ysel],.fig>b,.wd b,.shs>b,#side button>b,.sch>.m,.f1up small,.pkh small,.ipc,.nfhs,.nfok,.pgw>b,.hrate,[data-numeric-counter]";
+const dgtNum=/\d[\d,]*(?:\.\d+)?/g,dgtTpl=s=>s.replace(dgtNum,"#"),dgtDate=/\d{4}\s*[\/年-]|\d\s*[月日]/;
+const dgtVal=s=>+s.replace(/,/g,""),dgtOnly=new Set();let dgtRaf=0;
+/* 一個數字拆成一位一位：整數從個位往左排，小數從小數點往右排，位數變多也對得上 */
+const dgtCut=s=>{const d=s.indexOf("."),n=d<0?s.length:d;return[...s].map((c,i)=>[i<n?n-1-i:n-1-i,c])};
+const dgtGo=(c,to,up)=>{/* 從目前看到的那一格接著排到新的數字 */const s=up?Math.ceil(c.p-1e-6):Math.floor(c.p+1e-6),g=c.g.get(s)??"",d=up?1:-1;let k=0;
+ if(g!==to)if(/\d/.test(g)&&/\d/.test(to)){k=((to-g)*d+10)%10;for(let i=1;i<=k;i++)c.g.set(s+i*d,String((+g+i*d+10)%10))}else{k=1;c.g.set(s+d,to)}
+ c.p0=c.p;c.q=s+k*d;const D=c.q-c.p0,a=Math.abs(D),v=D?c.v*DGTT/D:0;/* 接上原本的速度，但不衝過頭 */c.m=D*Math.min(3,Math.max(1.3,v));c.t=0;c.on=a>1e-4;if(!c.on)c.p=c.q};
+function dgtStart(node,from,to,old,over){const os=from.match(dgtNum)||[],ns=[...to.matchAll(dgtNum)],R={v:to,c:new Map(),el:document.createElement("cp-roll"),over};let at=0,any=false;
+ ns.forEach((m,i)=>{const o=os[i]||"",up=dgtVal(m[0])>=dgtVal(o||"0"),O=new Map(dgtCut(o)),N=new Map(dgtCut(m[0]));R.el.append(to.slice(at,m.index));at=m.index+m[0].length;
+  for(const k of[...new Set([...O.keys(),...N.keys(),.../* 還在退場的位數 */(old?[...old.c]:[]).filter(([q,c])=>c.on&&q.startsWith(i+":")).map(([q])=>+q.slice(q.indexOf(":")+1))])].sort((a,b)=>b-a)){const id=i+":"+k,z=N.get(k)||"",run=old&&old.c.get(id);
+   if(!run&&(O.get(k)||"")===z){R.el.append(z);continue}
+   const c=run?{...run,g:new Map(run.g)}:{p:0,v:0,g:new Map([[0,O.get(k)||""]])};if(!run||c.to!==z)dgtGo(c,z,up);c.to=z;
+   const e=document.createElement("cp-d");e.dataset.s=/\d/.test(z||c.g.values().next().value||"0")?"0":z||[...c.g.values()].find(Boolean);
+   e.innerHTML='<cp-c aria-hidden="true"></cp-c><cp-c aria-hidden="true"></cp-c><cp-g></cp-g>';e.lastChild.textContent=z;c.e=e;c.w=0;R.el.append(e);R.c.set(id,c);any=true}});
+ R.el.append(to.slice(at));if(!any)return null;R.el._r=R;if(over)over(R.el);else node.replaceWith(R.el);
+ for(const c of R.c.values()){c.w=c.e.getBoundingClientRect().width/(c.e.offsetWidth?dgtScale(c.e):1);
+  /* 位數增減時，靠在不會移動的那一側，才不會飄出去 */if(![...c.g.values()].every(Boolean)){const x=c.e.getBoundingClientRect().left;c.e.style.width=0;c.e.classList.toggle("l",Math.abs(c.e.getBoundingClientRect().left-x)<.5)}dgtPaint(c)}
+ dgtOnly.add(R);if(!dgtRaf){dgtLast=0;dgtRaf=requestAnimationFrame(dgtTick)}return R}
+/* 視窗打開時會縮放，量到的寬度要換算回來 */
+const dgtScale=e=>{const r=e.getBoundingClientRect().width,w=e.offsetWidth;return Math.abs(r-w)<=1?1:r/w};
+function dgtPaint(c){const a=Math.floor(c.p+1e-6),f=Math.max(0,c.p-a),sp=Math.min(1,Math.abs(c.v)*60/DGTT*3);let w=0;
+ [[a,-f],[a+1,1-f]].forEach(([i,o],j)=>{const g=c.g.get(i)??"",s=c.e.children[j],h=1-Math.abs(o);if(g)w+=h;if(s._g!==g)s.dataset.g=s._g=g;
+  s.style.opacity=g?(h*h*(3-2*h)).toFixed(3):0;s.style.transform=`translateY(${(o*DGTG).toFixed(3)}em)`;const b=DGTB*Math.min(1,Math.abs(o)*1.4+(c.on?sp*.25:0));s.style.filter=b>.004?`blur(${b.toFixed(3)}em)`:"none"});
+ const full=c.g.size&&[...c.g.values()].every(Boolean);c.e.style.width=full?"":(c.w*w).toFixed(2)+"px"}
+let dgtLast=0;function dgtTick(now){const dt=Math.min(64,dgtLast?now-dgtLast:16); dgtLast=now;
+ for(const R of dgtOnly){if(!R.el.isConnected){R.lost=(R.lost||0)+1;if(R.lost>1)dgtOnly.delete(R);continue}let on=false;
+  for(const c of R.c.values()){if(!c.on)continue;c.t=Math.min(1,c.t+dt/DGTT);const t=c.t,D=c.q-c.p0,p=c.p0+c.m*(t*t*t-2*t*t+t)+D*(3*t*t-2*t*t*t);c.v=(p-c.p)/dt;c.p=p;if(t>=1){c.p=c.q;c.v=0;c.on=false;c.g=new Map([[c.q,c.to]])}else on=true;dgtPaint(c)}
+  if(!on){dgtOnly.delete(R);R.end=true;if(R.over)R.over(null);else R.el.replaceWith(document.createTextNode(R.v));dgtOb.takeRecords()}}
+ dgtRaf=dgtOnly.size?requestAnimationFrame(dgtTick):0}
+/* 每個地方記一份：文字分成幾段，正在滾的也算一段 */
+const dgtParts=e=>{if(e.matches("input"))return[{n:e,s:e.value,r:e._r}];const l=[],go=n=>{if(n.nodeType===3){if(n.data.trim())l.push({n,s:n.data})}else if(n._r)l.push({n,s:n._r.v,r:n._r});else if(!n.matches||!n.matches("svg,button,i"))for(const c of n.childNodes)go(c)};for(const c of e.childNodes)go(c);return l};
+const dgtPage=()=>[STATS,V().id,IPV,Q].join("|");
+function dgtKeys(root=document){const m=new Map(),c={},pg=dgtPage();for(const e of root.querySelectorAll(DGTS)){if(e===document.activeElement&&e.matches("input"))continue;const box=e.closest(".modal,.peek");if(box&&!box.classList.contains("open"))continue;
+ const w=/* Cover Flow 的編號跟著封面換，不分作品 */!e.matches(".cfno")&&e.closest("[data-id],[data-now],[data-st],[data-stats],[data-rate],.scol"),d=w&&w.dataset,k=[e.closest("#side")?"":box?box.id+(box.id==="peek"?peekId:""):/* 觀看記錄的數字卡：標題的年份和數字卡在換年份時會滾動，數字卡照名稱對應 */e.matches(".fig>b,[data-ysel]")?(STATS==="all"||STATS>0?"yr":pg)+(e.parentElement.querySelector(".figl")?.textContent||""):pg,d?d.id||d.now||d.st||d.g||(d.rate!=null?"r":"s"):"",e.id||e.className||e.parentElement.className].join("|").replace(/\b(on|sel|nrv)\b/g,"").replace(/\s+/g," ").trim();c[k]=(c[k]||0)+1;m.set(k+c[k],e)}return m}
+let dgtWas=new Map();
+/* root 是只看哪一塊，其他地方的記錄保留 */
+function dgtScan(root){const now=new Map(root&&dgtWas),still=noMotion();for(const[k,e]of dgtKeys(root)){const P=dgtParts(e),O=dgtWas.get(k);
+  if(!still&&O&&O.length===P.length)P.forEach((p,i)=>{const o=O[i],run=o.r&&!o.r.end?o.r:null;if(p.r&&!p.r.end&&p.s===o.s||p.s===o.s&&!run)return;if(dgtTpl(p.s)!==dgtTpl(o.s)||!/\d/.test(p.s)||!e.matches("[data-ysel]")&&dgtDate.test(p.s))return;
+   const inp=p.n.matches&&p.n.matches("input")?p.n:null;p.r=dgtStart(p.n,o.s,p.s,run,inp&&dgtOver(inp));if(inp)inp._r=p.r});
+  now.set(k,P.map(p=>({s:p.s,r:p.r})))}dgtWas=now;dgtOb.takeRecords()}
+/* 評分是輸入欄，滾動時在上面疊一份，播完就還原。使用者正在輸入時不動 */
+const dgtOver=e=>x=>{if(e._o){e._o.remove();e._o=null}e.classList.toggle("nrv",!!x);if(!x){e._r=null;return}const s=getComputedStyle(e),b=document.createElement("cp-over");b.setAttribute("aria-hidden","true");
+ b.style.cssText=`left:${e.offsetLeft+parseFloat(s.paddingLeft)+parseFloat(s.borderLeftWidth)}px;top:${e.offsetTop}px;height:${e.offsetHeight}px;font:${s.fontWeight} ${s.fontSize}/${e.offsetHeight}px ${s.fontFamily};letter-spacing:${s.letterSpacing};color:${s.getPropertyValue("--ink")}`;b.append(x);e._o=b;e.after(b)};
+document.addEventListener("focusin",e=>{if(e.target._o){dgtOnly.delete(e.target._r);dgtOver(e.target)(null)}});
+const dgtCf=$("#cf"),dgtOb=new MutationObserver(l=>{if(l.some(r=>r.type==="childList"||r.target.matches(".modal,.peek,#btitle")))/* 拖動 Cover Flow 時只看編號，作品多也不會慢 */dgtScan(l.every(r=>dgtCf.contains(r.target))?dgtCf:undefined)});
+dgtOb.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});dgtScan();
+/* 自己控制：animateNumber(元素, 1280)，format 可以改寫法。元素不必在 DGTS 裡 */
+function animateNumber(el,v,{format=n=>n.toLocaleString("en")}={}){el.style.fontVariantNumeric="tabular-nums";const s=typeof v==="number"?format(v):String(v),p=dgtParts(el)[0];if(!p||noMotion()||dgtTpl(p.s)!==dgtTpl(s)){el.textContent=s;return}if(p.s!==s)dgtStart(p.n,p.s,s,p.r&&!p.r.end?p.r:null)}
 
 
 /* ---------- 新成就的圖案 ----------

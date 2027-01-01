@@ -1179,13 +1179,13 @@ const stWall=l=>l.length?`<div class="stw">${l.join("")}</div>`:`<p class="meta"
 const stTopC=i=>{const u=cvOf(i),n=i.title||t("untitled");return`<button class="stwc" data-id="${esc(i.id)}"><span class="stwp"><span class="stwi k-${colorOf("kind",i.kind)}">${rwBd(i)}${u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<em>${tx(n)}</em>`}</span></span><b>${tx(n)}</b><small>${ico("v_rb_f")}${(+i.rating).toFixed(1)}</small></button>`};
 const stIpC=([n,c])=>{const pe=rtype(n)==="person",m=ipOf(n);return`<button class="stwc${pe?" pe":""}${stuC(n)}" data-sip="${esc(n)}"><span class="stwp">${pe&&!CV.get(ipK(n))?`<span class="stwi"><em>${roOf(n).includes("stu")?RI.stu:tx([...n][0])}</em></span>`:serOne(n,m)}</span><b>${tx(n)}</b><small>${tx(`${c} 部`)}</small></button>`};
 /* 帶入資料：到 AniList 用名稱查，挑一筆後只填還空著的欄位 */
-const AL_Q="query($q:String,$n:Int){Page(perPage:$n){media(search:$q,type:ANIME,sort:SEARCH_MATCH){id format episodes countryOfOrigin title{native romaji english} startDate{year month day} coverImage{medium extraLarge} studios(isMain:true){nodes{name}}}}}";
+const AL_Q="query($q:String,$n:Int){Page(perPage:$n){media(search:$q,type:ANIME,sort:SEARCH_MATCH){id format episodes duration countryOfOrigin title{native romaji english} startDate{year month day} coverImage{medium extraLarge} studios(isMain:true){nodes{name}}}}}";
 const AL_FMT={TV:"TVアニメ",TV_SHORT:"TVアニメ",MOVIE:"劇場版",OVA:"OVA・ONA・SP",ONA:"OVA・ONA・SP",SPECIAL:"OVA・ONA・SP"},AL_REG={JP:"日本",CN:"中國",KR:"韓國",TW:"台灣"};
 async function alSearch(q,n=8){const r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:AL_Q,variables:{q,n}})});
  if(!r.ok)throw new Error("AniList "+r.status);return(await r.json()).data.Page.media}
 /* 已經知道編號時直接拿那一部 */
 async function alById(id){const r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:"query($id:Int){Media(id:$id,type:ANIME)"+AL_Q.slice(AL_Q.indexOf("{id format"),-2)+"}",variables:{id}})});return r.ok?(await r.json()).data.Media:null}
-const alFill=m=>{const d=m.startDate||{};return{orig:m.title.native||m.title.romaji,kind:"動畫",fmt:AL_FMT[m.format],eps:m.episodes,
+const alFill=m=>{const d=m.startDate||{};return{orig:m.title.native||m.title.romaji,kind:"動畫",fmt:AL_FMT[m.format],eps:m.episodes,mins:mnOk(m.duration),
  release:d.year?d.year+(d.month?"-"+String(d.month).padStart(2,"0")+(d.day?"-"+String(d.day).padStart(2,"0"):""):""):null,region:m.countryOfOrigin?AL_REG[m.countryOfOrigin]||"其他":null,credits:stAll(m).join("、")}};
 function delItems(ids){snap(ids);const n=ids.length;D.items=D.items.filter(i=>!ids.includes(i.id));ids.forEach(i=>SEL.delete(i));save();if(peekId&&ids.includes(peekId)){peekId=null;showPeek(false)}render();toast(t("deletedN",n),true)}
 
@@ -1442,11 +1442,12 @@ function nfInfo(g){const c=g.c[g.ci],f=c.x.f||{},s=nfOne(g),e=s?s.eps:c.g==="a"&
 function nfFill(g,id,J){const it=typeof id==="object"?id:find(id),c=g.c&&g.c[g.ci];if(!it||!c||g.busy&&!g.ok&&g.made)return;const f=c.x.f||{},s=nfOne(g),op=(k,v)=>v&&(!P(k)||!OPTT.includes(P(k).t)||P(k).o.some(o=>o[0]===v))?v:"";
  it.title=nfName(g,J);if(c.orig)it.orig=c.orig;if(op("kind",f.kind))it.kind=f.kind;it.fmt=it.kind==="動畫"?op("fmt",f.fmt)||(g.film?"劇場版":"TVアニメ"):"";if(op("region",f.region))it.region=f.region;
  it.release=(c.b?"":nfSs(c).length?s&&s.release:(c.g==="t"||c.g==="m"&&!c.x.mv)&&nfNo(g)>1?"":f.release)||"";const e=s?s.eps:c.g==="a"&&!c.b?f.eps:null;
- if(!g.film&&e>0){it.eps=e;if(g.ba)it.ep=Math.min(e,nfEpN(g,e));if(nfEpN(g,e)>=e){it.ep=e;it.status="已完成";it.end=it.end||g.last}}filmEps(it)}
+ if(!g.film&&e>0){it.eps=e;if(g.ba)it.ep=Math.min(e,nfEpN(g,e));if(nfEpN(g,e)>=e){it.ep=e;it.status="已完成";it.end=it.end||g.last}}if(!c.b&&!(+it.mins>0)&&mnOk(f.mins))it.mins=mnOk(f.mins);filmEps(it)}
 /* 匯入之後在背景補封面和關聯；還沒找到資料的，找到再補 */
 async function nfAfter(J,mk){for(const[g,id]of mk)if(g.busy)g.made=id;save();
  const one=async([g,id])=>{while(g.busy)await sleep(300);const c=g.c&&g.c[g.ci],it=find(id);if(!it||!c||g.made&&!g.ok)return;try{const u=await dxCover(c.g,c.x,it,nfOne(g),c.b);if(u&&find(id)&&!CV.get(id))await cvSave(id,u)}catch(e){}
-  try{const l=await dxRel(it,c.g,c.x,kFam(it)==="動畫"?nfGate:null,c.b),cur=find(id);if(cur){for(const p of l)if(!p.ask)for(const r of p.rs)crTag(cur,p.n,r)}}catch(e){}save();render();if(peekId===id)renderPeek()};
+  try{const l=await dxRel(it,c.g,c.x,kFam(it)==="動畫"?nfGate:null,c.b),cur=find(id);if(cur){for(const p of l)if(!p.ask)for(const r of p.rs)crTag(cur,p.n,r)}}catch(e){}
+  if(!c.b&&!(+it.mins>0))try{const v=await mnGet(c.g,c.x),cur=find(id);if(v&&cur&&!(+cur.mins>0))cur.mins=v}catch(e){}save();render();if(peekId===id)renderPeek()};
  await qaPool(mk.map(m=>()=>one(m)),3);J.go=false}
 let NF=null;const nfm=$("#nfm");
 function nfDraw(){if(NF&&NF.phase==="ready")return nfReady();const box=nfm.querySelector(".nfbox"),ti=t(NF&&NF.ba?"baTitle":"nfTitle"),head=dxHd(ti);nfm.setAttribute("aria-label",ti);if(NF&&NF.ba&&NF.phase==="pick")return baPick(box,head);
@@ -1898,10 +1899,19 @@ const qaTm=x=>{const mv=x.media_type==="movie",g=x.genre_ids||[],jp=mv?x.origina
   const kind=g.includes(16)&&jp?"動畫":g.includes(16)&&mv?"動畫電影":mv?"電影":"影集",ge=kind==="動畫"||kind==="動畫電影"?[]:[[99,"紀錄片"],...(mv?[]:[[10764,"實境節目"],[10767,"脫口秀"]])].filter(o=>g.includes(o[0])).map(o=>o[1]);
   const f={kind,orig:mv?x.original_title:x.original_name,release:(mv?x.release_date:x.first_air_date)||"",region:mv?({ja:"日本",ko:"韓國"}[x.original_language]||""):tmReg(x.origin_country),fmt:kind==="動畫"?(mv?"劇場版":"TVアニメ"):"",eps:mv?1:null,...ge.length&&{genre:ge}};
   return{x,f,mv,title:(mv?x.title:x.name)||f.orig,img:tmImg(x.poster_path,"w92"),big:tmImg(x.poster_path)}};
+/* 片長（分鐘）：不是 1 到 999 的都當成沒有。動畫和 TVmaze 的影集，搜尋結果就有；電影另外查 TMDB。
+   TMDB 的影集常常沒有填，或同時有好幾個長度，這時用 IMDb 編號到 TVmaze 找同一部的平均長度。同一筆結果只查一次，連線失敗的下次再查 */
+function mnOk(v){v=Math.round(+v);return v>0&&v<=999?v:null}
+const tmMv=x=>x.mvd||(x.mvd=tm(`/movie/${x.x.id}`).then(d=>{if(!d)x.mvd=null;return d}));
+async function mnGet(g,x){if(!x||g==="w")return null;const v=mnOk((x.f||{}).mins);if(v||g!=="m"||!tmKey())return v;
+ if(x.mv){const d=await tmMv(x);return d&&mnOk(d.runtime)}
+ return x.mnp||(x.mnp=(async()=>{try{const d=await tm(`/tv/${x.x.id}`,{append_to_response:"external_ids"});if(!d){x.mnp=null;return null}
+  const l=[...new Set((d.episode_run_time||[]).map(mnOk).filter(Boolean))];if(l.length===1)return l[0];const im=(d.external_ids||{}).imdb_id;if(!im)return null;
+  const sh=await cvJSON("https://api.tvmaze.com/lookup/shows?imdb="+im);return sh&&sh.id?mnOk(sh.averageRuntime)||mnOk(sh.runtime):null}catch(e){x.mnp=null;return null}})())}
 /* TVmaze 一筆結果轉成快速加入用的欄位 */
 const TVG={Documentary:"紀錄片",Reality:"實境節目","Talk Show":"脫口秀","Panel Show":"脫口秀"};
 const qaTvX=sh=>{const c=(sh.network&&sh.network.country)||(sh.webChannel&&sh.webChannel.country)||null,cc=c&&c.code,net=(sh.webChannel&&sh.webChannel.name)||(sh.network&&sh.network.name)||"",kind=sh.type==="Animation"&&(sh.language==="Japanese")?"動畫":"影集";
-  return{sh,net,f:{kind,orig:sh.name,release:sh.premiered||"",region:cc?QA_REG[cc]||(QA_EU.has(cc)?"歐洲":"其他"):"",platforms:[net].filter(x=>qaOpt("platforms",x)),fmt:kind==="動畫"?"TVアニメ":"",...TVG[sh.type]&&kind!=="動畫"&&{genre:[TVG[sh.type]]}},img:sh.image&&(sh.image.medium||sh.image.original),big:sh.image&&(sh.image.original||sh.image.medium)}};
+  return{sh,net,f:{kind,orig:sh.name,release:sh.premiered||"",region:cc?QA_REG[cc]||(QA_EU.has(cc)?"歐洲":"其他"):"",platforms:[net].filter(x=>qaOpt("platforms",x)),fmt:kind==="動畫"?"TVアニメ":"",mins:mnOk(sh.averageRuntime)||mnOk(sh.runtime),...TVG[sh.type]&&kind!=="動畫"&&{genre:[TVG[sh.type]]}},img:sh.image&&(sh.image.medium||sh.image.original),big:sh.image&&(sh.image.original||sh.image.medium)}};
 /* gate：一次找很多部時用。已經確定不是動畫就不問 AniList，要問的排隊。an 是已經知道是不是動畫 */
 async function qaSearch(q,gate,an){let err=false;
  const han=qaHan(q);let wk=[];if(han)try{wk=await qaWiki(q)}catch(e){err=true}
@@ -3097,7 +3107,7 @@ render=(base=>function(){base.apply(this,arguments);const b=$("#bn"),l=moOn()?mo
 /* 名稱完全相同，或同一年而且名稱很像，才算同一部；第 2 季不會被當成第 1 季 */
 const moEq=(it,x)=>{const a=[it.orig,it.title].map(cvNorm).filter(Boolean),b=[x.f.orig,x.title].map(cvNorm).filter(Boolean),y=yOf(it.release),z=yOf(x.f.release);if(a.some(n=>b.includes(n)))return!y||!z||Math.abs(y-z)<=1;return!!y&&y===z&&(kMv(it)||it.fmt==="劇場版")===(kMv(x.f)||x.f.fmt==="劇場版")&&a.some(n=>b.some(m=>cvDice(n,m)>=.8))};
 const moBase=s=>cvBase(String(s||"").replace(/\s+S\d+$/i,"")),moTv=sh=>{const c=(sh.network&&sh.network.country)||(sh.webChannel&&sh.webChannel.country)||null,cc=c&&c.code,net=(sh.webChannel&&sh.webChannel.name)||(sh.network&&sh.network.name)||"",kind=sh.type==="Animation"&&sh.language==="Japanese"?"動畫":"影集";
- return{sh,net,title:sh.name,f:{kind,orig:sh.name,release:sh.premiered||"",region:cc?QA_REG[cc]||(QA_EU.has(cc)?"歐洲":"其他"):"",platforms:[net].filter(x=>qaOpt("platforms",x)),fmt:kind==="動畫"?"TVアニメ":"",...TVG[sh.type]&&kind!=="動畫"&&{genre:[TVG[sh.type]]}},img:sh.image&&(sh.image.medium||sh.image.original),big:sh.image&&(sh.image.original||sh.image.medium)}};
+ return{sh,net,title:sh.name,f:{kind,orig:sh.name,release:sh.premiered||"",region:cc?QA_REG[cc]||(QA_EU.has(cc)?"歐洲":"其他"):"",platforms:[net].filter(x=>qaOpt("platforms",x)),fmt:kind==="動畫"?"TVアニメ":"",mins:mnOk(sh.averageRuntime)||mnOk(sh.runtime),...TVG[sh.type]&&kind!=="動畫"&&{genre:[TVG[sh.type]]}},img:sh.image&&(sh.image.medium||sh.image.original),big:sh.image&&(sh.image.original||sh.image.medium)}};
 const moAl=ms=>ms.map(m=>{const f=alFill(m);return{g:"a",x:{m,f,title:f.orig,img:m.coverImage&&m.coverImage.medium,big:m.coverImage&&(m.coverImage.extraLarge||m.coverImage.medium)}}});
 async function moZh(l){const a=l.filter(w=>w.g==="a"),z=await zhFromJa(a.map(w=>w.x.m.title.native).filter(Boolean)).catch(()=>({}));a.forEach(w=>{w.x.title=z[w.x.m.title.native]||w.x.title});return l}
 /* 動畫：從已有的作品出發，沿著 AniList 的關聯找續作、前傳、外傳和劇場版 */
@@ -3685,11 +3695,12 @@ const dxSea=(g,x)=>x.seap||(x.seap=(async()=>{const e={g,x,d:{title:x.title,kind
 async function fxCalc(it,g,x,{step,live=()=>true,gate,cv}={}){const f={...x.f},n=dxS(it),film=dxFm(x),bare=dxBare(it);let s=null;
  if(!film&&(g==="t"||g==="m")){const ss=await dxSea(g,x);s=ss.find(z=>z.n===n)||(ss.length===1&&n<2?ss[0]:null);f.eps=s?s.eps:null;f.release=s?s.release:n<2?f.release:""}
  /* TMDB 的電影搜尋結果沒有地區 */
- else if(g==="m"&&!f.region&&isEmpty(it.region)){const d=await tm(`/movie/${x.x.id}`).catch(()=>null),o=d&&tmCt(d);if(o){f.region=o.r;f.rq=o.ask}}
+ else if(g==="m"&&!f.region&&isEmpty(it.region)){const d=await tmMv(x).catch(()=>null),o=d&&tmCt(d);if(o){f.region=o.r;f.rq=o.ask}}
+ const mn=+it.mins>0||f1Ry(it)?null:await mnGet(g,x).catch(()=>null);
  if(!live())return null;const l=[],add=(k,b)=>{if(b!=null&&b!==""&&!(OPTT.includes((P(k)||{}).t)&&!P(k).o.some(o=>o[0]===b)))l.push({k,n:pn(k),a:isEmpty(it[k])?"":it[k],b,on:true})};
  if(f.kind&&(isEmpty(it.kind)||bare&&f.kind!==it.kind))add("kind",f.kind);const kd=l.length?f.kind:it.kind;
  if(kd==="動畫"&&(!it.fmt||kd!==it.kind))add("fmt",f.fmt);if(isEmpty(it.orig)||bare&&f.orig&&cvNorm(moBase(f.orig))!==cvNorm(moBase(it.orig)))add("orig",f.orig);
- if(!film&&!(+it.eps>0)&&+f.eps>0)add("eps",f.eps);if(isEmpty(it.release))add("release",f.release);if(isEmpty(it.region)){add("region",f.region);const d=l.find(d=>d.k==="region");if(d&&f.rq)d.ask=true}
+ if(!film&&!(+it.eps>0)&&+f.eps>0)add("eps",f.eps);if(mn)l.push({k:"mins",n:film?"片長":pn("mins"),a:"",b:mn,on:true});if(isEmpty(it.release))add("release",f.release);if(isEmpty(it.region)){add("region",f.region);const d=l.find(d=>d.k==="region");if(d&&f.rq)d.ask=true}
  /* 平台只在空白時帶入：影集用電視台或串流平台 */{const pf=(f.platforms||[]).length?f.platforms:x.net||[];if(!film&&!(it.platforms||[]).length&&pf.length)l.push({k:"platforms",n:pn("platforms"),a:"",b:pf.join("、"),p:pf,on:true})}
  const it2={...it};for(const d of l)if(d.k!=="platforms")it2[d.k]=d.b;if(step)step(l);
  const[u,rel]=await Promise.all([cv||cvOf(it)?null:dxCover(g,x,it2,s).catch(()=>x.big||null),dxRel(it2,g,x,gate).catch(()=>[])]);return live()?fxMore(l,u,rel,it2):null}
@@ -3697,7 +3708,7 @@ async function fxCalc(it,g,x,{step,live=()=>true,gate,cv}={}){const f={...x.f},n
 function fxMore(l,u,rel,it){if(u)l.unshift({k:"cv",n:"封面",a:"",b:u,on:true});for(const r of["stu","dir","org","cast","drv"]){for(const ask of[false,true]){const p=rel.filter(p=>p.rs.includes(r)&&!!p.ask===ask).map(p=>p.n);if(p.length)l.push({k:"rel",r,n:r==="cast"?[...new Set(p.map(n=>castNm(n,[it])))].join("、"):RON[r],a:"",b:p.join("、")+(ask?" · 請確認":""),p,on:!ask})}}return l}
 /* 寫進作品，封面另外存 */
 function fxPut(it,on){for(const d of on)if(d.k==="rel")for(const p of d.p)crTag(it,p,d.r);else if(d.k==="platforms")it.platforms=d.p.slice();else if(d.k!=="cv")it[d.k]=d.b;if(it.kind!=="動畫")it.fmt="";filmEps(it)}
-const fxV=(k,a)=>k==="eps"?a+" 集":k==="release"?ddisp(a):String(a);
+const fxV=(k,a)=>k==="eps"?a+" 集":k==="mins"?a+" 分鐘":k==="release"?ddisp(a):String(a);
 const fxRow=(d,at)=>`<button class="fr fxr${d.on?"":" off"}" ${at} role="checkbox" aria-checked="${d.on}">${ckI(d.on)}<span class="fxl">${tx(d.n)}</span><span class="fxv">${d.ask?`<em>${tx("請確認")}</em>`:""}${d.k==="cv"?tx("加入封面"):`${d.a!==""?`<s>${tx(fxV(d.k,d.a))}</s>`:""}<span>${tx(fxV(d.k,d.b))}</span>`}</span></button>`;
 qam.addEventListener("click",e=>{if(!QA)return;const f=e.target.closest("[data-dxfill]"),m=e.target.closest("[data-dxmore]");
  if(f){const k=f.dataset.dxfill,g=k[0],x=(QA.res[{a:"al",t:"tv",m:"tm"}[g]]||[])[+k.slice(1)],h=x&&dxHave(g,x);if(h)bfOpen([h.it.id],{g,x})}
@@ -3764,7 +3775,7 @@ const bfm=dxModal("bfm","帶入資料");let BF=null;
 /* 加入預覽裡的草稿也用這個視窗：BF.ds 是那幾張卡片，帶入的內容寫回草稿，按 ✓ 加入才存 */
 const bfE=id=>BF&&BF.ds&&BF.ds.find(e=>e.d.id===id),bfF=id=>{const e=bfE(id);return e?e.d:find(id)},bfCv=it=>{const e=bfE(it.id);return e?e.cv:cvOf(it)};
 winReg(bfm,{shut:()=>bfShut(),busy:()=>BF&&!!BF.put,dirty:()=>{const J=BF;if(!J||!J.ws.length)return;return J.hand?winLost:winSlow(J)&&(J.busy?["停止搜尋？","找到的資料不會帶入"]:bfN(J)&&winWait)}});
-const bfFilm=it=>kMv(it)||it.fmt==="劇場版",bfLack=(it,cv=cvOf(it),rel=true)=>!cv||["kind","orig","release","region"].some(k=>isEmpty(it[k]))||it.kind==="動畫"&&!it.fmt||!bfFilm(it)&&!(+it.eps>0)||rel&&dxNeed(it).length>0;
+const bfFilm=it=>kMv(it)||it.fmt==="劇場版",bfLack=(it,cv=cvOf(it),rel=true)=>!cv||["kind","orig","release","region"].some(k=>isEmpty(it[k]))||it.kind==="動畫"&&!it.fmt||!bfFilm(it)&&!(+it.eps>0)||!(+it.mins>0)&&!f1Ry(it)||rel&&dxNeed(it).length>0;
 const bfOn=w=>w.on&&!w.busy&&!w.old&&w.l.some(d=>d.on),bfN=J=>J.ws.filter(bfOn).length;
 /* 同一部影集的各季共用一次搜尋；動畫各季在 AniList 是不同筆，分開找 */
 function bfJobs(ws){const m=new Map();for(const w of ws){const it=bfF(w.id);if(!it)continue;const o=String(it.orig||"").split(" / ")[0].trim(),an=kFam(it)==="動畫",q=(an?o:moBase(o))||moBase(it.title)||it.title,k=it.kind+"|"+cvNorm(q);m.has(k)?m.get(k).ws.push(w):m.set(k,{q,q2:moBase(it.title),an:an||(dxBare(it)||!it.kind?undefined:false),ws:[w]})}return[...m.values()]}
@@ -3798,13 +3809,13 @@ async function bfRun(){const J=BF,live=()=>BF===J&&!J.stop;J.busy=true;J.stop=J.
 const bfOne=J=>J.ws.length===1&&!J.many,bfHd=J=>{const n=bfN(J);return dxHd("帶入資料",J.put?bfOne(J)?"正在帶入⋯":`正在帶入 ${J.put[0]} / ${J.put[1]}`:bfOne(J)?"":J.busy?J.stop?"正在停止⋯":winCnt(J.ws.filter(w=>w.done).length,J.ws.length):"","帶入",{off:J.busy||!!J.put||!n})};
 /* 一列：標題下面寫找到了什麼，展開後可以取消個別項目、改選其他搜尋結果或換名稱搜尋。只有一部時直接展開 */
 const bfLab=c=>`${c.title}（${[c.x.f.kind==="動畫"?c.x.f.fmt||c.x.f.kind:c.x.f.kind,yOf(c.x.f.release)].filter(Boolean).join(" ")}）`;
-function bfRow(w,q){const J=BF,one=bfOne(J),it=bfF(w.id);if(!it)return"";const cv=w.l.find(d=>d.k==="cv"),im=bfCv(it)||cv&&cv.b,on=bfOn(w),sum=[...new Set(w.l.map(d=>d.n))].join("、"),ask=w.done&&!w.sure&&w.ci>=0,info=[it.kind,yOf(it.release)].filter(Boolean).join(" · ");
- const s=w.busy?"正在搜尋⋯":w.st==="bad"?"無法連線":one||!w.done?info:sum||(w.ci<0?"找不到相符的作品":"沒有缺少的資料");
+function bfRow(w,q){const J=BF,one=bfOne(J),it=bfF(w.id);if(!it)return"";const cv=w.l.find(d=>d.k==="cv"),im=bfCv(it)||cv&&cv.b,on=bfOn(w),sum=[...new Set(w.l.map(d=>d.n))].join("、"),ask=w.done&&!w.sure&&w.ci>=0,info=[it.kind,yOf(it.release)].filter(Boolean).join(" · "),nil=bfLack(it,bfCv(it))?"找不到缺少的資料":"沒有缺少的資料";
+ const s=w.busy?"正在搜尋⋯":w.st==="bad"?"無法連線":one||!w.done?info:sum||(w.ci<0?"找不到相符的作品":nil);
  const pic=winPic(im),head=`${pic}<span class="bfx"><b>${tx(nm(it))}</b>${ask?`<small class="bfq">${ico("warn")}<span>${one?"請確認搜尋結果":"請確認："+tx(bfLab(w.c[w.ci]))}</span></small>`:""}<small>${tx(s)}</small></span>`;
  if(!w.done)return one?`<div class="bfw np one" data-bfw="${q}"><div class="card"><div class="bfs">${head}</div></div>${w.st==="run"?winBusy("正在搜尋⋯"):""}</div>`:`<div class="bfw np off" data-bfw="${q}"><div class="bfs">${head}</div></div>`;
  const wait=w.busy||w.old,find1=`<div class="bfqr">${winFind(`data-bfq="${q}"`,w.q,"搜尋名稱",`data-bfx="${q}"`)}</div>`,
   res=w.c.length?`<label class="fr"><span class="fxl">搜尋結果</span><select data-bfs="${q}"${wait?" disabled":""}>${w.c.map((c,i)=>`<option value="${i}"${i===w.ci?" selected":""}>${esc(bfLab(c))}</option>`).join("")}</select></label>`:"",
-  items=w.l.map((d,i)=>fxRow({...d,on:(one||on||wait&&w.on)&&d.on},`data-bfd="${q},${i}"${wait?" disabled":""}`)).join("")||(w.busy?"":`<p class="bfno">${w.ci<0?"找不到相符的作品，可以換名稱再搜尋":"沒有缺少的資料"}</p>`);
+  items=w.l.map((d,i)=>fxRow({...d,on:(one||on||wait&&w.on)&&d.on},`data-bfd="${q},${i}"${wait?" disabled":""}`)).join("")||(w.busy?"":`<p class="bfno">${w.ci<0?"找不到相符的作品，可以換名稱再搜尋":nil}</p>`);
  if(one)return`<div class="bfw np one${wait?" old":""}" data-bfw="${q}"><div class="card"><div class="bfs">${head}</div><div class="bfd">${find1}${res}</div></div>${items?`<div class="card">${w.l.length>1?ckAll(`data-bfda="${q}"${wait?" disabled":""}`,w.l.every(d=>d.on),w.l.filter(d=>d.on).length,w.l.length):""}<div class="bfd">${items}</div></div>`:""}</div>`;
  return`<div class="bfw${on||wait&&w.on?"":" off"}${wait?" old":""}" data-bfw="${q}">${w.l.length&&!wait?ckB(`data-bfc="${q}"`,on,nm(it)):""}<details${w.open?" open":""}><summary class="bfs">${head}${ico("down")}</summary><div class="bfd">${find1}${res}${items}</div></details></div>`}
 /* 只換一列，展開的狀態和焦點留著 */
@@ -4061,23 +4072,25 @@ function pvFill(e){return e.fl||(e.fl=(async()=>{let late=false;const w=e.g==="w
  const lack=k=>{const l=its();return l.length>0&&isEmpty(l[0][k])};
  const put=(k,v,ask)=>{const p=P(k);if(!p||v==null||v===""||OPTT.includes(p.t)&&!p.o.some(o=>o[0]===v))return;
   if(live()){if(isEmpty(e.d[k])&&!pvEd(e).includes(k)){pvAuto(e,k,v);if(ask)(e.ask||(e.ask={}))[k]=v}}
-  /* 等不及先加入的，查到後直接補進作品。不確定的不補；分成好幾季時，日期和集數各季不同，也不補 */
-  else if(!ask){const l=its();if(l.length>1&&k!=="region"&&k!=="orig")return;for(const it of l)if(isEmpty(it[k])){it[k]=v;late=true}}};
+  /* 等不及先加入的，查到後直接補進作品。不確定的不補；分成好幾季時，日期和集數各季不同，也不補。每集長度各季共用 */
+  else if(!ask){const l=its();if(l.length>1&&!["region","orig","mins"].includes(k))return;for(const it of l)if(isEmpty(it[k])){it[k]=v;late=true}}};
  const ct=o=>{if(o.r)put("region",o.r,o.ask)};
  try{let en=null;
   if(w){en=await flWd([e.x.wd]);if(en&&!flShow(en))en=null;const s=en&&live()&&await flSwap(e,en);
    if(s&&live()){[e.g,e.x]=s;e.sp=null;e.sd=0;e.img=e.x.img||e.img;const f=e.x.f,fm=e.d.kind==="動畫"&&f.fmt;if(fm&&fm!==e.d.fmt&&!pvEd(e).includes("fmt"))pvAuto(e,"fmt",fm);
-    for(const k of["orig","release","region","eps"])put(k,f[k]);
+    for(const k of["orig","release","region","eps","mins"])put(k,f[k]);
     /* 製作單位放進關聯，算查到的，不算使用者改的 */if(f.credits&&!stHas(e.d,"stu")){const o=JSON.parse(e.o);e.d.credits=f.credits;crMove(e.d);o.series=[...new Set([...(o.series||[]),...e.d.series.filter(n=>stAll(e.x.m).some(c=>tgN(c)===tgN(n)))])];o.credits=e.d.credits;e.o=JSON.stringify(o)}if(!e.d.platforms.length&&(f.platforms||[]).length)pvAuto(e,"platforms",f.platforms);
     if(e.d.status==="已完成"&&+e.d.eps>0&&!(+e.d.ep>0))pvAuto(e,"ep",+e.d.eps)}}
   if(w){ppGo(e);pvRe(e)}await pvSea(e);
   const x=e.x||{};
-  if(e.g==="m"&&(lack("region")||lack("release"))){const d=await tm(`/${x.mv?"movie":"tv"}/${x.x.id}`);if(d){ct(tmCt(d));if(x.mv)put("release",d.release_date);else put("release",d.first_air_date)}}
+  if(e.g==="m"&&(lack("region")||lack("release"))){const d=await(x.mv?tmMv(x):tm(`/tv/${x.x.id}`));if(d){ct(tmCt(d));if(x.mv)put("release",d.release_date);else put("release",d.first_air_date)}}
   if(e.g==="t"&&lack("region")){const im=(x.sh.externals||{}).imdb;if(tmKey()&&im){const r=await tm("/find/"+im,{external_source:"imdb_id"}),h=((r&&r.tv_results)||[])[0];if(h)ct(tmCt(h))}
    if(lack("region"))en=await flWdBy({P8600:x.sh.id,P345:im})}
   if(en){if(lack("region"))ct(flCt(en));if(w&&!pvS(e)){if(lack("release"))put("release",e.d.kind==="影集"||e.d.kind==="動畫"&&!cvIsFilm(e.d)?flDate(en,"P580")||flDate(en,"P577"):flDate(en,"P577"));
      if(lack("eps")&&!kMv(e.d)){const n=wdC(en,"P1113").map(v=>+v.amount).filter(n=>n>0);if(n.length===1)put("eps",n[0],e.g==="w")}}
-   if(w&&lack("orig")){const o=wdC(en,"P1476")[0],r=(its()[0]||{}).region;put("orig",(o&&o.text)||(r==="日本"?x.ja:"")||x.en||x.ja)}}
+   if(w&&lack("orig")){const o=wdC(en,"P1476")[0],r=(its()[0]||{}).region;put("orig",(o&&o.text)||(r==="日本"?x.ja:"")||x.en||x.ja)}
+   /* 維基資料的長度要是分鐘，而且只有一個 */if(w&&lack("mins")){const m=[...new Set(wdC(en,"P2047").filter(v=>/\/Q7727$/.test(v.unit||"")).map(v=>mnOk(v.amount)).filter(Boolean))];if(m.length===1)put("mins",m[0])}}
+  if(lack("mins"))put("mins",await mnGet(e.g,x))
  }catch(_){}
  e.fd=1;if(live()){pvRe(e);pvHead()}else if(late){save();render()}})())}
 const flCt=en=>ctPick(wdI(en,"P495").map(q=>FL_CT[q]||q));
@@ -4635,7 +4648,7 @@ const srC=()=>SRC||(SRC=srRead()),srKeep=()=>{const c=srC();for(const k of Objec
 const srLinks=()=>{const m=new Map();for(const[id,v]of Object.entries(srC()))if(Array.isArray(v)&&v[1])m.set(id,[{k:"c"+v[1],name:srCol(v[2])}]);return m};
 /* 一張卡片在網路上的同系列作品：e.srk 是系列的編號和名稱，e.srm 是資料庫裡同系列的作品 */
 async function srWeb(e){const x=e.x||{},film=D.items.filter(i=>kMv(i)||i.fmt==="劇場版"),an=D.items.filter(i=>i.kind==="動畫");
- if(e.g==="m"&&x.mv&&tmKey()){const d=await tm(`/movie/${x.x.id}`),c=d&&d.belongs_to_collection;if(!c)return;e.srk=[{k:"c"+c.id,name:srCol(c.name)}];const p=await tm(`/collection/${c.id}`);
+ if(e.g==="m"&&x.mv&&tmKey()){const d=await tmMv(x),c=d&&d.belongs_to_collection;if(!c)return;e.srk=[{k:"c"+c.id,name:srCol(c.name)}];const p=await tm(`/collection/${c.id}`);
   e.srm=((p&&p.parts)||[]).filter(y=>y.id!==x.x.id).flatMap(y=>film.filter(i=>moEq(i,qaTm({...y,media_type:"movie"}))).map(i=>i.id))}
  if(e.g==="a"&&x.m&&x.m.id){const seen=new Map([[x.m.id,null]]);let q=[x.m.id];for(let k=0;k<3&&q.length&&seen.size<40;k++){const d=await alQ(`query($ids:[Int]){Page(perPage:20){media(id_in:$ids,type:ANIME){${AL_MF} relations{edges{relationType node{id type format}}}}}}`,{ids:q.slice(0,20)}),nx=[];
    for(const m of(d.Page&&d.Page.media)||[]){seen.set(m.id,m);for(const r of(m.relations&&m.relations.edges)||[]){const n=r.node;if(n&&n.type==="ANIME"&&n.format!=="MUSIC"&&MO_REL.has(r.relationType)&&!seen.has(n.id)){seen.set(n.id,null);nx.push(n.id)}}}q=nx}

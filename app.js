@@ -5718,7 +5718,7 @@ const F1H=[
 ["車手頁面",["檢視每一年的車隊、名次和積分。選擇年份來回到那一季","一年待過兩支車隊時，兩支車隊都會列出。選擇車隊名稱來前往車隊頁","選擇「編輯」可以更改名字，F1 的頁面會一起換成新的名字，成績不變"]],
 ["新的季度",["加入一季時，會自動帶入那一年所有出賽過的車手，包括代打的車手","不需要的車手可以在加入前取消選取"]],
 ["Formula 1 系列",["在 Drive to Survive 的頁面選擇「Interested in F1?」，即可將所有 F1 作品集中在同一頁。Drive to Survive 會收成一張卡片","<b>All-Time Records</b>：檢視 1950 年起每個年代的車手冠軍和車隊冠軍，以及生涯排行"]],
-["賽季觀看記錄",["在 Formula 1 系列頁選擇右上角的賽車，即可記錄看過的正賽和 Sprint。再選一次會收起來，記錄會保留","選擇圓形頭像來標示看過或沒看過，右下角的小圓是 Sprint，兩個分開記錄。選擇右上角的箭頭來打開作品頁","<b>Up Next</b>：照時間列出下一場，Sprint 排在同一站的正賽前面。賽季的進度只計入正賽","選擇年份來展開歷年進度，從 1950 年開始。再選擇一個年份來切換賽季，打勾的是整季看完。標示一站後，那一季才會加入資料庫","<b>Watched Seasons</b>：列出看過的賽季和進度。選擇標題來展開全部，選擇封面來打開作品頁。作品頁的左右箭頭只切換賽季","賽季的封面是當年跑過的一條賽道，無法更換","進行中的賽季會從 F1DB 帶入各站冠軍，選擇「Check for Updates」來立即檢查","看過的站會顯示冠軍。看過確定 WDC 或 WCC 的那一站後，就會顯示當年的冠軍，整季看完後放大"]],
+["賽季觀看記錄",["在 Formula 1 系列頁選擇右上角的賽車，即可記錄看過的正賽和 Sprint。再選一次會收起來，記錄會保留","選擇圓形頭像來標示看過或沒看過，右下角的小圓是 Sprint，兩個分開記錄。選擇右上角的箭頭來打開作品頁","<b>Up Next</b>：照時間列出下一場，Sprint 排在同一站的正賽前面。賽季的進度只計入正賽","選擇年份來展開歷年進度，從 1950 年開始。再選擇一個年份來切換賽季，打勾的是整季看完。標示一站後，那一季才會加入資料庫","<b>Watched Seasons</b>：列出看過的賽季和進度。選擇標題來展開全部，選擇封面來打開作品頁。作品頁的左右箭頭只切換賽季","賽季的封面是當年跑過的一條賽道，無法更換","進行中的賽季會從 F1DB 帶入各站冠軍，選擇「Check for Updates」來立即檢查","看過的站會顯示冠軍。看過確定 WDC 或 WCC 的那一站後，就會顯示當年的冠軍，整季看完後放大並加上積分和勝場"]],
 ["車手不計入的地方",["<b>最常觀看</b>：「觀看記錄」的演員排行不計入車手，只看這部作品不會讓車手佔滿排行。系列本身照常計入","<b>系列頁</b>：車手不會列在「主演」和「演員」中","<b>關聯</b>：加入 F1 作品後會出現「車手」分類，不和演員混在一起"]],
 ["成績的範圍",["只計入資料庫裡各季對應的年份，不是生涯成績","Drive to Survive 沒看完的季度也會顯示冠軍"]]];
 const f1gE=document.createElement("button");f1gE.className="jge f1e";f1gE.setAttribute("aria-label","賽車");f1gE.innerHTML=`<svg viewBox="${F1VB}" aria-hidden="true">${F1CAR}</svg><i></i>`;
@@ -6055,7 +6055,7 @@ function f1zZ(m,g,k,now){const c=g.closest(".f1v2"),v=c&&m.get(k+"/z");if(!v)ret
  const mvA=(e,f,t,sc,k,bx,end)=>{if(rm)return;/* bx 是整組一起左右移的距離，其餘是跟著大小變的 */const[ex,ey]=mvE(k),dx=f.x-t.x,dy=f.y-t.y,r=!end;if(Math.abs(dx)<.5&&Math.abs(dy)<.5&&Math.abs(sc-1)<.01)return;
   const a={translate:`${bx}px 0px`},b={translate:"0px 0px"},a2={transform:`translate(${dx-bx}px,${dy}px) scale(${sc})`},b2={transform:"none"};an(e,r?a:b,r?b:a,{easing:ex,fill:"both"});an(e,r?a2:b2,r?b2:a2,{easing:ey,fill:"both"})};
  if(!rm)f1zL(c).forEach((e,i)=>{const f=o.bl[i],t=f1zB(e);if(f&&Math.abs(f.y-t.y)>.5)an(e,{transform:`translateY(${f.y-t.y}px)`},{},{easing:nar?E2:E})});
- const nx=nxq(c),lt=c.querySelector(".f1lt");
+ const nx=nxq(c),lt=c.querySelector(".f1lt");/* 整季看完：積分等冠軍就位才淡入 */if(!nx&&o.nx)for(const e of c.querySelectorAll(".f1pp"))an(e,{opacity:0},{},{delay:F1mvT*.55,duration:F1mvT*.45,easing:"ease-out"});
  /* Up Next 先淡出再讓位；回來時等冠軍移開 */
  if(nx&&!o.nx)an(nx,{opacity:o.ng},{},{duration:F1mvT*.6,delay:o.ng>.05?0:F1mvT*.4,easing:"ease-out"});
  if(!nx&&o.nx&&at<F1mvT*.35){const e=o.nx.e.cloneNode(true),L=f1zB(lt);e.style.cssText=`position:absolute;margin:0;left:${o.nx.b.x-L.x}px;top:${o.nx.b.y-L.y}px;width:${o.nx.b.w}px;height:${o.nx.b.h}px`;lt.append(e);gone(an(e,{opacity:o.nx.b.o},{opacity:0},{duration:F1mvT*.35,easing:"ease-out",fill:"both"}))}
@@ -6082,11 +6082,13 @@ function f1mDraw(){const J=F1M2,n=f1mD(),sec=(g,h)=>{const l=J[g],on=r=>J.on.has
 f1mm.addEventListener("click",e=>{const J=F1M2,x=e.target;if(!J)return;if(x.closest("[data-dxok]")){const{W,it}=J,L=g=>new Set(J[g].filter(r=>J.on.has(g+r.k)).map(r=>r.k)),n=f1mD(),g=L("g");if(!n||W.it()!==it)return;W.snap();if(J.g.some(r=>J.on.has("g"+r.k)!==J.was.has("g"+r.k)))s1Set(it,g);f1Ss(it,L("s"));F1M2=null;f1mm.classList.remove("open");W.done();return toast(`已更新 ${n} 站`,true)}
  const a=x.closest("[data-f1ma]");if(a){const g=a.dataset.f1ma,all=J[g].every(r=>J.on.has(g+r.k));for(const r of J[g])all?J.on.delete(g+r.k):J.on.add(g+r.k);return f1mDraw()}
  const b=x.closest("[data-f1mk]");if(!b)return;const k=b.dataset.f1mk,on=!J.on.has(k),g=k[0],l=J[g].map(r=>g+r.k),i=l.indexOf(k),j=e.shiftKey?l.indexOf(J.last):-1;for(const q of j<0?[k]:l.slice(Math.min(i,j),Math.max(i,j)+1))on?J.on.add(q):J.on.delete(q);J.last=k;f1mDraw()});
-/* 作品頁開頭：整季看完才顯示年度冠軍 */
+/* 作品頁開頭：WDC 和 WCC 各自揭曉，時機和賽季卡片相同（f1Rv）。1958 年以前只有 WDC */
 /* 進行中的賽季還沒有列入 F1W1，用讀到的積分算 */
 const f1Wc=y=>F1W1.find(o=>o.y===y)||f1Wq(y);
-function f1Hr(W=WP){const r=W.root(),h=r&&r.querySelector(".hero .hbd"),it=h&&W.it(),y=it&&f1Ry(it),w=y&&f1Wc(y);if(!h||!w||!w.n)return;const on=f1Dn(it),e=document.createElement("div");e.className="jlhw f1hw f1hr";
- e.innerHTML=on?f1Hd("",w.n,w.c,y):`<div class="jlhl"><span>WDC</span></div><div class="f1hq"><span class="jla h">${RI.person}</span><small>Finish the season to reveal</small></div>`;h.querySelector(".f1hw")?.remove();h.append(e)}
+function f1Hr(W=WP){const r=W.root(),h=r&&r.querySelector(".hero .hbd"),it=h&&W.it(),y=it&&f1Ry(it);if(!h||!y)return;const w=f1Wc(y)||{},rv=f1Rv(y,it,s1W(it),f1Sw(it)),e=document.createElement("div"),two=y>=1958,
+  no=(k,ic)=>`<div class="f1hn" role="img" aria-label="${k==="WDC"?"車手冠軍":"車隊冠軍"}，尚未揭曉"><span aria-hidden="true">${k}</span><i aria-hidden="true">${ic}</i></div>`;
+ const all=rv.d&&(rv.c||!two),p=document.createElement("div");p.innerHTML=(rv.d?f1Hd("",w.n,"",y):no("WDC",RI.person))+(two?rv.c?f1Hc("",w.c,y):no("WCC",`<svg viewBox="${F1VB}" fill="currentColor">${F1CAR}</svg>`):"");
+ e.className="jlhw f1hw f1hr"+(all?"":rv.d||rv.c?" f1hu":" f1hu f1h0");e.innerHTML=p.innerHTML+(all?"":"<small>Keep watching to reveal</small>");h.querySelector(".f1hw")?.remove();h.append(e)}
 f1Hero=(base=>function(W=WP){base(W);f1Hr(W)})(f1Hero);
 /* 系列頁最上面的按鈕留給其他作品，賽季在自己的卡片上標示 */
 serNext=(base=>function(m,pe){const l=m.filter(i=>!f1Ry(i));return base(l.length?l:m,pe)})(serNext);
@@ -6108,10 +6110,13 @@ const f1Wq=y=>{const p=(F1RV[y]||{}).p;if(!p)return;const R=f1Rs(y).length,S=f1S
  const g=k=>{const i=f1Wl(L.map(o=>o[k]),R,S,k)||(L.length===R?R:0);return i?{i,n:L[i-1][k][2]}:{i:0,n:""}},d=g("d"),c=g("c");return d.i||c.i?{y,n:d.n,c:c.n,t:[],at:{d:d.i,c:c.i}}:undefined};
 /* 哪些冠軍可以顯示。整季看完一定顯示 */
 const f1Rv=(y,it,w,sw)=>{const o=f1Wc(y),c=F1WK[y]||o&&o.at,all=f1Dn(it),on=k=>!!o&&!!o[k==="d"?"n":"c"]&&(all||!!c&&!!c[k]&&(w.has(c[k])||F1WS[y]===k&&sw.has(c[k])));return{d:on("d"),c:on("c")}};
+/* 冠軍的最終積分和勝場。年:WDC 積分/勝場,WCC 積分/勝場，照當年的計分規則，來自 F1DB。整季看完才顯示。2027 年起先用讀到的積分，賽季結束後補在這裡 */
+const F1PW=Object.fromEntries("1950:30/3 1951:31/3 1952:36/6 1953:34.5/5 1954:42/6 1955:40/4 1956:30/3 1957:40/4 1958:42/1,48/6 1959:31/2,40/5 1960:43/5,48/6 1961:34/2,40/5 1962:42/4,42/4 1963:54/7,54/7 1964:40/2,45/3 1965:54/6,54/6 1966:42/4,42/4 1967:51/2,63/4 1968:48/3,62/5 1969:63/6,66/6 1970:45/5,59/6 1971:62/6,73/7 1972:61/5,61/5 1973:71/5,92/7 1974:55/3,73/4 1975:64.5/5,72.5/6 1976:69/6,83/6 1977:72/3,95/4 1978:64/6,86/8 1979:51/3,113/6 1980:67/5,120/6 1981:50/3,95/4 1982:44/1,74/3 1983:59/3,89/4 1984:72/5,143.5/12 1985:73/5,90/6 1986:72/4,141/9 1987:73/3,137/9 1988:90/8,199/15 1989:76/4,141/10 1990:78/6,121/6 1991:96/7,139/8 1992:108/9,164/10 1993:99/7,168/10 1994:92/8,118/7 1995:102/9,137/11 1996:97/8,175/12 1997:81/7,123/8 1998:100/8,156/9 1999:76/5,128/6 2000:108/9,170/10 2001:123/9,179/9 2002:144/11,221/15 2003:93/6,158/8 2004:148/13,262/15 2005:133/7,191/8 2006:134/7,206/8 2007:110/6,204/9 2008:98/5,172/8 2009:95/6,172/8 2010:256/5,498/9 2011:392/11,650/12 2012:281/5,460/7 2013:397/13,596/13 2014:384/11,701/16 2015:381/10,703/16 2016:385/9,765/19 2017:363/9,668/12 2018:408/11,655/11 2019:413/11,739/15 2020:347/11,573/13 2021:395.5/10,613.5/9 2022:454/15,759/17 2023:575/19,860/21 2024:437/9,666/6 2025:423/7,833/14 2026:442/10,736/13".split(" ").map(s=>{const[y,p]=s.split(":"),[d,c]=p.split(",").map(x=>x.split("/"));return[y,{d,c}]}));
+const f1Pw=(y,k)=>{const w=F1PW[y];if(w)return w[k];const p=(F1RV[y]||{}).p,l=p&&p[f1Rs(y).length];return l&&[l[k][0]]};
 /* 冠軍的位置。還沒揭曉是灰色空位，大小相同 */
-const f1Cq=(y,k,on)=>{if(!on)return`<div class="f1cq" data-f1q="${k}"><span class="f1ce" role="img" aria-label="${k==="d"?"車手冠軍":"車隊冠軍"}，尚未揭曉"><em aria-hidden="true">${k==="d"?"WDC":"WCC"}</em></span></div>`;
+const f1Cq=(y,k,on,dn)=>{const pt=dn&&f1Pw(y,k),ps=pt?`<i class="f1pp">${f1Pt(pt[0])}${pt[1]?` · ${pt[1]}\u00a0${pt[1]==="1"?"Win":"Wins"}`:""}</i>`:"",pa=pt?`，${pt[0]} 分${pt[1]?`，${pt[1]} 勝`:""}`:"";if(!on)return`<div class="f1cq" data-f1q="${k}"><span class="f1ce" role="img" aria-label="${k==="d"?"車手冠軍":"車隊冠軍"}，尚未揭曉"><em aria-hidden="true">${k==="d"?"WDC":"WCC"}</em></span></div>`;
  const w=f1Wc(y),g=k==="d"?f1Go(w.n):f1kGo(w.c),u=g?"button":"span";
- return`<div class="f1cq" data-f1q="${k}">${k==="d"?`<${u} class="f1cu"${g} title="${esc(w.n)}" aria-label="${esc(`${y} 年車手冠軍 ${w.n}`)}">${f1A(w.n,"d")}<span class="f1ct"><small>WDC</small><b>${tx(f1Sn(w.n))}</b></span></${u}>`:`<${u} class="f1cu f1cw2"${g} title="${esc(w.c)}" aria-label="${esc(`${y} 年車隊冠軍 ${w.c}，前往車隊頁`)}" style="--tc:${f1Tc(w.c,y)}">${f1Lg(w.c,y)}<span class="f1ct"><small>WCC</small><b>${tx(w.c)}</b></span></${u}>`}</div>`};
+ return`<div class="f1cq" data-f1q="${k}">${k==="d"?`<${u} class="f1cu"${g} title="${esc(w.n)}" aria-label="${esc(`${y} 年車手冠軍 ${w.n}${pa}`)}">${f1A(w.n,"d")}<span class="f1ct"><small>WDC</small><b>${tx(f1Sn(w.n))}</b></span>${ps}</${u}>`:`<${u} class="f1cu f1cw2"${g} title="${esc(w.c)}" aria-label="${esc(`${y} 年車隊冠軍 ${w.c}${pa}，前往車隊頁`)}" style="--tc:${f1Tc(w.c,y)}">${f1Lg(w.c,y)}<span class="f1ct"><small>WCC</small><b>${tx(w.c)}</b></span>${ps}</${u}>`}</div>`};
 /* 平均排成最多三行，多的放前面。回傳每一站的 [行,欄] */
 const f1Ro=n=>{const r=n<=10?Math.min(2,n):3,a=[];for(let i=0;i<r;i++){const c=Math.floor(n/r)+(i<n%r?1:0);for(let j=0;j<c;j++)a.push([i+1,j+1])}return a};
 /* 比賽地點的國旗：照賽道實際所在的國家，不照站名（例如 San Marino GP 在義大利）。來源 flag-icons（MIT），西班牙和墨西哥的國徽簡化過 */
@@ -6127,7 +6132,7 @@ function f1Card(){f1mvA();const y=f1Cy(),td=f1Td(),old=f1Seas().get(y),it=old||f
  return`<div class="f1u"><div class="jlc f1rc f1v2" data-f1rc="${y}"><header><button class="f1uh" data-f1yp aria-expanded="${F1YO}" aria-controls="f1yo" aria-label="${y} 年賽季，歷年進度"><b>${y}</b>${ico("down")}</button><span class="f1up"><i><u style="width:${w.size/R.length*100}%"></u></i><small>${w.size} / ${R.length} Races</small></span>${nav(-1,"prev","Previous Season")}${nav(1,"next","Next Season")}<button class="f1n" data-f1op title="Open" aria-label="打開 ${esc(nm(it))}">${ico("out")}</button></header>${f1Yo()}
  <div class="f1bd"><div class="f1lt${nx?"":" dn"}">
  ${nx?`<div class="f1nx"><span><small>${can?"Up Next":dd>0?`Next Race · in ${dd} ${dd===1?"day":"days"}`:"Next Race"}</small><b>${tx(nx.n).replace(" Grand Prix",`<i class="gpl"> Grand Prix</i><i class="gps"> GP</i>`)}</b><small>${dFm("",nx.m,nx.d,f1Fm())} · ${tx(nx.c)}</small>${f1Fl(nx,"f1fb")}</span>${can?`<button ${old?`data-plus="${esc(it.id)}"`:`data-f1p1="${y}"`} title="${esc(lb)}" aria-label="${esc(lb)}">${ico("check")}</button>`:""}</div>`:""}
- <div class="f1cs${y<1958?" f1c1":""}">${f1Cq(y,"d",rv.d)}${y<1958?"":f1Cq(y,"c",rv.c)}</div></div>
+ <div class="f1cs${y<1958?" f1c1":""}">${f1Cq(y,"d",rv.d,!nx)}${y<1958?"":f1Cq(y,"c",rv.c,!nx)}</div></div>
  <div class="f1rw" role="group" aria-label="賽程" style="--n:${Math.max(...ro.map(x=>x[1]))}">${R.map((r,i)=>{const on=w.has(r.k),s=f1Sr(y,r.k),no=r.iso>td,nw=on&&!r.w,dt=dFm("",r.m,r.d,f1Fm());return`<div class="f1xc${s?" hs":""}" style="--gr:${ro[i][0]};--gc:${ro[i][1]}"><button class="f1rb${on?" on"+(nw?" f1nr":""):nx&&!nx.sp&&nx.k===r.k?" nx":""}" data-f1rt="${r.k}" aria-pressed="${on}" title="${esc(on&&r.w?`${r.n} · ${r.wn}`:r.n)}" aria-label="${esc(`${r.n}，${dt}${on&&r.w?`，冠軍 ${r.wn}`:no?"，尚未舉行":""}`)}"${no?" disabled":""}>${on&&r.w?f1A(r.w,"d"):`<span class="jla d"><em>${r.k}</em></span>`}<b>${tx(on&&r.w?r.wl:r.s)}</b><small>${f1Fw(r,on&&r.w?r.s:dt)}</small></button>${s?f1Sb(s,sw.has(r.k),"data-f1rs",nx&&nx.sp&&nx.k===r.k):""}</div>`}).join("")}</div></div>
  ${F1RL[y]?`<footer><span>Winners load from F1DB after each race</span><button class="lk" data-f1ck>Check for Updates</button></footer>`:""}</div></div>${f1Gl()}`}
 /* 賽名一行放不下才把 Grand Prix 縮寫成 GP */

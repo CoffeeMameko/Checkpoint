@@ -916,10 +916,12 @@ function commitR(reason){if(reason==="outside"){needR=true;setTimeout(flush,450)
 /* popovers */
 const POPS=[];
 function mkPop(html,w){const el=document.createElement("div");el.className="pop";if(w)el.style.width=Math.min(w,innerWidth-16)+"px";el.innerHTML=html;el.style.zIndex=40+POPS.length;document.body.appendChild(el);POPS.push(el);return el}
-function place(el,r,over,a){if(a)el._anchor=a;const w=el.offsetWidth,h=el.offsetHeight;let x=r.left,y=over?r.top:r.bottom+2;
- x=Math.max(8,Math.min(x,innerWidth-w-8));
+function place(el,r,over,a){if(a)el._anchor=a;const w=el.offsetWidth,h=el.offsetHeight,dn=!over;
+ /* 工具列的圖示比圓形按鈕小，改用看得到的外框計算 */const o=dn&&a&&a.closest&&a.closest(".gl");if(o)r=o.getBoundingClientRect();
+ const gp=dn?8:2,mg=dn&&compact()?20:8;let x=r.left,y=over?r.top:r.bottom+gp;
+ x=Math.max(mg,Math.min(x,innerWidth-w-mg));
  /* 下面放不下就放上面；上下都放不下，就整個放進視窗裡，蓋住一點也沒關係 */
- if(y+h>innerHeight-8)y=over||r.top-h-2<8?Math.max(8,innerHeight-h-8):r.top-h-2;el.style.left=x+"px";el.style.top=y+"px";const ax=r.left+r.width/2-x,ay=y>=r.bottom-4?0:y+h<=r.top+4?h:Math.max(0,Math.min(h,r.top+r.height/2-y));el.style.transformOrigin=`${Math.max(0,Math.min(w,ax))}px ${ay}px`}
+ if(y+h>innerHeight-8)y=over||r.top-h-gp<8?Math.max(8,innerHeight-h-8):r.top-h-gp;el.style.left=x+"px";el.style.top=y+"px";const ax=r.left+r.width/2-x,ay=y>=r.bottom-4?0:y+h<=r.top+4?h:Math.max(0,Math.min(h,r.top+r.height/2-y));el.style.transformOrigin=`${Math.max(0,Math.min(w,ax))}px ${ay}px`}
 function closeAbove(el){while(POPS.length&&POPS[POPS.length-1]!==el){const p=POPS.pop(),f=p._close;p._close=null;f&&f("outside");p.remove()}}
 function closePops(reason="outside"){while(POPS.length){const p=POPS.pop(),f=p._close;p._close=null;f&&f(reason);p.classList.add("out");setTimeout(()=>p.remove(),190)}}
 let SUP=null;
@@ -1804,9 +1806,15 @@ function tabTo(a){const i=$("#tabs .tind"),x=a.offsetLeft,y=a.offsetTop,was=i.cl
  i.style.transform=`translate(${x}px,${y}px)`;TI.x=x;TI.y=y;TI.jump=false;i.classList.add("on")}
 function tabInd(){const tb=$("#tabs"),i=tb&&tb.querySelector(".tind"),a=tb&&tb.querySelector('.tab[aria-pressed="true"]');if(!i)return;
  if(!a||!a.offsetWidth){i.classList.remove("on");return}tabTo(a)}
+/* ---------- 分頁列：往下捲就縮成一顆圓，往上捲、回到最上面或點一下就展開 ---------- */
+const TMIN={on:false,y:0,a:0,set(v){v=!!v&&compact();if(v===this.on)return;this.on=v;this.a=0;if(v)this.cur();document.documentElement.classList.toggle("tmin",v);const tb=$("#tabs");for(const b of tb.querySelectorAll(".tab")){const c=b.classList.contains("cur");b.tabIndex=v&&!c?-1:0;b.toggleAttribute("aria-hidden",v&&!c);if(v&&!c)b.setAttribute("aria-hidden","true");if(c){if(v){b.setAttribute("aria-label","顯示分頁列");b.setAttribute("aria-expanded","false")}else{b.removeAttribute("aria-label");b.removeAttribute("aria-expanded")}}}},
+ cur(){const tb=$("#tabs");for(const b of tb.querySelectorAll(".tab")){const c=b.dataset.view===D.active;b.classList.toggle("cur",c);if(c)tb.style.setProperty("--tx",tb.clientHeight?((innerHeight<500?24:27)-b.offsetLeft-b.firstElementChild.offsetLeft-b.firstElementChild.offsetWidth/2)+"px":"0px")}}};
+addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight,y=Math.max(0,Math.min(m,scrollY)),d=y-TMIN.y;TMIN.y=y;if(STATS==="graph"||!d)return;if(y<24)return TMIN.set(false);TMIN.a=Math.sign(d)===Math.sign(TMIN.a)?TMIN.a+d:d;if(TMIN.a>20)TMIN.set(true);else if(TMIN.a<-20)TMIN.set(false)},{passive:true});
+$("#tabs").addEventListener("click",e=>{if(!TMIN.on)return;e.stopImmediatePropagation();e.preventDefault();TMIN.set(false)},true);
+addEventListener("resize",()=>{if(TMIN.on)compact()?TMIN.cur():TMIN.set(false)});
 const dockOn=()=>getComputedStyle($("#tabs")).position==="fixed";
 {const tb=$("#tabs");let d=null;
- tb.addEventListener("pointerdown",e=>{if(e.button)return;const t=e.target.closest(".tab");if(!t)return;const dock=dockOn(),r=tb.getBoundingClientRect();
+ tb.addEventListener("pointerdown",e=>{if(e.button||TMIN.on)return;const t=e.target.closest(".tab");if(!t)return;const dock=dockOn(),r=tb.getBoundingClientRect();
   d={x:e.clientX,id:e.pointerId,go:false,dock,l:r.left,w:r.width,i:tb.querySelector(".tind"),tabs:[...tb.querySelectorAll(".tab")].map(b=>{const q=b.getBoundingClientRect();return[b,q.left+q.width/2]})};if(d.i.classList.contains("on"))tabTo(t)});
  const near=x=>d.tabs.reduce((a,b)=>Math.abs(b[1]-x)<Math.abs(a[1]-x)?b:a)[0];
  addEventListener("pointermove",e=>{if(!d||!d.dock||e.pointerId!==d.id)return;if(!d.go){if(Math.abs(e.clientX-d.x)<4)return;d.go=true;if(TI.an)TI.an.cancel();tb.classList.add("drag");d.i.classList.add("on");d.iw=d.i.offsetWidth}
@@ -1820,7 +1828,7 @@ const dockOn=()=>getComputedStyle($("#tabs")).position==="fixed";
  tb.addEventListener("click",e=>{if(tb._skip&&performance.now()-tb._skip<350){e.stopImmediatePropagation();e.preventDefault()}},true)}
 addEventListener("resize",()=>{TI.jump=true});
 addEventListener("resize",()=>requestAnimationFrame(tabInd));document.fonts&&document.fonts.ready.then(tabInd);
-function goView(id){if(STATS!=null){STATS=null;document.body.classList.remove("stm")}scrollTo(0,0);const ch=D.active!==id,wasSt=D.active==="status",toSt=id==="status";D.active=id;SEL.clear();save();render();if(ch)anim($("#out"));if(peekId)renderPeek()}
+function goView(id){TMIN.set(false);if(STATS!=null){STATS=null;document.body.classList.remove("stm")}scrollTo(0,0);const ch=D.active!==id,wasSt=D.active==="status",toSt=id==="status";D.active=id;SEL.clear();save();render();if(ch)anim($("#out"));if(peekId)renderPeek()}
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)goView(b.dataset.view)});
 /* 按標題的存檔點 logo 回到書架 */
 $("#home").addEventListener("click",()=>{if(STATS!=null)closeStats();if(D.views.some(v=>v.id==="gal"))goView("gal")});
@@ -2118,9 +2126,9 @@ function pickFile(accept){return new Promise(res=>{const i=document.createElemen
  i.onchange=()=>{res(i.files[0]||null);i.remove()};i.click()})}
 /* 匯出用：拿掉新增作品時暫存的 _d0 */
 const cleanItems=()=>D.items.map(i=>{const o={...i};delete o._d0;return o});
-let EXN=0;async function exportJSON(){const o={app:"存檔點",version:2,exported:today(),items:cleanItems(),schema:D.schema,views:D.views,active:D.active,dbNo:D.dbNo?1:0,galNo2:D.galNo2?1:0,nfmap:D.nfmap||{},plays:D.plays||[],rwOn:D.rwOn?1:0,no3:1,nc:{x:D.ncx||[],p:D.ncp||[],a:D.acs||null,s:D.sra||[]},cvs:cvsOut()};
+let EXN=0;async function exportJSON(){const o={app:"存檔點",version:2,exported:today(),items:cleanItems(),schema:D.schema,views:D.views,active:D.active,dbNo:D.dbNo?1:0,galNo2:D.galNo2?1:0,nfmap:D.nfmap||{},plays:D.plays||[],rwOn:D.rwOn?1:0,no3:1,nc:{x:D.ncx||[],p:D.ncp||[],a:D.acs||null,s:D.sra||[]},...(UI.nocv?{}:{cvs:cvsOut()})};
  if(await dlBlob(`CP-${today()}.json`,new Blob([JSON.stringify(o,null,1)],{type:"application/json"}))){EXN++;toast(t("exDone",D.items.length))}}
-function importJSONText(text,name){const raw=JSON.parse(text);
+function importJSONText(text,name,rp){const raw=JSON.parse(text);
  /* 「加入」檔：先列出來確認，按 ✓ 才寫入（96d） */
  if(raw&&raw.mode==="add"&&Array.isArray(raw.items))return imOpen(imPlan(raw,name));
  const arr=Array.isArray(raw)?raw:raw&&raw.items;if(!Array.isArray(arr)||!arr.every(i=>i&&typeof i.title==="string"))throw 0;
@@ -2130,7 +2138,7 @@ function importJSONText(text,name){const raw=JSON.parse(text);
  if(oldK)for(const k of["ncx","ncp"])if(Array.isArray(D[k]))D[k]=D[k].filter(x=>x!==AMK);
  if(Array.isArray(raw.views)&&raw.views.every(v=>v&&v.id&&v.type)){D.views=raw.views;D.no3=raw.no3?1:0;if(raw.active&&raw.views.some(v=>v.id===raw.active))D.active=raw.active}
  D.items=arr.map((i,n)=>({platforms:[],series:[],no:n+1,...i,id:i.id||"i"+n}));
- cvsIn(raw.cvs);
+ cvsIn(raw.cvs,rp);
  /* 舊版匯出的檔案（劇作、播出形式有影集和電影…）要照現在的格式轉：存起來重新整理，讓打開網頁時的轉換跑一次 */
  try{store.set(KEY+"-pre",JSON.parse(HIST[HIST.length-1]))}catch(e){}if(store.set(KEY,D))bkIm(raw.exported);try{sessionStorage.setItem("kanei-imported",arr.length)}catch(e){}reLoad()}
 
@@ -2533,6 +2541,7 @@ function vSeries(v,arr){
  return h||`<div class="empty">${tx(t("noSeries"))}</div>`};
 /* 前往和返回關聯頁：每一層離開前的樣子由 99-返回和焦點.js 記住 */
 function ipGo(n){navGo(n)}function jumpIP(n){navGo(n)}function ipBack(){navBack()}
+const pushIn=d=>{const s=out.querySelector(".shr");if(noMotion()||!s)return;const o={duration:460,easing:SPR()},L=[...s.children].filter(e=>!e.matches(".srv"));for(let e=s;e!==out;e=e.parentElement)for(const x of e.parentElement.children)if(x!==e)L.push(x);for(const e of L)e.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:"none"}],o);try{s.animate([{opacity:.5},{opacity:1}],{...o,pseudoElement:"::before"})}catch(e){}};
 const push=d=>{if(!noMotion())for(const e of STATS==null?[$("#lead"),out]:[$("#statsp")])e.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:"none"}],{duration:460,easing:SPR()})};
 out.addEventListener("click",e=>{const b=e.target.closest("[data-ipv]");if(b)ipGo(b.dataset.ipv)});
 $("#bback").firstElementChild.innerHTML=ico("back");$("#bback").firstElementChild.setAttribute("aria-label","返回");$("#bback").onclick=()=>ipBack();
@@ -2566,16 +2575,17 @@ const setm=$("#setm"),ftr=document.querySelector("footer.ft");$("#setbox").appen
 winReg(setm,{l:"設定",shut:()=>setm.classList.remove("open")});
 /* Netflix 的圖示和觀看記錄的平台圖示同一個 */
 const NFI=`<i class="si nfi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E50914" d="${PLI.netflix[1]}"/></svg></i>`,BAI=`<i class="si bai"><svg viewBox="0 0 24 24" aria-hidden="true">${BAG}</svg></i>`;
+const cvxT=()=>`${UI.nocv?"備份包含作品、關聯和設定，不包含封面資訊<br>匯入時不會找回封面":"備份包含作品、關聯、設定，和每張封面在來源網站上的編號<br>在其他裝置匯入時會自動找回封面。自己選的圖片要重新加入"}<br>匯入備份會取代目前的資料，匯入前會先確認`;
 async function openMainMenu(){const r=(a,ic,c,l,s)=>`<button class="fr" data-set="${a}"><i class="si" style="--c:${c}">${ico(ic)}</i><span>${tx(l)}</span><span class="fv">${s?tx(s):""}</span>${ico("next")}</button>`,big=(a,ic,c,l)=>`<button class="bkb" data-set="${a}"><i class="si" style="--c:${c}">${ico(ic)}</i><span>${tx(l)}</span></button>`,miss=cgAll();
  $("#setbox").innerHTML=dxHd("設定")+` <h3 class="gh">外觀</h3><div class="card"><div class="fr"><i class="si" style="--c:#48484A">${ico("status")}</i><span>顯示模式</span><div class="seg">${[["","自動"],["light","淺色"],["dark","深色"]].map(([k,l])=>`<button class="pill${UI.theme===k?" on":""}" data-th="${k}" aria-pressed="${UI.theme===k}">${l}</button>`).join("")}</div></div></div>
- <h3 class="gh">備份</h3><div class="bkg">${big("exj","exp","#636366","匯出備份")}${big("imj","imp","#636366","匯入備份")}${big("exx","exp","#1D8348","匯出 Excel")}${big("imx","imp","#1D8348","匯入 Excel")}</div><p class="gf">備份包含作品、關聯、設定，和每張封面在來源網站上的編號<br>在其他裝置匯入時會自動找回封面。自己選的圖片要重新加入<br>匯入備份會取代目前的資料，匯入前會先確認</p>
+ <h3 class="gh">備份</h3><div class="bkg">${big("exj","exp","#636366","匯出備份")}${big("imj","imp","#636366","匯入備份")}${big("exx","exp","#1D8348","匯出 Excel")}${big("imx","imp","#1D8348","匯入 Excel")}</div><div class="card bkcv"><button class="fr nxr" role="switch" aria-checked="${!UI.nocv}" data-cvx><i class="si" style="--c:#636366">${ico("photo")}</i><span>匯出封面資訊</span><span class="fv"></span><i class="nxs" aria-hidden="true"></i></button></div><p class="gf" data-cvxt aria-live="polite">${cvxT()}</p>
  ${boxAll().length?`<h3 class="gh">多季作品</h3><div class="card"><button class="fr" data-boxsp=""><i class="si" style="--c:#636366">${ico("box")}</i><span>全部拆開⋯</span><span class="fv">${boxAll().length} 部</span>${ico("next")}</button></div><p class="gf">將每一季變成獨立的作品</p>`:""}
  <h3 class="gh">封面</h3><div class="card">${r("cv","cvs","#FF9500","尋找封面",miss?`缺 ${miss} 項`:"")}${r("pf","cvin","#FF2D55","匯入海報")}${r("tm","key","#8E8E93","TMDB 金鑰",tmKey()?"已設定":"未設定")}</div>
  <h3 class="gh">匯入觀看記錄</h3><div class="card">${r("nf","film","#E50914","Netflix 觀看記錄").replace(/<i class="si".*?<\/i>/,NFI)}${r("ba","film","#0E9BB0","動畫瘋觀看記錄").replace(/<i class="si".*?<\/i>/,BAI)}</div>`;$("#setbox").appendChild(ftr);setm.classList.add("open");$("#setbox").scrollTop=0};
-setm.addEventListener("click",e=>{const x=e.target;const th=x.closest("[data-th]");if(th){UI.theme=th.dataset.th;uiSave();if(UI.theme)document.documentElement.dataset.theme=UI.theme;else delete document.documentElement.dataset.theme;setm.querySelectorAll("[data-th]").forEach(b=>{b.classList.toggle("on",b===th);b.setAttribute("aria-pressed",String(b===th))});return}
+setm.addEventListener("click",e=>{const x=e.target,cx=x.closest("[data-cvx]");if(cx){if(UI.nocv)delete UI.nocv;else UI.nocv=1;uiSave();cx.setAttribute("aria-checked",String(!UI.nocv));setm.querySelector("[data-cvxt]").innerHTML=cvxT();return}const th=x.closest("[data-th]");if(th){UI.theme=th.dataset.th;uiSave();if(UI.theme)document.documentElement.dataset.theme=UI.theme;else delete document.documentElement.dataset.theme;setm.querySelectorAll("[data-th]").forEach(b=>{b.classList.toggle("on",b===th);b.setAttribute("aria-pressed",String(b===th))});return}
  const b=x.closest("[data-set]");if(!b)return;const a=b.dataset.set;if(a!=="imj"&&a!=="imx"&&a!=="exj"&&a!=="exx")setm.classList.remove("open");
  ({exj:exportJSON,exx:exportXlsx,cv:cvFind,pf:pfOpen,tm:()=>tmOpen(),nf:nfImport,ba:baImport,imj:async()=>{const f=await pickFile(".json,application/json");if(!f)return;let r;const s=await f.text();try{r=JSON.parse(s)}catch(_){return toast(t("badJson"))}
-  const n=Array.isArray(r)?r.length:r&&Array.isArray(r.items)?r.items.length:-1;if(n<0)return toast(t("badJson"));if(!(r&&r.mode==="add")&&!await(D.items.length?ask("取代目前的資料？",`「${f.name}」中的 ${n} 部作品將取代目前的 ${D.items.length} 部作品`,"取代",true):ask(`匯入 ${n} 部作品？`,`來自「${f.name}」`,"匯入")))return;try{importJSONText(s,f.name)}catch(_){toast(t("badJson"))}},imx:importXlsx})[a]()});
+  const n=Array.isArray(r)?r.length:r&&Array.isArray(r.items)?r.items.length:-1;if(n<0)return toast(t("badJson"));let rp=false;if(!(r&&r.mode==="add")){const go=D.items.length?ask("取代目前的資料？",`「${f.name}」中的 ${n} 部作品將取代目前的 ${D.items.length} 部作品`,"取代",true):ask(`匯入 ${n} 部作品？`,`來自「${f.name}」`,"匯入");if(D.items.length&&r&&r.cvs&&typeof r.cvs==="object"&&cvsDiff(r.cvs,new Set(r.items.map(i=>i.id))).length){alm.querySelector(".alb").insertAdjacentHTML("beforebegin",`<div class="card alcv"><button class="fr nxr" role="switch" aria-checked="false" data-cvrp><span>取代現有封面</span><i class="nxs" aria-hidden="true"></i></button></div><p class="gf alcg">取代後無法還原。自己選的圖片會保留</p>`);alm.querySelector("[data-cvrp]").onclick=e=>{rp=!rp;e.currentTarget.setAttribute("aria-checked",String(rp))}}if(!await go)return}try{importJSONText(s,f.name,rp)}catch(_){toast(t("badJson"))}},imx:importXlsx})[a]()});
 
 /* ---------- 作品頁 ---------- */
 const S5=ico("v_rb_f").repeat(5),stars=(v,ro)=>`<div class="stars${ro?" ro":""}" ${ro?"":'data-stars tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="5"'} aria-valuenow="${v??0}" aria-label="評分"><span>${S5}</span><span class="on" style="clip-path:inset(0 ${(100-(v||0)*20).toFixed(1)}% 0 0)">${S5}</span></div>`;
@@ -2707,7 +2717,9 @@ function serNext(m,pe){const now=m.filter(i=>i.status==="進行中"&&nextEp(i)!=
  const d=new Date(),lim=d.getFullYear()*100+d.getMonth()+1,c=m.filter(i=>(i.status==="未開始"||i.status==="暫停")&&nextEp(i)!=null&&(!i.release||tkey(i.release)<=lim));return c.find(kMain)||c[0]||null}
 /* 疊封面：第一張是正在看的那部，其餘依上映順序露出邊緣 */
 const SERONE=true;/* 只放一張系列代表封面 */
-function serOne(name,m,act){const f=serNext(m)||m[0],sc=stuC(name),u=CV.get("ip:"+name)||!sc&&f&&cvOf(f),w=act?`button data-ipcv aria-label="${esc(name)}的${rtype(name)==="person"?"照片":"封面"}"`:"span";return`<span class="sst${rtype(name)==="person"?" face":""}${sc}"><${w} class="ssc${u||sc?"":" k-"+colorOf("kind",f&&f.kind)}" style="--i:0">${u?`<img src="${esc(u)}" alt="">`:`<em><span>${sc?RI.stu:tx(name)}</span></em>`}</${act?"button":"span"}></span>`}
+/* 沒有系列封面時，用最早的一部正片。幕後紀錄片不能代表系列 */
+const ipFst=m=>{let l=m.filter(i=>!f1Ry(i));if(!l.length)l=m;for(const f of[i=>!/making of|making ['"‘“]|behind the scenes|幕後|製作特輯/i.test(i.title+" "+(i.orig||"")),i=>!(i.genre||[]).includes("紀錄片"),kMain,i=>!!cvOf(i)]){const k=l.filter(f);if(k.length)l=k}return l.reduce((a,b)=>!a||(tkey(b.release)||1e9)<(tkey(a.release)||1e9)?b:a,null)};
+function serOne(name,m,act){const f=ipFst(m),sc=stuC(name),u=CV.get("ip:"+name)||!sc&&f&&cvOf(f),w=act?`button data-ipcv aria-label="${esc(name)}的${rtype(name)==="person"?"照片":"封面"}"`:"span";return`<span class="sst${rtype(name)==="person"?" face":""}${sc}"><${w} class="ssc${u||sc?"":" k-"+colorOf("kind",f&&f.kind)}" style="--i:0">${u?`<img src="${esc(u)}" alt="">`:`<em><span>${sc?RI.stu:tx(name)}</span></em>`}</${act?"button":"span"}></span>`}
 function serStack(m,front,max,act){const a=[...new Set([front,...m])].filter(i=>i&&cvOf(i)).slice(0,max);if(!a.length){const i=front||m[0];return i?`<span class="sst"><span class="ssc k-${colorOf("kind",i.kind)}" style="--i:0"><em><span>${tx(nm(i))}</span></em></span></span>`:""}
  return`<span class="sst" style="--n:${a.length}">${a.map((i,k)=>`<${act?`button data-ipop="${esc(i.id)}" aria-label="${esc(nm(i))}"`:"span"} class="ssc" style="--i:${k};z-index:${9-k}"><img src="${esc(cvOf(i))}" alt=""${act?"":' loading="lazy"'}></${act?"button":"span"}>`).join("")}</span>`}
 let serShort=(it,n)=>{const s=nm(it),k=(rtype(n)!=="person"||f1Key(n))&&s.match(/ (S\d+)$/);return k?k[1]: s.startsWith(n)?s.slice(n.length).trim():s};
@@ -2718,7 +2730,7 @@ function serFit(){for(const e of out.querySelectorAll(".bgl")){const b=e.parentE
 /* 前往上一個和下一個關聯：和關聯頁的順序一樣，留在同一個分類裡。返回時直接回到關聯頁 */
 function serSib(n){const v=D.views.find(v=>v.id==="ip"),c=roCats(n),ty=v&&v.iptype&&c.includes(v.iptype)?v.iptype:c[0],IX=ipIx(D.items),l=P("series").o.map(o=>o[0]).filter(x=>IX.has(x)&&roCats(x).includes(ty)).sort(nameCmp),L=ty==="stu"?stuGrp(l).flatMap(g=>g[1]):ty==="mk"?mkGrp(l).flatMap(g=>g[1]):l,i=L.indexOf(n);return i<0?[null,null]:[L[i-1]||null,L[i+1]||null]}
 const serNv=n=>{const[a,b]=serSib(n),x=(m,ic,l,d)=>`<button class="srn ${d<0?"p":"n"}" data-srn="${esc(m||"")}" data-srd="${d}" data-tipb title="${esc(m||l)}" aria-label="${esc(m?`${l}：${m}`:l)}"${m?"":" disabled"}>${ico(ic)}</button>`;return`<div class="srv">${x(a,"prev","上一個",-1)}${x(b,"next","下一個",1)}</div>`};
-out.addEventListener("click",e=>{const b=e.target.closest("[data-srn]");if(!b||b.disabled||SELM)return;e.stopPropagation();const d=+b.dataset.srd;IPV=b.dataset.srn;SEL.clear();hideTip();render();posPut(null);push(d);layS();const f=out.querySelector(`[data-srd="${d}"]`);if(f)(f.disabled?out.querySelector(`[data-srd="${-d}"]`):f).focus({preventScroll:true,focusVisible:false})});
+out.addEventListener("click",e=>{const b=e.target.closest("[data-srn]");if(!b||b.disabled||SELM)return;e.stopPropagation();const d=+b.dataset.srd;IPV=b.dataset.srn;SEL.clear();hideTip();render();posPut(null);pushIn(d);layS();const f=out.querySelector(`[data-srd="${d}"]`);if(f)(f.disabled?out.querySelector(`[data-srd="${-d}"]`):f).focus({preventScroll:true,focusVisible:false})});
 /* 系列、人物、製作單位的頁面：← → 換上一個或下一個，和作品頁一樣。選在作品上時，方向鍵還是用來移動作品 */
 document.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||SELM||peekId||POPS.length||STATS!=null||document.querySelector(".modal.open,#pvm.open")||e.target.closest("input,textarea,select,[contenteditable],.ac,.lr,[role=slider],[role=tablist],[role=radiogroup]"))return;
  const b=out.querySelector(`[data-srd="${e.key==="ArrowLeft"?-1:1}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}});
@@ -2753,6 +2765,7 @@ async function ipOld(prints){const ids=new Set(D.items.map(i=>i.id));for(const k
   if(!hit)continue;const p=await cvPrint(CV.get(k));if(p)return{k,ok:prints.every(q=>cvFar(p,q)>=8)}}return null}
 /* 系列優先用去背的標誌（Ming，2026-12-25）。只收名稱就是這個系列的，不拿某一季或某一部的標誌來代表整個系列。
    TMDB 的標誌（影集；電影系列裡和系列同名的那一部）→ Wikidata 的標誌 → 維基百科條目的 SVG。sure：來源就說是標誌；其他的要看過圖才知道 */
+const IPV2=["P57","P58","P161","P449","P345","P4947","P4983"];
 const IPW=["P57","P58","P161","P449","P50","P170","P364","P1476"];
 async function ipLogos(name,m,tv,film){const out=[],add=(src,lab,sure)=>{if(src&&!out.some(o=>o.src===src))out.push({src,lab:sure?lab+" · 標誌":lab,sure})},go=async f=>{try{await f()}catch(e){}};
  const bs=x=>cvBase(String(x||"").split(" / ")[0]).replace(/\s+S\d+$/i,"").trim(),me=bs(name),al=[me];for(const i of m)if(cvNorm(bs(i.title))===cvNorm(me))for(const x of String(i.orig||"").split(" / ")){const o=bs(x);if(o&&!al.some(a=>cvNorm(a)===cvNorm(o)))al.push(o)}
@@ -2769,27 +2782,28 @@ const IPCOL=/\s*(collection|[（(]?系列[）)]?|シリーズ)\s*$/i;
 /* 可以代表整個系列的圖：去背標誌、TMDB、TVmaze 的整部海報、維基百科的系列條目；簡體海報排最後 */
 async function ipCands(name,m,hit){let lgs=[];const out=[],bad=new Set(),add=(src,lab)=>{if(src&&(!/\.svg$/i.test(src)||lgs.some(o=>o.src===src))&&!out.some(o=>o.src===src))out.push({src,lab})};let err=0;const go=async f=>{try{await f()}catch(e){err++}};
  const main=m.filter(kMain),tv=main.find(i=>!cvIsFilm(i)&&i.fmt!=="劇場版"),r=tv||main[0]||m[0],bs=x=>cvBase(String(x||"").split(" / ")[0]).replace(/\s+S\d+$/i,"").trim(),names=[...new Set([bs(r.orig),bs(name),bs(r.title)].filter(Boolean))];
- const like=(...a)=>a.filter(Boolean).some(x=>names.some(n=>cvDice(x,n)>=.6)),it={id:ipK(name),title:names[names.length-1],orig:names[0],kind:r.kind,fmt:r.fmt,release:r.release,region:r.region};
+ const like=(...a)=>a.filter(Boolean).some(x=>names.some(n=>cvDice(x,n)>=(hit?.85:.6))),it={id:ipK(name),title:names[names.length-1],orig:names[0],kind:r.kind,fmt:r.fmt,release:r.release,region:r.region};
  /* 確定是標誌的排在最前面；不確定的給 ipAuto 看過再說 */
  lgs=await ipLogos(name,m,!!tv,m.some(i=>cvIsFilm(i)||i.fmt==="劇場版"));/* hit：自動帶入時標誌可用就到此為止，不必再找海報 */if(hit&&await hit(lgs))return null;for(const o of lgs)if(o.sure)add(o.src,o.lab);
  if(tmKey())await go(async()=>{for(const q of names){if(tv){const x=await tm("/search/tv",{query:q}),h=((x&&x.results)||[]).find(y=>like(y.name,y.original_name));if(h){for(const u of await tmPosters(`/tv/${h.id}/images`,h))add(u,"TMDB");break}}
    else{const x=await tm("/search/collection",{query:q}),h=((x&&x.results)||[]).find(y=>like(String(y.name||"").replace(/\s*(collection|（?系列）?|シリーズ)\s*$/i,""),y.original_name));if(h){for(const u of await tmPosters(`/collection/${h.id}/images`,h))add(u,"TMDB");if(!out.some(o=>o.lab==="TMDB"))add(tmImg(h.poster_path),"TMDB");break}}}});
  if(tv)await go(async()=>{const x=await tvSeasons(it);if(!x)return;for(const s of x.ss)if(s.image){bad.add(s.image.original);bad.add(s.image.medium)}const u=x.sh.image&&(x.sh.image.original||x.sh.image.medium);add(u,"TVmaze");
   for(const g of (await cvJSON(`https://api.tvmaze.com/shows/${x.sh.id}/images`)||[]).filter(g=>g.type==="poster").slice(0,8))add(g.resolutions&&g.resolutions.original&&g.resolutions.original.url,"TVmaze")});
- let en=[];await go(async()=>{const w=await cvWiki(it);en=w.names;add(w.img,t("cvWiki"))});
- await go(async()=>{for(const q of [...new Set([...en,...names])].slice(0,2)){const x=await wikiQ("en.wikipedia.org",{action:"query",generator:"search",gsrsearch:q+(tv?" series":" film series franchise"),gsrlimit:"6",gsrnamespace:"0",prop:"pageimages",piprop:"original",pilicense:"any"});
-   for(const pg of ((x&&x.query&&x.query.pages)||[]).sort((a,b)=>(a.index||0)-(b.index||0)))if(pg.original&&cvDice(cvParen(pg.title),q)>=.8&&!/season|\(\d{4} film\)|\(film\)/i.test(pg.title))add(pg.original.source,t("cvWiki"))}});
+ let en=[];await go(async()=>{const w=await cvWiki(it);en=w.names;/* 自動帶入時，下面會再確認是影視作品 */if(!hit)add(w.img,t("cvWiki"))});
+ await go(async()=>{for(const q of [...new Set([...en,...names])].slice(0,2)){const x=await wikiQ("en.wikipedia.org",{action:"query",generator:"search",gsrsearch:q+(tv?" series":" film series franchise"),gsrlimit:"6",gsrnamespace:"0",prop:"pageimages|pageprops",piprop:"original",pilicense:"any"}),pgs=((x&&x.query&&x.query.pages)||[]).filter(p=>p.original&&cvDice(cvParen(p.title),q)>=(hit?.85:.8)).sort((a,b)=>(a.index||0)-(b.index||0)),
+   /* 同名的漫畫、小說、遊戲不算：要有導演、演員、播出頻道或影視資料庫編號 */vis=hit&&new Set((await wdGet(pgs.map(p=>p.pageprops&&p.pageprops.wikibase_item).filter(Boolean))).filter(e=>IPV2.some(p=>wdC(e,p).length)).map(e=>e.id));
+   for(const pg of pgs)if((!vis||vis.has(pg.pageprops&&pg.pageprops.wikibase_item))&&!/season|\(\d{4} film\)|\(film\)/i.test(pg.title))add(pg.original.source,t("cvWiki"))}});
  for(const o of lgs)add(o.src,o.lab);
  return{lgs,c:out.sort((a,b)=>TMCN.has(a.src)-TMCN.has(b.src)||bad.has(a.src)-bad.has(b.src)),bad,err}}
 async function ipBlob(u){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000),r=await fetch(u,{signal:ac.signal});clearTimeout(tm);if(r.ok)return await shrink(await r.blob())}catch(e){}return SVGP.has(u)?ipBlob(SVGP.get(u)):null}
-/* 先找去背的標誌；沒有才一張一張比，挑和各季都不像的；只剩很像的就不放，畫面會用正在看的那一季 */
+/* 先找去背的標誌；沒有才照順序找系列海報，和各部一樣的跳過；都沒有就不放，畫面會用最早的一部 */
 async function ipAuto(name){const m=ipOf(name);if(!m.length||CV.get(ipK(name)))return false;const prints=[];for(const i of m){const u=cvOf(i),p=u&&await cvPrint(u);if(p)prints.push(p)}
  let got=false;const r=await ipCands(name,m,async lgs=>{for(const o of lgs.slice(0,8)){const b=await ipBlob(o.src);if(CV.get(ipK(name))||!ipOf(name).length)return true;/* shrink 只有真的去背才會存成 PNG */if(b&&(b.type==="image/png"||/svg/.test(b.type)&&await svgSee(b))){await ipPut(name,b);return got=true}}return false});if(!r)return got;const{c,bad,err,lgs}=r;
  const old=await ipOld(prints);if(old&&old.ok){await cvCopy(old.k,ipK(name));if(CV.get(ipK(name)))return true}
- const own=new Set(m.map(cvOf)),lgo=new Set(lgs.map(o=>o.src));let best=null,far=0,blind=null;
+ const own=new Set(m.map(cvOf)),lgo=new Set(lgs.map(o=>o.src));let best=null,blind=null;
  for(const o of c.slice(0,14)){if(own.has(o.src)||bad.has(o.src)||lgo.has(o.src))continue;const b=await ipBlob(o.src);if(!b){blind=blind||o.src;continue}
-  const u=URL.createObjectURL(b),p=await cvPrint(u);URL.revokeObjectURL(u);const d=prints.length?Math.min(...prints.map(q=>cvFar(p,q))):255;if(d>far){far=d;best=b}if(d>=22)break}
- if(CV.get(ipK(name))||!ipOf(name).length)return false;const pick=far>=8?best:blind;if(pick){await ipPut(name,pick);return true}if(old){await cvCopy(old.k,ipK(name));return true}if(!err)ipTry.set(name,m.length);return false}
+  const u=URL.createObjectURL(b),p=await cvPrint(u);URL.revokeObjectURL(u);if(!prints.length||Math.min(...prints.map(q=>cvFar(p,q)))>=8){best=b;break}}
+ if(CV.get(ipK(name))||!ipOf(name).length)return false;const pick=best||blind;if(pick){await ipPut(name,pick);return true}if(old){await cvCopy(old.k,ipK(name));return true}if(!err)ipTry.set(name,m.length);return false}
 const ipQ=[],ipSeen=new Set();let ipBusy=false;
 async function ipRun(){if(ipBusy)return;ipBusy=true;while(ipQ.length){const v=!((V().id!=="ip"||STATS!=null)&&STATS!=="graph"&&STATS!=="all"&&!(STATS>0));if(!v&&!(f1Man(ipQ[0])&&f1See())){for(const n of ipQ)ipSeen.delete(n);ipQ.length=0;break}const n=ipQ.shift(),b0=cvLim,m=f1Man(n);let ok=false;try{ok=await(m||rtype(n)==="person"?faceAuto(n):ipAuto(n))}catch(e){}if(ok)v?render():f1Re();/* 網站說太頻繁時停久一點，這次沒找到的不記成找過 */if(!ok&&cvLim>b0){ipSeen.delete(n);await sleep(6e4)}else await sleep(m?1200:600)}ipBusy=false}
 function ipWant(names,first){const tr=ipTry.get();for(const n of names){if(CV.get(ipK(n)))continue;const h=f1Man(n),pe=h||rtype(n)==="person";const k=ipOf(n).length||+h,x=tr[n];if(k<(pe?1:2)||x&&x[1]===k&&(!pe||x[2]===3)&&Date.now()-x[0]<12096e5)continue;
@@ -4176,12 +4190,10 @@ const LGC=new Map();
 function lgLook(im){const w=im.naturalWidth||im.width||1,h=im.naturalHeight||im.height||1,S=64,c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=c.height=S;x.drawImage(im,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let a=0,l=0,ch=0,e=0,en=0;const r=[0,0,0],at=i=>[d[i],d[i+1],d[i+2]];
  for(let i=0;i<d.length;i+=4){const o=d[i+3]/255;a+=o;l+=o*(d[i]*.299+d[i+1]*.587+d[i+2]*.114);ch+=o*(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]))}
  if(a<S*S*.88){if(!a)return"";l/=a;ch/=a;/* 紅色這類鮮豔的顏色本來就暗，不算黑色標誌 */return"lg lgt"+(l<75&&(ch<100||l<25)?" dk":l>190?" lt":"")}
- if(w/h<1.15)return"";
- /* 不去背的橫式圖：四邊幾乎同一個顏色才當成標誌 */
- const ed=[];for(let k=0;k<S;k++)for(const[X,Y]of[[k,0],[k,S-1],[0,k],[S-1,k]])ed.push(at((Y*S+X)*4));for(const q of ed)for(let k=0;k<3;k++)r[k]+=q[k]/ed.length;for(const q of ed){en++;if(Math.max(...q.map((v,k)=>Math.abs(v-r[k])))>18)e++}return e/en<.06?"lg":""}
+ /* 橫式的圖都完整顯示，不裁切（Ming，2027-01-01） */return w/h<1.15?"":"lg"}
 async function lgOf(im,u){if(LGC.has(u))return LGC.get(u);let r="";try{r=lgLook(im)}catch(_){try{const i=new Image;i.crossOrigin="anonymous";i.src=u;await i.decode();r=lgLook(i)}catch(_){}}LGC.set(u,r);return r}
 const lgPut=(b,r)=>{for(const k of["lg","lgt","dk","lt"])b.classList.toggle(k,r.split(" ").includes(k))};
-serOne=(base=>function(name,m,act){const h=base(name,m,act),r=!stuC(name)&&LGC.get(CV.get("ip:"+name));return r?h.replace('class="sst','class="'+r+' sst'):h})(serOne);
+serOne=(base=>function(name,m,act){const h=base(name,m,act),r=rtype(name)!=="person"&&LGC.get(CV.get("ip:"+name));return r?h.replace('class="sst','class="'+r+' sst'):h})(serOne);
 /* 首頁背景：標誌糊掉只剩一片黑，改用作品的封面 */
 const lgBg=(s,n)=>{const m=ipOf(n),u=[serNext(m)||m[0],...m].map(i=>i&&cvOf(i)).find(Boolean);u?s.style.setProperty("--cvbg",`url("${u}")`):s.style.removeProperty("--cvbg")};
 /* 封面格裡的標誌：任何地方的封面只要是去背的，都完整顯示，橫的符合寬度、直的符合高度；黑白標誌跟著深淺色換（Ming，2026-12-26）。
@@ -4345,7 +4357,7 @@ const GP={work:'<rect x="3" y="9.6" width="18" height="10.8" rx="2.8"/><path d="
 const I={...GP,search:'<circle cx="10.4" cy="10.4" r="6.4"/><path d="M15.2 15.2 20.5 20.5"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',play:'<path class="fl" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.400L9.200 4.500A.8.8 0 0 0 8 5.200z"/>',stop:'<rect class="fl" x="6.500" y="6.500" width="11" height="11" rx="2.400"/>',fit:'<path d="M4 9V6.200A2.200 2.200 0 0 1 6.200 4H9M15 4h2.800A2.200 2.200 0 0 1 20 6.200V9M20 15v2.800a2.200 2.200 0 0 1-2.200 2.200H15M9 20H6.200A2.200 2.200 0 0 1 4 17.800V15"/>',plus:'<path d="M12 4.500v15M4.500 12h15"/>',minus:'<path d="M5 12h14"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',lone:'<circle cx="12" cy="12" r="3.200"/><path d="M12 3.500v.01M20.500 12v.01M12 20.500v.01M3.500 12v.01" stroke-width="2.600"/>',file:'<path d="M3.500 8.500V7A2.500 2.500 0 0 1 6 4.500h3.200l2 2.300H18A2.500 2.500 0 0 1 20.500 9.300V17a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 17z"/><path d="M3.500 10.500h17"/>',star:'<path d="M12 3.600l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`,esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const btn=(a,n,l,g="")=>`<button class="smb ${g}" data-${a} title="${l}" aria-label="${l}">${ic(n)}</button>`;
-root.classList.add("sm");if(opt.input)root.classList.add("emb");const PD=opt.pad||(()=>[0,0]);
+root.classList.add("sm","mo");if(opt.input)root.classList.add("emb");const NG=()=>nar(),MG=()=>compact();const PD=opt.pad||(()=>[0,0]);
 root.innerHTML=`<canvas tabindex="0" role="img" aria-label="作品關聯圖"></canvas><div class="smt"><div class="smh"><div><h1>關聯圖</h1><p aria-live="polite"></p></div>${opt.input?"":`<div class="smq"><label class="smg">${ic("search")}<input type="search" placeholder="搜尋" aria-label="搜尋作品、系列或人物" autocomplete="off"></label><div class="smr smg b" hidden></div></div>`}${opt.load?`<label class="smb smg" title="匯入" aria-label="匯入匯出檔" style="cursor:pointer">${ic("file")}<input type="file" accept=".json,application/json"></label>`:""}${btn("set","set","顯示方式","smg")}</div><div><div class="sms" role="group" aria-label="類別"></div></div></div>${opt.input?`<div class="smr smg b" hidden></div>`:""}<p class="sme" hidden>尚無作品</p><div class="smp smg b" role="dialog" aria-label="顯示方式" hidden></div><div class="smd smg b" role="region" aria-label="詳細資料" hidden></div><div class="smz">${btn("play","play","依時間播放","smg")}${btn("in","plus","放大","smg zm")}${btn("out","minus","縮小","smg zm")}${btn("fit","fit","顯示全部","smg")}</div><div class="smk smg"></div>`;
 const $=s=>root.querySelector(s),cv=$("canvas"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const gk=n=>n.g||n.t,O={work:true,person:true,stu:true,platform:false,lone:true,kind:"",size:1,line:1,label:1,pull:1,push:1,len:1};
@@ -4419,16 +4431,19 @@ function frame(ts){raf=0;if(dead||off){last=0;return}const live=alpha>0||to||zm|
 let off=false;const kick=()=>{if(!raf&&!dead&&!off&&!document.hidden)raf=requestAnimationFrame(frame)};
 /* ---- 視角 ---- */
 /* 和樣式的分界一致：看視窗寬度，不看扣掉側邊欄的寬度 */const nar=()=>matchMedia("(max-width:600px)").matches;let auto=true;function boxOf(l){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const n of l){a=Math.min(a,n.x);b=Math.min(b,n.y);c=Math.max(c,n.x);d=Math.max(d,n.y)}return[a,b,c,d]}
-let foc=null;function aim(l=A,max=1.6,mid){if(!l.length||!W)return;const[a,b,c,d]=boxOf(l),s=nar(),open=!$(".smd").hidden,cr=open&&!s&&$(".smd").getBoundingClientRect(),I0=s?[34,146,34,open?H*.46+24:40]:[cr?cr.right-root.getBoundingClientRect().left+72:56,132,84,48];I0[1]=opt.input&&H<500?70:I0[1]+PD()[0];I0[3]+=PD()[1];const iw=Math.max(120,W-I0[0]-I0[2]),ih=Math.max(120,H-I0[1]-I0[3]);if(mid){let dx=30,dy=30;for(const n of l){dx=Math.max(dx,Math.abs(n.x-mid.x));dy=Math.max(dy,Math.abs(n.y-mid.y))}const mx=s?26:64,my=s?18:34,k=Math.max(.08,Math.min(max,(iw/2-mx)/dx,(ih/2-my)/dy));to={x:mid.x-(I0[0]-I0[2])/2/k,y:mid.y-(I0[1]-I0[3])/2/k,k};return}const k=Math.max(.08,Math.min(max,iw/Math.max(60,c-a),ih/Math.max(60,d-b)));to={x:(a+c)/2-(I0[0]-I0[2])/2/k,y:(b+d)/2-(I0[1]-I0[3])/2/k,k}}
+let foc=null;function aim(l=A,max=1.6,mid){if(!l.length||!W)return;const[a,b,c,d]=boxOf(l),s=nar(),open=!$(".smd").hidden,cr=open&&!s&&$(".smd").getBoundingClientRect(),I0=s?[34,146,34,open?H*.46+24:40]:[cr?cr.right-root.getBoundingClientRect().left+72:56,132,84,48];I0[1]=opt.input&&H<500?70:I0[1]+PD()[0];I0[3]+=PD()[1];if(NG()){const t=$(".smt").getBoundingClientRect().bottom-root.getBoundingClientRect().top;I0[0]=I0[2]=26;I0[1]=t+14;I0[3]=open?H-($(".smd")._t||$(".smd").offsetTop||0)+26:88}const iw=Math.max(120,W-I0[0]-I0[2]),ih=Math.max(120,H-I0[1]-I0[3]);if(mid){let dx=30,dy=30;for(const n of l){dx=Math.max(dx,Math.abs(n.x-mid.x));dy=Math.max(dy,Math.abs(n.y-mid.y))}const mx=s?26:64,my=s?18:34,k=Math.max(.08,Math.min(max,(iw/2-mx)/dx,(ih/2-my)/dy));to={x:mid.x-(I0[0]-I0[2])/2/k,y:mid.y-(I0[1]-I0[3])/2/k,k};return}const k=Math.max(.08,Math.min(max,iw/Math.max(60,c-a),ih/Math.max(60,d-b)));to={x:(a+c)/2-(I0[0]-I0[2])/2/k,y:(b+d)/2-(I0[1]-I0[3])/2/k,k}}
+/* 手機：資料卡先是一列，和縮起來的分頁列並排；往上拉或點一下展開 */
+function smMorph(fn){const d=$(".smd"),c=getComputedStyle(d),K=["height","left","right","bottom","borderRadius"],a=Object.fromEntries(K.map(k=>[k,c[k]]));if(d._an)d._an.cancel();fn();if(!NG()||calm||d.hidden)return smH();smH();const c2=getComputedStyle(d),b=Object.fromEntries(K.map(k=>[k,c2[k]]));d._an=d.animate([a,b],{duration:380,easing:"cubic-bezier(.3,.7,.2,1)"})}
+function smH(){const d=$(".smd");document.documentElement.classList.toggle("gcard",NG()&&!d.hidden&&d.classList.contains("lg"));const g=d.querySelector(".gbr"),lg=d.classList.contains("lg");d._t=d.offsetTop;if(g){const on=NG();g.toggleAttribute("role",on);if(on){g.setAttribute("role","button");g.tabIndex=0;g.setAttribute("aria-label",lg?"收起":"展開");g.setAttribute("aria-expanded",lg)}}}
 const cen=()=>{if(foc&&adj.get(foc))aim([...adj.get(foc)],2.2,foc)};function fit(an=1){auto=true;foc=null;aim();if(!an&&to){cam={...to};to=null}kick()}
-let zm=null;function zoom(f,x=W/2,y=H/2,an){auto=false;foc=null;const k=Math.min(6,Math.max(.08,(an&&zm?zm.k:cam.k)*f)),wx=cam.x+(x-W/2)/cam.k,wy=cam.y+(y-H/2)/cam.k;to=null;if(an)zm={k,x,y,wx,wy};else{zm=null;cam={k,x:wx-(x-W/2)/k,y:wy-(y-H/2)/k}}kick()}
+let zm=null;function zoom(f,x=W/2,y=H/2,an){MG()&&TMIN.set(true);auto=false;foc=null;const k=Math.min(6,Math.max(.08,(an&&zm?zm.k:cam.k)*f)),wx=cam.x+(x-W/2)/cam.k,wy=cam.y+(y-H/2)/cam.k;to=null;if(an)zm={k,x,y,wx,wy};else{zm=null;cam={k,x:wx-(x-W/2)/k,y:wy-(y-H/2)/k}}kick()}
 /* ---- 滑鼠、觸控 ---- */
 let drag=null;const pts=new Map(),at=(x,y,m)=>{let b=null,bd=1e9;for(const n of A){const d=Math.hypot(n.X-x,n.Y-y);if(d<Math.max(n.K+5,m)&&d<bd){bd=d;b=n}}return b},xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener("pointerdown",e=>{const[x,y]=xy(e);zm=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[x,y]);cv.focus({preventScroll:true});shut();if(pts.size===2){if(drag&&drag.n)drag.n.fx=null;const[a,b]=[...pts.values()];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,mv:9};return}
  drag={x,y,sx:x,sy:y,n:at(x,y,e.pointerType==="touch"?20:9),mv:0};to=null;kick()});
 cv.addEventListener("pointermove",e=>{const[x,y]=xy(e);if(!drag){if(e.pointerType!=="touch"){const n=at(x,y,9);if(n!==hov){hov=n;cv.classList.toggle("pt",!!n);kick()}}return}
  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[x,y]);if(drag.pinch){if(pts.size<2)return;const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;cam.x-=(cx-drag.cx)/cam.k;cam.y-=(cy-drag.cy)/cam.k;zoom(d/drag.pinch,cx,cy);drag.pinch=d;drag.cx=cx;drag.cy=cy;return}
- drag.mv=Math.max(drag.mv,Math.hypot(x-drag.sx,y-drag.sy));if(drag.mv<4)return;auto=false;foc=null;cv.classList.add("gr");if(drag.n){const n=drag.n;hov=n;n.fx=cam.x+(x-W/2)/cam.k;n.fy=cam.y+(y-H/2)/cam.k;n.x=n.fx;n.y=n.fy;alpha=Math.max(alpha,.2)}else{cam.x-=(x-drag.x)/cam.k;cam.y-=(y-drag.y)/cam.k}drag.x=x;drag.y=y;kick()});
+ drag.mv=Math.max(drag.mv,Math.hypot(x-drag.sx,y-drag.sy));if(drag.mv<4)return;MG()&&TMIN.set(true);auto=false;foc=null;cv.classList.add("gr");if(drag.n){const n=drag.n;hov=n;n.fx=cam.x+(x-W/2)/cam.k;n.fy=cam.y+(y-H/2)/cam.k;n.x=n.fx;n.y=n.fy;alpha=Math.max(alpha,.2)}else{cam.x-=(x-drag.x)/cam.k;cam.y-=(y-drag.y)/cam.k}drag.x=x;drag.y=y;kick()});
 const up=e=>{pts.delete(e.pointerId);if(!drag)return;const d=drag;if(d.pinch){if(!pts.size)drag=null;return}drag=null;cv.classList.remove("gr");if(d.n){d.n.fx=d.n.fy=null}if(e.type==="pointerup"&&d.mv<4)pick(d.n===sel?null:d.n,1);if(e.pointerType==="touch")hov=null;kick()};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{if(!drag&&hov){hov=null;kick()}});
 /* 滾輪和觸控板只縮放，不捲動；資訊卡這類自己有內容可以捲的除外 */
@@ -4444,14 +4459,14 @@ function bdUp(id){const n=N.find(x=>x.id===id);if(n)for(const e of root.querySel
 const row=n=>`<button class="smi" data-go="${esc(n.id)}">${bdg(n)}<span class="smx"><b>${esc(n.name)}</b><small>${n.t==="item"?esc([n.kind,yr4(n)].filter(Boolean).join(" · ")):`${TN[gk(n)]} · ${n.lk} 部`}</small></span></button>`;
 const pst=(n,b)=>`<span class="pst k${KX[n.kind]}" data-cv="${esc(n.id)}"><span>${esc(b?n.it.orig||n.name:n.name)}</span></span>`,shelf=(t,l)=>l.length?`<h3 class="sgh">${t}</h3><div class="shf">${l.map(n=>`<button data-go="${esc(n.id)}" title="${esc(n.name)}">${pst(n)}<small>${mk(n)}${esc(yr4(n))}</small><b>${esc(n.name)}</b></button>`).join("")}</div>`:"";
 const byY=(a,b)=>String(a.it.release||"9").localeCompare(String(b.it.release||"9"));
-function pick(n,go){const was=sel;sel=n;if(foc!==n)foc=null;const d=$(".smd");root.classList.toggle("det",!!n);if(!n){d.hidden=true;d.classList.remove("lg");kick();return}const nb=[...adj.get(n)],i=n.it,cl=btn("cls","close","關閉","cl");
+function pick(n,go){const was=sel;sel=n;if(foc!==n)foc=null;const d=$(".smd");root.classList.toggle("det",!!n);if(!n){d.hidden=true;d.classList.remove("lg");document.documentElement.classList.remove("gcard");kick();return}MG()&&TMIN.set(true);const nb=[...adj.get(n)],i=n.it,cl=btn("cls","close","關閉","cl");
  if(n.t==="item"){const by=nb.filter(x=>x.t!=="platform").map(h=>[h,[...adj.get(h)].filter(x=>x!==n).sort(byY)]);
   d.innerHTML=`<div class="gbr"></div><div class="hd">${pst(n,1)}<div class="hdx"><h2>${esc(n.name)}</h2><p>${esc([n.kind,yr4(n)].filter(Boolean).join(" · "))}</p><p>${mk(n)}${esc(n.st||"")}</p>${i.rating?`<p>${ic("star")}${(+i.rating).toFixed(1)}</p>`:""}</div>${cl}</div>${opt.open?'<button class="big" data-open>打開作品</button>':""}${nb.length?`<h3 class="sgh">連結</h3><div class="crd">${nb.map(h=>`<button class="row" data-go="${esc(h.id)}">${bdg(h)}<span>${esc(h.name)}</span><small>${h.lk}</small></button>`).join("")}</div>`:""}${by.map(([h,l])=>shelf(esc(h.name),l)).join("")}`}
  else{const l=nb.sort(byY);d.innerHTML=`<div class="gbr"></div><div class="hd">${bdg(n)}<div class="hdx"><h2>${esc(n.name)}</h2><p>${opt.tag&&n.t==="person"?opt.tag(n.name):TN[n.t]} · ${n.lk} 部作品</p></div>${cl}</div>${opt.go&&n.t!=="platform"?`<button class="big" data-hub>打開${n.t==="person"?"關聯":TN[n.t]}</button>`:""}${KN.map(k=>shelf(k,l.filter(x=>x.kind===k))).join("")}`}
  if(opt.cover)for(const e of d.querySelectorAll("[data-cv]")){const w=byId(e.dataset.cv);w&&Promise.resolve(opt.cover(w.it)).then(u=>{if(!u||!e.isConnected)return;const im=new Image;im.alt="";im.onload=async()=>{const r=opt.logo&&await opt.logo(im,u,false)||"";if(!e.isConnected)return;if(/\blgt\b/.test(r))e.classList.add("lgc",...r.split(" ").filter(k=>k==="dk"||k==="lt"));e.append(im)};im.src=u},()=>{})}
- if(!was){/* 等圖片判斷好再淡入，高度才不會變；最多等 0.16 秒 */if(d.querySelector(".hd .wt")){d.classList.add("hold");setTimeout(()=>d.classList.remove("hold"),160)}d.hidden=true;void d.offsetWidth;/* 手機：剛點的那一下不要落在剛出現的卡片上 */d.style.pointerEvents="none";setTimeout(()=>{d.style.pointerEvents=""},380)}d.hidden=false;d.scrollTop=0;if(go){auto=false;foc=n;cen()}kick()}
+ if(!was){/* 等圖片判斷好再淡入，高度才不會變；最多等 0.16 秒 */if(d.querySelector(".hd .wt")){d.classList.add("hold");setTimeout(()=>d.classList.remove("hold"),160)}d.hidden=true;void d.offsetWidth;/* 手機：剛點的那一下不要落在剛出現的卡片上 */d.style.pointerEvents="none";setTimeout(()=>{d.style.pointerEvents=""},380)}d.hidden=false;d.scrollTop=0;if(NG()){const x=d.querySelector(".hd .cl"),o=document.createElement("button");o.className="smb gox";o.title=o.ariaLabel=n.t==="item"?"打開作品":`打開${n.t==="person"?"關聯":TN[n.t]}`;o.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg>';o.onclick=e=>{e.stopPropagation();n.t==="item"?opt.open(n.it.id):opt.go(n.name)};if(n.t!=="platform")x.before(o);smH()}if(go){auto=false;foc=n;cen()}kick()}
 /* 手機：往上拉變大，往下拉變小或關閉 */
-let gy=null;$(".smd").addEventListener("pointerdown",e=>{const b=e.target.closest(".gbr");if(b){gy=e.clientY;b.setPointerCapture(e.pointerId)}});$(".smd").addEventListener("pointerup",e=>{if(gy==null)return;const y=e.clientY-gy,d=$(".smd");gy=null;if(y<-24)d.classList.add("lg");else if(y>24)d.classList.contains("lg")?d.classList.remove("lg"):pick(null);else d.classList.toggle("lg")});
+let gy=null;$(".smd").addEventListener("pointerdown",e=>{const b=e.target.closest(".gbr");if(b){gy=e.clientY;b.setPointerCapture(e.pointerId)}});$(".smd").addEventListener("pointerup",e=>{if(gy==null)return;const y=e.clientY-gy,d=$(".smd");gy=null;if(NG()){if(y>24&&!d.classList.contains("lg"))return pick(null);smMorph(()=>d.classList.toggle("lg",y<-24||y<=24&&!d.classList.contains("lg")));if(sel){auto=false;foc=sel;cen();kick()}return}if(y<-24)d.classList.add("lg");else if(y>24)d.classList.contains("lg")?d.classList.remove("lg"):pick(null);else d.classList.toggle("lg")});$(".smd").addEventListener("keydown",e=>{if(e.target.closest(".gbr")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();smMorph(()=>$(".smd").classList.toggle("lg"));if(sel){auto=false;foc=sel;cen();kick()}}});
 const byId=id=>A.find(n=>n.id===id);
 $(".smd").addEventListener("click",e=>{const x=e.target;if(x.closest("[data-cls]"))return pick(null);if(x.closest("[data-open]"))return opt.open(sel.it.id);if(x.closest("[data-hub]"))return opt.go(sel.name);const b=x.closest("[data-go]");if(b){const n=byId(b.dataset.go);if(n){hov=null;pick(n,1)}}});
 $(".smd").addEventListener("pointerover",e=>{const b=e.target.closest("[data-go]");hov=b&&e.pointerType!=="touch"?byId(b.dataset.go)||null:null;kick()});$(".smd").addEventListener("pointerleave",()=>{hov=null;kick()});
@@ -4472,7 +4487,7 @@ pn.addEventListener("input",e=>{const o=e.target.dataset.o,r=e.target.dataset.r;
 pn.addEventListener("click",e=>{if(!e.target.closest("[data-rst]"))return;const k=O.kind;Object.assign(O,O0,{kind:k});const y=pn.scrollTop;panel();pn.scrollTop=y;auto=true;view(.6)});
 $(".sms").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(!b)return;O.kind=b.dataset.kind;for(const x of $(".sms").children)x.setAttribute("aria-pressed",x===b);b.scrollIntoView({block:"nearest",inline:"nearest"});if(tm)stop();auto=true;view(.5);aim()});
 /* ---- 依時間播放：看完或開始看的日期 ---- */
-const pb=$("[data-play]"),yk=$(".smk");function stop(){tm=null;yk.classList.remove("on");pb.innerHTML=ic("play");pb.title="依時間播放";pb.setAttribute("aria-label","依時間播放");auto=true;view(.3)}
+{const S=$(".sms"),f=()=>{const m=S.scrollWidth-S.clientWidth;S.style.setProperty("--fl",S.scrollLeft>4?"24px":"0px");S.style.setProperty("--fr",S.scrollLeft<m-4?"24px":"0px")};S.addEventListener("scroll",f,{passive:true});new ResizeObserver(f).observe(S);setTimeout(f,500)}const pb=$("[data-play]"),yk=$(".smk");function stop(){tm=null;yk.classList.remove("on");pb.innerHTML=ic("play");pb.title="依時間播放";pb.setAttribute("aria-label","依時間播放");auto=true;view(.3)}
 function play(){if(tm)return stop();const t=N.filter(n=>n.tm!=null).map(n=>n.tm);if(!t.length)return;pick(null);shut();const now=new Date,a=Math.min(...t),b=Math.min(Math.max(...t),now.getFullYear()+1);tm={t:a-.01,a,b,ord:t.filter(x=>x<=b).sort((x,y)=>x-y),i:0,w:0};pb.innerHTML=ic("stop");pb.title="停止";pb.setAttribute("aria-label","停止");yk.classList.add("on");auto=true;A=[];view(.6)}
 /* 每部作品出現的間隔大致相同，總長約 16 秒 */
 function tick(dt){tm.w+=dt*tm.ord.length/16000;if(tm.i>=tm.ord.length){if((tm.w-=0)>tm.ord.length*1.08)stop();return}let ch=false;while(tm.i<tm.ord.length&&tm.i<tm.w){tm.t=tm.ord[tm.i++];ch=true}while(tm.i<tm.ord.length&&tm.ord[tm.i]===tm.t&&tm.i<tm.w)tm.i++;if(ch){yk.textContent=Math.floor(tm.t);view(.35)}}
@@ -4485,7 +4500,7 @@ root.classList.toggle("nt",dk());build();for(let i=0;i<140&&alpha>0;i++)step();f
 return{theme:thm,esc:esc1,seek,run(on){off=!on;if(on){size();kick()}else{if(tm)stop();shut();hov=null;cancelAnimationFrame(raf);raf=last=0}},sync(d,heat){data=d;const s=sel&&sel.id;hov=null;sel=null;drag=null;build(1,heat);const n=s&&byId(s);if(n){const y=$(".smd").scrollTop;sel=n;pick(n);$(".smd").scrollTop=y}else pick(null)},set(d){data=d;sel=hov=null;if(tm)stop();$(".smd").hidden=true;auto=true;build();for(let i=0;i<140;i++)step();fit()},destroy(){dead=true;cancelAnimationFrame(raf);ro.disconnect();mq.removeEventListener("change",thm);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",kick);root.innerHTML="";root.classList.remove("sm","det")},state:()=>({N,A,E,O,cam,sel,hov,alpha,tm,auto}),pick,fit,/* 從關聯頁過來：直接選取那一個 */focus(name){const n=A.find(n=>n.t!=="item"&&n.t!=="platform"&&n.name===name);if(n){hov=null;pick(n,1)}}}}
 
 const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
- const D1=()=>({items:D.items,schema:D.schema}),S1=()=>JSON.stringify([D.items.map(i=>[i.id,i.kind,i.series,i.platforms]),P("series").o.map(o=>[o[0],o[1],roOf(o[0]).includes("stu")])]),hub=(n,t)=>{const u=CV.get("ip:"+n);if(u||t==="person")return u||null;const m=ipOf(n),f=m.length&&(serNext(m)||m[0]);return f&&(cvOf(f)||m.map(cvOf).find(Boolean))||null},HN=()=>[...new Set(D.items.flatMap(i=>i.series||[]))],S2=()=>JSON.stringify(D.items.map(i=>[i.title,i.orig,i.status,i.rating,i.start,i.end,i.release]))+HN().map(n=>hub(n,rtype(n))).join();
+ const D1=()=>({items:D.items,schema:D.schema}),S1=()=>JSON.stringify([D.items.map(i=>[i.id,i.kind,i.series,i.platforms]),P("series").o.map(o=>[o[0],o[1],roOf(o[0]).includes("stu")])]),hub=(n,t)=>{const u=CV.get("ip:"+n);if(u||t==="person")return u||null;const m=ipOf(n),f=m.length&&ipFst(m);return f&&(cvOf(f)||m.map(cvOf).find(Boolean))||null},HN=()=>[...new Set(D.items.flatMap(i=>i.series||[]))],S2=()=>JSON.stringify(D.items.map(i=>[i.title,i.orig,i.status,i.rating,i.start,i.end,i.release]))+HN().map(n=>hub(n,rtype(n))).join();
  const make=()=>{box=document.createElement("section");box.id="rg";box.setAttribute("aria-label","關聯圖");$("#statsp").after(box);const r=box.attachShadow({mode:"open"});r.innerHTML=`<style>/* 和主網頁同一套：玻璃只給浮在圖上的控制項，內容用群組清單，輔色是 graphite */
 .sm{--page:light-dark(#F5F5F7,#000);--ink:light-dark(#1D1D1F,#F5F5F7);--mute:light-dark(#6E6E73,#98989D);--fill:light-dark(#636366,#6E6E73);--cell:light-dark(rgba(255,255,255,.78),rgba(118,118,128,.2));--ctl:light-dark(rgba(120,120,128,.14),rgba(120,120,128,.28));--seg:light-dark(#fff,#636366);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--hv:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));
  --glass:light-dark(rgba(255,255,255,.62),rgba(38,38,42,.58));--glass2:light-dark(rgba(246,246,250,.82),rgba(30,30,33,.8));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.42));--lo:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.08));
@@ -4560,6 +4575,36 @@ const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
 .sm .pst.lgc{background:light-dark(#E5E5EA,#2C2C2E)}.pst.lgc span{visibility:hidden}.pst.lgc img{object-fit:contain;padding:10%}
 @media(min-width:601px) and (max-width:1000px){.sm .smd .hd .bdg.po.lo.tr.wd{width:84px}}
 @media(max-width:360px){.sm .smd .hd .bdg.po.lo.tr.wd{width:92px}}
+/* 手機的關聯圖：標題放到工具列，類別和顯示方式同一列，資料卡先是一列 */
+@media(max-width:600px){
+.sm.mo .smt{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;padding:calc(var(--st,0px) + 62px) 20px 0}
+.sm.mo .smt::before{inset:0 0 -34px;background:linear-gradient(var(--page) 30%,color-mix(in srgb,var(--page) 72%,transparent) 66%,transparent)}
+.sm.mo .smh{flex:none}.sm.mo .smh>div:first-child{display:none}.sm.mo .smt>div:last-child{flex:1;min-width:0}.sm.mo .sms{margin:0;border-radius:22px}.sm.mo .sms button{height:40px;border-radius:20px}
+.sm.mo>.smp{top:calc(var(--st,0px) + 116px);left:20px;right:20px;max-width:none;max-height:calc(100% - var(--st,0px) - 128px - var(--sb,0px) - 12px)}
+.sm.mo .smz{right:20px;bottom:calc(88px + var(--sb,0px))}
+.sm.mo .smd{left:80px;right:16px;bottom:calc(12px + var(--sb,0px));height:54px;max-height:none;padding:0;border-radius:27px;overflow:hidden;transition:none}
+.sm.mo .smd>:not(.gbr):not(.hd){visibility:hidden}
+.sm.mo .smd .hd{align-items:center;gap:10px;height:54px;min-height:0;padding:0 5px 0 9px;margin:0;transition:padding .38s cubic-bezier(.3,.7,.2,1)}
+.sm.mo .smd .hdx{padding:0}.sm.mo .smd .hdx h2{font-size:.9375rem;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:0}
+.sm.mo .smd:not(.lg) .hdx p{display:none}
+.sm.mo .smd .hd :is(.bdg,.bdg.im),.sm.mo .smd .hd .pst{width:36px;height:36px;box-shadow:none}.sm.mo .smd .hd .bdg .ic{width:19px;height:19px}
+.sm.mo .smd .hd .bdg.po,.sm.mo .smd .hd .pst{width:27px;height:40px;border-radius:5px;margin:0 3px;aspect-ratio:auto}.sm.mo .smd:not(.lg) .hd .pst>span{display:none}
+.sm.mo .smd:not(.lg) .hd .bdg.po.lo.tr{width:44px;height:40px;margin:0}.sm.mo .smd:not(.lg) .hd .bdg.po.lo.tr img{max-height:40px}
+.sm.mo .smd .smb{position:relative;z-index:2;width:44px;height:44px;margin:0;background:none;align-self:center}.sm.mo .smd .smb .ic{width:17px;height:17px;stroke-width:2.300;fill:none}
+.sm.mo .smd .gox{margin-right:-8px}.sm.mo .smd.lg .gox{display:none!important}
+.sm.mo .gbr{z-index:1;inset:0 92px 0 0;width:auto;height:54px;margin:0;cursor:pointer}.sm.mo .gbr{inset:0 92px 0 0}.sm.mo .gbr::after{display:none}.sm.mo .smd:not(.lg)::before{content:"";position:absolute;z-index:1;left:50%;top:4px;width:32px;height:4px;margin-left:-16px;border-radius:2px;background:light-dark(rgba(60,60,67,.3),rgba(235,235,245,.32));pointer-events:none}.sm.mo .gbr:focus-visible{outline:2px solid var(--mute);outline-offset:-4px;border-radius:27px}
+.sm.mo .smd .hd :is(.bdg,.pst){transition:width .38s cubic-bezier(.3,.7,.2,1),height .38s cubic-bezier(.3,.7,.2,1),margin .38s cubic-bezier(.3,.7,.2,1)}.sm.mo .smd .hdx h2{transition:font-size .38s cubic-bezier(.3,.7,.2,1)}
+/* 展開 */
+.sm.mo .smd.lg{left:16px;right:16px;bottom:calc(12px + var(--sb,0px));height:auto;max-height:min(400px,calc(100% - var(--st,0px) - 200px - var(--sb,0px)));padding:20px 16px 16px;border-radius:34px;overflow:auto}
+.sm.mo .smd.lg>:not(.gbr):not(.hd){visibility:visible;animation:smfade .26s .14s both}@keyframes smfade{from{opacity:0}}
+.sm.mo .smd.lg .hd{height:auto;align-items:flex-start;gap:14px;padding:0}.sm.mo .smd.lg .hd:has(.bdg.lo.tr){align-items:center}
+.sm.mo .smd.lg .hdx h2{font-size:1.25rem;line-height:1.25;font-weight:700;display:block}
+.sm.mo .smd.lg .hd :is(.bdg,.bdg.im){width:64px;height:64px}.sm.mo .smd.lg .hd .bdg .ic{width:30px;height:30px}.sm.mo .smd.lg .hd .bdg.po,.sm.mo .smd.lg .hd .pst{width:64px;height:96px;border-radius:10px;margin:0}.sm.mo .smd.lg .hd .bdg.po.lo.tr{width:104px;height:auto}
+.sm.mo .smd.lg .cl{width:44px;height:44px;margin:-6px -6px 0 0;align-self:flex-start}.sm.mo .smd.lg .cl::before{content:"";position:absolute;inset:6px;z-index:-1;border-radius:50%;background:var(--ctl)}
+.sm.mo .smd.lg .gbr{inset:0 0 auto 50%;width:80px;height:22px;margin-left:-40px}.sm.mo .smd.lg .gbr::after{display:block}
+}
+@media(max-width:833.9px),(max-height:499.9px){.sm.mo .sms{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent)}}
+@media(max-height:499.9px) and (min-width:601px){.sm.mo .smd{left:calc(76px + env(safe-area-inset-left));bottom:calc(12px + var(--sb,0px));width:300px;max-height:calc(100% - 84px - var(--sb,0px))}}
 .smd.hold{animation-play-state:paused}
 </style><div></div>`;
   G=relGraph(r.lastElementChild,D1(),{input:qi,dark:()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,hub,tag:n=>roName(n),zh:zhIn,stu:n=>roOf(n).includes("stu"),logo:async(im,u,s)=>{if(!s)return lgOf(im,u);const r=await stlOf(im,u);return r&&"lg "+r.replace("tr","lgt")},cover:i=>cvOf(find(i.id)||i),open:id=>openPeek(id),go:n=>jumpIP(n),
@@ -4569,7 +4614,7 @@ const RG=(()=>{let G=null,box=null,on=false,sig="",st="";
   $("#qx").addEventListener("click",()=>{if(on)G.seek()});RG.G=G};
  return{esc:()=>on&&G.esc(),draw(){const s=S1(),t=S2(),was=on;on=true;if(!G){make();sig=s;st=t}else{box.hidden=false;if(!was)G.run(true);if(s!==sig||t!==st){const h=s!==sig?.35:0;sig=s;st=t;G.sync(D1(),h)}}if(!was){qi.value="";Q="";qOpen(false);anim(box)}if(idb&&CV.size)ipWant(HN())},
   hide(){if(!on)return;on=false;G.run(false);box.hidden=true;qi.value="";Q="";qOpen(false)}}})();
-render=(base=>function(){const g=STATS==="graph";if(!g)RG.hide();document.body.classList.toggle("rgm",g);base.apply(this,arguments);if(g)$("#btitle").innerHTML=tx("關聯圖")})(render);
+render=(base=>function(){const g=STATS==="graph";if(!g)RG.hide();if(document.body.classList.toggle("rgm",g)!==TMIN.g){TMIN.g=g;TMIN.set(false)}base.apply(this,arguments);if(g)$("#btitle").innerHTML=tx("關聯圖")})(render);
 $("#figs").addEventListener("click",e=>{if(e.target.closest("[data-graph]"))openStats("graph")});
 
 /* ---------- 加入作品時自動歸入系列 ----------
@@ -4673,7 +4718,7 @@ const GDL=[
  {k:"bulk",g:3,ic:"sel",n:"一次修改多部",s:"狀態、類別、日期和 Netflix 獨佔",need:1,m:()=>BKN,ok:"已選擇要修改的項目\n「全選」只包含目前頁面列出的作品",st:()=>[...(gdSee($("#bsel"))?[{q:()=>SELM?null:gdQ("#bsel")(),t:"選擇「選取」"}]:[{q:()=>SELM?null:gdQ("#bmore")(),t:`${gdTap()}「更多」按鈕`},{q:gdQ('.pop [data-a="sel"]'),t:"選擇「選取作品」"}]),{q:gdIf(()=>SELM,"#out [data-id]"),t:"選取要修改的作品"},{q:gdIf(()=>SELM&&SEL.size,'#bulk [data-b="more"]'),t:"選取完成後選擇「更多」"},{q:gdQ('.pop [data-a="kind"]'),t:"選擇要修改的項目"}]},
  {k:"note",g:3,ic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4.6 1.9 6.2 1.9 6.8 0 .4-.3.7-.8.7H4.9c-.5 0-.8-.3-.8-.7 0-.6 1.9-2.2 1.9-6.8zM10 20.4a2.2 2.2 0 0 0 4 0"/></svg>',n:"通知中心",s:"建立系列和取消自動加入的關聯",need:1,m:()=>ncOpen()?1:0,ok:"同一個系列的作品會列在這裡\n按 ✓ 才會建立關聯",st:()=>[{q:gdQ("#bnt"),t:`${gdTap()}鈴鐺`}]},
  {k:"graph",g:3,ic:"graph",n:"關聯圖",s:"查看作品和人物之間的連結",need:1,m:()=>STATS==="graph"?1:0,ok:"選擇圓點來檢視詳細資料\n捲動或開合手指來縮放",st:()=>compact()?[{q:gdQ("#bmore"),t:`${gdTap()}「更多」按鈕`},{q:gdQ('.pop [data-a="g"]'),t:"選擇「關聯圖」"}]:[{q:gdQ("#figs [data-graph]"),t:"選擇「關聯圖」"}]},
- {k:"backup",g:3,ic:"exp",n:"備份",s:"匯出作品、關聯和設定",need:1,m:()=>EXN,ok:"已匯出備份\n封面不包含在備份中",st:()=>GDS("exj","選擇「匯出備份」")}];
+ {k:"backup",g:3,ic:"exp",n:"備份",s:"匯出作品、關聯和設定",need:1,m:()=>EXN,ok:"已匯出備份\n自己選的圖片不包含在備份中",st:()=>GDS("exj","選擇「匯出備份」")}];
 
 /* 課程列表。沒有作品時，最上面可以先載入示範 */
 function gdDraw(){const n=GDL.filter(l=>GDD.has(l.k)).length;
@@ -6997,7 +7042,7 @@ function cvsLater(){clearTimeout(cvsT);cvsT=setTimeout(()=>{if(!CVL)return;if(PV
 function cvsUp(){if(!CVL)return false;const m=D.cvs=D.cvs||{},was=JSON.stringify(m),ok=cvsIds();for(const[id,u]of CV)if(ok.has(id)){const s=String(u).startsWith("blob:")?CVU.get(u)||(D.posters||{})[id]&&"x":cvsPack(u);if(s)m[id]=s;else delete m[id]}for(const k in m)if(!ok.has(k)||m[k]==="x"&&!CV.has(k)&&!CVW.has(k))delete m[k];return JSON.stringify(m)!==was}
 const cvsIds=()=>new Set([...D.items.map(i=>i.id),...P("series").o.map(o=>ipK(o[0]))]);
 /* 讀完瀏覽器裡的封面後，照存過的編號標上來源 */
-function cvsOn(){const m=D.cvs||{};for(const[id,u]of CV)if(String(u).startsWith("blob:")&&m[id]&&!CVU.has(u))CVU.set(u,m[id]);CVL=true;if(cvsUp())store.set(KEY,D);let go=null;try{go=sessionStorage.getItem("kanei-cvs");sessionStorage.removeItem("kanei-cvs")}catch(e){}if(go!=null)dBkGo(1)}
+function cvsOn(){const m=D.cvs||{};for(const[id,u]of CV)if(String(u).startsWith("blob:")&&m[id]&&!CVU.has(u))CVU.set(u,m[id]);CVL=true;if(cvsUp())store.set(KEY,D);let go=null;try{go=sessionStorage.getItem("kanei-cvs");sessionStorage.removeItem("kanei-cvs")}catch(e){}try{CVRP=JSON.parse(sessionStorage.getItem("kanei-cvrp")||"[]");sessionStorage.removeItem("kanei-cvrp")}catch(e){}if(go!=null)dBkGo(1)}
 faceGet=(base=>async function(o){const b=await base.apply(this,arguments);if(b&&o)CSR.set(b,cvsPack(o.src));return b})(faceGet);
 shrink=(base=>async function(f){const b=await base.apply(this,arguments);if(b&&b!==f&&CSR.has(f))CSR.set(b,CSR.get(f));return b})(shrink);
 stuBlob=(base=>async function(f){const b=await base.apply(this,arguments),s=CSR.get(f);if(b&&s)CSR.set(b,s==="x"||s.startsWith("l!")?s:"l!"+s);return b})(stuBlob);
@@ -7010,22 +7055,25 @@ delCover=(base=>function(id){base.apply(this,arguments);if(D.cvs)delete D.cvs[id
 save=(base=>function(){if(!PV&&!NF)cvsUp();return base.apply(this,arguments)})(save);
 /* 備份檔 */
 const cvsOut=()=>{cvsUp();const ok=cvsIds();return Object.fromEntries(Object.entries(D.cvs||{}).filter(([k,v])=>ok.has(k)&&v!=="n"))};
-function cvsIn(r){const m={},ids=new Set(D.items.map(i=>i.id));if(r&&typeof r==="object"&&!Array.isArray(r))for(const[k,v]of Object.entries(r))if(typeof v==="string"&&(ids.has(k)||k.startsWith("ip:"))&&(v==="x"||cvsUrl(v))){const has=CV.has(k);m[k]=has?(D.cvs||{})[k]||"":v;if(!m[k])delete m[k];else if(v==="x"&&!has)CVW.add(k)}
+/* 取代現有封面：備份裡有來源、和現在不同的才換。任一邊是自己選的圖片、或是真實賽季，都不動 */
+const cvsDiff=(r,ids)=>Object.entries(r).filter(([k,v])=>{if(typeof v!=="string"||v==="x"||!cvsUrl(v)||!CV.has(k)||!(ids.has(k)||k.startsWith("ip:")))return false;const o=(D.cvs||{})[k],it=find(k);return o!==v&&o!=="x"&&!(D.posters||{})[k]&&!(it&&f1Ry(it))});
+function cvsIn(r,rp){if(rp&&r)try{sessionStorage.setItem("kanei-cvrp",JSON.stringify(cvsDiff(r,new Set(D.items.map(i=>i.id)))))}catch(e){}const m={},ids=new Set(D.items.map(i=>i.id));if(r&&typeof r==="object"&&!Array.isArray(r))for(const[k,v]of Object.entries(r))if(typeof v==="string"&&(ids.has(k)||k.startsWith("ip:"))&&(v==="x"||cvsUrl(v))){const has=CV.has(k);m[k]=has?(D.cvs||{})[k]||"":v;if(!m[k])delete m[k];else if(v==="x"&&!has)CVW.add(k)}
  for(const[k,v]of Object.entries(D.cvs||{}))if(CV.has(k)&&!m[k])m[k]=v;D.cvs=m;try{if(r&&typeof r==="object")sessionStorage.setItem("kanei-cvs",1);localStorage.setItem("kanei-cvw",JSON.stringify([...CVW]))}catch(e){}}
 /* 匯入備份：先有作品，封面照編號一張一張找回，不會取代已有的封面。CVW 是要自己重新加入的 */
-const bkm=dxModal("bkm","找回封面");let CVB=null;winReg(bkm,{shut:()=>bkm.classList.remove("open")});
+const bkm=dxModal("bkm","找回封面");let CVB=null,CVRP=[];winReg(bkm,{shut:()=>bkm.classList.remove("open")});
 const cvsNeed=()=>Object.entries(D.cvs||{}).filter(([k,v])=>v!=="x"&&v!=="n"&&!CV.has(k)&&cvsUrl(v)&&cvsIds().has(k)).sort(([a],[b])=>a.startsWith("ip:")-b.startsWith("ip:"));
 const cvsOwn=()=>D.items.filter(i=>!CV.get(i.id)&&!isBox(i)&&!f1Ry(i)&&CVW.has(i.id));
-async function cvsPut(id,s){const u=cvsUrl(s);if(s.startsWith("l!")){const b=await faceBlob({src:u,logo:true});if(!b)return false;if(!CV.has(id))await ipPut(id.slice(3),b);return true}
- let ok=false;try{const r=await fetch(u);if(r.ok){const b=await shrink(await r.blob());if(b){if(CV.has(id))return true;if(idb)idb.transaction("c","readwrite").objectStore("c").put(b,id);CV.set(id,URL.createObjectURL(b));cvsTag(id,s);return true}}else if(r.status===404){D.cvs[id]="n";return false}}catch(e){}
+/* rp：取代現有封面。新圖拿到了才換掉舊的 */
+async function cvsPut(id,s,rp){const u=cvsUrl(s),old=rp&&cvsRaw(id),done=()=>{if(old&&old.startsWith("blob:")&&old!==cvsRaw(id))URL.revokeObjectURL(old);return true};if(s.startsWith("l!")){const b=await faceBlob({src:u,logo:true});if(!b)return false;if(rp||!CV.has(id))await ipPut(id.slice(3),b);return true}
+ let ok=false;try{const r=await fetch(u);if(r.ok){const b=await shrink(await r.blob());if(b){if(CV.has(id)&&!rp)return true;if(idb)idb.transaction("c","readwrite").objectStore("c").put(b,id);CV.set(id,URL.createObjectURL(b));cvsTag(id,s);return done()}}else if(r.status===404){if(!rp)D.cvs[id]="n";return false}}catch(e){}
  /* 對方網站不讓讀圖片內容時，確定打得開再存網址 */
- ok=await new Promise(r=>{const i=new Image,t=setTimeout(()=>r(false),15000);i.onload=()=>{clearTimeout(t);r(true)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});if(ok&&!CV.has(id)){if(idb)idb.transaction("c","readwrite").objectStore("c").put(u,id);CV.set(id,u)}return ok}
-function dBkGo(im){if(CVB&&CVB.run){dBkD();return bkm.classList.add("open")}const l=cvsNeed();if(!l.length&&(!im||!cvsOwn().length))return;CVB={l,i:0,got:0,bad:[],im,run:true};PGV.cvb=0;dBkD();bkm.classList.add("open");dBkRun(CVB)}
+ ok=await new Promise(r=>{const i=new Image,t=setTimeout(()=>r(false),15000);i.onload=()=>{clearTimeout(t);r(true)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});if(ok&&(rp||!CV.has(id))){if(idb)idb.transaction("c","readwrite").objectStore("c").put(u,id);CV.set(id,u);cvsLater();done()}return ok}
+function dBkGo(im){if(CVB&&CVB.run){dBkD();return bkm.classList.add("open")}const l=[...cvsNeed(),...CVRP.map(([k,v])=>[k,v,1])];if(!l.length&&(!im||!cvsOwn().length))return;CVB={l,i:0,got:0,rn:CVRP.length,rg:0,bad:[],im,run:true};PGV.cvb=0;dBkD();bkm.classList.add("open");dBkRun(CVB)}
 async function dBkRun(J){let q=0,last=0;const re=()=>{const t=Date.now();if(t-last>250){last=t;dBkD()}clearTimeout(re.t);re.t=setTimeout(cvxRe,400)};
- await qaPool(J.l.map(([id,s])=>async()=>{if(J.off)return;if(CV.has(id)){J.i++;return}let ok=false;try{ok=await cvsPut(id,s)}catch(e){}J.i++;if(ok){J.got++;q=0}else{J.bad.push([id,s]);if(!navigator.onLine||++q>11)J.off=true}re()}),6);
- J.run=false;cvsLater();render();if(peekId)renderPeek();dBkD();if(!bkm.classList.contains("open"))toast(J.off?"無法連線，還有封面沒有找回":`已找回 ${J.got} 張封面`)}
-function dBkD(){const J=CVB;if(!J)return;const own=cvsOwn(),bad=J.bad.map(([k])=>k),rest=[...own,...bad.map(find).filter(Boolean)],n=J.l.length,left=n-J.got;
- winPut(bkm.firstElementChild,dxHd(J.im?"匯入備份":"找回封面",J.run?"正在找回封面":J.off?"封面尚未找回":"完成")+`<div class="nfsc"><div class="dbh"><b>${J.im?`${D.items.length} 部作品已匯入`:J.run?`${n} 張封面`:`已找回 ${J.got} 張封面`}</b>${J.run?pgBar("cvb",J.i,n):J.im&&J.got?`<p>已找回 ${J.got} 張封面</p>`:""}</div>${n&&(J.run||J.got)?`<div class="dbg" aria-hidden="true">${J.l.filter(([k])=>!k.startsWith("ip:")).slice(0,48).map(([k])=>{const u=CV.get(k);return`<span>${u?`<img src="${esc(u)}" alt="">`:""}</span>`}).join("")}</div>`:""}
+ await qaPool(J.l.map(([id,s,rp])=>async()=>{if(J.off)return;if(CV.has(id)&&!rp){J.i++;return}let ok=false;try{ok=await cvsPut(id,s,rp)}catch(e){}J.i++;if(ok){if(rp){J.rg++;CVRP=CVRP.filter(x=>x[0]!==id)}else J.got++;q=0}else{if(!rp)J.bad.push([id,s]);if(!navigator.onLine||++q>11)J.off=true}re()}),6);
+ J.run=false;if(!J.off)CVRP=[];cvsLater();render();if(peekId)renderPeek();dBkD();if(!bkm.classList.contains("open"))toast(J.off?"無法連線，還有封面沒有找回":J.rn?`已取代 ${J.rg} 張封面`:`已找回 ${J.got} 張封面`)}
+function dBkD(){const J=CVB;if(!J)return;const own=cvsOwn(),bad=J.bad.map(([k])=>k),rest=[...own,...bad.map(find).filter(Boolean)],n=J.l.length,left=n-J.got-J.rg;
+ winPut(bkm.firstElementChild,dxHd(J.im?"匯入備份":"找回封面",J.run?J.rn?"正在更新封面":"正在找回封面":J.off?"封面尚未找回":"完成")+`<div class="nfsc"><div class="dbh"><b>${J.im?`${D.items.length} 部作品已匯入`:J.run?`${n} 張封面`:`已找回 ${J.got} 張封面`}</b>${J.run?pgBar("cvb",J.i,n):`${J.im&&J.got?`<p>已找回 ${J.got} 張封面</p>`:""}${J.rn?`<p>已取代 ${J.rg} 張封面${!J.off&&J.rg<J.rn?`，${J.rn-J.rg} 張無法取得，保留原本的封面`:""}</p>`:""}`}</div>${n&&(J.run||J.got||J.rg)?`<div class="dbg" aria-hidden="true">${J.l.filter(([k])=>!k.startsWith("ip:")).slice(0,48).map(([k])=>{const u=CV.get(k);return`<span>${u?`<img src="${esc(u)}" alt="">`:""}</span>`}).join("")}</div>`:""}
  ${J.run?`<p class="gf">可以關閉視窗，封面會繼續在背景找回</p>`:`${J.off?winBad(`無法連線，還有 ${left} 張沒有找回`,"data-cvsre"):""}${rest.length&&!J.off?`<section class="tgs"><div class="tgh"><h3>要重新加入 ${rest.length} 張</h3></div><div class="card">${rest.slice(0,20).map(i=>`<button class="fr" data-cvsf="${esc(i.id)}"><span>${tx(nm(i))}</span><span class="fv">${own.includes(i)?"自己選的圖片":"無法取得"}</span>${ico("next")}</button>`).join("")}${rest.length>20?`<div class="fr"><span class="fv">還有 ${rest.length-20} 部</span></div>`:""}</div><p class="gf">自己選的圖片沒有來源編號。點選作品來尋找封面，或在作品頁中選擇原本的圖片</p></section>`:""}`}</div>`)}
 bkm.addEventListener("click",e=>{if(e.target.closest("[data-cvsre]")){const im=CVB.im;CVB=null;return dBkGo(im)}const b=e.target.closest("[data-cvsf]");if(b){bkm.classList.remove("open");cgPick([b.dataset.cvsf])}});
 /* 找回封面時，關聯的圖片等它找回來，不要先自動找一張 */
@@ -7033,17 +7081,24 @@ const cvsHold=n=>!!(CVB&&CVB.run&&(D.cvs||{})[ipK(n)]&&!CV.has(ipK(n)));
 ipAuto=(base=>async function(n){return cvsHold(n)?false:base.apply(this,arguments)})(ipAuto);faceAuto=(base=>async function(n){return cvsHold(n)?false:base.apply(this,arguments)})(faceAuto);
 /* 以前加入的封面沒有記來源：重新搜尋一次，圖片一樣的才記下編號，不會更換封面 */
 const cvsm=dxModal("cvsm","記錄封面來源");let CVR=null;winReg(cvsm,{shut:()=>cvsm.classList.remove("open")});
-const cvsNo=()=>CVL?D.items.filter(i=>!isBox(i)&&cvsRaw(i.id)&&CV.get(i.id)&&!(D.cvs||{})[i.id]&&!(D.posters||{})[i.id]&&!CVU.has(cvsRaw(i.id))):[];
+/* 關聯的圖片：系列在前，再來是製作單位，人物最後 */
+const cvsNoIp=()=>{const o=n=>rtype(n)!=="person"?0:roOf(n).includes("stu")?1:2;return P("series").o.map(x=>x[0]).filter(n=>{const k=ipK(n),u=cvsRaw(k);return u&&String(u).startsWith("blob:")&&!(D.cvs||{})[k]&&!CVU.has(u)}).map(n=>({id:ipK(n),ipn:n,o:o(n)})).sort((a,b)=>a.o-b.o)},cvsNm=i=>i.ipn||nm(i);
+const cvsNo=()=>CVL?[...cvsNoIp(),...cvsNoW()]:[],cvsNoW=()=>CVL?D.items.filter(i=>!isBox(i)&&cvsRaw(i.id)&&CV.get(i.id)&&!(D.cvs||{})[i.id]&&!(D.posters||{})[i.id]&&!CVU.has(cvsRaw(i.id))):[];
 async function cvsPr(u){try{const r=await fetch(u);if(!r.ok)return null;const m=await createImageBitmap(await r.blob()),c=document.createElement("canvas");let w=96,h=144;c.width=w;c.height=h;let x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(m,0,0,w,h);const d=x.getImageData(0,0,w,h).data,o=new Array(12*18*3).fill(0);for(let y=0;y<h;y++)for(let i=0;i<w;i++){const a=(y*w+i)*4,b=((y>>3)*12+(i>>3))*3;for(let k=0;k<3;k++)o[b+k]+=d[a+k]/64}o.push(m.width/m.height*100);return o}catch(e){return null}}
 const cvsSm=u=>u.replace(/(image\.tmdb\.org\/t\/p\/)(?:w\d+|original)/,"$1w154");
 async function cvsFind(it){const a=await cvsPr(cvsRaw(it.id));if(!a)return"n";const seen=new Set();let best=null,near=9;const see=async u=>{if(!u||seen.has(u)||seen.size>39)return;seen.add(u);if(!cvsPack(u))return;const b=await cvsPr(cvsSm(u));if(!b||Math.abs(a[a.length-1]-b[b.length-1])>6)return;const f=cvFar(a.slice(0,-1),b.slice(0,-1));if(f<near){near=f;best=u}return f<3.5};
  const b0=cvBad;if(await see(await cvAuto(it).catch(()=>null)))return cvsPack(best);for(const c of await cvCands(it))if(await see(c.src))break;if(!best&&(cvBad>b0||!navigator.onLine))throw 0;return best?cvsPack(best):"n"}
+/* 關聯的圖片存進來時縮過或去過背，候選也照同樣的方式處理再比 */
+async function cvsPrB(u){try{const i=new Image;i.src=u;await i.decode();const w=i.naturalWidth||300,h=i.naturalHeight||300,c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true}),o=[];c.width=c.height=48;x.imageSmoothingQuality="high";for(const bg of["#000","#fff"]){x.fillStyle=bg;x.fillRect(0,0,48,48);x.drawImage(i,0,0,48,48);const d=x.getImageData(0,0,48,48).data;for(let k=0;k<d.length;k+=4)o.push(d[k],d[k+1],d[k+2])}return{r:w/h,o}}catch(e){return null}}
+async function cvsFindIp(n){const u=cvsRaw(ipK(n)),pe=rtype(n)==="person",a=await cvsPrB(u);if(!a)return"n";const b0=cvBad,{c,err}=await(pe?ipFaces(n):ipCands(n,ipOf(n)));let best="",near=3;
+ for(const o of c.slice(0,pe?10:24)){const b=await(pe?faceBlob(o):ipBlob(o.src));if(!b)continue;const s=CSR.get(b)||cvsPack(o.src);if(!s)continue;const v=URL.createObjectURL(b),p=await cvsPrB(v);URL.revokeObjectURL(v);if(!p||Math.abs(p.r/a.r-1)>.04)continue;const f=cvFar(a.o,p.o);if(f<near){near=f;best=s}if(f<1)break}
+ if(!best&&(err||cvBad>b0||!navigator.onLine))throw 0;return best||"n"}
 async function cvsRun(){if(CVR&&CVR.run)return;const l=cvsNo(),J=CVR={l,i:0,got:0,no:[],run:true};PGV.cvr=0;let q=0;cvsD();
- for(;J.i<l.length&&!J.stop;J.i++){const it=find(l[J.i].id);if(!it||!cvsRaw(it.id)||(D.cvs||{})[it.id])continue;J.cur=nm(it);cvsD();const u=cvsRaw(it.id);try{const s=await cvsFind(it);q=0;if(cvsRaw(it.id)===u){CVU.set(u,s);cvsTag(it.id,s);s==="n"?J.no.push(it):J.got++}}catch(e){if(++q>2){J.off=true;break}}}
+ for(;J.i<l.length&&!J.stop;J.i++){const w=l[J.i],it=w.ipn?P("series").o.some(o=>o[0]===w.ipn)&&w:find(w.id);if(!it||!cvsRaw(it.id)||(D.cvs||{})[it.id])continue;J.cur=cvsNm(it);cvsD();const u=cvsRaw(it.id);try{const s=await(it.ipn?cvsFindIp(it.ipn):cvsFind(it));q=0;if(cvsRaw(it.id)===u){CVU.set(u,s);cvsTag(it.id,s);s==="n"?J.no.push(it):J.got++}}catch(e){if(++q>2){J.off=true;break}}}
  J.run=false;cvsLater();cvsD();if(!cvsm.classList.contains("open"))toast(J.off?"無法連線，已停止記錄封面來源":`已記錄 ${J.got} 張封面的來源`)}
 function cvsGo(){if(!(CVR&&CVR.run)){CVR=null}cvsD();cvsm.classList.add("open")}
 function cvsD(){const J=CVR,n=cvsNo().length,box=cvsm.firstElementChild;
- winPut(box,dxHd("記錄封面來源",J&&J.run?winCnt(J.i,J.l.length):J?J.off||J.stop?"已停止":"完成":"",J&&J.run?"":"",{})+`<div class="nfsc">${!J?`<p class="cvp">有 ${n} 張封面還沒有記錄來源，換裝置時無法自動找回</p><p class="cvp">會重新搜尋一次，圖片相同時才記錄編號，不會更換封面。需要的時間依數量而定，可以隨時停止</p><div class="cga"><button class="fb pri" data-cvrgo>開始</button></div>`:J.run?`${winBusy(J.cur||"",pgBar("cvr",J.i,J.l.length))}<div class="cga"><button class="fb" data-cvrst${J.stop?" disabled":""}>停止</button></div><p class="gf">可以關閉視窗，會繼續在背景進行</p>`:`<p class="cgn">${J.got?`已記錄 ${J.got} 張封面的來源`:"沒有記錄新的來源"}</p>${J.off?winBad("無法連線","data-cvrgo"):J.stop&&n?`<div class="cga"><button class="fb pri" data-cvrgo>繼續</button></div>`:""}${J.no.length?`<div class="card imr"><details class="iml"><summary class="fr"><span>找不到來源</span><span class="fv">${J.no.length} 張</span>${ico("down")}</summary><p>${tx(J.no.map(nm).join("、"))}</p></details></div><p class="gf">這些封面在其他裝置匯入時要重新加入</p>`:""}`}</div>`)}
+ winPut(box,dxHd("記錄封面來源",J&&J.run?winCnt(J.i,J.l.length):J?J.off||J.stop?"已停止":"完成":"",J&&J.run?"":"",{})+`<div class="nfsc">${!J?`<p class="cvp">有 ${n} 張封面還沒有記錄來源，換裝置時無法自動找回</p><p class="cvp">會重新搜尋一次，圖片相同時才記錄編號，不會更換封面。需要的時間依數量而定，可以隨時停止</p><div class="cga"><button class="fb pri" data-cvrgo>開始</button></div>`:J.run?`${winBusy(J.cur||"",pgBar("cvr",J.i,J.l.length))}<div class="cga"><button class="fb" data-cvrst${J.stop?" disabled":""}>停止</button></div><p class="gf">可以關閉視窗，會繼續在背景進行</p>`:`<p class="cgn">${J.got?`已記錄 ${J.got} 張封面的來源`:"沒有記錄新的來源"}</p>${J.off?winBad("無法連線","data-cvrgo"):J.stop&&n?`<div class="cga"><button class="fb pri" data-cvrgo>繼續</button></div>`:""}${J.no.length?`<div class="card imr"><details class="iml"><summary class="fr"><span>找不到來源</span><span class="fv">${J.no.length} 張</span>${ico("down")}</summary><p>${tx(J.no.map(cvsNm).join("、"))}</p></details></div><p class="gf">這些封面在其他裝置匯入時要重新加入</p>`:""}`}</div>`)}
 cvsm.addEventListener("click",e=>{if(e.target.closest("[data-cvrgo]"))return void cvsRun();if(e.target.closest("[data-cvrst]")){CVR.stop=true;cvsD()}});
 
 /* ---------- 設定 ---------- */

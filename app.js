@@ -4189,6 +4189,8 @@ function dmFly(btn,go=dmLoad,o={to:"[data-dmx]",a:btn.innerHTML,z:tx("移除示�
 const LGC=new Map();
 function lgLook(im){const w=im.naturalWidth||im.width||1,h=im.naturalHeight||im.height||1,S=64,c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=c.height=S;x.drawImage(im,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let a=0,l=0,ch=0,e=0,en=0;const r=[0,0,0],at=i=>[d[i],d[i+1],d[i+2]];
  for(let i=0;i<d.length;i+=4){const o=d[i+3]/255;a+=o;l+=o*(d[i]*.299+d[i+1]*.587+d[i+2]*.114);ch+=o*(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]))}
+ /* 幾乎填滿的去背標誌（外圍有一圈白邊，像 BanG Dream!）：透明的地方不到 12% 也算去背。自己有底色，深淺色都看得清楚，不反轉。3% 以下可能只是圓角的海報，不算 */
+ if(a>=S*S*.88&&a<S*S*.97)return"lg lgt";
  if(a<S*S*.88){if(!a)return"";l/=a;ch/=a;/* 紅色這類鮮豔的顏色本來就暗，不算黑色標誌 */return"lg lgt"+(l<75&&(ch<100||l<25)?" dk":l>190?" lt":"")}
  /* 橫式的圖都完整顯示，不裁切（Ming，2027-01-01） */return w/h<1.15?"":"lg"}
 async function lgOf(im,u){if(LGC.has(u))return LGC.get(u);let r="";try{r=lgLook(im)}catch(_){try{const i=new Image;i.crossOrigin="anonymous";i.src=u;await i.decode();r=lgLook(i)}catch(_){}}LGC.set(u,r);return r}
@@ -4207,7 +4209,7 @@ document.addEventListener("load",async e=>{const i=e.target;if(!i.matches)return
 document.addEventListener("load",async e=>{const i=e.target,b=i.matches&&i.matches("img")&&i.closest(".stu");if(!b)return;const u=i.getAttribute("src"),c=await stlOf(i,u);if(i.getAttribute("src")!==u)return;for(const k of["lo","tr","lt","dk"])b.classList.toggle(k,c.split(" ").includes(k));const k=[...CV].find(([k,v])=>v===u&&k.startsWith("ip:"));if(k)stuFix(k[0].slice(3),i)},true);
 /* 去背的圖存成 PNG，不然透明的地方會變黑 */
 shrink=(base=>async function(f){try{const bm=await createImageBitmap(f),S=48,c=document.createElement("canvas"),x=c.getContext("2d");c.width=c.height=S;x.drawImage(bm,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i]<250;
-  if(a>S*S*.12){const k=Math.min(1,960/Math.max(bm.width,bm.height));c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/png"));if(b)return b}}catch(_){}return base(f)})(shrink);
+  if(a>S*S*.03){const k=Math.min(1,960/Math.max(bm.width,bm.height));c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/png"));if(b)return b}}catch(_){}return base(f)})(shrink);
 /* ---------- SVG：保留向量，放多大都清楚。只當圖片用（<img>），不放進頁面；程式碼、外部連結和內嵌網頁先拿掉 ---------- */
 /* SVGP：SVG 網址 → 同一張圖的 PNG，SVG 太大或讀不到時改用 */
 const SVGP=new Map(),SVG_MAX=1.5e6;
@@ -4231,7 +4233,7 @@ async function svgClean(s){const d=new DOMParser().parseFromString(s,"image/svg+
  if(B[2]<c.width-3||B[3]<c.height-3){const k=v[2]/c.width,j=v[3]/c.height;v=[v[0]+B[0]*k,v[1]+B[1]*j,B[2]*k,B[3]*j];b=put()}
  return b}
 /* 去背的 SVG 才是標誌 */
-const svgSee=async b=>{try{return pxClear(cvPx(imgCv(await imgBlob(b),160)))>.12}catch(e){return false}};
+const svgSee=async b=>{try{return pxClear(cvPx(imgCv(await imgBlob(b),160)))>.03}catch(e){return false}};
 /* 讀進來的檔案是 SVG 就整理好再存；太大的改存 PNG。不是 SVG 回傳 undefined */
 async function svgOf(f){const s=await svgTxt(f);if(!s)return;try{const b=await svgClean(s);if(!b)return null;if(b.size<=SVG_MAX)return b;return await new Promise(r=>b&&imgBlob(b).then(i=>imgCv(i,960,true).toBlob(r,"image/png"),()=>r(null)))}catch(e){return null}}
 shrink=(base=>async function(f){const s=await svgOf(f);return s===undefined?base(f):s})(shrink);

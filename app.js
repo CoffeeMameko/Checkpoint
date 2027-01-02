@@ -6610,48 +6610,140 @@ $("#pills").addEventListener("click",async e=>{const b=e.target.closest("[data-g
 document.addEventListener("click",e=>{if(gnF&&e.target.closest&&e.target.closest("[data-clearf]"))gnF=""},true);
 
 /* ---------- 排序和挑一部：只留圖示，名稱在提示裡 ---------- */
-Object.assign(IC,{dice:'<rect x="3.600" y="3.600" width="16.800" height="16.800" rx="4.200"/><g class="fl"><circle cx="8.300" cy="8.300" r="1.500"/><circle cx="15.700" cy="8.300" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="8.300" cy="15.700" r="1.500"/><circle cx="15.700" cy="15.700" r="1.500"/></g>',
+Object.assign(IC,{mys:'<rect x="5" y="2.900" width="14" height="18.200" rx="2.800"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.700 2c-.9.6-1.400 1-1.400 2"/><circle class="fl" cx="12" cy="16.500" r="1.150"/>',
+ pwa:'<rect x="7.800" y="4" width="8.400" height="16" rx="2"/><path d="M4.600 6.800H2.800M4.600 17.200H2.800M4.600 6.800v10.400M19.400 6.800h1.800M19.400 17.200h1.800M19.400 6.800v10.400"/>',
+ pwb:'<rect x="8" y="3.400" width="8" height="12.400" rx="1.800"/><path d="M5.400 6.300 3.300 7a1.700 1.700 0 0 0-1.100 2.200l2.700 8a1.700 1.700 0 0 0 2.200 1.100l2-.7M18.600 6.300l2.100.7a1.700 1.700 0 0 1 1.100 2.200l-2.700 8a1.700 1.700 0 0 1-2.200 1.100l-2-.7"/>',
+ pwc:'<path d="M7.700 14.600a6.900 6.900 0 1 1 8.600 0"/><rect x="4.900" y="14.800" width="14.200" height="7" rx="2"/><path d="M10.200 18.300h3.600"/><g class="fl"><circle cx="8.700" cy="10.500" r="1.600"/><circle cx="12.300" cy="11.700" r="1.600"/><circle cx="15.500" cy="9.700" r="1.600"/><circle cx="11.300" cy="7.800" r="1.600"/></g>',
  tline:'<path d="M6 3.500v17M11 6.500h9M11 12h6M11 17.500h9"/><g class="fl"><circle cx="6" cy="6.500" r="2.200"/><circle cx="6" cy="12" r="2.200"/><circle cx="6" cy="17.500" r="2.200"/></g>'});
 sortBtn=(base=>function(v){const h=base(v);if(!/data-sortm2/.test(h))return h;const q=qs(v),g=v.id==="gal",tl=g&&UI.lay==="time",l=tl?"上映年份":`排序方式${q?"："+SL[q[0]]:""}`;
- return(g&&D.items.some(i=>i.status==="未開始")?`<button class="pill srt icb" data-pick title="挑一部" aria-label="挑一部">${ico("dice")}</button>`:"")+`<button class="pill srt icb${q&&!tl?" on":""}" data-sortm2 aria-haspopup="menu" title="${esc(l)}" aria-label="${esc(tl?"上映年份，排序和顯示方式":l)}">${ico(g?tl?"tline":UI.lay==="list"?"list":"grid":"sort")}</button>`})(sortBtn);
+ return(g&&D.items.some(i=>i.status==="未開始")?`<button class="pill srt icb" data-pick title="挑一部" aria-label="挑一部">${ico("mys")}</button>`:"")+`<button class="pill srt icb${q&&!tl?" on":""}" data-sortm2 aria-haspopup="menu" title="${esc(l)}" aria-label="${esc(tl?"上映年份，排序和顯示方式":l)}">${ico(g?tl?"tline":UI.lay==="list"?"list":"grid":"sort")}</button>`})(sortBtn);
 $("#pills").addEventListener("click",e=>{if(e.target.closest("[data-pick]"))pwOpen()});
 
 /* ---------- 挑一部 ----------
-   從未開始的作品裡抽一部。同系列前面的季還沒看完的、還沒上映的都不抽。PW：篩選條件、選到的作品、已經抽過的 */
+   從未開始的作品裡抽一部。同系列前面的季還沒看完的、還沒上映的都不抽。
+   三種抽法：a 轉盤、b 抽牌、c 扭蛋，記住上次用的。PW：篩選條件、抽到的作品、每部出現過幾次 */
 const mnTot=it=>(+it.mins||mnDef(it))*(+it.eps||1),mnHr=m=>m<60?`${m} 分鐘`:`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:""}`;
-let PW=null;const PWT=[["","不限",()=>true],["a","2 小時內",i=>mnTot(i)<=120],["b","一個晚上",i=>mnTot(i)>120&&mnTot(i)<=300],["c","慢慢追",i=>mnTot(i)>300]];
+let PW=null;const PWT=[["","不限",()=>true],["a","2 小時內",i=>mnTot(i)<=120],["b","一個晚上",i=>mnTot(i)>120&&mnTot(i)<=300],["c","慢慢追",i=>mnTot(i)>300]],PWK="kanei-pick",PWN={a:"轉盤",b:"抽牌",c:"扭蛋"};
+let PWM="a";try{const v=localStorage.getItem(PWK);if(PWN[v])PWM=v}catch(e){}
 const pwAll=()=>{const d=new Date(),lim=d.getFullYear()*100+d.getMonth()+1,S=new Map(),wk=i=>(i.series||[]).filter(s=>rtype(s)==="work");for(const o of D.items)if(o.status!=="已完成"&&/ S\d+$/.test(o.title))for(const s of wk(o)){const k=s+"|"+o.kind,t=tkey(o.release)||1e9;if(!S.has(k)||t<S.get(k))S.set(k,t)}
  return D.items.filter(i=>i.status==="未開始"&&!f1Ry(i)&&!f1Is(i)&&!isBox(i)&&(!i.release||tkey(i.release)<=lim)&&!wk(i).some(s=>S.get(s+"|"+i.kind)<tkey(i.release)))};
 const pwL=()=>PW.all.filter(i=>find(i.id)===i&&(!PW.k||i.kind===PW.k)&&PWT.find(t=>t[0]===PW.t)[2](i));
+/* 一批 n 部：出現次數最少的先用，全部出現過就再輪一次，張數不會越換越少 */
+const pwBatch=n=>{const c=PW.seen,q=pwL().map(i=>[(c.get(i.id)||0)+Math.random()*.9,i]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]).sort(()=>Math.random()-.5);for(const i of q)c.set(i.id,(c.get(i.id)||0)+1);return q};
 /* 推薦的理由：同系列已經看完幾部，或喜歡這位創作者、演員 */
 const pwWhy=i=>{const l=[];for(const s of i.series||[]){const m=ipOf(s).filter(o=>o!==i&&o.status==="已完成"),r=m.filter(o=>o.rating!=null);if(rtype(s)==="work"){if(m.length)l.push([6,`「${s}」已看完 ${m.length} 部`])}else if(r.length>1&&!roOf(s).includes("stu")){const a=r.reduce((x,o)=>x+ +o.rating,0)/r.length;if(a>=4.3)l.push([a+r.length/20,`${s}的 ${r.length} 部作品，平均評分 ${a.toFixed(1)}`])}}return(l.sort((a,b)=>b[0]-a[0])[0]||[])[1]||""};
-const pwm=winReg(dxModal("pwm","挑一部"),{shut:()=>{if(PWS)cancelAnimationFrame(PWS.r);PWS=null;const f=pwm.contains(document.activeElement);pwm.classList.remove("open");if(f){const b=$("[data-pick]");if(b)b.focus({preventScroll:true})}}});
-/* 轉盤：封面排成一列水平轉動，轉過十幾部後慢下來，停在選到的那部。轉到一半可以再換一部，或點封面直接停 */
-let PWS=null;const pwB=()=>pwm.querySelector(".pwh");
-function pwAt(p){const b=pwB();if(!b||!PWS)return;PWS.p=p;const w=b._w||(b._w=b.firstElementChild?b.firstElementChild.offsetWidth:200);
- [...b.children].forEach((c,i)=>{const d=i-p,a=Math.abs(d);if(a>3.5){c.style.visibility="hidden";return}c.style.visibility="";c.style.transform=`translateX(${(d*(w*.94+18)).toFixed(2)}px) scale(${(1-Math.min(1,a)*.12).toFixed(4)})`;c.style.opacity=Math.max(.36,1-Math.min(1,a)*.64).toFixed(3)})}
-function pwFill(L,p){const b=pwB();if(!b)return;b.innerHTML=L.map(id=>{const it=find(id),u=cvOf(it);return`<button class="pwc k-${colorOf("kind",it.kind)}" tabindex="-1" aria-hidden="true">${u?`<img src="${esc(u)}" alt="" decoding="sync" draggable="false">`:`<span>${tx(nm(it))}</span>`}</button>`}).join("");b._w=0;PWS={...PWS,L};pwAt(p)}
-function pwEnd(){const b=pwB();if(!PWS||!b)return;cancelAnimationFrame(PWS.r);PWS.r=0;pwAt(PWS.t);const c=b.children[PWS.t],it=find(PW.id);if(c&&it){c.tabIndex=0;c.removeAttribute("aria-hidden");c.dataset.pwo="";c.setAttribute("aria-label",`打開「${nm(it)}」`)}
- pwm.classList.remove("spin");const s=pwm.querySelector("[data-pws]");if(s)s.disabled=false}
-function pwSpin(l,still){const b=pwB();if(!b)return;if(PWS)cancelAnimationFrame(PWS.r);const ids=l.map(i=>i.id),T=PW.id,rn=x=>{const c=ids.length>1?ids.filter(i=>i!==x):ids;return c[Math.floor(Math.random()*c.length)]},run=(n,x)=>{const o=[];for(let i=0;i<n;i++)o.push(x=rn(x));return o};
- const one=ids.length<2,old=PWS&&b.children.length&&!one?PWS:null;let L,p;
- if(still||one||noMotion()){L=one?[T]:[...run(3,T),T,...run(3,T)];PWS={t:one?0:3};pwFill(L,PWS.t);pwEnd();if(!still&&noMotion())b.children[PWS.t].animate([{opacity:0},{opacity:1}],{duration:200});return}
+
+/* 短語：有中文宣傳語就用宣傳語，沒有就從固定的句子裡挑，不提劇情，不連續出現同一句。{d} 依時間換成今天或今晚 */
+const PWS0={all:["{d}就它了","就決定是這部","不用再選了","先看再說","這次別再跳過"],a:["兩小時，剛剛好","看完還來得及睡"],b:["剛好一個晚上","{d}的行程有了"],c:["先看第一集就好","慢慢來，不趕","接下來有得追了"],old:["放很久了，該看了"]};
+/* 沒有存加入日期，從編號推回來：編號開頭是建立當下的時間。推不出來是 0 */
+const pwBorn=i=>{const m=/^[nx]([0-9a-z]{8})[0-9a-z]/.exec(i.id),t=m?parseInt(m[1],36):0;return t>1577836800000&&t<=Date.now()?t:0};
+let pwLast="";const pwLine=i=>{const h=new Date().getHours(),n=h>=17||h<4,m=mnTot(i),b=pwBorn(i),q=[...PWS0.all,...PWS0[m<=120?"a":m<=300?"b":"c"],...(b&&Date.now()-b>=90*864e5?PWS0.old:[])].filter(x=>x!==pwLast&&(n||!/睡|晚上/.test(x))&&!(/第一集/.test(x)&&!(+i.eps>1)));pwLast=q[Math.floor(Math.random()*q.length)];return pwLast.replace("{d}",n?"今晚":"今天")};
+/* 宣傳語來自 TMDB，要有金鑰。抓過的存在這個瀏覽器，沒有宣傳語的三十天後再問一次 */
+const PWG="kanei-tagline",PWGQ=new Map(),pwTag=i=>{if(!tmKey())return Promise.resolve("");if(!PWGQ.has(i.id))PWGQ.set(i.id,pwTagGet(i).finally(()=>PWGQ.delete(i.id)));return PWGQ.get(i.id)},pwTagGet=async i=>{let c={};try{c=JSON.parse(localStorage.getItem(PWG))||{}}catch(e){}const o=c[i.id];if(o&&(o[0]||Date.now()-o[1]<2592e6))return o[0];
+ try{const h=await tmIdOf(i),r=h&&!h.weak?await tm(`/${h.type}/${h.id}`):null;if(!r)return"";let s=String(r.tagline||"").trim().replace(/。$/,"");if(!/[\u4e00-\u9fff]/.test(s)||/[\u3040-\u30ff]/.test(s)||[...s].length>18)s="";
+  try{c=JSON.parse(localStorage.getItem(PWG))||{}}catch(e){}c[i.id]=[s,Date.now()];try{localStorage.setItem(PWG,JSON.stringify(c))}catch(e){}return s}catch(e){return""}};
+const pwSay=i=>Promise.race([pwTag(i),new Promise(r=>setTimeout(r,900,""))]).then(s=>s||pwLine(i));
+
+const pwm=winReg(dxModal("pwm","挑一部"),{shut:()=>{pwHalt();const f=pwm.contains(document.activeElement);pwm.classList.remove("open");if(f){const b=$("[data-pick]");if(b)b.focus({preventScroll:true})}}});
+const pwB=()=>pwm.querySelector(".pwh"),pwCl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pwSg=(t,a,b)=>pwCl((t-a)/(b-a)),pwIO=v=>v<.5?4*v*v*v:1-(-2*v+2)**3/2;
+const pwC=it=>{const u=cvOf(it);return u?`<img src="${esc(u)}" alt="" decoding="sync" draggable="false">`:`<span>${tx(nm(it))}</span>`},pwKc=it=>`k-${colorOf("kind",it.kind)}`;
+/* 資訊分兩段：轉盤裡上下兩行，其他寬度夠的排成一行 */
+const pwX=it=>{const known=mnFilm(it)||+it.eps>0,g=[[it.kind,...(it.genre||[]),yOf(it.release)],[it.eps>1?it.eps+" 集":"",known?"約 "+mnHr(mnTot(it)):""]].map(l=>l.filter(Boolean)).filter(l=>l.length).map(l=>`<span>${tx(l.join(" · "))}</span>`);return`<h2${[...nm(it)].length>24?' class="pxlg"':""}>${tx(nm(it))}</h2><p>${g.join('<i> · </i>')}</p><p class="pwq"></p>`};
+/* 目前這一次的動畫。PWS.r 是下一格，PWS.h 是計時器，PWS.fin 直接跳到結果。換一部、關閉都先停掉 */
+let PWS=null;function pwHalt(){if(PWS){cancelAnimationFrame(PWS.r);cancelAnimationFrame(PWS.q);clearTimeout(PWS.h)}PWS=null;pwm.classList.remove("spin")}
+const pwGoBt=on=>{const s=pwm.querySelector("[data-pws]");if(s)s.disabled=!on};
+/* 封面放在中間時的寬度和上緣 */
+const pwSz=b=>{const e=document.createElement("i");e.className="pwv";e.style.visibility="hidden";b.append(e);const r=[e.offsetWidth,e.offsetTop];e.remove();return r};
+/* 舞台的高度：封面加上兩行片名、一行資訊和短語。片名更長時才變高 */
+function pwFit(it){const b=pwB();if(!b)return;const g=document.createElement("div");g.className="pwx"+(PWM==="a"?"":" pxwd");g.style.visibility="hidden";g.innerHTML=`<h2>一${innerHeight<500?"":"<br>一"}</h2><p><span>一</span><br><span>一</span></p><p class="pwq"></p>`;b.append(g);let h=g.offsetHeight;if(it){g.innerHTML=pwX(it);h=Math.max(h,g.offsetHeight)}const y=g.offsetTop;g.remove();b.style.height=y+h+"px"}
+/* 抽到了：補上推薦理由和觀看平台，短語慢慢浮現 */
+function pwDone(it,x){const W=PWS;PW.id=it.id;pwm.classList.remove("spin");pwGoBt(true);const av=avL(it),why=pwWhy(it);
+ pwm.querySelector(".pwi").innerHTML=`<span class="vh">${tx(nm(it))}</span>${why?`<p>${tx(why)}</p>`:""}${av.length?`<p>${tx("可在 "+av.join("、")+" 觀看")}</p>`:""}`;
+ pwSay(it).then(s=>{const q=x.querySelector(".pwq");if(PWS===W&&q){q.textContent=s;q.classList.add("pwin")}})}
+const pwOb=(c,it)=>{c.dataset.pwo="";c.removeAttribute("aria-hidden");c.removeAttribute("tabindex");c.setAttribute("aria-label",`打開「${nm(it)}」`)};
+const pwCap=it=>{const x=document.createElement("div");x.className="pwx pxwd";x.innerHTML=pwX(it);pwB().append(x);x.offsetWidth;x.classList.add("pwin");return x};
+
+/* 轉盤：封面和文字一起水平轉動，轉過十幾部後慢下來，停在選到的那部。轉到一半可以再換一部，或點封面直接停 */
+function pwAt(p){const b=pwB();if(!b||!PWS)return;PWS.p=p;const w=PWS.w||(PWS.w=b.firstElementChild.offsetWidth+8);
+ [...b.children].forEach((c,i)=>{const d=i-p,a=Math.abs(d);if(a>3.5){c.style.visibility="hidden";return}c.style.visibility="";c.style.transform=`translateX(${(d*w).toFixed(2)}px) scale(${(1-Math.min(1,a)*.12).toFixed(4)})`;c.style.opacity=Math.max(.36,1-Math.min(1,a)*.64).toFixed(3)})}
+function pwFill(L){pwB().innerHTML=L.map(id=>{const it=find(id);return`<div class="pwc"><button class="pwv ${pwKc(it)}" tabindex="-1" aria-hidden="true">${pwC(it)}</button><div class="pwx" aria-hidden="true">${pwX(it)}</div></div>`}).join("");PWS.L=L}
+function pwEnd(){if(!PWS||!pwB())return;cancelAnimationFrame(PWS.r);PWS.r=0;pwAt(PWS.t);const c=pwB().children[PWS.t],it=find(PWS.L[PWS.t]);if(!c||!it)return;pwOb(c.firstChild,it);c.lastChild.removeAttribute("aria-hidden");pwDone(it,c)}
+function pwSpin(still){const l=pwL(),T=still?PW.id:pwBatch(1)[0].id,old=!still&&PWS&&PWS.L&&PWM==="a"&&PWS.m==="a"?PWS:null;pwHalt();
+ /* 經過的作品挑片名短的，文字才不會超出去 */
+ let ids=l.filter(i=>[...nm(i)].length<=14).map(i=>i.id);if(ids.length<6)ids=l.map(i=>i.id);if(!ids.includes(T))ids.push(T);
+ const rn=x=>{const c=ids.length>1?ids.filter(i=>i!==x):ids;return c[Math.floor(Math.random()*c.length)]},run=(n,x)=>{const o=[];for(let i=0;i<n;i++)o.push(x=rn(x));return o},one=ids.length<2;let L,p;
+ pwFit(find(T));
+ if(still||one||noMotion()){L=one?[T]:[...run(3,T),T,...run(3,T)];PWS={m:"a",t:one?0:3};pwFill(L);pwEnd();if(!still&&noMotion())pwB().children[PWS.t].animate([{opacity:0},{opacity:1}],{duration:200});return}
  if(old){const s=Math.max(0,Math.floor(old.p)-3);L=old.L.slice(s,Math.floor(old.p)+4);p=old.p-s}else{L=run(7,"");p=3}
  L=L.filter(find);const m=run(11,L[L.length-1]);if(m[10]===T)m[10]=ids.length>2?ids.find(i=>i!==T&&i!==m[9])||m[10]:m[10];L=[...L,...m,T,...run(3,T)];
- PWS={t:L.length-4};pwFill(L,p);const s=pwm.querySelector("[data-pws]");pwm.classList.add("spin");if(s)s.disabled=true;
- const t0=performance.now(),D0=2100,a=p,d=PWS.t-p,W0=PWS,ez=x=>x<.12?x*x*3.2:1-(1-.04608)*Math.pow(1-(x-.12)/.88,3.4),f=n=>{if(PWS!==W0||!pwB())return;const x=Math.min(1,(n-t0)/D0);pwAt(a+d*(x>=1?1:Math.max(0,ez(x))));if(x<1)W0.r=requestAnimationFrame(f);else pwEnd()};W0.r=requestAnimationFrame(f)}
-function pwOpen(){PW={k:"",t:"",id:"",seen:[],all:pwAll()};PWS=null;pwm.classList.add("open");pwNext()}
-function pwNext(){const l=pwL();if(!l.length)PW.id="";else{let r=l.filter(i=>!PW.seen.includes(i.id));if(!r.length){PW.seen=[PW.id];r=l.filter(i=>i.id!==PW.id);if(!r.length)r=l}const it=r[Math.floor(Math.random()*r.length)];PW.id=it.id;PW.seen.push(it.id)}const had=!!pwB();pwDraw();if(l.length)pwSpin(l);else PWS=null}
-/* 篩選、轉盤和按鈕留著不重建，只換文字，焦點和轉動才不會中斷 */
-function pwDraw(){const it=find(PW.id),l=pwL(),ks=P("kind").o.map(o=>o[0]).filter(k=>PW.all.some(i=>i.kind===k)),box=pwm.firstElementChild,seg=(a,v,at,n)=>`<div class="seg" role="group" aria-label="${n}">${a.map(([k,t])=>`<button class="pill${v===k?" on":""}" ${at}="${esc(k)}" aria-pressed="${v===k}">${tx(t)}</button>`).join("")}</div>`;
- const known=it&&(mnFilm(it)||+it.eps>0),av=it?avL(it):[],why=it&&pwWhy(it),info=it?`<h2>${tx(nm(it))}</h2><p>${tx([it.kind,...(it.genre||[]),yOf(it.release),it.eps>1?it.eps+" 集":"",known?"約 "+mnHr(mnTot(it)):""].filter(Boolean).join(" · "))}</p>${why?`<p class="pwy1">${tx(why)}</p>`:""}${av.length?`<p class="pwy1">${tx("可在 "+av.join("、")+" 觀看")}</p>`:""}`:"";
- const sub=`${l.length} 部未開始`;if(!it||!box.querySelector(".pwh")||!box.querySelector(".pwf0")){box.innerHTML=dxHd("挑一部",sub)+`<div class="nfsc"><div class="pwf0">${ks.length>1?seg([["","全部"],...ks.map(k=>[k,k])],PW.k,"data-pwk","類別"):""}${seg(PWT,PW.t,"data-pwt","長度")}</div>${it?`<div class="pwh"></div><div class="pwi" aria-live="polite">${info}</div><div class="pwb"><button class="big sec" data-pwr>${ico("dice")}<span>換一部</span></button><button class="big" data-pws>${ico("play")}<span>開始看</span></button></div>`:winNone("dice","沒有符合的作品")}</div>`;return}
- const s=box.querySelector(".nfhs");if(s)s.innerHTML=tx(sub);box.querySelector(".pwi").innerHTML=info;for(const[a,v]of[["pwk",PW.k],["pwt",PW.t]])for(const b of box.querySelectorAll(`[data-${a}]`)){const y=b.dataset[a]===v;b.classList.toggle("on",y);b.setAttribute("aria-pressed",y)}}
-pwm.addEventListener("click",e=>{const q=s=>e.target.closest(s);if(!PW)return;let b;const fo=(a,v)=>{const x=pwm.querySelector(`[data-${a}="${v}"]`);if(x&&document.activeElement!==x)x.focus({preventScroll:true,focusVisible:!e.detail})};
- if(b=q("[data-pwk]")){PW.k=b.dataset.pwk;PW.seen=[];pwNext();return fo("pwk",PW.k)}if(b=q("[data-pwt]")){PW.t=b.dataset.pwt;PW.seen=[];pwNext();return fo("pwt",PW.t)}
- if(q("[data-pwr]"))return pwNext();if(q(".pwh")&&PWS&&PWS.r)return pwEnd();const it=find(PW.id);if(!it)return;
- if(q("[data-pwo]")){pwm.classList.remove("open");return pkFrom(it.id,()=>{if(!PW||!find(PW.id))return;PWS=null;pwm.classList.add("open");pwDraw();pwSpin(pwL(),true)})}
- if(q("[data-pws]")){snap();it.status="進行中";if(!it.start)it.start=today();pwm.classList.remove("open");save();render();toast(`「${nm(it)}」已移到「進行中」`,true)}});
+ PWS={m:"a",t:L.length-4};pwFill(L);pwAt(p);pwm.classList.add("spin");pwGoBt(false);PWS.fin=pwEnd;
+ const t0=performance.now(),a=p,d=PWS.t-p,W=PWS,ez=x=>x<.12?x*x*3.2:1-(1-.04608)*Math.pow(1-(x-.12)/.88,3.4),f=n=>{if(PWS!==W||!pwB())return;const x=pwCl((n-t0)/2100);pwAt(a+d*(x>=1?1:Math.max(0,ez(x))));if(x<1)W.r=requestAnimationFrame(f);else pwEnd()};W.r=requestAnimationFrame(f)}
+
+/* 抽牌：牌背朝上攤開，每張背後是不同的作品，自己選一張翻開。外層決定位置，.fl 負責翻面 */
+function pwLay(go){const b=pwB(),W=b.clientWidth,S=PWS,n=S.c.length,w=S.c[0].offsetWidth,cw=Math.min(W<480?92:112,w*.56),gap=Math.min(50,(W-cw-64)/Math.max(1,n-1)),mid=(n-1)/2;
+ S.c.forEach((c,i)=>{const d=i-mid;c.style.transitionDelay=go&&!S.on?i*28+"ms":"0ms";if(S.on===c){c.style.transform="none";c.style.zIndex=99;return}
+  c.style.zIndex=i;c.style.opacity=S.on?0:1;c.style.transform=S.on?`translate(${d*gap}px,${w*.9}px) rotate(${d*5}deg) scale(${cw/w})`:go?`translate(${d*gap}px,${d*d*3.2*cw/92+w*.17}px) rotate(${d*5}deg) scale(${cw/w})`:`translateY(10px) scale(${cw/w})`})}
+function pwDeal(){const o=PWS&&PWS.m==="b"&&PWS.c?PWS:null,b=pwB();pwGoBt(false);
+ const mk=()=>{pwHalt();const W=b.clientWidth,q=pwBatch(W<340?5:W<480?7:9);b.innerHTML=q.map((it,i)=>`<button class="pkk ${pwKc(it)}" aria-label="第 ${i+1} 張牌"><span class="pkf"><span class="pkb">${ico("mys")}</span><span class="pkc">${pwC(it)}</span></span></button>`).join("");
+  PWS={m:"b",q,c:[...b.children]};pwFit();b.classList.remove("pkfan");pwLay(false);b.offsetWidth;b.classList.add("pkfan");pwLay(true);pwm.querySelector(".pwi").innerHTML="<p>選一張牌</p>"};
+ if(!o||noMotion())return mk();
+ /* 先蓋回去收成一疊，再發新的一批 */
+ cancelAnimationFrame(o.r);clearTimeout(o.h);b.classList.remove("pkfan");pwm.querySelector(".pwi").innerHTML="";const x=b.querySelector(".pwx");if(x)x.classList.remove("pwin");if(o.on)o.on.classList.remove("pkup");const W=PWS={...o,on:null};pwLay(false);W.h=setTimeout(()=>{if(PWS===W)mk()},360)}
+function pwPick(c){const S=PWS,b=pwB();if(!S||S.on||!b.classList.contains("pkfan"))return;const it=S.q[S.c.indexOf(c)];if(!find(it.id))return pwDeal();S.on=c;b.classList.remove("pkfan");c.classList.add("pkup");for(const x of S.c)if(x!==c){x.tabIndex=-1;x.setAttribute("aria-hidden","true")}pwOb(c,it);pwFit(it);pwLay(true);pwDone(it,pwCap(it))}
+
+/* 扭蛋：蛋的顏色是作品類別，裡面是對折兩次的封面。蛋有重力和碰撞，轉旋鈕時會翻動，掉出來的是最靠近出口的那顆 */
+const PGR=25,PGX=150,PGY=130,PGC=122,PGF=228,
+ pgHalf=up=>up?'<path class="pgtp" d="M-25 0A25 25 0 0 1 25 0Z"/><path class="pghl" d="M-17 -8A19 19 0 0 1 -6 -18"/>':'<path class="pgbt" d="M-25 0A25 25 0 0 0 25 0Z"/><path class="pgsd" d="M-25 0A25 25 0 0 0 25 0L19 0A19 19 0 0 1 -15 13Z"/><rect class="pgbt" x="-26" y="-2.500" width="52" height="5" rx="2.500"/><rect class="pgrm" x="-26" y="-2.500" width="52" height="5" rx="2.500"/>',
+ pgEgg=it=>{const u=cvOf(it);return`<rect class="pgpa" x="-10.800" y="-16.200" width="21.600" height="32.400" rx="1.600"/>${u?`<image href="${esc(u)}" x="-10.800" y="-16.200" width="21.600" height="32.400" preserveAspectRatio="xMidYMid slice" opacity=".22"/>`:""}<path class="pgcr" d="M-9.600 -16V16M-10.600 14.800H10.600"/>${pgHalf(0)}${pgHalf(1)}`};
+/* 摺起來的封面：左右兩半，各自的下半往上折。a 左右攤開、b 上下攤開，都是 0 到 1 */
+function pgPaper(it){const p=document.createElement("div");p.className="ppp "+pwKc(it);const q=(x,y)=>{const c=`<div class="ppv" style="left:${-x*100}%;top:${-y*100}%">${pwC(it)}</div>`,v="var(--c)",r=[v+" 0 0 0",`0 ${v} 0 0`,`0 0 0 ${v}`,`0 0 ${v} 0`][x+y*2];return`<div class="ppq" style="left:${x*50}%;top:${y*50}%;border-radius:${r};${y?"transform-origin:50% 0":""}"><i>${c}<u></u></i><i class="ppb"><span>${c}</span><u></u></i></div>`};
+ p.innerHTML=`<div class="pph">${q(0,0)}${q(0,1)}</div><div class="pph">${q(1,0)}${q(1,1)}</div>`;return p}
+function pgFold(p,a,b){const[l,t]=p.children,ya=(1-a)*180,xb=(1-b)*180,sa=Math.sin(ya*Math.PI/180),sb=Math.sin(xb*Math.PI/180),op=(e,v)=>e.querySelectorAll("u").forEach(x=>x.style.opacity=v);p.style.setProperty("--c",16*b+"px");t.style.transform=`translateZ(1px) rotateY(${-ya}deg)`;
+ for(const h of[l,t]){const[u,d]=h.children;d.style.transform=`translateZ(.5px) rotateX(${xb}deg)`;u.firstChild.style.visibility=b>0?"":"hidden";op(d,Math.max(sb*.3,h===t?sa*.25:0));op(u,h===t?sa*.25:sb*.12)}}
+function pgStep(g){const B=g.b;for(const b of B){if(b.out){b.vy+=.5;b.y+=b.vy;continue}if(g.stir){b.vx+=(Math.random()-.5)*1.5+(b.y>150?.22:-.22);b.vy-=Math.random()*(b.y>150?.95:.3)}b.vy+=.34;b.vx*=.985;b.vy*=.985;b.px=b.x;b.py=b.y;b.x+=b.vx;b.y+=b.vy}
+ for(let n=0;n<5;n++){for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(a.out||b.out)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=PGR*2+1-d;if(o>0){const x=dx/d*o/2,y=dy/d*o/2;a.x-=x;a.y-=y;b.x+=x;b.y+=y}}
+  for(const b of B){if(b.out)continue;if(b.y>PGF-PGR)b.y=PGF-PGR;const dx=b.x-PGX,dy=b.y-PGY,d=Math.hypot(dx,dy),q=PGC-PGR-2;if(d>q){b.x=PGX+dx/d*q;b.y=PGY+dy/d*q}}}
+ let e=0;for(const b of B)if(!b.out){b.vx=(b.x-b.px)*.96;b.vy=(b.y-b.py)*.96;if(Math.abs(b.vx)+Math.abs(b.vy)<.16){b.vx*=.3;b.vy*=.3}b.a+=b.vx*2.1;e+=Math.abs(b.vx)+Math.abs(b.vy)}else if(b.y<320)e+=1;return e}
+const pgShow=g=>{for(const b of g.b){b.el.setAttribute("transform",`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) rotate(${b.a.toFixed(1)})`);if(b.y>300)b.el.style.display="none"}};
+/* 蛋靜止後就停下來，不一直耗電 */
+function pgLoop(g){if(g.q)return;let t=performance.now(),acc=0,rest=0;const f=n=>{if(PWS!==g)return;acc+=pwCl(n-t,0,50);t=n;let e=1;while(acc>=16){e=pgStep(g);acc-=16}pgShow(g);rest=e<.6&&!g.stir?rest+1:0;g.q=rest>40?0:requestAnimationFrame(f)};g.q=requestAnimationFrame(f)}
+function pgMake(ready){pwHalt();const b=pwB(),q=pwBatch(13);pwGoBt(false);b.classList.remove("pkfan");b.innerHTML="";pwFit();const H=Math.min(parseFloat(b.style.height)-8,(b.clientWidth-20)*4/3);
+ b.innerHTML=`<button class="pgm" style="height:${H}px" aria-label="轉動旋鈕"><svg viewBox="0 0 300 400" aria-hidden="true"><defs><clipPath id="pgc"><rect x="166" y="290" width="76" height="66" rx="14"/></clipPath></defs><circle class="pggl" cx="150" cy="130" r="122"/><g>${q.map(i=>`<g class="pge ${pwKc(i)}">${pgEgg(i)}</g>`).join("")}</g><path class="pgsh" d="M62 74A104 104 0 0 1 112 32"/><rect class="pgb2" x="34" y="222" width="232" height="18" rx="9"/><path class="pgb1" d="M46 236H254L266 372a14 14 0 0 1-14 14H48a14 14 0 0 1-14-14Z"/><rect class="pgb2" x="26" y="380" width="248" height="14" rx="7"/><rect class="pgb2" x="62" y="250" width="176" height="20" rx="10"/><rect class="pgho" x="166" y="290" width="76" height="66" rx="14"/><g clip-path="url(#pgc)"><g class="pgo"></g></g><circle class="pgb2" cx="104" cy="322" r="40"/><g class="pgkn"><circle class="pgk1" cx="104" cy="322" r="31"/><rect class="pgk2" x="98" y="294" width="12" height="56" rx="6"/></g></svg></button>`;
+ const E=b.querySelectorAll(".pge"),now=ready||noMotion(),g=PWS={m:"c",idle:true,b:q.map((it,i)=>({it,el:E[i],x:now?PGX+(i%3-1)*50+Math.random()*8-4:PGX+Math.random()*80-40,y:now?170-(i/3|0)*40:60-(i%4)*12,vx:0,vy:0,a:Math.random()*120-60}))};
+ if(now)for(let i=0;i<260;i++)pgStep(g);pgShow(g);if(!noMotion())pgLoop(g);pwm.querySelector(".pwi").innerHTML="<p>轉動旋鈕</p>";return g}
+function pgTurn(){const b=pwB();let g=PWS;if(!g||g.m!=="c"||!g.idle){g=pgMake(true);if(!noMotion())b.firstChild.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})}
+ g.idle=false;const mc=b.querySelector(".pgm"),[w,top]=pwSz(b),kn=mc.querySelector(".pgkn"),ce=mc.querySelector(".pgo"),u=mc.offsetHeight/400,y0=mc.offsetTop+323*u,x0=54*u,y1=top+w*.75,z1=w*.3/25;mc.setAttribute("aria-disabled","true");let T=null,big,pp;
+ const pick=()=>{if(T)return;let o=g.b[0];for(const c of g.b)if(c.y-Math.abs(c.x-PGX)*.25>o.y-Math.abs(o.x-PGX)*.25)o=c;o.out=true;o.vy=1;T=o.it;pwTag(T);ce.setAttribute("class","pgo pge "+pwKc(T));ce.innerHTML=pgEgg(T)},
+ open=()=>{if(pp)return;pp=pgPaper(T);big=document.createElementNS("http://www.w3.org/2000/svg","svg");big.setAttribute("class","pgbig pge "+pwKc(T));big.innerHTML=`<g><g>${pgHalf(0)}</g><g>${pgHalf(1)}</g></g>`;b.append(pp,big)},
+ go=t=>{g.stir=t<760;const k=pwSg(t,0,900);kn.setAttribute("transform",`rotate(${360*(k<.5?2*k*k:1-2*(1-k)**2)} 104 322)`);if(t<900)return;pick();
+  const d=pwSg(t,1060,1380);ce.setAttribute("transform",`translate(204 ${240+91*d*d}) rotate(${-30+d*42})`);if(t<1500)return;open();ce.style.display="none";
+  /* 蛋移到中間放大，打開，紙再左右攤開、上下攤開 */
+  const q=pwIO(pwSg(t,1500,1980)),o=pwSg(t,2040,2400),oe=pwIO(o),z=u+(z1-u)*q,A=big.firstChild,rot=12*(1-q),a=pwIO(pwSg(t,2300,2780)),f=pwIO(pwSg(t,2740,3260)),s=.52*z/z1+.48*pwIO(pwSg(t,2100,2800));
+  A.setAttribute("transform",`translate(${x0*(1-q)} ${y0+(y1-y0)*q}) rotate(${rot}) scale(${z})`);A.children[1].setAttribute("transform",`translate(0 ${-oe*34})`);A.children[0].setAttribute("transform",`translate(0 ${oe*34})`);A.style.opacity=1-pwSg(o,.5,1);mc.style.opacity=1-q;
+  pp.style.transform=`perspective(1100px) translate(${x0*(1-q)+w*.25*(1-a)*s}px,${(y0-y1)*(1-q)+w*.375*(1-f)*s}px) rotate(${rot}deg) scale(${s})`;pgFold(pp,a,f)};
+ g.fin=()=>{cancelAnimationFrame(g.r);g.r=0;g.fin=null;pick();if(!find(T.id))return pgMake();const f=document.activeElement===mc;b.innerHTML=`<button class="pwv ${pwKc(T)}">${pwC(T)}</button>`;const c=b.firstChild;pwOb(c,T);if(f)c.focus({preventScroll:true,focusVisible:false});pwFit(T);pwDone(T,pwCap(T))};
+ if(noMotion()){g.fin();b.animate([{opacity:0},{opacity:1}],200);return}
+ pgLoop(g);pwm.classList.add("spin");const t0=performance.now(),f=n=>{if(PWS!==g)return;const t=Math.max(0,n-t0);if(t<3300){go(t);g.r=requestAnimationFrame(f)}else g.fin()};go(0);g.r=requestAnimationFrame(f)}
+
+function pwOpen(){PW={k:"",t:"",id:"",seen:new Map(),all:pwAll()};pwHalt();pwm.firstElementChild.innerHTML="";pwm.classList.add("open");pwNext(true)}
+/* first：剛打開或換了篩選。扭蛋先停在機器，等使用者轉；換一部就直接轉 */
+function pwNext(first){PW.id="";if(!pwDraw())return pwHalt();if(PWM==="a")pwSpin();else if(PWM==="b")pwDeal();else if(first)pgMake();else pgTurn()}
+/* 從作品頁回來：直接放回剛才抽到的那部 */
+function pwBack(){const it=find(PW.id);if(!pwDraw())return pwHalt();if(!pwL().includes(it))return pwNext(true);if(PWM==="a")return pwSpin(true);pwHalt();const b=pwB();b.classList.remove("pkfan");b.innerHTML=`<button class="pwv ${pwKc(it)}">${pwC(it)}</button>`;PWS={m:"still"};pwOb(b.firstChild,it);pwFit(it);pwDone(it,pwCap(it))}
+/* 篩選、舞台和按鈕留著不重建，焦點和動畫才不會中斷 */
+function pwDraw(){const n=pwL().length,ks=P("kind").o.map(o=>o[0]).filter(k=>PW.all.some(i=>i.kind===k)),box=pwm.firstElementChild,seg=(a,v,at,l)=>`<div class="seg" role="group" aria-label="${l}">${a.map(([k,t])=>`<button class="pill${v===k?" on":""}" ${at}="${esc(k)}" aria-pressed="${v===k}">${tx(t)}</button>`).join("")}</div>`,sub=`${n} 部未開始`;
+ if(!box.querySelector(".pwf0")||!!pwB()!==!!n)box.innerHTML=dxHd("挑一部",sub)+`<div class="nfsc"><div class="pwf0"><div class="seg pwsm" role="group" aria-label="抽法">${Object.entries(PWN).map(([k,l])=>`<button class="pill${PWM===k?" on":""}" data-pwm="${k}" aria-pressed="${PWM===k}" title="${l}" aria-label="${l}">${ico("pw"+k)}</button>`).join("")}</div>${ks.length>1?seg([["","全部"],...ks.map(k=>[k,k])],PW.k,"data-pwk","類別"):""}${seg(PWT,PW.t,"data-pwt","長度")}</div>${n?`<div class="pwh"></div><div class="pwi" aria-live="polite"></div><div class="pwb"><button class="big sec" data-pwr>${RWI}<span>換一部</span></button><button class="big" data-pws disabled>${ico("play")}<span>開始看</span></button></div>`:winNone("mys","沒有符合的作品")}</div>`;
+ else{const s=box.querySelector(".nfhs");if(s)s.innerHTML=tx(sub);for(const[a,v]of[["pwm",PWM],["pwk",PW.k],["pwt",PW.t]])for(const b of box.querySelectorAll(`[data-${a}]`)){const y=b.dataset[a]===v;b.classList.toggle("on",y);b.setAttribute("aria-pressed",y)}}
+ return n}
+pwm.addEventListener("click",e=>{const q=s=>e.target.closest(s);if(!PW)return;let b;const fo=(a,v)=>{const x=pwm.querySelector(`[data-${a}="${v}"]`);if(x&&document.activeElement!==x)x.focus({preventScroll:true,focusVisible:!e.detail})},sw=(a,v)=>{pwHalt();const s=pwB();if(s){s.innerHTML="";s.classList.remove("pkfan")}pwNext(true);fo(a,v)};
+ if(b=q("[data-pwm]")){if(PWM===b.dataset.pwm)return;PWM=b.dataset.pwm;try{localStorage.setItem(PWK,PWM)}catch(x){}return sw("pwm",PWM)}
+ if(b=q("[data-pwk]")){PW.k=b.dataset.pwk;PW.seen.clear();return sw("pwk",PW.k)}if(b=q("[data-pwt]")){PW.t=b.dataset.pwt;PW.seen.clear();return sw("pwt",PW.t)}
+ if(q("[data-pwr]"))return pwNext();if(q(".pwh")&&PWS&&PWS.r&&PWS.fin)return PWS.fin();if(q(".pgm")){if(PWS&&PWS.idle)pgTurn();return}if((b=q(".pkk"))&&!b.hasAttribute("data-pwo"))return pwPick(b);
+ const it=find(PW.id);if(!it)return;
+ if(q("[data-pwo]")){pwHalt();pwm.classList.remove("open");return pkFrom(it.id,()=>{if(!PW||!find(PW.id))return;pwm.classList.add("open");pwBack()})}
+ if(q("[data-pws]")){pwHalt();snap();it.status="進行中";if(!it.start)it.start=today();pwm.classList.remove("open");save();render();toast(`「${nm(it)}」已移到「進行中」`,true)}});
+/* 視窗大小改變：轉盤和牌重新排好，扭蛋機重畫 */
+let pwIw=innerWidth,pwIh=innerHeight;addEventListener("resize",()=>{if(pwIw===innerWidth&&(pwIh>=500)===(innerHeight>=500)||!pwm.classList.contains("open")||!PWS||!pwB())return;pwIw=innerWidth;pwIh=innerHeight;if(PWS.fin&&PWS.r)PWS.fin();if(PWS.m==="a"){PWS.w=0;pwFit(find(PW.id));pwAt(PWS.p)}else if(PWS.idle)pgMake(true);else{pwFit(find(PW.id));if(PWS.m==="b")pwLay(true)}});
 
 /* ---------- 上映年份：一年一列，選擇年份展開月份。觀看記錄的「時間軸」也用這一套 ----------
    YLO：展開的年份。月份那一份展開時才畫，作品多的時候不會多一倍的封面 */
